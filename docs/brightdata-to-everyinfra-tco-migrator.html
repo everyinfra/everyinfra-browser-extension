@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bright Data to EveryInfra TCO &amp; Drop-In Migrator (No Proxy, $0/mo) · EveryInfra</title>
+  <meta name="description" content="Compare Bright Data proxy bandwidth + Web Unlocker + Scraper API bills against EveryInfra flat USD ($0.56/1K, $0/mo, zero proxy config, instant self-serve across 139 platforms &amp; 1,151 platform APIs)." />
+  <meta property="og:title" content="Bright Data to EveryInfra TCO &amp; Drop-In Migrator · EveryInfra" />
+  <meta property="og:description" content="Replace Bright Data proxy pools, Web Unlocker &amp; monthly commitments with flat USD EveryInfra APIs from $0.56/1K ($0/mo, rolling 30-day tiers)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/brightdata-to-everyinfra-tco-migrator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/a4678ac24c79bb2b83062a96f76f8bac.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/a4678ac24c79bb2b83062a96f76f8bac.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --err:#fef2f2; --warn:#fffbeb; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .alert-bar { margin-top:16px; padding:11px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--warn); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .alert-pill { padding:4px 10px; border-radius:7px; background:var(--coral); color:#ffffff; font-weight:900; font-size:12px; border:1.5px solid var(--ink); }
+    h1 { font-size:32px; line-height:1.08; font-weight:900; letter-spacing:-0.03em; margin:16px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:920px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.96fr 1.04fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    .card-mint { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:14px 16px; margin-top:12px; }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:10px 0 4px; }
+    label:first-child { margin-top:0; }
+    .row-val { display:flex; justify-content:space-between; align-items:center; }
+    .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    input[type="range"], select, textarea { width:100%; }
+    select { padding:7px 9px; border:2px solid var(--ink); border-radius:8px; background:var(--surface); color:var(--ink); font-weight:700; font-size:12.3px; }
+    textarea { min-height:92px; padding:9px 11px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:11.5px; line-height:1.42; resize:vertical; }
+    .stat-box { background:#ffffff; border:2px solid var(--ink); border-radius:10px; padding:10px 13px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed var(--soft); font-size:12.8px; gap:8px; }
+    .srow:last-child { border-bottom:none; }
+    .big-save { font-size:34px; font-weight:900; line-height:1.05; letter-spacing:-0.03em; margin:4px 0; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0; }
+    .tab { padding:6px 10px; border:1.5px solid var(--ink); border-radius:7px; background:var(--bg); font-weight:800; font-size:12px; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#ffffff; }
+    pre { margin:0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:11px; font-size:11.4px; line-height:1.45; overflow:auto; white-space:pre-wrap; word-break:break-word; max-height:225px; }
+    .btn-sec { padding:5px 10px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:11.5px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    .gov-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+    .gov-item { background:var(--ok); border:1.5px solid var(--teal); border-radius:9px; padding:8px 10px; font-size:11.5px; color:#065f46; }
+    .gov-item strong { display:block; font-size:12px; color:var(--ink); }
+    .cta-bar { margin-top:18px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · Bright Data to EveryInfra TCO &amp; Migrator
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← All 21 Free Tools</a> · 139 Platforms · 1,151 APIs
+      </div>
+    </div>
+
+    <div class="alert-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="alert-pill mono">ZERO PROXY CONFIG · $0/MO</span>
+        <span style="font-size:13px;font-weight:800;">Replace proxy GB billing, Web Unlocker &amp; $499/mo commitments with flat USD JSON APIs from <strong>$0.56/1K</strong> · Instant self-serve</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">100% browser-side</span>
+    </div>
+
+    <h1>Bright Data to EveryInfra TCO Calculator &amp; Drop-In Migrator</h1>
+    <p class="sub">Model your combined Bright Data <strong>Scraper/SERP requests + Residential Proxy bandwidth (GB) + monthly plan commitment</strong> against EveryInfra's flat-USD structured APIs (<strong>139 platforms · 1,151 platform APIs</strong> from <strong>$0.56/1K</strong>, plus standalone Search/Read at <strong>$0.6944/1K</strong>) with zero proxy management and rolling 30-day volume discounts.</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-preset="scraper">1. Scraper API (50K/mo)</button>
+      <button class="chip" type="button" data-preset="serp">2. SERP + Unlocker (200K/mo)</button>
+      <button class="chip" type="button" data-preset="proxy">3. Residential Proxy (80GB/mo)</button>
+      <button class="chip" type="button" data-preset="enterprise">4. Enterprise Stack (500K/mo)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label class="row-val" for="reqSlider"><span>1. Monthly Structured Requests</span><strong id="reqVal" class="mono" style="color:var(--ink);">100,000 / mo</strong></label>
+        <input id="reqSlider" type="range" min="10000" max="1000000" step="10000" value="100000" />
+
+        <label class="row-val" for="gbSlider"><span>2. Residential / Unlocker Proxy GB</span><strong id="gbVal" class="mono" style="color:var(--ink);">40 GB / mo</strong></label>
+        <input id="gbSlider" type="range" min="0" max="300" step="5" value="40" />
+
+        <div class="row-2" style="margin-top:8px;">
+          <div>
+            <label for="bdPlan">Monthly Commitment / Plan</label>
+            <select id="bdPlan">
+              <option value="0">PAYG ($0 base · higher unit rate)</option>
+              <option value="499" selected>Growth ($499/mo commit)</option>
+              <option value="999">Business ($999/mo commit)</option>
+              <option value="1999">Premium ($1,999/mo commit)</option>
+            </select>
+          </div>
+          <div>
+            <label for="workload">Target Data Workload</label>
+            <select id="workload">
+              <option value="social|0.56|1.50">Social / Transcripts ($0.56/1K)</option>
+              <option value="search|0.6944|1.50" selected>SERP &amp; Web Read ($0.6944/1K)</option>
+              <option value="linkedin|0.778|2.50">LinkedIn B2B ($0.778/1K)</option>
+              <option value="amazon|1.389|2.50">Amazon / Google Maps ($1.389/1K)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-mint">
+          <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">Estimated Monthly Savings (No Proxy Overhead)</div>
+          <div class="big-save mono" id="savePct">Save 85.2%</div>
+          <div style="font-size:12.5px;font-weight:800;" id="saveSub">—</div>
+          <div class="stat-box">
+            <div class="srow"><span>Est. Bright Data (API + Proxy GB + Plan)</span><strong class="mono" id="bdCost">$499.00/mo</strong></div>
+            <div class="srow"><span>EveryInfra (<span id="rateLabel" class="mono">$0.6944/1K</span> · <span id="tierLabel">Flat PAYG</span>)</span><strong class="mono" id="eiCost" style="color:var(--teal);">$69.44/mo</strong></div>
+            <div class="srow"><span>Proxy Config &amp; Monthly Minimum</span><strong class="mono">$0/mo · Zero Proxies</strong></div>
+          </div>
+          <div style="font-size:11px;font-weight:700;margin-top:7px;">Rolling 30-day top-up discounts: 10% at $500 · 20% at $1,000 · 30% at $2,000. Balance never expires.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+          <label style="margin:0;">3. Paste Bright Data URL / Proxy Snippet (Optional)</label>
+          <button class="btn-sec" id="copyCodeBtn" type="button">Copy Code</button>
+        </div>
+        <textarea id="rawInput" spellcheck="false"></textarea>
+
+        <div class="tabs">
+          <button class="tab active" type="button" data-tab="curl">cURL</button>
+          <button class="tab" type="button" data-tab="python">Python (httpx)</button>
+          <button class="tab" type="button" data-tab="node">Node.js (fetch)</button>
+          <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+        </div>
+        <pre id="codeOut" class="mono"></pre>
+
+        <div class="gov-grid">
+          <div class="gov-item"><strong>Zero Proxy Pools</strong>No <code>brd.superproxy.io</code> cert pinning, IP rotation, or per-GB HTML bloat billing.</div>
+          <div class="gov-item"><strong>Instant Self-Serve</strong>Start with $1 free trial in 30 seconds — no sales calls or enterprise KYC delays.</div>
+          <div class="gov-item"><strong>139 Platforms · 1,151 APIs</strong>Clean, typed JSON across social, e-commerce &amp; B2B plus standalone Search/Read APIs.</div>
+          <div class="gov-item"><strong>Prepaid USD Hard Caps</strong>Per-key USD spend cap, RPM limit, IP allowlist &amp; 1-click revoke built in.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Drop proxy infrastructure and ship clean JSON in 60 seconds — $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">139 platforms · 1,151 platform APIs from $0.56/1K · $0/mo · Rolling 30-day volume tiers.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/alternatives/brightdata?ref=g2-ft-brightdata-a" target="_blank" rel="noopener">Compare Bright Data vs EveryInfra →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-ft-brightdata-a" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      scraper: { req: 50000, gb: 10, plan: "0", workload: "social|0.56|1.50", raw: "curl -H 'Authorization: Bearer BD_TOKEN' 'https://api.brightdata.com/datasets/v3/trigger?dataset_id=gd_tiktok' -d '[{\"url\":\"https://www.tiktok.com/@openai\"}]'" },
+      serp: { req: 200000, gb: 30, plan: "499", workload: "search|0.6944|1.50", raw: "curl --proxy brd.superproxy.io:33335 --proxy-user brd-customer-hl_demo-zone-serp:PASS 'https://www.google.com/search?q=web+data+api'" },
+      proxy: { req: 100000, gb: 80, plan: "499", workload: "linkedin|0.778|2.50", raw: "curl --proxy brd.superproxy.io:33335 --proxy-user brd-customer-hl_demo-zone-residential:PASS 'https://www.linkedin.com/in/satyanadella/'" },
+      enterprise: { req: 500000, gb: 150, plan: "1999", workload: "amazon|1.389|2.50", raw: "curl -H 'Authorization: Bearer BD_TOKEN' 'https://api.brightdata.com/datasets/v3/trigger?dataset_id=gd_amazon' -d '[{\"url\":\"https://www.amazon.com/dp/B0BSHF7WHW\"}]'" }
+    };
+
+    let activeTab = "curl";
+
+    function rollingDiscount(gross) {
+      if (gross >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (gross >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (gross >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function detectTarget(raw, wlKind) {
+      const t = raw || "";
+      if (/linkedin\.com\/in\/([a-zA-Z0-9._%-]+)/i.test(t) || wlKind === "linkedin") {
+        const m = t.match(/linkedin\.com\/in\/([a-zA-Z0-9._%-]+)/i);
+        return {
+          endpoint: "https://api.everyinfra.com/api/v1/social",
+          payload: { platform: "linkedin", action: "person_profile", params: { username: m ? m[1].replace(/\/$/, "") : "satyanadella", full_profile: true } }
+        };
+      }
+      if (/amazon\.[^/]+\/(?:dp|gp\/product)\/([A-Z0-9]{10})/i.test(t) || wlKind === "amazon") {
+        const m = t.match(/(?:dp|gp\/product)\/([A-Z0-9]{10})/i);
+        return {
+          endpoint: "https://api.everyinfra.com/api/v1/social",
+          payload: { platform: "amazon", action: "product_detail", params: { asin: m ? m[1].toUpperCase() : "B0BSHF7WHW" } }
+        };
+      }
+      if (/tiktok|youtube|instagram/i.test(t) || wlKind === "social") {
+        return {
+          endpoint: "https://api.everyinfra.com/api/v1/social",
+          payload: { platform: "tiktok", action: "user_profile", params: { username: "openai" } }
+        };
+      }
+      const qm = t.match(/[?&]q=([^&'"\s]+)/i);
+      const q = qm ? decodeURIComponent(qm[1].replace(/\+/g, " ")) : "web data api";
+      return {
+        endpoint: "https://api.everyinfra.com/api/v1/search",
+        payload: { tool: "web", q: q, num: 10 }
+      };
+    }
+
+    function buildCode(target, tab) {
+      const jsonStr = JSON.stringify(target.payload, null, 2);
+      if (tab === "curl") {
+        return `curl -X POST ${target.endpoint} \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(target.payload)}'`;
+      }
+      if (tab === "python") {
+        return `import os, httpx\n\n# Zero proxy config, zero SSL cert bundles\nresp = httpx.post(\n    "${target.endpoint}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${jsonStr.replace(/: true/g, ": True").replace(/: false/g, ": False")},\n    timeout=30.0,\n)\nresp.raise_for_status()\nprint(resp.json())`;
+      }
+      if (tab === "node") {
+        return `const res = await fetch("${target.endpoint}", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${jsonStr}),\n});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconsole.log(await res.json());`;
+      }
+      return `// Stateless Remote MCP (1 endpoint replaces proxy zones & scrapers)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp/all",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
+    }
+
+    function render() {
+      const req = Number(document.getElementById("reqSlider").value);
+      const gb = Number(document.getElementById("gbSlider").value);
+      const planCommit = Number(document.getElementById("bdPlan").value);
+      const [wlKind, eiRateStr, bdRateStr] = document.getElementById("workload").value.split("|");
+      const eiRate = Number(eiRateStr);
+      const bdUnit = Number(bdRateStr);
+
+      document.getElementById("reqVal").textContent = req.toLocaleString() + " / mo";
+      document.getElementById("gbVal").textContent = gb.toLocaleString() + " GB / mo";
+
+      // Estimated Bright Data monthly spend: max(monthly commitment, requests*unitRate + residential proxy GB*$8/GB)
+      const bdUsage = (req / 1000) * bdUnit + gb * 8.0;
+      const bdTotal = Math.max(planCommit, bdUsage);
+
+      const eiGross = (req / 1000) * eiRate;
+      const tier = rollingDiscount(eiGross);
+      const eiNet = eiGross * tier.mult;
+
+      const saveUsd = Math.max(0, bdTotal - eiNet);
+      const savePct = bdTotal > 0 ? (saveUsd / bdTotal) * 100 : 0;
+
+      document.getElementById("savePct").textContent = `Save ${savePct.toFixed(1)}%`;
+      document.getElementById("saveSub").textContent = `$${saveUsd.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo · $${(saveUsd * 12).toLocaleString(undefined, { maximumFractionDigits: 0 })}/yr saved vs proxy + plan stack`;
+      document.getElementById("bdCost").textContent = `$${bdTotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`;
+      document.getElementById("rateLabel").textContent = `$${eiRate}/1K`;
+      document.getElementById("tierLabel").textContent = tier.label;
+      document.getElementById("eiCost").textContent = `$${eiNet.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`;
+
+      const target = detectTarget(document.getElementById("rawInput").value, wlKind);
+      document.getElementById("codeOut").textContent = buildCode(target, activeTab);
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        document.getElementById("reqSlider").value = p.req;
+        document.getElementById("gbSlider").value = p.gb;
+        document.getElementById("bdPlan").value = p.plan;
+        document.getElementById("workload").value = p.workload;
+        document.getElementById("rawInput").value = p.raw;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    ["reqSlider", "gbSlider", "bdPlan", "workload", "rawInput"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      const b = document.getElementById("copyCodeBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy Code"; }, 1400);
+    });
+
+    document.getElementById("rawInput").value = PRESETS.serp.raw;
+    render();
+  </script>
+</body>
+</html>
