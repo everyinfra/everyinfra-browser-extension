@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RapidAPI to EveryInfra Migrator &amp; Zero-Overage USD Calculator · EveryInfra</title>
+  <meta name="description" content="Replace fragmented *.p.rapidapi.com subscriptions and soft-limit overage risks with one EveryInfra API key across 138 platforms (1,142 platform APIs) from $0.56/1K, $0/mo, and hard per-key USD spend caps." />
+  <meta property="og:title" content="RapidAPI to EveryInfra Migrator &amp; Zero-Overage USD Calculator · EveryInfra" />
+  <meta property="og:description" content="Convert *.p.rapidapi.com cURL/Python/JS calls to one EveryInfra API key from $0.56/1K ($0/mo, prepaid USD + hard per-key spend caps)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/rapidapi-to-everyinfra-migrator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/066b55ad70c5cb1412f9a126ac106d415.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/066b55ad70c5cb1412f9a126ac106d415.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --err:#fef2f2; --warn:#fffbeb; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .alert-bar { margin-top:16px; padding:11px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--err); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .alert-pill { padding:4px 10px; border-radius:7px; background:var(--coral); color:#ffffff; font-weight:900; font-size:12px; border:1.5px solid var(--ink); }
+    h1 { font-size:32px; line-height:1.08; font-weight:900; letter-spacing:-0.03em; margin:16px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:920px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.96fr 1.04fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    .card-mint { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:14px 16px; margin-top:12px; }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:10px 0 5px; }
+    label:first-child { margin-top:0; }
+    .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    textarea, input[type="range"], select { width:100%; }
+    textarea { min-height:110px; padding:10px 12px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:11.6px; line-height:1.45; resize:vertical; }
+    select { padding:7px 9px; border:2px solid var(--ink); border-radius:8px; background:var(--surface); color:var(--ink); font-weight:700; font-size:12.5px; }
+    .match-box { margin-top:9px; padding:9px 11px; border-radius:9px; background:var(--ok); border:1.5px solid var(--teal); font-size:12px; color:#065f46; font-weight:700; }
+    .stat-box { background:#ffffff; border:2px solid var(--ink); border-radius:10px; padding:10px 13px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed var(--soft); font-size:12.8px; gap:8px; }
+    .srow:last-child { border-bottom:none; }
+    .big-save { font-size:34px; font-weight:900; line-height:1.05; letter-spacing:-0.03em; margin:4px 0; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+    .tab { padding:6px 10px; border:1.5px solid var(--ink); border-radius:7px; background:var(--bg); font-weight:800; font-size:12px; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#ffffff; }
+    pre { margin:0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:12px; font-size:11.5px; line-height:1.45; overflow:auto; white-space:pre-wrap; word-break:break-word; max-height:245px; }
+    .btn-sec { padding:6px 11px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    .gov-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+    .gov-item { background:var(--ok); border:1.5px solid var(--teal); border-radius:9px; padding:8px 10px; font-size:11.6px; color:#065f46; }
+    .gov-item strong { display:block; font-size:12px; color:var(--ink); }
+    .cta-bar { margin-top:18px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · RapidAPI to EveryInfra Migrator
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← All 20 Free Tools</a> · 138 Platforms · 1,142 APIs
+      </div>
+    </div>
+
+    <div class="alert-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="alert-pill mono">ZERO SOFT-LIMIT OVERAGES</span>
+        <span style="font-size:13px;font-weight:800;">Consolidate fragmented <code>*.p.rapidapi.com</code> subscriptions into 1 key · Prepaid USD + hard per-key spend caps ($0.56/1K, $0/mo)</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:#991b1b;">100% browser-side</span>
+    </div>
+
+    <h1>RapidAPI to EveryInfra Drop-In Migrator &amp; Cost Calculator</h1>
+    <p class="sub">Paste any <code>*.p.rapidapi.com</code> cURL, Python, or Node snippet to remove scattered <code>x-rapidapi-host</code> subscriptions. Get unified EveryInfra REST &amp; Remote MCP code from <strong>$0.56/1K</strong>, zero monthly resets, and rolling 30-day volume discounts.</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-sample="tiktok">1. TikTok / IG RapidAPI</button>
+      <button class="chip" type="button" data-sample="linkedin">2. LinkedIn RapidAPI</button>
+      <button class="chip" type="button" data-sample="youtube">3. YouTube Transcript RapidAPI</button>
+      <button class="chip" type="button" data-sample="amazon">4. Amazon / Maps RapidAPI</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label for="rawInput">1. Paste RapidAPI cURL / URL / Snippet (<code>*.p.rapidapi.com</code>)</label>
+        <textarea id="rawInput" spellcheck="false"></textarea>
+        <div id="matchBox" class="match-box"></div>
+
+        <div class="row-2" style="margin-top:10px;">
+          <div>
+            <label for="subCount">Separate RapidAPI Subs</label>
+            <select id="subCount">
+              <option value="1">1 API Subscription</option>
+              <option value="3" selected>3 API Subscriptions</option>
+              <option value="5">5 API Subscriptions</option>
+              <option value="8">8 API Subscriptions</option>
+            </select>
+          </div>
+          <div>
+            <label for="subTier">Avg Monthly Tier / API</label>
+            <select id="subTier">
+              <option value="25">Pro ($25/mo each)</option>
+              <option value="75" selected>Ultra ($75/mo each)</option>
+              <option value="150">Mega ($150/mo each)</option>
+              <option value="300">Custom ($300/mo each)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="volSlider" style="margin-top:10px;">2. Combined Monthly Requests: <span id="volLabel" class="mono" style="color:var(--ink);">50,000 / mo</span></label>
+        <input id="volSlider" type="range" min="10000" max="1000000" step="10000" value="50000" />
+
+        <div class="card-mint">
+          <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">Monthly Consolidation Savings (Zero Idle Seats)</div>
+          <div class="big-save mono" id="savePct">Save 87.6%</div>
+          <div style="font-size:12.5px;font-weight:800;" id="saveSub">—</div>
+          <div class="stat-box">
+            <div class="srow"><span>Current RapidAPI Subscriptions</span><strong class="mono" id="rCost">$225.00/mo</strong></div>
+            <div class="srow"><span>EveryInfra (<span id="rateLabel" class="mono">$0.56/1K</span> · <span id="tierLabel">Flat PAYG</span>)</span><strong class="mono" id="eiCost" style="color:var(--teal);">$28.00/mo</strong></div>
+            <div class="srow"><span>Overage Protection</span><strong class="mono">Hard Per-Key USD Cap</strong></div>
+          </div>
+          <div style="font-size:11px;font-weight:700;margin-top:7px;">Rolling 30-day top-up discounts: 10% at $500 · 20% at $1,000 · 30% at $2,000. Balance never expires.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <label style="margin:0;">3. Unified EveryInfra Replacement Code (1 Key · 0 Host Switching)</label>
+          <button class="btn-sec" id="copyCodeBtn" type="button">Copy Code</button>
+        </div>
+        <div class="tabs">
+          <button class="tab active" type="button" data-tab="curl">cURL</button>
+          <button class="tab" type="button" data-tab="python">Python (httpx)</button>
+          <button class="tab" type="button" data-tab="node">Node.js (fetch)</button>
+          <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+        </div>
+        <pre id="codeOut" class="mono"></pre>
+
+        <label style="margin-top:14px;">Built-In Billing &amp; Key Governance (No Surprise Overage Bills)</label>
+        <div class="gov-grid">
+          <div class="gov-item"><strong>Prepaid USD Balance</strong>Calls stop cleanly at $0 — physically impossible to accrue surprise $10K+ overage invoices.</div>
+          <div class="gov-item"><strong>Per-Key USD Spend Cap</strong>Assign isolated keys per client/service with exact USD budget caps and RPM limits.</div>
+          <div class="gov-item"><strong>1 Key · 138 Platforms</strong>Access 1,142 platform APIs without juggling 10 different vendor schemas or billing dates.</div>
+          <div class="gov-item"><strong>IP Allowlist &amp; Revoke</strong>Lock keys to specific endpoints &amp; IPs with first-use/new-country alerts and 1-click revoke.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Replace multiple RapidAPI subscriptions with 1 predictable USD key — $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">138 platforms · 1,142 platform APIs from $0.56/1K · $0/mo · Hard per-key USD spend caps.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/alternatives/rapidapi?ref=g2-ft-rapidapi-a" target="_blank" rel="noopener">Compare RapidAPI vs EveryInfra →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-ft-rapidapi-a" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLES = {
+      tiktok: `curl --request GET \\\n  --url 'https://tiktok-scraper7.p.rapidapi.com/user/info?unique_id=openai' \\\n  --header 'x-rapidapi-host: tiktok-scraper7.p.rapidapi.com' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
+      linkedin: `curl --request GET \\\n  --url 'https://fresh-linkedin-profile-data.p.rapidapi.com/get-linkedin-profile?linkedin_url=https://www.linkedin.com/in/satyanadella/' \\\n  --header 'x-rapidapi-host: fresh-linkedin-profile-data.p.rapidapi.com' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
+      youtube: `curl --request GET \\\n  --url 'https://youtube-transcriptor.p.rapidapi.com/transcript?video_id=dQw4w9WgXcQ' \\\n  --header 'x-rapidapi-host: youtube-transcriptor.p.rapidapi.com' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
+      amazon: `curl --request GET \\\n  --url 'https://real-time-amazon-data.p.rapidapi.com/product-details?asin=B0BSHF7WHW&country=US' \\\n  --header 'x-rapidapi-host: real-time-amazon-data.p.rapidapi.com' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`
+    };
+
+    let activeTab = "curl";
+
+    function parseInput(raw) {
+      const text = (raw || "").trim() || SAMPLES.tiktok;
+      if (/linkedin/i.test(text)) {
+        const m = text.match(/linkedin\.com\/in\/([a-zA-Z0-9._%-]+)/i);
+        return {
+          label: 'platform="linkedin" · action="person_profile"',
+          rate: 0.778,
+          payload: { platform: "linkedin", action: "person_profile", params: { username: m ? m[1].replace(/\/$/, "") : "satyanadella", full_profile: true } }
+        };
+      }
+      if (/youtube|youtu\.be|transcript/i.test(text)) {
+        const m = text.match(/(?:video_id=|v=)([a-zA-Z0-9_-]{11})/);
+        const vid = m ? m[1] : "dQw4w9WgXcQ";
+        return {
+          label: 'platform="youtube" · action="transcript"',
+          rate: 0.556,
+          payload: { platform: "youtube", action: "transcript", params: { url: `https://www.youtube.com/watch?v=${vid}` } }
+        };
+      }
+      if (/amazon|asin=/i.test(text)) {
+        const m = text.match(/asin=([A-Z0-9]{10})/i);
+        return {
+          label: 'platform="amazon" · action="product_detail"',
+          rate: 1.389,
+          payload: { platform: "amazon", action: "product_detail", params: { asin: m ? m[1].toUpperCase() : "B0BSHF7WHW" } }
+        };
+      }
+      if (/instagram|insta/i.test(text)) {
+        const m = text.match(/username=([a-zA-Z0-9._]+)/i);
+        return {
+          label: 'platform="instagram" · action="profile"',
+          rate: 0.556,
+          payload: { platform: "instagram", action: "profile", params: { username: m ? m[1] : "openai" } }
+        };
+      }
+      if (/twitter|x\.com/i.test(text)) {
+        return {
+          label: 'platform="twitter" · action="user_profile"',
+          rate: 0.556,
+          payload: { platform: "twitter", action: "user_profile", params: { username: "OpenAI" } }
+        };
+      }
+      const m = text.match(/(?:unique_id|username)=([a-zA-Z0-9._]+)/i);
+      return {
+        label: 'platform="tiktok" · action="user_profile"',
+        rate: 0.556,
+        payload: { platform: "tiktok", action: "user_profile", params: { username: m ? m[1] : "openai" } }
+      };
+    }
+
+    function buildCode(parsed, tab) {
+      const jsonStr = JSON.stringify(parsed.payload, null, 2);
+      if (tab === "curl") {
+        return `curl -X POST https://api.everyinfra.com/api/v1/social \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(parsed.payload)}'`;
+      }
+      if (tab === "python") {
+        return `import os, httpx\n\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${jsonStr.replace(/: true/g, ": True").replace(/: false/g, ": False")},\n    timeout=30.0,\n)\nresp.raise_for_status()\nprint(resp.json())`;
+      }
+      if (tab === "node") {
+        return `const res = await fetch("https://api.everyinfra.com/api/v1/social", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${jsonStr}),\n});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconsole.log(await res.json());`;
+      }
+      return `// Stateless Remote MCP (1 endpoint replaces all *.p.rapidapi.com hosts)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp/all",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
+    }
+
+    function rollingDiscount(gross) {
+      if (gross >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (gross >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (gross >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function render() {
+      const parsed = parseInput(document.getElementById("rawInput").value);
+      const subs = Number(document.getElementById("subCount").value);
+      const tierPrice = Number(document.getElementById("subTier").value);
+      const vol = Number(document.getElementById("volSlider").value);
+
+      document.getElementById("volLabel").textContent = vol.toLocaleString() + " / mo";
+      document.getElementById("matchBox").innerHTML =
+        `Mapped RapidAPI → EveryInfra <code>POST /api/v1/social</code> · <code>${parsed.label}</code> (<strong>$${parsed.rate.toFixed(3)}/1K</strong> flat USD)`;
+
+      const rapidCost = subs * tierPrice;
+      const eiGross = (vol / 1000) * parsed.rate;
+      const disc = rollingDiscount(eiGross);
+      const eiNet = eiGross * disc.mult;
+      const saveUsd = rapidCost - eiNet;
+      const savePct = rapidCost > 0 ? (saveUsd / rapidCost) * 100 : 0;
+
+      document.getElementById("rCost").textContent = `$${rapidCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`;
+      document.getElementById("rateLabel").textContent = `$${parsed.rate.toFixed(3)}/1K`;
+      document.getElementById("tierLabel").textContent = disc.label;
+      document.getElementById("eiCost").textContent = `$${eiNet.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/mo`;
+
+      if (saveUsd >= 0) {
+        document.getElementById("savePct").textContent = `Save ${savePct.toFixed(1)}%`;
+        document.getElementById("saveSub").textContent = `$${saveUsd.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo · $${(saveUsd * 12).toLocaleString(undefined, { maximumFractionDigits: 0 })}/yr saved vs ${subs} RapidAPI subscription${subs > 1 ? "s" : ""}`;
+      } else {
+        document.getElementById("savePct").textContent = `$${eiNet.toLocaleString(undefined, { maximumFractionDigits: 0 })}/mo PAYG`;
+        document.getElementById("saveSub").textContent = `Scale to ${vol.toLocaleString()} calls with zero hard tier walls or soft-limit overage surprises`;
+      }
+
+      document.getElementById("codeOut").textContent = buildCode(parsed, activeTab);
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("rawInput").value = SAMPLES[btn.dataset.sample];
+        render();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        render();
+      });
+    });
+
+    ["rawInput", "subCount", "subTier", "volSlider"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("copyCodeBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      const b = document.getElementById("copyCodeBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy Code"; }, 1400);
+    });
+
+    document.getElementById("rawInput").value = SAMPLES.tiktok;
+    render();
+  </script>
+</body>
+</html>
