@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra: Webデータ抽出 JSON・CSV・MCP"
+  },
+  "extDesc": {
+    "message": "公開Webページや動画をワンクリックで構造化JSON・字幕・CSV・表データ・APIやMCPコードに変換。Cookie不要・ゼロ計測。"
+  },
+  "extActionTitle": {
+    "message": "EveryInfra: JSON / CSV / MCP 抽出"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra: Парсер данных в JSON, CSV и MCP"
+  },
+  "extDesc": {
+    "message": "Извлекайте публичные страницы и видео в JSON, субтитры, CSV, таблицы и код API или MCP в 1 клик без куки и телеметрии."
+  },
+  "extActionTitle": {
+    "message": "EveryInfra: JSON / CSV / Таблицы / MCP"
+  }
+}

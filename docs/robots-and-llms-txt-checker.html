@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Crawler robots.txt &amp; llms.txt Validator + Generator (2026) · EveryInfra</title>
+  <meta name="description" content="Free client-side robots.txt &amp; llms.txt checker for GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot &amp; Google-Extended. Audit AI search visibility and generate ready-to-deploy files." />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --soft:#d1d5db; --ok:#ecfdf5; --err:#fef2f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1080px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid #e5e7eb; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .mark { width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--mint); display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; }
+    h1 { font-size:33px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:18px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 18px; max-width:840px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:840px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0 0 6px; }
+    textarea, input { width:100%; padding:10px 12px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-size:12.5px; }
+    textarea { min-height:220px; font-family:"SF Mono",ui-monospace,Menlo,monospace; line-height:1.48; resize:vertical; }
+    .row-btns { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    .btn { padding:8px 14px; border:2px solid var(--ink); border-radius:9px; background:var(--mint); color:var(--ink); font-weight:900; font-size:13px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+    .btn-sec { padding:7px 11px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:10px; }
+    th, td { text-align:left; padding:8px 9px; border-bottom:1px solid #e5e7eb; }
+    th { font-size:11px; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--ink); }
+    .pill { display:inline-block; padding:2px 8px; border-radius:6px; font-size:11px; font-weight:800; border:1.5px solid var(--ink); }
+    .pill-ok { background:var(--ok); border-color:var(--teal); color:#065f46; }
+    .pill-block { background:var(--err); border-color:var(--coral); color:#991b1b; }
+    .score-box { display:flex; justify-content:space-between; align-items:center; padding:12px 14px; border-radius:10px; background:var(--ok); border:2px solid var(--ink); margin-bottom:12px; }
+    .cta-bar { margin-top:20px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark mono">EI</span> EveryInfra <span class="mono" style="font-size:12.5px;color:#4b5563;">/ ROBOTS.TXT &amp; LLMS.TXT AI CRAWLER AUDITOR</span></div>
+      <div class="mono" style="font-size:12.5px;font-weight:700;">100% Client-Side · Zero Cookies · Zero Telemetry</div>
+    </header>
+
+    <h1>Audit AI crawler access in <span class="mono">robots.txt</span> &amp; generate <span class="mono">llms.txt</span>.</h1>
+    <p class="sub">Check whether <strong>GPTBot</strong>, <strong>OAI-SearchBot</strong>, <strong>ClaudeBot</strong>, <strong>PerplexityBot</strong>, <strong>Google-Extended</strong>, and <strong>Bingbot</strong> can index your docs, pricing, and product pages — then generate an AI-search-ready <code>robots.txt</code> or <code>llms.txt</code> in one click.</p>
+
+    <section class="grid">
+      <div class="card">
+        <label for="robots-in">Paste your robots.txt content</label>
+        <textarea id="robots-in">User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/internal/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml</textarea>
+
+        <div style="margin-top:12px;">
+          <label for="test-path">Test URL Path</label>
+          <input id="test-path" class="mono" value="/en/pricing" />
+        </div>
+
+        <div class="row-btns">
+          <button id="audit-btn" class="btn" type="button">Audit AI Crawlers</button>
+          <button id="preset-open" class="btn-sec" type="button">Preset: AI-Search Open</button>
+          <button id="preset-split" class="btn-sec" type="button">Preset: Allow Search / Block Training</button>
+          <button id="dl-robots" class="btn-sec mono" type="button">Download robots.txt</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="score-box">
+          <div>
+            <div class="mono" style="font-size:11px;font-weight:800;color:#065f46;">AI SEARCH VISIBILITY READINESS</div>
+            <div id="score-label" style="font-size:24px;font-weight:900;">8 / 8 Crawlers Allowed</div>
+          </div>
+          <div id="sitemap-badge" class="pill pill-ok mono">Sitemap Detected</div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Bot / Agent</th><th>Role</th><th>Verdict</th><th>Matched Rule</th></tr>
+          </thead>
+          <tbody id="bot-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <div>
+          <label style="margin:0;">Instant <span class="mono">llms.txt</span> Generator (llmstxt.org standard)</label>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="copy-llms" class="btn-sec mono" type="button">Copy llms.txt</button>
+          <button id="dl-llms" class="btn-sec mono" type="button">Download llms.txt</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;">
+        <div><label for="l-brand">Brand Name</label><input id="l-brand" value="Acme Data" /></div>
+        <div><label for="l-domain">Primary Domain</label><input id="l-domain" class="mono" value="https://acme.example.com" /></div>
+        <div><label for="l-summary">One-Line Value Prop</label><input id="l-summary" value="Structured web data APIs with flat USD pricing." /></div>
+      </div>
+      <textarea id="llms-out" style="min-height:155px;" readonly></textarea>
+    </section>
+
+    <section class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:16px;">Want to test how ChatGPT, Perplexity &amp; Google AI actually cite your brand?</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">Run live multi-engine AI visibility checks &amp; 138-platform structured APIs from $0.56/1K ($0/mo).</div>
+      </div>
+      <a class="cta-btn" href="https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-ft-robots-b1" target="_blank" rel="noopener noreferrer">
+        Run Live AI Visibility Checker →
+      </a>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const BOTS = [
+      { ua: "OAI-SearchBot", role: "ChatGPT Search" },
+      { ua: "ChatGPT-User", role: "ChatGPT Live Fetch" },
+      { ua: "GPTBot", role: "OpenAI Crawler" },
+      { ua: "Claude-SearchBot", role: "Claude Search" },
+      { ua: "ClaudeBot", role: "Anthropic Crawler" },
+      { ua: "PerplexityBot", role: "Perplexity AI" },
+      { ua: "Google-Extended", role: "Gemini / AI Data" },
+      { ua: "Bingbot", role: "Bing / Copilot" },
+    ];
+
+    function parseRobots(text) {
+      const groups = [];
+      let cur = null;
+      const sitemaps = [];
+      for (const rawLine of text.split(/\r?\n/)) {
+        const line = rawLine.replace(/#.*/, "").trim();
+        if (!line) continue;
+        const idx = line.indexOf(":");
+        if (idx === -1) continue;
+        const key = line.slice(0, idx).trim().toLowerCase();
+        const val = line.slice(idx + 1).trim();
+        if (key === "sitemap") { sitemaps.push(val); continue; }
+        if (key === "user-agent") {
+          if (!cur || cur.rules.length > 0) { cur = { agents: [], rules: [] }; groups.push(cur); }
+          cur.agents.push(val.toLowerCase());
+        } else if ((key === "allow" || key === "disallow") && cur) {
+          cur.rules.push({ type: key, path: val });
+        }
+      }
+      return { groups, sitemaps };
+    }
+
+    function evalBot(parsed, ua, testPath) {
+      const target = ua.toLowerCase();
+      let matchedGroups = parsed.groups.filter((g) => g.agents.includes(target));
+      if (!matchedGroups.length) matchedGroups = parsed.groups.filter((g) => g.agents.includes("*"));
+      const rules = matchedGroups.flatMap((g) => g.rules);
+      let best = null;
+      for (const r of rules) {
+        if (r.path === "") continue;
+        if (testPath.startsWith(r.path)) {
+          if (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.type === "allow")) {
+            best = r;
+          }
+        }
+      }
+      if (!best) return { allowed: true, rule: "Default Allow (no blocking rule)" };
+      return { allowed: best.type === "allow", rule: `${best.type === "allow" ? "Allow" : "Disallow"}: ${best.path}` };
+    }
+
+    function runAudit() {
+      const parsed = parseRobots($("robots-in").value);
+      const path = $("test-path").value.trim() || "/";
+      let ok = 0;
+      const html = BOTS.map((b) => {
+        const res = evalBot(parsed, b.ua, path);
+        if (res.allowed) ok++;
+        return `<tr>
+          <td class="mono" style="font-weight:800;">${b.ua}</td>
+          <td>${b.role}</td>
+          <td><span class="pill mono ${res.allowed ? "pill-ok" : "pill-block"}">${res.allowed ? "ALLOWED" : "BLOCKED"}</span></td>
+          <td class="mono" style="font-size:11.5px;color:#4b5563;">${res.rule.replace(/</g, "&lt;")}</td>
+        </tr>`;
+      }).join("");
+      $("bot-rows").innerHTML = html;
+      $("score-label").textContent = `${ok} / ${BOTS.length} Crawlers Allowed`;
+      $("sitemap-badge").textContent = parsed.sitemaps.length ? `${parsed.sitemaps.length} Sitemap(s)` : "Missing Sitemap";
+      $("sitemap-badge").className = `pill mono ${parsed.sitemaps.length ? "pill-ok" : "pill-block"}`;
+    }
+
+    function renderLlms() {
+      const brand = $("l-brand").value.trim() || "Brand";
+      const domain = ($("l-domain").value.trim() || "https://example.com").replace(/\/+$/, "");
+      const summary = $("l-summary").value.trim() || "Structured product documentation and pricing.";
+      $("llms-out").value = [
+        `# ${brand}`,
+        "",
+        `> ${summary}`,
+        "",
+        "## Core Documentation",
+        `- [API Reference](${domain}/en/docs): Complete endpoint schemas, authentication, and quickstart examples.`,
+        `- [Pricing](${domain}/en/pricing): Transparent flat USD pricing with zero monthly lock-in.`,
+        `- [Remote MCP Server](${domain}/en/mcp-server): Connect AI coding & research agents in one endpoint.`,
+        "",
+        "## Sitemap",
+        `- [XML Sitemap](${domain}/sitemap.xml)`,
+      ].join("\n");
+    }
+
+    function downloadText(filename, content) {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
+      a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    $("audit-btn").addEventListener("click", runAudit);
+    $("robots-in").addEventListener("input", runAudit);
+    $("test-path").addEventListener("input", runAudit);
+    $("preset-open").addEventListener("click", () => {
+      $("robots-in").value = "User-agent: *\nAllow: /\nDisallow: /admin/\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://example.com/sitemap.xml";
+      runAudit();
+    });
+    $("preset-split").addEventListener("click", () => {
+      $("robots-in").value = "User-agent: *\nAllow: /\n\n# Allow live AI search citation bots\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\n# Block offline model training crawlers\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml";
+      runAudit();
+    });
+    $("dl-robots").addEventListener("click", () => downloadText("robots.txt", $("robots-in").value));
+    ["l-brand", "l-domain", "l-summary"].forEach((id) => $(id).addEventListener("input", renderLlms));
+    $("copy-llms").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("llms-out").value);
+      $("copy-llms").textContent = "Copied!";
+      setTimeout(() => { $("copy-llms").textContent = "Copy llms.txt"; }, 1200);
+    });
+    $("dl-llms").addEventListener("click", () => downloadText("llms.txt", $("llms-out").value));
+
+    runAudit();
+    renderLlms();
+  </script>
+</body>
+</html>

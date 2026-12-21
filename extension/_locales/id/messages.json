@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra: Ekstrak Data Web JSON, CSV & MCP"
+  },
+  "extDesc": {
+    "message": "Ubah halaman web dan video publik jadi JSON, transkrip, CSV, tabel, dan kode API atau MCP dalam 1 klik tanpa cookie dan login."
+  },
+  "extActionTitle": {
+    "message": "EveryInfra: Ekstrak JSON / CSV / MCP"
+  }
+}

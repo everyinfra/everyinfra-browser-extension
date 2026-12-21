@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra：網頁資料擷取 JSON、CSV 與 MCP"
+  },
+  "extDesc": {
+    "message": "一鍵將公開網頁與影片轉成結構化 JSON、時間軸逐字稿、CSV、試算表格式及 API 與 MCP 程式碼，免登入且不讀 Cookie。"
+  },
+  "extActionTitle": {
+    "message": "EveryInfra：一鍵擷取 JSON / CSV / MCP"
+  }
+}

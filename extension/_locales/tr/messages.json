@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra: Web Verisi JSON, CSV ve MCP"
+  },
+  "extDesc": {
+    "message": "Herkese açık sayfaları ve videoları çerez veya giriş olmadan tek tıkla JSON, transkript, CSV, tablo ve API veya MCP koduna çevirin."
+  },
+  "extActionTitle": {
+    "message": "EveryInfra: JSON / CSV / MCP Çıkarıcı"
+  }
+}

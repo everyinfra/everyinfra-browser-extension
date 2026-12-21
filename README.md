@@ -1,0 +1,68 @@
+<p align="center">
+  <img src="./store-assets/promo-marquee-1400x560.png" alt="EveryInfra: 1-Click Web Data to JSON, Sheets & Remote MCP" width="100%" />
+</p>
+
+# EveryInfra Browser Extension (`v0.1.4` · Chrome / Edge / Firefox MV3)
+
+**1-Click structured JSON, timestamped transcripts, UTF-8 Excel CSV, Google Sheets TSV, and Remote MCP snippets (`https://api.everyinfra.com/mcp/all`) across 16 auto-detected sites** — backed by **138 platforms & 1,142 structured APIs**.
+
+- **Zero telemetry · Zero cookies · Zero DOM injection**: uses only `activeTab`, `storage`, and `clipboardWrite` (`Firefox data_collection_permissions: ["none"]`).
+- **0-config first open**: built-in **$0.05 zero-login sandbox** + 5 live 1-click example chips work even from a blank tab.
+- **Flat USD pricing**: from **$0.56 / 1,000 requests**, **$0/mo**, balance never expires, `$1` free trial on signup.
+- **11 native `_locales/` languages**: `en`, `ru`, `zh_TW`, `zh_CN`, `es`, `pt_BR`, `ja`, `de`, `tr`, `vi`, `id`.
+
+## Install & Releases
+
+| Channel | Link | Status |
+|---|---|---|
+| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.1` live · `v0.1.2` in review · `v0.1.4` zip attached below) |
+| **Firefox Add-ons (AMO)** | [everyinfra-json-mcp on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | Submitted (`v0.1.2` in review · `v0.1.4` zip attached below) |
+| **Microsoft Edge / Manual Load** | [Download Release `v0.1.4` Zips](https://github.com/everyinfra/everyinfra-browser-extension/releases/tag/v0.1.4) | Chrome, Edge & Firefox MV3 zips ready |
+| **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) · [API Docs](https://everyinfra.com/en/docs?ref=g2-gh-ext-b1) | `138` platforms · `1,142` APIs · `17` search tools |
+
+## 6 Free Zero-Login Developer & Data Tools (Live on GitHub Pages)
+
+Try all 6 standalone browser utilities directly — zero login, zero cookies, zero telemetry:
+
+👉 **[Open All 6 Free Tools Hub](https://everyinfra.github.io/everyinfra-browser-extension/)**
+
+1. **[Social & Transcript JSON Instant Viewer & Converter](https://everyinfra.github.io/everyinfra-browser-extension/social-json-instant-viewer.html)** — Live 16-site `$0.05` sandbox fetch or offline JSON/SRT/VTT → Table, UTF-8 Excel CSV, Google Sheets TSV, SRT/VTT, Markdown, TypeScript & cURL/Python/MCP.
+2. **[MCP Config (`mcp.json`) Validator & Multi-Client Generator](https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html)** — Catch JSON syntax bugs, `servers` vs `mcpServers` mismatches, and hardcoded key leaks; generate Remote MCP configs for Cursor, Claude Code, Claude Desktop, VS Code, Codex & Windsurf.
+3. **[TikTok, Instagram, X & Shopee JSON Field Explorer](https://everyinfra.github.io/everyinfra-browser-extension/social-json-path-explorer.html)** — Flatten nested social/e-commerce payloads and click any row to copy exact `JSONPath`, `jq`, Python, and JS accessors.
+4. **[AI Crawler `robots.txt` & `llms.txt` Auditor + Generator](https://everyinfra.github.io/everyinfra-browser-extension/robots-and-llms-txt-checker.html)** — Audit `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot` & `Google-Extended` rules and generate an `llmstxt.org` file in 1 click.
+5. **[Web Data API Cost & TCO Calculator](https://everyinfra.github.io/everyinfra-browser-extension/api-tco-calculator.html)** — Compare flat USD pay-as-you-go API costs (`$0.56/1K`, `$0/mo`, `10%/20%/30%` volume tiers) vs monthly subscriptions.
+6. **[URL to cURL, Python & Remote MCP Converter](https://everyinfra.github.io/everyinfra-browser-extension/curl-to-api-mcp.html)** — Convert any public URL into production cURL, Python `httpx`, TypeScript, and Remote MCP prompts.
+
+## 16 Auto-Detected Platforms (`41` Sandbox-Safe Sync Actions)
+
+| Platform | Auto-Detected Surfaces | Starting Rate (USD / 1K) |
+|---|---|---:|
+| **YouTube** | Watch, Shorts, `youtu.be` (Transcript, Metadata, Comments) | `$0.56` |
+| **TikTok** | Video, `@profile` (Transcript, Metadata, Comments, Profile) | `$0.56` |
+| **Shopee** | Product URLs, Shop profiles (Specs, Shop Info, Listings) | `$0.56` |
+| **Google Maps** | Place details, Reviews, Local search queries | `$1.39` |
+| **Threads** | Posts, Replies, `@profile` (Bio, Posts, Followers, Media) | `$0.56` |
+| **LinkedIn** | `/company/*`, `/in/*` (Company, Employees, Person) | `$0.56` |
+| **Amazon** | `/dp/<ASIN>`, `/gp/product/<ASIN>` (Price/BSR, Reviews) | `$1.39` |
+| **Instagram** | Posts, Reels, Profiles, Comments | `$0.56` |
+| **X / Twitter** | Status posts, Replies, Profiles, Video Transcript | `$0.56` |
+| **Reddit** | Threads, Comments, Subreddits, User posts | `$0.56` |
+| **GitHub** | Repositories, Issues, User repositories | `$0.96` |
+| **Bilibili** | Videos (Subtitles, Metadata, Comments, Danmaku) | `$0.56` |
+| **Douyin** | Videos (Transcript, Metadata) | `$0.56` |
+| **Zhihu** | Questions/Answers, Zhuanlan articles, Profiles | `$0.56` |
+| **Xiaohongshu (RedNote)** | Notes, Public comments | `$5.56` |
+| **Pinduoduo** | Subsidy check, Buyer reviews | `$6.00` |
+
+## Local Build & Verification
+
+```bash
+cd extension
+./build_cws_zip.sh /tmp/everyinfra-ext-dist
+```
+
+Runs MV3 manifest checks, 11-locale `_locales/*/messages.json` length & brand guards, **22/22 unit tests across 16 platforms**, JS syntax checks, and emits deterministic `COPYFILE_DISABLE=1` zips for Chrome, Edge, and Firefox.
+
+## License
+
+MIT — [EveryInfra LLC](https://everyinfra.com/en/free-tools?ref=g2-gh-ext-b1)

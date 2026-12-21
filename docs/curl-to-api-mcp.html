@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>cURL to API &amp; Remote MCP Converter · EveryInfra</title>
+  <meta name="description" content="Convert any public social, video, or e-commerce URL into production cURL, Python, TypeScript, and Remote MCP config for Claude, Cursor, and Codex." />
+  <style>
+    :root { --bg:#fbfbf9; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f4f4f0; color:var(--ink); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; padding:24px; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:980px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:28px 32px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1.5px solid var(--soft); gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .mark { width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--mint); display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+    h1 { font-size:34px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:20px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 18px; }
+    .bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+    input[type="url"] { flex:1; min-width:260px; padding:12px 14px; border:2px solid var(--ink); border-radius:10px; font-size:14px; background:var(--surface); }
+    .btn { padding:11px 16px; border:2px solid var(--ink); border-radius:10px; background:var(--mint); color:var(--ink); font-weight:800; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .chip { padding:5px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-size:12px; font-weight:700; cursor:pointer; }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:16px; box-shadow:5px 5px 0 var(--ink); }
+    .card-hd { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    pre { margin:0; background:var(--bg); border:1.5px solid var(--soft); border-radius:9px; padding:12px; font-size:12px; line-height:1.48; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+    .copy { padding:4px 9px; border:1.5px solid var(--ink); border-radius:6px; background:var(--surface); font-size:11px; font-weight:800; cursor:pointer; }
+    .copy:hover { background:var(--mint); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark mono">EI</span> EveryInfra <span class="mono" style="font-size:13px;color:#4b5563;">/ URL TO API &amp; REMOTE MCP</span></div>
+      <div class="mono" style="font-size:13px;font-weight:700;">https://api.everyinfra.com/mcp/all</div>
+    </header>
+
+    <h1>Turn any public URL into cURL, Python, or Remote MCP.</h1>
+    <p class="sub">Zero login required. Generates ready-to-run snippets for EveryInfra's live 138-platform / 1,142-API gateway (from $0.56/1K, $0/mo).</p>
+
+    <div class="bar">
+      <input id="u" type="url" value="https://www.youtube.com/watch?v=9bZkp7q19f0" placeholder="Paste YouTube, TikTok, Instagram, LinkedIn, Amazon, or RedNote URL..." />
+      <button id="gen" class="btn" type="button">Generate Snippets</button>
+    </div>
+
+    <div class="chips mono">
+      <button class="chip" data-u="https://www.youtube.com/watch?v=9bZkp7q19f0">YouTube Transcript</button>
+      <button class="chip" data-u="https://www.tiktok.com/@openai/video/7321000000000000000">TikTok Transcript</button>
+      <button class="chip" data-u="https://www.linkedin.com/company/stripe/">LinkedIn Company</button>
+      <button class="chip" data-u="https://www.amazon.com/dp/B0D1XD1ZV3">Amazon ASIN</button>
+      <button class="chip" data-u="https://www.xiaohongshu.com/explore/65a1b2c3d4e5f60708090a0b">RedNote / XHS</button>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-hd"><strong class="mono">1. cURL</strong><button class="copy" data-target="out-curl">Copy</button></div>
+        <pre id="out-curl" class="mono"></pre>
+      </div>
+      <div class="card">
+        <div class="card-hd"><strong class="mono">2. Python (httpx)</strong><button class="copy" data-target="out-py">Copy</button></div>
+        <pre id="out-py" class="mono"></pre>
+      </div>
+      <div class="card">
+        <div class="card-hd"><strong class="mono">3. Claude / Cursor MCP Config</strong><button class="copy" data-target="out-mcp">Copy</button></div>
+        <pre id="out-mcp" class="mono"></pre>
+      </div>
+      <div class="card">
+        <div class="card-hd"><strong class="mono">4. Agent Prompt</strong><button class="copy" data-target="out-prompt">Copy</button></div>
+        <pre id="out-prompt" class="mono"></pre>
+      </div>
+    </section>
+
+    <p class="mono" style="margin-top:18px;font-size:12px;color:#4b5563;">
+      Want this right on your browser toolbar?
+      <a href="https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk" target="_blank" rel="noopener noreferrer" style="color:#0d9488;font-weight:800;">Install the EveryInfra Chrome Extension ↗</a>
+      ·
+      <a href="https://everyinfra.com/en/mcp-server?ref=g2-standalone-mcp-b1" target="_blank" rel="noopener noreferrer" style="color:#0d9488;font-weight:800;">Remote MCP Docs ↗</a>
+    </p>
+  </main>
+
+  <script src="../chrome-extension/url_matcher.js"></script>
+  <script>
+    const { matchTabUrl, buildCodeSnippets } = window.EveryInfraMatcher;
+    const $ = (id) => document.getElementById(id);
+
+    function render() {
+      const raw = $("u").value.trim();
+      const m = matchTabUrl(raw);
+      const platform = m ? m.platform : "web";
+      const action = m ? m.actions[0].action : "read";
+      const params = m ? m.actions[0].params : { url: raw };
+      const snips = buildCodeSnippets(platform, action, params);
+
+      $("out-curl").textContent = snips.curl;
+      $("out-py").textContent = snips.python;
+      $("out-mcp").textContent = JSON.stringify({
+        mcpServers: {
+          everyinfra: {
+            url: "https://api.everyinfra.com/mcp/all",
+            headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" }
+          }
+        }
+      }, null, 2);
+      $("out-prompt").textContent = snips.mcp;
+    }
+
+    $("gen").addEventListener("click", render);
+    $("u").addEventListener("input", render);
+    document.querySelectorAll(".chip").forEach((b) => b.addEventListener("click", () => { $("u").value = b.dataset.u; render(); }));
+    document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText($(b.dataset.target).textContent);
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy"; }, 1200);
+    }));
+    render();
+  </script>
+</body>
+</html>
