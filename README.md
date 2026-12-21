@@ -20,20 +20,22 @@
 | **Microsoft Edge / Manual Load** | [Download Release `v0.1.4` Zips](https://github.com/everyinfra/everyinfra-browser-extension/releases/tag/v0.1.4) | Chrome, Edge & Firefox MV3 zips ready |
 | **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) · [API Docs](https://everyinfra.com/en/docs?ref=g2-gh-ext-b1) | `138` platforms · `1,142` APIs · `17` search tools |
 
-## 8 Free Zero-Login Developer & Data Tools (Live on GitHub Pages)
+## 10 Free Zero-Login Developer & Data Tools (Live on GitHub Pages)
 
-Try all 8 standalone browser utilities directly — zero login, zero cookies, zero telemetry:
+Try all 10 standalone browser utilities directly — zero login, zero cookies, zero telemetry:
 
-👉 **[Open All 8 Free Tools Hub](https://everyinfra.github.io/everyinfra-browser-extension/)**
+👉 **[Open All 10 Free Tools Hub](https://everyinfra.github.io/everyinfra-browser-extension/)**
 
-1. **[TwitterAPI.io Shutdown (HTTP 410) Drop-In Migration Tool](https://everyinfra.github.io/everyinfra-browser-extension/twitterapi-io-migration-tool.html)** — Paste any broken `api.twitterapi.io/twitter/*` URL or `curl` to auto-generate EveryInfra cURL, Python, Node.js & Remote MCP replacements across 31 live sync X/Twitter endpoints from `$0.56/1K`.
-2. **[Google Custom Search JSON API Shutdown (Jan 1, 2027) Migration Calculator](https://everyinfra.github.io/everyinfra-browser-extension/google-cse-migration-calculator.html)** — Calculate 86% savings (`$0.6944/1K` vs `$5/1K`, no `10K/day` cap) & generate drop-in cURL, Python, Node.js & Remote MCP code with automatic HTTP 422 pitfall fixes.
-3. **[Social & Transcript JSON Instant Viewer & Converter](https://everyinfra.github.io/everyinfra-browser-extension/social-json-instant-viewer.html)** — Live 16-site `$0.05` sandbox fetch or offline JSON/SRT/VTT → Table, UTF-8 Excel CSV, Google Sheets TSV, SRT/VTT, Markdown, TypeScript & cURL/Python/MCP.
-4. **[MCP Config (`mcp.json`) Validator & Multi-Client Generator](https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html)** — Catch JSON syntax bugs, `servers` vs `mcpServers` mismatches, and hardcoded key leaks; generate Remote MCP configs for Cursor, Claude Code, Claude Desktop, VS Code, Codex & Windsurf.
-5. **[TikTok, Instagram, X & Shopee JSON Field Explorer](https://everyinfra.github.io/everyinfra-browser-extension/social-json-path-explorer.html)** — Flatten nested social/e-commerce payloads and click any row to copy exact `JSONPath`, `jq`, Python, and JS accessors.
-6. **[AI Crawler `robots.txt` & `llms.txt` Auditor + Generator](https://everyinfra.github.io/everyinfra-browser-extension/robots-and-llms-txt-checker.html)** — Audit `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot` & `Google-Extended` rules and generate an `llmstxt.org` file in 1 click.
-7. **[Web Data API Cost & TCO Calculator](https://everyinfra.github.io/everyinfra-browser-extension/api-tco-calculator.html)** — Compare flat USD pay-as-you-go API costs (`$0.56/1K`, `$0/mo`, `10%/20%/30%` volume tiers) vs monthly subscriptions.
-8. **[URL to cURL, Python & Remote MCP Converter](https://everyinfra.github.io/everyinfra-browser-extension/curl-to-api-mcp.html)** — Convert any public URL into production cURL, Python `httpx`, TypeScript, and Remote MCP prompts.
+1. **[llms.txt & AI Markdown Readiness Checker](https://everyinfra.github.io/everyinfra-browser-extension/llms-txt-ai-readiness-checker.html)** — Audit `/llms.txt`, `.md` clean-text density & `ClaudeBot`/`GPTBot`/`PerplexityBot` access (`0–100` score) + fallback Read API code (`$0.6944/1K`).
+2. **[TwitterAPI.io Shutdown (HTTP 410) Drop-In Migration Tool](https://everyinfra.github.io/everyinfra-browser-extension/twitterapi-io-migration-tool.html)** — Paste any broken `api.twitterapi.io/twitter/*` URL or `curl` to auto-generate EveryInfra cURL, Python, Node.js & Remote MCP replacements across 31 live sync X/Twitter endpoints from `$0.56/1K`.
+3. **[Google Custom Search JSON API Shutdown (Jan 1, 2027) Migration Calculator](https://everyinfra.github.io/everyinfra-browser-extension/google-cse-migration-calculator.html)** — Calculate 86% savings (`$0.6944/1K` vs `$5/1K`, no `10K/day` cap) & generate drop-in cURL, Python, Node.js & Remote MCP code with automatic HTTP 422 pitfall fixes.
+4. **[Actor CU & Proxy Cost-to-EveryInfra Estimator](https://everyinfra.github.io/everyinfra-browser-extension/actor-cu-cost-estimator.html)** — Compare monthly Actor plan + CU + proxy overhead vs flat USD from `$0.56/1K` (`$0/mo`, rolling 30-day volume tiers).
+5. **[Social & Transcript JSON Instant Viewer & Converter](https://everyinfra.github.io/everyinfra-browser-extension/social-json-instant-viewer.html)** — Live 16-site `$0.05` sandbox fetch or offline JSON/SRT/VTT → Table, UTF-8 Excel CSV, Google Sheets TSV, SRT/VTT, Markdown, TypeScript & cURL/Python/MCP.
+6. **[MCP Config (`mcp.json`) Validator & Multi-Client Generator](https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html)** — Catch JSON syntax bugs, `servers` vs `mcpServers` mismatches, and hardcoded key leaks; generate Remote MCP configs for Cursor, Claude Code, Claude Desktop, VS Code, Codex & Windsurf.
+7. **[TikTok, Instagram, X & Shopee JSON Field Explorer](https://everyinfra.github.io/everyinfra-browser-extension/social-json-path-explorer.html)** — Flatten nested social/e-commerce payloads and click any row to copy exact `JSONPath`, `jq`, Python, and JS accessors.
+8. **[AI Crawler `robots.txt` & `llms.txt` Auditor + Generator](https://everyinfra.github.io/everyinfra-browser-extension/robots-and-llms-txt-checker.html)** — Audit `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot` & `Google-Extended` rules and generate an `llmstxt.org` file in 1 click.
+9. **[Web Data API Cost & TCO Calculator](https://everyinfra.github.io/everyinfra-browser-extension/api-tco-calculator.html)** — Compare flat USD pay-as-you-go API costs (`$0.56/1K`, `$0/mo`, `10%/20%/30%` volume tiers) vs monthly subscriptions.
+10. **[URL to cURL, Python & Remote MCP Converter](https://everyinfra.github.io/everyinfra-browser-extension/curl-to-api-mcp.html)** — Convert any public URL into production cURL, Python `httpx`, TypeScript, and Remote MCP prompts.
 
 ## 16 Auto-Detected Platforms (`41` Sandbox-Safe Sync Actions)
 
