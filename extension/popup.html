@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EveryInfra JSON / CSV / MCP</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body data-store-channel="chrome">
+  <header class="hdr">
+    <div class="brand">
+      <span class="logo-mark">EI</span>
+      <strong>EveryInfra</strong>
+      <span class="tag">JSON / CSV / MCP</span>
+    </div>
+    <button id="toggle-key" class="link-btn" type="button">API Key</button>
+  </header>
+
+  <section id="key-panel" class="panel hidden">
+    <label for="api-key-input">Optional Production API Key (blank = free $0.05 sandbox)</label>
+    <div class="row">
+      <input id="api-key-input" type="password" placeholder="ei_live_..." autocomplete="off" />
+      <button id="save-key" class="btn-sec" type="button">Save</button>
+    </div>
+  </section>
+
+  <main class="body">
+    <div class="badge-row">
+      <div id="site-badge" class="badge">Detecting current tab…</div>
+      <button id="reset-url" class="link-mini hidden" type="button">Change URL</button>
+    </div>
+    <p id="tab-url" class="url-preview"></p>
+
+    <div id="unsupported" class="empty hidden">
+      <p>Paste any supported public URL — or try a <strong>1-click live sandbox example</strong> (0 setup, 0 login):</p>
+      <div class="demo-chips">
+        <button class="chip" type="button" data-demo-url="https://www.youtube.com/watch?v=9bZkp7q19f0">YouTube Transcript</button>
+        <button class="chip" type="button" data-demo-url="https://www.google.com/maps/search/coffee+shops+singapore">Google Maps Leads</button>
+        <button class="chip" type="button" data-demo-url="https://shopee.sg/apple.flagship.store">Shopee Shop</button>
+        <button class="chip" type="button" data-demo-url="https://www.threads.net/@zuck">Threads Profile</button>
+        <button class="chip" type="button" data-demo-url="https://www.linkedin.com/company/stripe/">LinkedIn Company</button>
+      </div>
+      <input id="manual-url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+    </div>
+
+    <div id="action-row" class="hidden">
+      <label for="action-select">Capability</label>
+      <select id="action-select"></select>
+      <div class="pills">
+        <span>Zero telemetry</span>
+        <span>Zero cookies</span>
+        <span>activeTab only</span>
+        <span id="price-pill">$0.56 / 1K</span>
+      </div>
+      <button id="run-btn" class="btn-primary" type="button">▶ Extract JSON (Free Sandbox)</button>
+    </div>
+
+    <div id="status-bar" class="status hidden"></div>
+
+    <section id="result-box" class="hidden">
+      <div class="tabs">
+        <button data-tab="json" class="tab active" type="button">JSON</button>
+        <button data-tab="csv" class="tab" type="button">CSV</button>
+        <button data-tab="tsv" class="tab" type="button" title="Tab-separated for direct paste into Google Sheets / Excel">Sheets</button>
+        <button data-tab="curl" class="tab" type="button">cURL</button>
+        <button data-tab="python" class="tab" type="button">Py</button>
+        <button data-tab="mcp" class="tab" type="button">MCP</button>
+        <div class="tab-actions">
+          <button id="copy-out" class="btn-mini" type="button">Copy</button>
+          <button id="download-out" class="btn-mini" type="button">Save</button>
+        </div>
+      </div>
+      <pre id="output-pre"></pre>
+      <div class="cta-card">
+        <p><strong>16 auto-sites · 138 platforms · 1,142 APIs.</strong> Flat USD from $0.56/1K, $0/mo, balance never expires.</p>
+        <a id="upgrade-link" class="btn-primary link-cta" target="_blank" rel="noopener noreferrer"
+           href="https://everyinfra.com/auth/logto/login?first_screen=register&utm_source=chrome_web_store&utm_medium=extension&utm_campaign=g2-chrome-ext-b1">
+          Get $1 Free API Key →
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot-meta">
+      <span>16 sites · 138 platforms · 1,142 APIs</span>
+      <a id="docs-link" target="_blank" rel="noopener noreferrer"
+         href="https://everyinfra.com/en/mcp-server?utm_source=chrome_web_store&utm_medium=extension&utm_campaign=g2-chrome-ext-b1">
+        Remote MCP Docs ↗
+      </a>
+    </footer>
+  </main>
+
+  <script src="url_matcher.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

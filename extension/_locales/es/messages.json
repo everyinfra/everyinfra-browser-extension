@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra: Extractor Web a JSON, CSV y MCP"
+  },
+  "extDesc": {
+    "message": "Convierte páginas públicas y videos en JSON, transcripciones, CSV, tablas y código API o MCP en 1 clic sin cookies ni login."
+  },
+  "extActionTitle": {
+    "message": "EveryInfra: Extraer JSON / CSV / MCP"
+  }
+}

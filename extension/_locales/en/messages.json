@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "EveryInfra: Web Data to JSON, CSV & MCP"
+  },
+  "extDesc": {
+    "message": "Extract public web pages and videos into structured JSON, transcripts, CSV, Sheets TSV, and API or MCP code without cookies."
+  },
+  "extActionTitle": {
+    "message": "EveryInfra: Extract JSON / CSV / Sheets / MCP"
+  }
+}

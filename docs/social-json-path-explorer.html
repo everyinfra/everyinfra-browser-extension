@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TikTok, Instagram, X &amp; Shopee JSON Field Explorer + JSONPath Extractor · EveryInfra</title>
+  <meta name="description" content="Free client-side JSON field explorer &amp; JSONPath / jq / Python path extractor for TikTok, Instagram, X/Twitter, Threads &amp; Shopee API payloads. Zero login, zero cookies." />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --ok:#ecfdf5; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .mark { width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--mint); display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; }
+    h1 { font-size:33px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:18px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 16px; max-width:860px; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 11px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.88fr 1.12fr; gap:18px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:16px 18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0 0 6px; }
+    textarea, input { width:100%; padding:9px 11px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-size:12px; }
+    textarea { min-height:290px; font-family:"SF Mono",ui-monospace,Menlo,monospace; line-height:1.45; resize:vertical; }
+    .table-wrap { max-height:265px; overflow:auto; border:2px solid var(--ink); border-radius:10px; margin-top:8px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--soft); word-break:break-word; }
+    th { position:sticky; top:0; background:#f3f4f6; border-bottom:2px solid var(--ink); font-size:11px; }
+    tr.pick { cursor:pointer; }
+    tr.pick:hover { background:var(--ok); }
+    .out-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+    .pill-out { padding:8px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--bg); font-size:11.5px; cursor:pointer; }
+    .pill-out:hover { background:var(--mint); }
+    .pill-out strong { display:block; font-size:10px; color:var(--muted); text-transform:uppercase; }
+    .cta-bar { margin-top:18px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:15px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark mono">EI</span> EveryInfra <span class="mono" style="font-size:12.5px;color:#4b5563;">/ SOCIAL &amp; E-COMM JSON FIELD EXPLORER</span></div>
+      <div class="mono" style="font-size:12.5px;font-weight:700;">100% Client-Side · Click Any Field → JSONPath / jq / Python / JS</div>
+    </header>
+
+    <h1>Inspect nested TikTok, Instagram, X &amp; Shopee JSON fields in 1 click.</h1>
+    <p class="sub">Paste any deeply nested API payload (or load real EveryInfra schemas below), search by key or value, and click any row to copy exact <strong>JSONPath</strong>, <strong>jq</strong>, <strong>Python</strong>, and <strong>JavaScript</strong> accessors immediately.</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-sample="tiktok">Sample: TikTok Video ($0.56/1K)</button>
+      <button class="chip" type="button" data-sample="instagram">Sample: Instagram Reel ($0.56/1K)</button>
+      <button class="chip" type="button" data-sample="twitter">Sample: X / Twitter Post ($0.56/1K)</button>
+      <button class="chip" type="button" data-sample="shopee">Sample: Shopee Product Specs ($0.56/1K)</button>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <label for="json-in">Raw API JSON Payload</label>
+        <textarea id="json-in"></textarea>
+        <div id="err-msg" class="mono" style="font-size:12px;color:#991b1b;margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <label style="margin:0;">Flattened Fields (<span id="field-cnt">0</span>) — Click Any Row</label>
+          <input id="search-in" style="width:210px;padding:6px 9px;" placeholder="Filter key or value…" />
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>JSONPath</th><th>Type</th><th>Value Preview</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+
+        <div class="out-grid mono">
+          <div class="pill-out" id="cp-jp"><strong>JSONPath (click to copy)</strong><span id="v-jp">—</span></div>
+          <div class="pill-out" id="cp-jq"><strong>jq Selector (click to copy)</strong><span id="v-jq">—</span></div>
+          <div class="pill-out" id="cp-py"><strong>Python Dict Access</strong><span id="v-py">—</span></div>
+          <div class="pill-out" id="cp-js"><strong>JavaScript Optional Chain</strong><span id="v-js">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:16px;">Skip fragile DOM scrapers. Query 138 platforms with clean, stable JSON schemas.</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">Flat USD from $0.56/1K · $0/mo · Balance never expires · 1,142 live endpoints.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/docs?ref=g2-ft-jsonpath-b1" target="_blank" rel="noopener noreferrer">Explore 1,142 Live Schemas →</a>
+        <a class="cta-btn" style="background:#ffffff;color:#111827;border:2px solid #111827;" href="./index.html">All 6 Free Tools</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+
+    const SAMPLES = {
+      tiktok: {
+        platform: "tiktok", action: "video",
+        data: {
+          aweme_id: "7321000000000000000",
+          desc: "Behind the scenes building low-latency data pipelines #dev #ai",
+          author: { unique_id: "everyinfra_dev", follower_count: 48200, verified: false },
+          statistics: { play_count: 194500, digg_count: 14200, comment_count: 382, share_count: 1190 }
+        }
+      },
+      instagram: {
+        platform: "instagram", action: "post",
+        data: {
+          shortcode: "C9xExampleReel",
+          media_type: "reel",
+          owner: { username: "design_systems", followers: 128400 },
+          metrics: { likes: 9420, comments: 218, views: 164000 },
+          caption: "Clean editorial light-mode interfaces beat neon dark templates."
+        }
+      },
+      twitter: {
+        platform: "twitter", action: "post",
+        data: {
+          id: "1865000000000000000",
+          author: { handle: "OpenAI", verified_type: "business", followers: 3820000 },
+          text: "Structured JSON outputs + Remote MCP simplify production agent tooling.",
+          engagement: { likes: 12400, reposts: 2310, replies: 640, bookmarks: 5120 }
+        }
+      },
+      shopee: {
+        platform: "shopee", action: "product_specs",
+        data: {
+          item_id: 987654321, shop_id: 123456, currency: "SGD",
+          title: "Wireless ANC Earbuds Pro Gen 2",
+          price: { min: 279.0, max: 319.0, discount_pct: 12 },
+          rating: { score: 4.92, total_reviews: 4180, historical_sold: 12900 }
+        }
+      }
+    };
+
+    let flat = [];
+
+    function flatten(val, segs, out) {
+      if (val === null || typeof val !== "object") {
+        out.push({ segs, type: val === null ? "null" : typeof val, value: val });
+        return;
+      }
+      if (Array.isArray(val)) {
+        if (!val.length) out.push({ segs, type: "array(0)", value: "[]" });
+        val.slice(0, 30).forEach((item, idx) => flatten(item, segs.concat([idx]), out));
+      } else {
+        const keys = Object.keys(val);
+        if (!keys.length) out.push({ segs, type: "object(0)", value: "{}" });
+        keys.forEach((k) => flatten(val[k], segs.concat([k]), out));
+      }
+    }
+
+    function fmtPaths(segs) {
+      const jp = "$" + segs.map((s) => typeof s === "number" ? `[${s}]` : (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(s) ? `.${s}` : `[${JSON.stringify(s)}]`)).join("");
+      const jq = segs.map((s) => typeof s === "number" ? `[${s}]` : (/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(s) ? `.${s}` : `[${JSON.stringify(s)}]`)).join("") || ".";
+      const py = "data" + segs.map((s) => typeof s === "number" ? `[${s}]` : `[${JSON.stringify(s)}]`).join("");
+      const js = "data" + segs.map((s) => typeof s === "number" ? `?.[${s}]` : (/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(s) ? `?.${s}` : `?.[${JSON.stringify(s)}]`)).join("");
+      return { jp, jq, py, js };
+    }
+
+    function selectRow(row) {
+      const p = fmtPaths(row.segs);
+      $("v-jp").textContent = p.jp;
+      $("v-jq").textContent = p.jq;
+      $("v-py").textContent = p.py;
+      $("v-js").textContent = p.js;
+    }
+
+    function renderRows() {
+      const q = $("search-in").value.trim().toLowerCase();
+      const filtered = q ? flat.filter((r) => fmtPaths(r.segs).jp.toLowerCase().includes(q) || String(r.value).toLowerCase().includes(q)) : flat;
+      $("field-cnt").textContent = String(filtered.length);
+      const tbody = $("rows");
+      tbody.innerHTML = "";
+      filtered.slice(0, 300).forEach((r) => {
+        const p = fmtPaths(r.segs);
+        const tr = document.createElement("tr");
+        tr.className = "pick";
+        tr.innerHTML = `<td class="mono" style="font-weight:700;">${p.jp.replace(/</g, "&lt;")}</td><td class="mono" style="color:#0d9488;white-space:nowrap;">${r.type}</td><td>${String(r.value).slice(0, 80).replace(/</g, "&lt;")}</td>`;
+        tr.addEventListener("click", () => selectRow(r));
+        tbody.appendChild(tr);
+      });
+      if (filtered.length) selectRow(filtered[0]);
+    }
+
+    function parseInput() {
+      try {
+        const obj = JSON.parse($("json-in").value);
+        $("err-msg").textContent = "";
+        flat = [];
+        flatten(obj, [], flat);
+        renderRows();
+      } catch (e) {
+        $("err-msg").textContent = "JSON Error: " + e.message;
+      }
+    }
+
+    document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+      $("json-in").value = JSON.stringify(SAMPLES[b.dataset.sample], null, 2);
+      parseInput();
+    }));
+    $("json-in").addEventListener("input", parseInput);
+    $("search-in").addEventListener("input", renderRows);
+
+    [["cp-jp", "v-jp"], ["cp-jq", "v-jq"], ["cp-py", "v-py"], ["cp-js", "v-js"]].forEach(([boxId, spanId]) => {
+      $(boxId).addEventListener("click", async () => {
+        const txt = $(spanId).textContent;
+        if (!txt || txt === "—") return;
+        await navigator.clipboard.writeText(txt);
+        const old = $(spanId).textContent;
+        $(spanId).textContent = "Copied!";
+        setTimeout(() => { $(spanId).textContent = old; }, 900);
+      });
+    });
+
+    $("json-in").value = JSON.stringify(SAMPLES.tiktok, null, 2);
+    parseInput();
+  </script>
+</body>
+</html>

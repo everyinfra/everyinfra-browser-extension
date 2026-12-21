@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Web Data API Cost &amp; TCO Calculator (2026) · EveryInfra</title>
+  <meta name="description" content="Compare flat USD pay-as-you-go API costs across 138 platforms and 1,142 endpoints vs monthly subscriptions. Supports ?competitor= pre-selection." />
+  <style>
+    :root { --bg:#fbfbf9; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --coral:#ff5c35; --teal:#0d9488; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f4f4f0; color:var(--ink); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; padding:24px; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:980px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:28px 32px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1.5px solid var(--soft); gap:12px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .mark { width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--mint); display:inline-flex; align-items:center; justify-content:center; font-size:14px; }
+    h1 { font-size:34px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:20px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 22px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:20px; box-shadow:5px 5px 0 var(--ink); }
+    .card-mint { background:var(--mint); }
+    label { display:block; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 6px; }
+    label:first-child { margin-top:0; }
+    select, input[type="range"] { width:100%; }
+    select { padding:10px 12px; border:2px solid var(--ink); border-radius:9px; font-size:14px; font-weight:700; background:var(--surface); }
+    .big { font-size:44px; font-weight:900; line-height:1.05; letter-spacing:-0.03em; margin:8px 0 4px; }
+    .row { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px dashed var(--soft); font-size:14px; }
+    .row:last-child { border-bottom:none; }
+    .cta { display:inline-block; margin-top:16px; padding:12px 18px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:10px; font-weight:800; }
+    .cta:hover { background:#1f2937; }
+    .note { margin-top:18px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><span class="mark mono">EI</span> EveryInfra <span class="mono" style="font-size:13px;color:#4b5563;">/ API TCO CALCULATOR</span></div>
+      <div class="mono" style="font-size:13px;font-weight:700;">138 platforms · 1,142 APIs · $0/mo</div>
+    </header>
+
+    <h1>Compare real monthly API cost in flat USD.</h1>
+    <p class="sub">Zero monthly lock-in. Includes automatic EveryInfra monthly top-up discounts (10% at $500, 20% at $1,000, 30% at $2,000) and live catalog sync.</p>
+
+    <section class="grid">
+      <div class="card">
+        <label for="comp">Competitor Benchmark</label>
+        <select id="comp"></select>
+
+        <label for="vol">Monthly Volume: <span id="vol-label" class="mono" style="color:#111827;">100,000 requests</span></label>
+        <input id="vol" type="range" min="0" max="6" step="1" value="2" />
+        <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;color:#4b5563;margin-top:4px;">
+          <span>10K</span><span>50K</span><span>100K</span><span>250K</span><span>500K</span><span>1M</span><span>5M</span>
+        </div>
+
+        <div id="breakdown" style="margin-top:18px;"></div>
+      </div>
+
+      <div class="card card-mint">
+        <div class="mono" style="font-size:12px;font-weight:800;letter-spacing:0.05em;">ESTIMATED MONTHLY SAVINGS</div>
+        <div id="savings" class="big">$0 / mo</div>
+        <div id="savings-pct" class="mono" style="font-size:14px;font-weight:800;margin-bottom:14px;">—</div>
+
+        <div style="background:#ffffff;border:2px solid #111827;border-radius:11px;padding:14px;">
+          <div class="row"><span>EveryInfra (flat USD)</span><strong id="ei-cost" class="mono">$0</strong></div>
+          <div class="row"><span id="comp-name">Competitor</span><strong id="comp-cost" class="mono">$0</strong></div>
+          <div class="row"><span>Applied Volume Discount</span><strong id="ei-disc" class="mono">0%</strong></div>
+          <div class="row"><span>Annual Savings (12 mo)</span><strong id="annual-save" class="mono" style="color:#0d9488;">$0</strong></div>
+        </div>
+
+        <a class="cta" href="https://everyinfra.com/en/pricing?ref=g2-standalone-tco-b1" target="_blank" rel="noopener noreferrer">
+          Start Pay-As-You-Go ($10 min, never expires) →
+        </a>
+      </div>
+    </section>
+
+    <p class="note mono">Pricing truth source: EveryInfra live catalog (from $0.56/1K) &amp; public competitor pricing pages audited Dec 2026. Zero cookies, runs 100% in your browser.</p>
+  </main>
+
+  <script>
+    const VOLS = [10000, 50000, 100000, 250000, 500000, 1000000, 5000000];
+    const COMPETITORS = {
+      firecrawl: { name: "Firecrawl (Web Read / Search)", eiPer1k: 0.6944, compPer1k: 1.60, compMin: 16, note: "EveryInfra /api/v1/search read/web/map at $0.6944/1K vs Firecrawl Standard/Growth tiers" },
+      supadata:  { name: "Supadata (Video Transcripts)", eiPer1k: 0.56,   compPer1k: 2.90, compMin: 5,  note: "Native captions $0.56/1K ($2.50/1K min long-video ASR) vs Supadata monthly tiers" },
+      serpapi:   { name: "SerpApi (Search / SERP)",      eiPer1k: 0.6944, compPer1k: 10.0, compMin: 75, note: "EveryInfra web search $0.6944/1K vs SerpApi $75/5K–$150/15K monthly plans" },
+      apify:     { name: "Apify (Social & E-Comm)",      eiPer1k: 0.56,   compPer1k: 1.25, compMin: 49, note: "Single flat USD endpoint vs Apify Starter $49/mo + actor compute & proxy units" },
+      brightdata:{ name: "Bright Data (Web / Social)",   eiPer1k: 0.56,   compPer1k: 1.50, compMin: 0,  note: "Flat USD from $0.56/1K vs Bright Data PAYG $1.50/1K records" },
+      proxycurl: { name: "Proxycurl / LinkedIn APIs",    eiPer1k: 0.78,   compPer1k: 10.0, compMin: 49, note: "EveryInfra LinkedIn person $0.78/1K & company $0.56/1K (16 live endpoints)" },
+      zenrows:   { name: "ZenRows (Web Extraction)",     eiPer1k: 0.6944, compPer1k: 2.00, compMin: 69, note: "Zero monthly commitment vs ZenRows $69/mo starter plan" },
+      jina:      { name: "Jina AI Reader / Search",      eiPer1k: 0.6944, compPer1k: 2.00, compMin: 0,  note: "Predictable per-call USD vs token-based Reader/Search billing" },
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const sel = $("comp");
+    Object.entries(COMPETITORS).forEach(([k, v]) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = v.name;
+      sel.appendChild(opt);
+    });
+
+    const params = new URLSearchParams(location.search);
+    const preset = (params.get("competitor") || "").toLowerCase();
+    if (COMPETITORS[preset]) sel.value = preset;
+
+    function fmtUsd(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function render() {
+      const c = COMPETITORS[sel.value];
+      const vol = VOLS[Number($("vol").value)];
+      $("vol-label").textContent = vol.toLocaleString("en-US") + " requests / mo";
+
+      const rawEi = (vol / 1000) * c.eiPer1k;
+      let rate = 1.0, discLabel = "0%";
+      if (rawEi >= 2000) { rate = 0.7; discLabel = "30% ($2,000+ tier)"; }
+      else if (rawEi >= 1000) { rate = 0.8; discLabel = "20% ($1,000+ tier)"; }
+      else if (rawEi >= 500) { rate = 0.9; discLabel = "10% ($500+ tier)"; }
+
+      const eiTotal = rawEi * rate;
+      const compTotal = Math.max(c.compMin, (vol / 1000) * c.compPer1k);
+      const save = Math.max(0, compTotal - eiTotal);
+      const pct = compTotal > 0 ? Math.round((save / compTotal) * 100) : 0;
+
+      $("comp-name").textContent = c.name;
+      $("ei-cost").textContent = fmtUsd(eiTotal);
+      $("comp-cost").textContent = fmtUsd(compTotal);
+      $("ei-disc").textContent = discLabel;
+      $("savings").textContent = fmtUsd(save) + " / mo";
+      $("savings-pct").textContent = `${pct}% lower monthly cost · ${fmtUsd(c.eiPer1k)}/1K base`;
+      $("annual-save").textContent = fmtUsd(save * 12);
+      $("breakdown").innerHTML = `<div class="mono" style="font-size:12px;color:#374151;background:#fbfbf9;border:1.5px solid #d1d5db;border-radius:9px;padding:12px;">${c.note}</div>`;
+    }
+
+    sel.addEventListener("change", render);
+    $("vol").addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
