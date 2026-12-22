@@ -15,9 +15,9 @@
 
 | Channel | Link | Status |
 |---|---|---|
-| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.1` live · `v0.1.2` in review · `v0.1.5` zip attached below) |
-| **Firefox Add-ons (AMO)** | [everyinfra-json-mcp on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | Submitted (`v0.1.2` in review · `v0.1.5` zip attached below) |
-| **Microsoft Edge / Manual Load** | [Download Release `v0.1.5` Zips](https://github.com/everyinfra/everyinfra-browser-extension/releases/tag/v0.1.5) | Chrome, Edge & Firefox MV3 zips ready |
+| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.2` live · `v0.1.5` packaging ready) |
+| **Firefox Add-ons (AMO)** | [everyinfra-json-mcp on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | Submitted (`v0.1.2` in review · `v0.1.5` ready) |
+| **Microsoft Edge / Manual Load** | [Download Latest Releases](https://github.com/everyinfra/everyinfra-browser-extension/releases) | Chrome, Edge & Firefox MV3 zips |
 | **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) · [API Docs](https://everyinfra.com/en/docs?ref=g2-gh-ext-b1) | `139` platforms · `1,151` platform APIs (plus standalone search tools) |
 
 ## 22 Free Zero-Login Developer & Data Tools (Live on GitHub Pages)
