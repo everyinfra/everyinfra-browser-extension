@@ -4,7 +4,7 @@
 
 # EveryInfra Browser Extension (`v0.1.5` · Chrome / Edge / Firefox MV3)
 
-**1-Click structured JSON, timestamped transcripts, UTF-8 Excel CSV, Google Sheets TSV, and Remote MCP snippets (`https://api.everyinfra.com/mcp/all`) across 16 auto-detected sites** — backed by **145 platforms & 1,201 platform APIs**.
+**1-Click structured JSON, timestamped transcripts, UTF-8 Excel CSV, Google Sheets TSV, and Remote MCP snippets (`https://api.everyinfra.com/mcp/all`) across 16 auto-detected sites** — backed by **145 platforms & 1,269 platform APIs**.
 
 - **Zero telemetry · Zero cookies · Zero DOM injection**: uses only `activeTab`, `storage`, and `clipboardWrite` (`Firefox data_collection_permissions: ["none"]`).
 - **0-config first open**: built-in **$0.05 zero-login sandbox** + 5 live 1-click example chips work even from a blank tab.
@@ -15,16 +15,20 @@
 
 | Channel | Link | Status |
 |---|---|---|
-| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.2` live · `v0.1.5` in review) |
+| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.5` published!) |
 | **Firefox Add-ons (AMO)** | [everyinfra-json-mcp on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | Submitted (`v0.1.2` in review · `v0.1.5` ready) |
 | **Microsoft Edge / Manual Load** | [Download Latest Releases](https://github.com/everyinfra/everyinfra-browser-extension/releases) | Chrome, Edge & Firefox MV3 zips |
-| **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) · [API Docs](https://everyinfra.com/en/docs?ref=g2-gh-ext-b1) | `145` platforms · `1,201` platform APIs (plus `17` standalone search tools) |
+| **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Instant $10 Prepaid Key](https://everyinfra.com/en/prepaid?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) | `145` platforms · `1,269` platform APIs (plus `17` standalone search tools) |
 
-## 27 Free Zero-Login Developer & Data Tools (140 Localized Pages Live Across 5 Languages)
+## 30 Free Zero-Login Developer & Data Tools (155 Localized Pages Live Across 5 Languages)
 
-Try all 27 standalone browser utilities directly — **100% localized across `EN / 中文 / 日本語 / 한국어 / PT-BR`** (`140` static `hreflang`-linked pages + `sitemap.xml`), operated by **EveryInfra LLC** (US Registered Entity):
+Try all 30 standalone browser utilities directly — **100% localized across `EN / 中文 / 日本語 / 한국어 / PT-BR`** (`155` static `hreflang`-linked pages + `sitemap.xml`), operated by **EveryInfra LLC** (US Registered Entity):
 
 👉 **[English Hub](https://everyinfra.github.io/everyinfra-browser-extension/)** · **[中文](https://everyinfra.github.io/everyinfra-browser-extension/zh/)** · **[日本語](https://everyinfra.github.io/everyinfra-browser-extension/ja/)** · **[한국어](https://everyinfra.github.io/everyinfra-browser-extension/ko/)** · **[Português (BR)](https://everyinfra.github.io/everyinfra-browser-extension/pt-br/)**
+
+1. **[Social Fetch Alternative & Drop-In Migrator (145 vs 88 Platforms · `$0.56/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/socialfetch-to-everyinfra-migrator.html)** — Compare Social Fetch (`$2.36/1K` PAYG `$59` min, `5×` LinkedIn multiplier, default auto-refill) vs EveryInfra (`145` platforms, `1,269` APIs, `$10` instant prepaid key).
+2. **[Olostep Alternative & Scrape/Search/Map Migrator (`$0.6944/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/olostep-to-everyinfra-migrator.html)** — Replace Olostep (`$1.60/1K` starter, `$5/1K` Web Map, 6-month balance expiry) with flat `$0.6944/1K` Read/Search/Map/Crawl + `145` dedicated structured platforms (balance never expires).
+3. **[Arcmira Alternative & Multi-Platform Transcript Migrator (`$0.56/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/arcmira-to-everyinfra-migrator.html)** — Move from YouTube-only 5-minute block billing (`$20–$200/mo`) to flat `$0.56/1K` native captions + `$2.50/1,000 min` ASR across YouTube, TikTok, Douyin & Bilibili.
 
 1. **[Claude Opus 5.6 (1M Context) Video & HTML Token Saver](https://everyinfra.github.io/everyinfra-browser-extension/claude-opus-5-6-1m-token-saver.html)** — Cut Opus 5.6 (`$4/$20` · 1M context · Vision/Video) input token waste 90%–98% by feeding clean `$0.6944/1K` Markdown & `$0.56/1K` native video transcripts instead of raw HTML/frames.
 2. **[Threads API JSON Explorer & Live `$0.05` Sandbox Tester](https://everyinfra.github.io/everyinfra-browser-extension/threads-api-json-explorer.html)** — Test 10 live sync Threads endpoints (`profile`, `user_posts`, `post_detail`, `comments`, `followers`, `search`) from `$0.56/1K` (`$0/mo`) → JSON, UTF-8 CSV, Sheets TSV & MCP.
