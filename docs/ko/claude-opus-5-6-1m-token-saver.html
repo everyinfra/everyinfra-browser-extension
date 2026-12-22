@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Claude Opus 5.6 (1M 컨텍스트) 비디오·HTML 토큰 절감 계산기 · EveryInfra</title>
+  <meta name="description" content="원본 HTML과 영상 프레임을 Opus 5.6 ($4/$20·1M)에 그대로 넣을 때의 토큰 낭비를 계산하세요. EveryInfra 마크다운($0.6944/1K)·원본 자막($0.56/1K) 전처리로 90~98% 절감." />
+  <meta property="og:title" content="Claude Opus 5.6 (1M 컨텍스트) 비디오·HTML 토큰 절감 계산기 · EveryInfra" />
+  <meta property="og:description" content="원본 HTML과 영상 프레임을 Opus 5.6 ($4/$20·1M)에 그대로 넣을 때의 토큰 낭비를 계산하세요. EveryInfra 마크다운($0.6944/1K)·원본 자막($0.56/1K) 전처리로 90~98% 절감." />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --amber:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:24px 28px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1.5px solid #e5e7eb; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; }
+    .banner { margin:14px 0 16px; background:var(--amber); border:2px solid var(--ink); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill { background:var(--ink); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    h1 { font-size:30px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:920px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .chip { background:var(--surface); border:1.8px solid var(--ink); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip.active, .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:15px; padding:18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 5px; }
+    label:first-child { margin-top:0; }
+    .row-val { display:flex; justify-content:space-between; align-items:center; }
+    select, input[type="range"], textarea { width:100%; }
+    select, textarea { border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font:12.5px/1.4 "SF Mono",ui-monospace,Menlo,monospace; font-weight:700; background:var(--bg); color:var(--ink); }
+    textarea { min-height:92px; resize:vertical; }
+    .hero-save { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:15px; }
+    .big-num { font-size:32px; font-weight:900; letter-spacing:-0.03em; line-height:1.1; margin:4px 0; }
+    .stat-box { background:var(--surface); border:1.8px solid var(--ink); border-radius:10px; padding:10px 12px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; padding:3px 0; border-bottom:1px dashed #e5e7eb; gap:8px; }
+    .srow:last-child { border-bottom:none; }
+    pre { margin:8px 0 0; background:#f8fafc; border:1.8px solid var(--ink); border-radius:10px; padding:11px; font-size:11.8px; line-height:1.45; overflow:auto; max-height:200px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .btn-sec { background:var(--surface); border:1.8px solid var(--ink); border-radius:8px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .btn-sec:hover { background:var(--mint); }
+    .cta-bar { margin-top:18px; background:#ecfdf5; border:2px solid var(--ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:13px; padding:9px 15px; border-radius:10px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/claude-opus-5-6-1m-token-saver.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/claude-opus-5-6-1m-token-saver.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/claude-opus-5-6-1m-token-saver.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/claude-opus-5-6-1m-token-saver.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/claude-opus-5-6-1m-token-saver.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/claude-opus-5-6-1m-token-saver.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 139 Platforms · 1,151 APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../claude-opus-5-6-1m-token-saver.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../zh/claude-opus-5-6-1m-token-saver.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="../ja/claude-opus-5-6-1m-token-saver.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">한국어</span><a href="../pt-br/claude-opus-5-6-1m-token-saver.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · Opus 5.6 1M Video &amp; HTML Token Saver
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="../index.html" style="color:var(--ink);font-weight:800;">← 전체 27개 무료 도구</a> · 139 Platforms · 1,151 APIs
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">OPUS 5.6 · 1M CONTEXT</span>
+        <span style="font-size:13px;font-weight:800;">Stop burning <strong>Opus 5.6 ($4/$20)</strong> tokens on raw HTML bloat &amp; video frames — feed clean <strong>$0.56–$0.69/1K</strong> Markdown &amp; native transcripts</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">100% browser-side</span>
+    </div>
+
+    <h1>Claude Opus 5.6 (1M) 비디오 & HTML 토큰 절감 계산기</h1>
+    <p class="sub"><strong>Opus 5.6 ($4/$20)</strong> 입력 전에 EveryInfra 정제 마크다운($0.6944/1K)과 플랫폼별 네이티브 자막($0.56/1K)으로 전처리해 월 입력 토큰 비용을 90~98% 줄이세요.</p>
+
+    <div class="chips">
+      <button class="chip active" type="button" data-mode="video_opus">1. Video Research (Opus 5.6 · 500 vids/d)</button>
+      <button class="chip" type="button" data-mode="html_opus">2. Web Crawl RAG (Opus 5.6 · 2K pages/d)</button>
+      <button class="chip" type="button" data-mode="video_sonnet">3. Social Monitoring (Sonnet 5.6 · 2K vids/d)</button>
+      <button class="chip" type="button" data-mode="html_enterprise">4. Enterprise Research (Opus 5.6 · 10K pages/d)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label for="modelSel">1. Target Claude 5.6 Model (Input Token Rate)</label>
+        <select id="modelSel">
+          <option value="4.0" selected>Claude Opus 5.6 ($4.00 / 1M input · 1M ctx · Vision/Video)</option>
+          <option value="2.0">Claude Sonnet 5.6 ($2.00 / 1M input · Fast coding/search)</option>
+        </select>
+
+        <label for="workSel">2. Workload Type (Raw vs Structured Pre-Extraction)</label>
+        <select id="workSel">
+          <option value="video_yt" selected>YouTube / TikTok Video → Native Transcript ($0.56/1K) vs Raw Video Frames (~180K tok/vid)</option>
+          <option value="video_bili">Bilibili Video → bilibili.subtitles ($0.79/1K) vs Raw Video Frames (~180K tok/vid)</option>
+          <option value="html_read">Webpage HTML (240 KB avg = 60K tok) → /api/v1/search read Markdown ($0.6944/1K = 2.8K tok)</option>
+        </select>
+
+        <label class="row-val" for="dailySlider"><span>3. Daily Pages or Videos Processed</span><strong id="dailyVal" class="mono" style="color:var(--ink);">500 / day (15,000/mo)</strong></label>
+        <input id="dailySlider" type="range" min="50" max="10000" step="50" value="500" />
+
+        <label for="rawSample">4. Optional: Paste Raw HTML Here to Measure Live Token Bloat Reduction</label>
+        <textarea id="rawSample" placeholder="Paste any HTML snippet to measure real raw-vs-clean token compression...">&lt;div class="nav"&gt;&lt;script&gt;window.__NEXT_DATA__={/* huge hydration blob */};&lt;/script&gt;&lt;style&gt;.hero{display:grid}&lt;/style&gt;&lt;article&gt;&lt;h1&gt;Q4 Pricing Benchmark&lt;/h1&gt;&lt;p&gt;Structured extraction removes 94% of DOM boilerplate before hitting Opus 5.6.&lt;/p&gt;&lt;/article&gt;&lt;/div&gt;</textarea>
+        <div id="stripStats" class="mono" style="font-size:11.5px;font-weight:800;color:var(--teal);margin-top:6px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="hero-save">
+          <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">Net Monthly USD Saved (After EveryInfra API Cost)</div>
+          <div class="big-num mono" id="saveBig">$10,598.40 / mo (98.1%)</div>
+          <div style="font-size:12.5px;font-weight:800;" id="tokCut">Tokens reduced: 2.70B → 48.0M input tokens/mo</div>
+          <div class="stat-box">
+            <div class="srow"><span>Raw Ingestion into Claude 5.6</span><strong class="mono" id="rawUsd" style="color:#991b1b;">$10,800.00/mo</strong></div>
+            <div class="srow"><span>Clean Text/Transcript into Claude 5.6</span><strong class="mono" id="cleanUsd">$192.00/mo</strong></div>
+            <div class="srow"><span>EveryInfra Pre-Extraction (<span id="eiRateLbl">$0.56/1K</span> · <span id="tierLbl">Flat PAYG</span>)</span><strong class="mono" id="eiUsd" style="color:var(--teal);">$8.40/mo</strong></div>
+            <div class="srow"><span>Total Optimized Stack (LLM + EveryInfra)</span><strong class="mono" id="optTotal">$200.40/mo</strong></div>
+          </div>
+          <div style="font-size:11px;font-weight:700;margin-top:7px;">Rolling 30-day top-up tiers: 10% at $500 · 20% at $1,000 · 30% at $2,000. $0/mo minimum.</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <label style="margin:0;">Drop-In Python Pre-Cleaner Before Opus 5.6</label>
+          <button class="btn-sec" id="copyBtn" type="button">Copy Python</button>
+        </div>
+        <pre id="codeOut" class="mono"></pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Feed Claude Opus 5.6 1M context clean JSON &amp; transcripts — $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">139 platforms · 1,151 platform APIs · 17 standalone search &amp; URL read tools · $0/mo.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/mcp-server?ref=g2-ft-opus56-ko" target="_blank" rel="noopener">Remote MCP $1 무료 체험 →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-ft-opus56-ko" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>미국 정식 법인 <strong>EveryInfra LLC</strong> 운영 · 139개 플랫폼 · 1,151개 플랫폼 API · 17개 검색 도구 · $0.56/1,000건부터 (순수 USD 종량제)</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-opus56-ko" target="_blank" rel="noopener">보안·신뢰</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-opus56-ko" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-opus56-ko" target="_blank" rel="noopener">개인정보처리방침</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+
+  <script>
+    const WORK = {
+      video_yt: {
+        rawTok: 180000, cleanTok: 3200, rate: 0.000556, rateLbl: "$0.56/1K",
+        code: `import os, httpx\n\n# 1. Fetch clean native YouTube transcript ($0.56/1K, 98% fewer tokens than raw video)\ntx = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json={"platform": "youtube", "action": "transcript", "params": {"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}},\n    timeout=30,\n).json()\n# 2. Pass compact transcript text into Claude Opus 5.6 (1M context)`
+      },
+      video_bili: {
+        rawTok: 180000, cleanTok: 3400, rate: 0.000792, rateLbl: "$0.79/1K",
+        code: `import os, httpx\n\n# 1. Fetch clean Bilibili native subtitles ($0.79/1K)\ntx = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json={"platform": "bilibili", "action": "subtitles", "params": {"url": "https://www.bilibili.com/video/BV1xx411c7mD"}},\n    timeout=30,\n).json()\n# 2. Pass compact subtitles into Claude Opus 5.6 (1M context)`
+      },
+      html_read: {
+        rawTok: 60000, cleanTok: 2800, rate: 0.0006944, rateLbl: "$0.6944/1K",
+        code: `import os, httpx\n\n# 1. Convert bloated HTML into clean LLM Markdown ($0.6944/1K)\nmd = httpx.post(\n    "https://api.everyinfra.com/api/v1/search",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json={"tool": "read", "params": {"url": "https://example.com/pricing"}},\n    timeout=30,\n).json()\n# 2. Feed clean Markdown to Claude Opus 5.6 (95% smaller input context)`
+      }
+    };
+
+    const PRESETS = {
+      video_opus: { model: "4.0", work: "video_yt", daily: 500 },
+      html_opus: { model: "4.0", work: "html_read", daily: 2000 },
+      video_sonnet: { model: "2.0", work: "video_yt", daily: 2000 },
+      html_enterprise: { model: "4.0", work: "html_read", daily: 10000 }
+    };
+
+    function rolling(g) {
+      if (g >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (g >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (g >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function fmtUsd(n) {
+      return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function fmtTok(n) {
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(1) + "M";
+      return (n / 1e3).toFixed(1) + "K";
+    }
+
+    function updateStripper() {
+      const raw = document.getElementById("rawSample").value || "";
+      const stripped = raw
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const rawTok = Math.max(1, Math.ceil(raw.length / 4));
+      const cleanTok = Math.max(1, Math.ceil(stripped.length / 4));
+      const pct = Math.max(0, ((rawTok - cleanTok) / rawTok) * 100);
+      document.getElementById("stripStats").textContent = `Live sample: ${raw.length} chars (~${rawTok} tok) → ${stripped.length} chars (~${cleanTok} tok) · ${pct.toFixed(1)}% smaller`;
+    }
+
+    function render() {
+      const rate1m = Number(document.getElementById("modelSel").value) || 4.0;
+      const w = WORK[document.getElementById("workSel").value] || WORK.video_yt;
+      const daily = Number(document.getElementById("dailySlider").value) || 500;
+      const monthly = daily * 30;
+
+      document.getElementById("dailyVal").textContent = `${daily.toLocaleString()} / day (${monthly.toLocaleString()}/mo)`;
+      const rawTokTotal = monthly * w.rawTok;
+      const cleanTokTotal = monthly * w.cleanTok;
+      const rawUsd = (rawTokTotal / 1e6) * rate1m;
+      const cleanUsd = (cleanTokTotal / 1e6) * rate1m;
+      const eiGross = monthly * w.rate;
+      const tier = rolling(eiGross);
+      const eiNet = eiGross * tier.mult;
+      const optTotal = cleanUsd + eiNet;
+      const netSave = Math.max(0, rawUsd - optTotal);
+      const savePct = rawUsd > 0 ? (netSave / rawUsd) * 100 : 0;
+
+      document.getElementById("saveBig").textContent = `${fmtUsd(netSave)} / mo (${savePct.toFixed(1)}%)`;
+      document.getElementById("tokCut").textContent = `Input tokens cut: ${fmtTok(rawTokTotal)} → ${fmtTok(cleanTokTotal)} tokens/mo`;
+      document.getElementById("rawUsd").textContent = `${fmtUsd(rawUsd)}/mo`;
+      document.getElementById("cleanUsd").textContent = `${fmtUsd(cleanUsd)}/mo`;
+      document.getElementById("eiRateLbl").textContent = w.rateLbl;
+      document.getElementById("tierLbl").textContent = tier.label;
+      document.getElementById("eiUsd").textContent = `${fmtUsd(eiNet)}/mo`;
+      document.getElementById("optTotal").textContent = `${fmtUsd(optTotal)}/mo`;
+      document.getElementById("codeOut").textContent = w.code;
+      updateStripper();
+    }
+
+    document.querySelectorAll(".chip").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const p = PRESETS[b.dataset.mode];
+        document.getElementById("modelSel").value = p.model;
+        document.getElementById("workSel").value = p.work;
+        document.getElementById("dailySlider").value = String(p.daily);
+        render();
+      });
+    });
+
+    ["modelSel", "workSel", "dailySlider", "rawSample"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => (b.textContent = "Copy Python"), 1300);
+    });
+
+    render();
+  </script>
+</body>
+</html>

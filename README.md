@@ -15,18 +15,23 @@
 
 | Channel | Link | Status |
 |---|---|---|
-| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.2` live · `v0.1.5` packaging ready) |
+| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.2` live · `v0.1.5` in review) |
 | **Firefox Add-ons (AMO)** | [everyinfra-json-mcp on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | Submitted (`v0.1.2` in review · `v0.1.5` ready) |
 | **Microsoft Edge / Manual Load** | [Download Latest Releases](https://github.com/everyinfra/everyinfra-browser-extension/releases) | Chrome, Edge & Firefox MV3 zips |
 | **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) · [API Docs](https://everyinfra.com/en/docs?ref=g2-gh-ext-b1) | `139` platforms · `1,151` platform APIs (plus standalone search tools) |
 
-## 22 Free Zero-Login Developer & Data Tools (Live on GitHub Pages)
+## 27 Free Zero-Login Developer & Data Tools (60 Localized Pages Live on GitHub Pages)
 
-Try all 22 standalone browser utilities directly — zero login, zero cookies, zero telemetry:
+Try all 27 standalone browser utilities directly (Top 8 flagship tools localized in `EN / 中文 / 日本語 / 한국어 / PT-BR` with bidirectional `hreflang`) — zero login, zero cookies, zero telemetry:
 
-👉 **[Open All 22 Free Tools Hub](https://everyinfra.github.io/everyinfra-browser-extension/)**
+👉 **[Open All 27 Free Tools Hub](https://everyinfra.github.io/everyinfra-browser-extension/)**
 
-1. **[Firecrawl v1 SDK & Crawl to EveryInfra Migrator (Shim + Native `$0.694/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/firecrawl-v1-to-everyinfra-migrator.html)** — Convert `FirecrawlApp` Python/Node SDK, LangChain `FireCrawlLoader` & `/v1/crawl` calls to verified EveryInfra `/api/v1/search` (`read`/`crawl`/`map`/`web` at `$0.6944/1K`) or 1-line Shim (`$0/mo`, hard per-key USD caps).
+1. **[Claude Opus 5.6 (1M Context) Video & HTML Token Saver](https://everyinfra.github.io/everyinfra-browser-extension/claude-opus-5-6-1m-token-saver.html)** — Cut Opus 5.6 (`$4/$20` · 1M context · Vision/Video) input token waste 90%–98% by feeding clean `$0.6944/1K` Markdown & `$0.56/1K` native video transcripts instead of raw HTML/frames.
+2. **[Threads API JSON Explorer & Live `$0.05` Sandbox Tester](https://everyinfra.github.io/everyinfra-browser-extension/threads-api-json-explorer.html)** — Test 10 live sync Threads endpoints (`profile`, `user_posts`, `post_detail`, `comments`, `followers`, `search`) from `$0.56/1K` (`$0/mo`) → JSON, UTF-8 CSV, Sheets TSV & MCP.
+3. **[Indeed, Etsy & Booking.com API Schema & TypeScript Builder](https://everyinfra.github.io/everyinfra-browser-extension/indeed-etsy-booking-schema-builder.html)** — Inspect all 14 live sync jobs, marketplace & hotel pricing endpoints (`$1.39/1K`), test via `$0.05` sandbox & auto-generate TypeScript interfaces.
+4. **[Bilibili Subtitles, Threads, Shopee, Indeed & Etsy Live Extractor](https://everyinfra.github.io/everyinfra-browser-extension/bilibili-threads-shopee-indeed-extractor.html)** — 5-platform blue-ocean `$0.05` sandbox extractor covering `bilibili.subtitles` (`$0.79/1K`), `Threads`, `Shopee`, `Indeed` & `Etsy` → JSON, UTF-8 CSV & Sheets TSV.
+5. **[Kalshi & Polymarket Odds Arbitrage & JSON API Builder](https://everyinfra.github.io/everyinfra-browser-extension/kalshi-polymarket-odds-json-builder.html)** — Calculate cross-venue implied probabilities & arbitrage spreads + generate live `kalshi.markets` & `polymarket.{markets,events,trades}` API/MCP code (`$6.81/1K`, `$0/mo`).
+6. **[Firecrawl v1 SDK & Crawl to EveryInfra Migrator (Shim + Native `$0.694/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/firecrawl-v1-to-everyinfra-migrator.html)** — Convert `FirecrawlApp` Python/Node SDK, LangChain `FireCrawlLoader` & `/v1/crawl` calls to verified EveryInfra `/api/v1/search` (`read`/`crawl`/`map`/`web` at `$0.6944/1K`) or 1-line Shim (`$0/mo`, hard per-key USD caps).
 2. **[Bright Data to EveryInfra TCO & Drop-In Migrator](https://everyinfra.github.io/everyinfra-browser-extension/brightdata-to-everyinfra-tco-migrator.html)** — Compare proxy GB billing + Web Unlocker + monthly commitments against EveryInfra flat USD (`$0.56/1K`, `$0/mo`, zero proxy config, `139` platforms & `1,151` platform APIs).
 3. **[RapidAPI to EveryInfra Migrator & Zero-Overage USD Calculator](https://everyinfra.github.io/everyinfra-browser-extension/rapidapi-to-everyinfra-migrator.html)** — Replace scattered `*.p.rapidapi.com` subscriptions and soft-limit overage risks with 1 key across 139 platforms (`1,151` platform APIs) from `$0.56/1K`, `$0/mo`, rolling 30-day volume tiers & hard per-key USD spend caps.
 4. **[RFC 9309 AI Crawler `robots.txt` Matrix Auditor (22 Bots + `Content-Signal`)](https://everyinfra.github.io/everyinfra-browser-extension/ai-crawler-robots-txt-auditor.html)** — Audit 22 global AI search, training & regional crawlers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `GPTBot`, `Google-Extended`, `Yeti`, `YandexBot`) and generate an Allow-Search / Block-Training `robots.txt` in 1 click.
