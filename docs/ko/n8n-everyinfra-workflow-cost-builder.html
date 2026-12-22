@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>n8n 공식 인증 EveryInfra 노드 — 워크플로 JSON & 장애조치 비용 빌더 · EveryInfra</title>
+  <meta name="description" content="공식 인증 EveryInfra n8n 노드용 바로 가져오기 가능한 Workflow JSON 6종과 월 USD 비용을 즉시 계산하세요 (145개 플랫폼·1,274개 API·17개 AI 검색 도구, $0.56/1K~)." />
+  <meta property="og:title" content="n8n 공식 인증 EveryInfra 노드 — 워크플로 JSON & 장애조치 비용 빌더 · EveryInfra" />
+  <meta property="og:description" content="공식 인증 EveryInfra n8n 노드용 바로 가져오기 가능한 Workflow JSON 6종과 월 USD 비용을 즉시 계산하세요 (145개 플랫폼·1,274개 API·17개 AI 검색 도구, $0.56/1K~)." />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --amber:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:24px 28px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1.5px solid #e5e7eb; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; }
+    .banner { margin:14px 0 16px; background:#ecfdf5; border:2px solid var(--ink); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill { background:var(--ink); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    h1 { font-size:29px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:940px; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+    .chip { background:var(--surface); border:1.8px solid var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip.active, .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.95fr 1.25fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:15px; padding:18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 5px; }
+    label:first-child { margin-top:0; }
+    .row-val { display:flex; justify-content:space-between; align-items:center; }
+    input[type="range"], input[type="text"] { width:100%; }
+    input[type="text"] { border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font:13px/1.3 "SF Mono",ui-monospace,Menlo,monospace; font-weight:700; background:var(--bg); color:var(--ink); }
+    .hero-save { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:14px; margin-top:12px; }
+    .big-num { font-size:28px; font-weight:900; letter-spacing:-0.03em; line-height:1.1; margin:3px 0; }
+    .stat-box { background:var(--surface); border:1.8px solid var(--ink); border-radius:10px; padding:9px 11px; margin-top:8px; }
+    .srow { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; padding:3px 0; border-bottom:1px dashed #e5e7eb; gap:8px; }
+    .srow:last-child { border-bottom:none; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    .tab { border:1.8px solid var(--ink); background:var(--bg); padding:5px 10px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; }
+    pre { margin:10px 0 0; background:#f8fafc; border:1.8px solid var(--ink); border-radius:10px; padding:12px; font-size:11.8px; line-height:1.45; overflow:auto; max-height:390px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .btn-sec { background:var(--surface); border:1.8px solid var(--ink); border-radius:8px; padding:6px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .btn-sec:hover { background:var(--mint); }
+    .cta-bar { margin-top:18px; background:#ecfdf5; border:2px solid var(--ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:13px; padding:9px 15px; border-radius:10px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/n8n-everyinfra-workflow-cost-builder.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/n8n-everyinfra-workflow-cost-builder.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,274 Platform APIs · 17 AI Search Tools</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../n8n-everyinfra-workflow-cost-builder.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../de/n8n-everyinfra-workflow-cost-builder.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">DE</a><a href="../pl/n8n-everyinfra-workflow-cost-builder.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PL</a><a href="../pt-br/n8n-everyinfra-workflow-cost-builder.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a><a href="../zh/n8n-everyinfra-workflow-cost-builder.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="../ja/n8n-everyinfra-workflow-cost-builder.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">한국어</span></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · n8n Verified Node &amp; Failover Builder
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← 전체 36개 무료 도구</a> · <a href="https://n8n.io/integrations/everyinfra/" target="_blank" rel="noopener" style="color:var(--teal);font-weight:800;">Official n8n Node ↗</a>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">VERIFIED ON N8N.IO · ZERO-PROXY FAILOVER</span>
+        <span style="font-size:13px;font-weight:800;">Export ready-to-import <strong>n8n Workflow JSON</strong> backed by <strong>145 platforms, 1,274 APIs &amp; 17 AI search tools</strong> ($0.56/1K, $0/mo)</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">Replaces degraded proxy &amp; reader nodes</span>
+    </div>
+
+    <h1>n8n 공식 인증 EveryInfra 노드: 워크플로 JSON & 비용 빌더</h1>
+    <p class="sub">불안정한 ISP 프록시 장애와 리더 성능 저하를 대체하는 6가지 프로덕션 <a href="https://n8n.io/integrations/everyinfra/" target="_blank" rel="noopener" style="color:var(--ink);font-weight:800;">n8n 공식 EveryInfra</a> 워크플로 JSON을 1클릭 다운로드하세요.</p>
+
+    <div class="chips" id="bpChips"></div>
+
+    <div class="grid">
+      <div class="card">
+        <label class="row-val" for="runsSlider"><span>1. Monthly Workflow Executions</span><strong id="runsVal" class="mono" style="color:var(--ink);">5,000 runs/mo</strong></label>
+        <input id="runsSlider" type="range" min="100" max="50000" step="100" value="5000" />
+
+        <label class="row-val" for="itemsSlider"><span>2. API Calls per Execution</span><strong id="itemsVal" class="mono" style="color:var(--ink);">4 calls/run</strong></label>
+        <input id="itemsSlider" type="range" min="1" max="50" step="1" value="4" />
+
+        <label id="inpLbl" for="sampleInp">3. Workflow Input Sample</label>
+        <input id="sampleInp" type="text" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" />
+
+        <div class="hero-save">
+          <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">Estimated Monthly EveryInfra Spend (n8n Node)</div>
+          <div class="big-num mono" id="eiBig">$11.12 / mo</div>
+          <div style="font-size:12px;font-weight:800;" id="eiSub">20,000 calls/mo · Flat PAYG ($0/mo minimum)</div>
+          <div class="stat-box">
+            <div class="srow"><span>Endpoint Rate</span><strong class="mono" id="rateLbl">$0.556/1K</strong></div>
+            <div class="srow"><span>DIY Proxy + Browser / Reader Stack</span><strong class="mono" id="diyCost" style="color:#991b1b;">$149.00/mo</strong></div>
+            <div class="srow"><span>Estimated Monthly Savings</span><strong class="mono" id="saveLbl" style="color:var(--teal);">$137.88/mo (92.5%)</strong></div>
+            <div class="srow"><span>Rolling 30d Tier</span><strong class="mono" id="tierLbl">Flat PAYG</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="n8n">n8n Workflow JSON</button>
+            <button class="tab" type="button" data-tab="curl">cURL</button>
+            <button class="tab" type="button" data-tab="python">Python</button>
+            <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sec" id="copyBtn" type="button">Copy</button>
+            <button class="btn-sec" id="dlBtn" type="button">Download .json</button>
+          </div>
+        </div>
+        <pre id="outPre" class="mono"></pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Connect the verified EveryInfra node in n8n in 60 seconds — $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">145 platforms · 1,274 platform APIs · 17 AI search tools · $0/mo · $10 min top-up · Hard per-key USD spend caps.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/app?ref=g2-ft-n8n-ko&amp;ui_locales=en" target="_blank" rel="noopener">n8n API 키 받기 ($1 체험) →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://n8n.io/integrations/everyinfra/" target="_blank" rel="noopener">View Verified n8n Node ↗</a>
+      </div>
+    </div>
+
+    <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>미국 정식 법인 <strong>EveryInfra LLC</strong> 운영 · 145개 플랫폼 · 1,274개 플랫폼 API · 17개 AI 검색 도구 · $0.56/1,000건부터 (순수 USD 종량제)</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-n8n-ko" target="_blank" rel="noopener">보안·신뢰</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-n8n-ko" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-n8n-ko" target="_blank" rel="noopener">개인정보처리방침</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+
+  <script>
+    const BLUEPRINTS = [
+      {
+        id: "yt-transcript", label: "1. YouTube Captions ($0.56/1K)", rate: 0.000556, diyBase: 149,
+        inpLbl: "3. Sample YouTube URL", def: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        ep: "https://api.everyinfra.com/api/v1/social",
+        buildBody: (v) => ({ platform: "youtube", action: "transcript", params: { url: v } })
+      },
+      {
+        id: "rag-failover", label: "2. Web Search & Reader Failover ($0.6944/1K)", rate: 0.0006944, diyBase: 199,
+        inpLbl: "3. Target URL for Clean Markdown Read", def: "https://docs.everyinfra.com/",
+        ep: "https://api.everyinfra.com/api/v1/search",
+        buildBody: (v) => ({ tool: "read", url: v })
+      },
+      {
+        id: "linkedin-crm", label: "3. LinkedIn CRM Enrichment ($0.78/1K)", rate: 0.000778, diyBase: 299,
+        inpLbl: "3. LinkedIn Username", def: "satyanadella",
+        ep: "https://api.everyinfra.com/api/v1/social",
+        buildBody: (v) => ({ platform: "linkedin", action: "person_profile", params: { username: v } })
+      },
+      {
+        id: "amazon-monitor", label: "4. Amazon Price & Review Monitor ($1.39/1K)", rate: 0.001389, diyBase: 249,
+        inpLbl: "3. Amazon Product URL", def: "https://www.amazon.com/dp/B0D1XD1ZV3",
+        ep: "https://api.everyinfra.com/api/v1/social",
+        buildBody: (v) => ({ platform: "amazon", action: "profile", params: { url: v } })
+      },
+      {
+        id: "x-reddit-pulse", label: "5. X & Reddit Social Listening ($0.79/1K)", rate: 0.000792, diyBase: 179,
+        inpLbl: "3. Monitoring Keyword", def: "n8n ai agent automation",
+        ep: "https://api.everyinfra.com/api/v1/social",
+        buildBody: (v) => ({ platform: "twitter", action: "search", params: { keyword: v } })
+      },
+      {
+        id: "gmaps-leads", label: "6. Google Maps Local Leads ($1.39/1K)", rate: 0.001389, diyBase: 199,
+        inpLbl: "3. Local Search Query", def: "b2b marketing agencies london",
+        ep: "https://api.everyinfra.com/api/v1/social",
+        buildBody: (v) => ({ platform: "google_maps_reviews", action: "search", params: { keyword: v } })
+      }
+    ];
+
+    let bpIdx = 0;
+    let tab = "n8n";
+
+    function rolling(g) {
+      if (g >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (g >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (g >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function curBp() { return BLUEPRINTS[bpIdx]; }
+
+    function buildChips() {
+      const wrap = document.getElementById("bpChips");
+      wrap.innerHTML = "";
+      BLUEPRINTS.forEach((b, i) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "chip" + (i === bpIdx ? " active" : "");
+        el.textContent = b.label;
+        el.addEventListener("click", () => {
+          bpIdx = i;
+          syncBp();
+        });
+        wrap.appendChild(el);
+      });
+    }
+
+    function syncBp() {
+      buildChips();
+      const b = curBp();
+      document.getElementById("inpLbl").textContent = b.inpLbl;
+      document.getElementById("sampleInp").value = b.def;
+      render();
+    }
+
+    function makeN8nJson(bp, body) {
+      return {
+        name: `EveryInfra · ${bp.label.replace(/^\d+\.\s*/, "")}`,
+        nodes: [
+          {
+            parameters: {},
+            id: "trigger-manual",
+            name: "When clicking Execute Workflow",
+            type: "n8n-nodes-base.manualTrigger",
+            typeVersion: 1,
+            position: [220, 300]
+          },
+          {
+            parameters: {
+              method: "POST",
+              url: bp.ep,
+              sendHeaders: true,
+              headerParameters: {
+                parameters: [
+                  { name: "Authorization", value: "Bearer {{$env.EVERYINFRA_API_KEY}}" },
+                  { name: "Content-Type", value: "application/json" }
+                ]
+              },
+              sendBody: true,
+              specifyBody: "json",
+              jsonBody: JSON.stringify(body, null, 2),
+              options: { retry: { maxTries: 3, waitBetweenTries: 1500 } }
+            },
+            id: "everyinfra-request",
+            name: "EveryInfra Live Data API",
+            type: "n8n-nodes-base.httpRequest",
+            typeVersion: 4.2,
+            position: [500, 300],
+            notes: "Or install the official verified EveryInfra node directly from n8n.io/integrations/everyinfra/"
+          }
+        ],
+        connections: {
+          "When clicking Execute Workflow": {
+            main: [[{ node: "EveryInfra Live Data API", type: "main", index: 0 }]]
+          }
+        },
+        active: false,
+        settings: { executionOrder: "v1" }
+      };
+    }
+
+    function render() {
+      const bp = curBp();
+      const runs = Number(document.getElementById("runsSlider").value) || 5000;
+      const items = Number(document.getElementById("itemsSlider").value) || 4;
+      const totalCalls = runs * items;
+      const v = document.getElementById("sampleInp").value.trim() || bp.def;
+
+      document.getElementById("runsVal").textContent = `${runs.toLocaleString()} runs/mo`;
+      document.getElementById("itemsVal").textContent = `${items} calls/run`;
+
+      const gross = totalCalls * bp.rate;
+      const t = rolling(gross);
+      const net = gross * t.mult;
+      const diy = Math.max(bp.diyBase, (totalCalls / 1000) * 4.5);
+      const save = Math.max(0, diy - net);
+      const pct = diy > 0 ? (save / diy) * 100 : 0;
+
+      document.getElementById("eiBig").textContent = `$${net.toFixed(2)} / mo`;
+      document.getElementById("eiSub").textContent = `${totalCalls.toLocaleString()} calls/mo · ${t.label} ($0/mo minimum)`;
+      document.getElementById("rateLbl").textContent = `$${(bp.rate * 1000).toFixed(4).replace(/0+$/, "").replace(/\.$/, "")}/1K`;
+      document.getElementById("diyCost").textContent = `$${diy.toFixed(2)}/mo`;
+      document.getElementById("saveLbl").textContent = `$${save.toFixed(2)}/mo (${pct.toFixed(1)}%)`;
+      document.getElementById("tierLbl").textContent = t.label;
+
+      const body = bp.buildBody(v);
+      let out = "";
+      if (tab === "n8n") out = JSON.stringify(makeN8nJson(bp, body), null, 2);
+      else if (tab === "curl") out = `curl -X POST "${bp.ep}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(body)}'`;
+      else if (tab === "python") out = `import os, httpx\n\nresp = httpx.post(\n    "${bp.ep}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(body, null, 2)},\n    timeout=30,\n)\nresp.raise_for_status()\nprint(resp.json())`;
+      else out = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp/all", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } } }, null, 2);
+
+      document.getElementById("outPre").textContent = out;
+      document.getElementById("dlBtn").textContent = tab === "n8n" ? "Download .json" : tab === "python" ? "Download .py" : tab === "curl" ? "Download .sh" : "Download .json";
+    }
+
+    ["runsSlider", "itemsSlider", "sampleInp"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        tab = b.dataset.tab;
+        render();
+      });
+    });
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("outPre").textContent);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => (b.textContent = "Copy"), 1300);
+    });
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const txt = document.getElementById("outPre").textContent;
+      const ext = tab === "python" ? "py" : tab === "curl" ? "sh" : "json";
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `everyinfra-n8n-${curBp().id}.${ext}`;
+      a.click();
+    });
+
+    syncBp();
+  </script>
+</body>
+</html>

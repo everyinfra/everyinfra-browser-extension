@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Enrich Layer, Massive &amp; Local Data Exchange Migrator (Save 80%–97%) · EveryInfra</title>
+  <meta name="description" content="Compare Enrich Layer ($16.80–$100/1K PAYG &amp; $588–$10,788/yr LinkedIn plans), Massive ($4/1K Render &amp; $80–$490/mo residential proxy) and Local Data Exchange ($8/1K) vs EveryInfra flat USD ($0.56–$0.79/1K LinkedIn, $1.39/1K Maps, $0.6944/1K Read)." />
+  <meta property="og:title" content="Enrich Layer, Massive &amp; Local Data Exchange Migrator · EveryInfra" />
+  <meta property="og:description" content="Cut B2B LinkedIn enrichment, local business &amp; LLM web render API costs 5.7x–30x with 16 live LinkedIn endpoints ($0.56–$0.79/1K), Google Maps ($1.39/1K) &amp; Markdown Read ($0.6944/1K) by EveryInfra LLC." />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/a4678ac24c79bb2b83062a96f76f8bac.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/a4678ac24c79bb2b83062a96f76f8bac.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --amber:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:24px 28px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1.5px solid #e5e7eb; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; }
+    .banner { margin:14px 0 16px; background:#fef2f2; border:2px solid var(--ink); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill { background:var(--ink); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    h1 { font-size:29px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:940px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .chip { background:var(--surface); border:1.8px solid var(--ink); border-radius:999px; padding:6px 13px; font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip.active, .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:1fr 1.15fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:15px; padding:18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 5px; }
+    label:first-child { margin-top:0; }
+    .row-val { display:flex; justify-content:space-between; align-items:center; }
+    input[type="range"], select, input[type="text"] { width:100%; }
+    select, input[type="text"] { border:2px solid var(--ink); border-radius:10px; padding:8px 10px; font:13px/1.3 "SF Mono",ui-monospace,Menlo,monospace; font-weight:700; background:var(--bg); color:var(--ink); }
+    .hero-save { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:15px; }
+    .big-num { font-size:31px; font-weight:900; letter-spacing:-0.03em; line-height:1.1; margin:4px 0; }
+    .stat-box { background:var(--surface); border:1.8px solid var(--ink); border-radius:10px; padding:10px 12px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; padding:3px 0; border-bottom:1px dashed #e5e7eb; gap:8px; }
+    .srow:last-child { border-bottom:none; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+    .tab { border:1.8px solid var(--ink); background:var(--bg); padding:5px 10px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; }
+    pre { margin:8px 0 0; background:#f8fafc; border:1.8px solid var(--ink); border-radius:10px; padding:11px; font-size:11.8px; line-height:1.45; overflow:auto; max-height:240px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .btn-sec { background:var(--surface); border:1.8px solid var(--ink); border-radius:8px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .btn-sec:hover { background:var(--mint); }
+    .cta-bar { margin-top:18px; background:#ecfdf5; border:2px solid var(--ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:13px; padding:9px 15px; border-radius:10px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/enrichlayer-linkedin-b2b-migrator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/enrichlayer-linkedin-b2b-migrator.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,274 Platform APIs · 17 AI Search Tools</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">EN</span><a href="./de/enrichlayer-linkedin-b2b-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">DE</a><a href="./pl/enrichlayer-linkedin-b2b-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PL</a><a href="./pt-br/enrichlayer-linkedin-b2b-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a><a href="./zh/enrichlayer-linkedin-b2b-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="./ja/enrichlayer-linkedin-b2b-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><a href="./ko/enrichlayer-linkedin-b2b-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · Enrich Layer, Massive &amp; Local Data Migrator
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← All 36 Free Tools</a> · 145 Platforms · 1,274 APIs
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">5.7×–30× LOWER B2B &amp; RENDER COST</span>
+        <span style="font-size:13px;font-weight:800;">Replace <strong>Enrich Layer</strong> ($16.80–$100/1K), <strong>Massive</strong> ($4/1K Render &amp; $80–$490/mo proxy) or <strong>Local Data Exchange</strong> ($8/1K) with flat USD</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">$0.56–$1.39/1K · $0/mo</span>
+    </div>
+
+    <h1>Enrich Layer, Massive &amp; Local Data Exchange Cost Migrator</h1>
+    <p class="sub">Calculate instant monthly savings moving off <strong>Enrich Layer</strong> (<code>$21.60–$100/1K</code> PAYG packs or <code>$588–$10,788/yr</code> subscriptions), <strong>Massive</strong> (<code>$4.00/1K</code> Web Render API &amp; <code>$80–$490/mo</code> residential bandwidth), or <strong>Local Data Exchange</strong> (<code>$8.00/1K</code> local listings) to EveryInfra's <strong>16 live LinkedIn endpoints ($0.56–$0.79/1K)</strong>, <strong>Google Maps ($1.39/1K)</strong> &amp; <strong>Markdown Read ($0.6944/1K)</strong>.</p>
+
+    <div class="chips">
+      <button class="chip active" type="button" data-v="enrich">1. Enrich Layer → 16 LinkedIn APIs (12×–30× Cheaper)</button>
+      <button class="chip" type="button" data-v="massive">2. Massive ($4/1K Render) → EveryInfra ($0.6944/1K)</button>
+      <button class="chip" type="button" data-v="ldx">3. Local Data Exchange ($8/1K) → Maps API ($1.39/1K)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label class="row-val" for="volSlider"><span>1. Monthly Records / API Requests</span><strong id="volVal" class="mono" style="color:var(--ink);">25,000 req/mo</strong></label>
+        <input id="volSlider" type="range" min="1000" max="250000" step="1000" value="25000" />
+
+        <div id="enrichBox">
+          <label for="enrichPlan">2. Enrich Layer Tier (Verified Official Rates)</label>
+          <select id="enrichPlan">
+            <option value="payg500" selected>PAYG $500 Pack ($24.00/1K · 20,834 units)</option>
+            <option value="payg100">PAYG $100 Pack ($26.40/1K · 3,788 units)</option>
+            <option value="payg10">PAYG $10 Pack ($100.00/1K · 100 units)</option>
+            <option value="starter">Annual Starter ($16.80/1K · $588/yr upfront)</option>
+            <option value="growth">Annual Growth ($10.30/1K · $3,588/yr upfront)</option>
+          </select>
+
+          <label for="enrichEp">3. EveryInfra LinkedIn Target Endpoint</label>
+          <select id="enrichEp">
+            <option value="person_profile" selected>linkedin.person_profile ($0.78/1K · Full Profile JSON)</option>
+            <option value="company_profile">linkedin.company_profile ($0.56/1K · Company JSON)</option>
+            <option value="employees">linkedin.employees ($0.79/1K · Team Directory)</option>
+            <option value="profile_search">linkedin.profile_search ($0.56/1K · People Search)</option>
+            <option value="jobs">linkedin.jobs ($0.56/1K · Open Roles)</option>
+          </select>
+        </div>
+
+        <div id="massiveBox" style="display:none;">
+          <label for="massiveMode">2. Massive Workload Mode</label>
+          <select id="massiveMode">
+            <option value="render" selected>Web Render / Search API ($4.00/1K CPM vs EveryInfra $0.6944/1K)</option>
+            <option value="proxy">Residential Proxy ($80–$490/mo · $4.9–$8/GB at 2.5 MB/page)</option>
+          </select>
+        </div>
+
+        <div id="ldxBox" style="display:none;">
+          <label for="ldxEp">2. EveryInfra Local / Google Maps Endpoint</label>
+          <select id="ldxEp">
+            <option value="search" selected>google_maps_reviews.search ($1.39/1K vs $8.00/1K)</option>
+            <option value="profile">google_maps_reviews.profile ($1.39/1K vs $8.00/1K)</option>
+            <option value="reviews">google_maps_reviews.reviews ($1.39/1K vs $8.00/1K)</option>
+          </select>
+        </div>
+
+        <label for="paramInp">Sample Target Input (Live Drop-In Snippet)</label>
+        <input id="paramInp" type="text" value="satyanadella" />
+
+        <div id="whyBox" style="margin-top:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;font-size:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="hero-save">
+          <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">Estimated Monthly Savings with EveryInfra</div>
+          <div class="big-num mono" id="saveBig">$580.55 / mo (96.8%)</div>
+          <div style="font-size:12.5px;font-weight:800;" id="saveSub">25,000 LinkedIn profiles/mo · 30.8× cheaper</div>
+          <div class="stat-box">
+            <div class="srow"><span id="compLbl">Enrich Layer Cost (PAYG $24.00/1K)</span><strong class="mono" id="compCost" style="color:#991b1b;">$600.00/mo</strong></div>
+            <div class="srow"><span>EveryInfra Flat USD (<span id="eiRate">$0.78/1K</span> · <span id="eiTier">Flat PAYG</span>)</span><strong class="mono" id="eiCost" style="color:var(--teal);">$19.45/mo</strong></div>
+            <div class="srow"><span>Cost Multiplier Advantage</span><strong class="mono" id="multVal">30.8× cheaper</strong></div>
+            <div class="srow"><span>Contract / Balance Expiry</span><strong class="mono">$0/mo · $10 min top-up · Never expires</strong></div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap;gap:6px;">
+          <div class="tabs" style="margin:0;">
+            <button class="tab active" type="button" data-tab="curl">cURL</button>
+            <button class="tab" type="button" data-tab="python">Python</button>
+            <button class="tab" type="button" data-tab="node">Node.js</button>
+            <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+          </div>
+          <button class="btn-sec" id="copyBtn" type="button">Copy Code</button>
+        </div>
+        <pre id="codeOut" class="mono"></pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Cut B2B enrichment &amp; web render API bills 80%–97% — start with $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">145 platforms · 1,274 platform APIs · 17 AI search tools · Hard per-key USD spend caps · Zero annual lock-in.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/app?ref=g2-ft-enrich-a&amp;ui_locales=en" target="_blank" rel="noopener">Start LinkedIn &amp; Web API ($1 Trial) →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-ft-enrich-a" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+
+    <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>Operated by <strong>EveryInfra LLC</strong> (US Registered Entity) · 145 Platforms · 1,274 Platform APIs · 17 AI Search Tools · from $0.56/1K USD</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-enrich-a" target="_blank" rel="noopener">Trust</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-enrich-a" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-enrich-a" target="_blank" rel="noopener">Privacy</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+
+  <script>
+    let vendor = "enrich";
+    let curTab = "curl";
+
+    function rolling(g) {
+      if (g >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (g >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (g >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function fmt(n) {
+      return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function syncDefaults() {
+      const inp = document.getElementById("paramInp");
+      if (vendor === "enrich") {
+        const ep = document.getElementById("enrichEp").value;
+        if (ep === "person_profile") inp.value = "satyanadella";
+        else if (ep === "company_profile" || ep === "employees") inp.value = "stripe";
+        else if (ep === "jobs") inp.value = "staff data engineer";
+        else inp.value = "head of growth fintech";
+      } else if (vendor === "massive") {
+        inp.value = "https://stripe.com/pricing";
+      } else {
+        const ep = document.getElementById("ldxEp").value;
+        inp.value = ep === "search" ? "specialty coffee seattle" : "https://www.google.com/maps/place/Pike+Place+Market";
+      }
+    }
+
+    function render() {
+      const vol = Number(document.getElementById("volSlider").value) || 25000;
+      document.getElementById("volVal").textContent = `${vol.toLocaleString()} req/mo`;
+      const val = document.getElementById("paramInp").value.trim() || "stripe";
+
+      let compCost = 0, compLbl = "", eiRate = 0.000778, eiRateLbl = "$0.78/1K", epUrl = "https://api.everyinfra.com/api/v1/social", body = {};
+
+      if (vendor === "enrich") {
+        const plan = document.getElementById("enrichPlan").value;
+        const pMap = {
+          payg500: { rate: 0.024, lbl: "Enrich Layer PAYG $500 Pack ($24.00/1K)" },
+          payg100: { rate: 0.0264, lbl: "Enrich Layer PAYG $100 Pack ($26.40/1K)" },
+          payg10: { rate: 0.100, lbl: "Enrich Layer PAYG $10 Pack ($100.00/1K)" },
+          starter: { rate: 0.0168, lbl: "Enrich Layer Starter ($16.80/1K · $588/yr)" },
+          growth: { rate: 0.0103, lbl: "Enrich Layer Growth ($10.30/1K · $3,588/yr)" }
+        }[plan];
+        const ep = document.getElementById("enrichEp").value;
+        const eMap = {
+          person_profile: { r: 0.000778, rl: "$0.78/1K", p: { username: val } },
+          company_profile: { r: 0.000556, rl: "$0.56/1K", p: { company: val } },
+          employees: { r: 0.000792, rl: "$0.79/1K", p: { company: val } },
+          profile_search: { r: 0.000556, rl: "$0.56/1K", p: { keyword: val } },
+          jobs: { r: 0.000556, rl: "$0.56/1K", p: { keyword: val } }
+        }[ep];
+        compCost = vol * pMap.rate;
+        compLbl = pMap.lbl;
+        eiRate = eMap.r;
+        eiRateLbl = eMap.rl;
+        body = { platform: "linkedin", action: ep, params: eMap.p };
+        document.getElementById("whyBox").innerHTML = `
+          <div style="font-weight:900;margin-bottom:4px;">Why B2B Growth Teams Switch from Enrich Layer</div>
+          <div>• <strong>12×–128× cheaper LinkedIn data</strong>: flat $0.56–$0.79/1K across 16 live endpoints without $588–$10,788 upfront annual contracts.</div>
+          <div>• <strong>No 2 req/min PAYG bottleneck</strong>: burst cleanly across LinkedIn, X, Reddit, Crunchbase &amp; 145 total platforms on 1 key.</div>
+          <div>• <strong>Zero expiry + rolling 30-day tiers</strong>: unlock 10%/20%/30% automatic discounts at $500/$1,000/$2,000 top-up volume.</div>`;
+      } else if (vendor === "massive") {
+        const mode = document.getElementById("massiveMode").value;
+        if (mode === "render") {
+          compCost = vol * 0.004;
+          compLbl = "Massive Web Render API ($4.00/1K CPM)";
+        } else {
+          const gb = (vol * 2.5) / 1024;
+          const rate = gb <= 10 ? 8.0 : gb <= 30 ? 7.5 : gb <= 70 ? 5.5 : 4.9;
+          compCost = Math.max(80, gb * rate);
+          compLbl = `Massive Residential Proxy (${gb.toFixed(1)} GB × $${rate}/GB, $80 min)`;
+        }
+        eiRate = 0.0006944;
+        eiRateLbl = "$0.6944/1K";
+        epUrl = "https://api.everyinfra.com/api/v1/search";
+        body = { tool: "read", url: val };
+        document.getElementById("whyBox").innerHTML = `
+          <div style="font-weight:900;margin-bottom:4px;">Why AI Agent Teams Replace Massive Render &amp; Proxies</div>
+          <div>• <strong>5.8× lower Markdown render cost</strong>: flat $0.6944/1K vs Massive $4.00/1K CPM or $80–$490/mo residential bandwidth tiers.</div>
+          <div>• <strong>Structured JSON beats raw HTML</strong>: 145 dedicated platforms (1,274 APIs) return clean fields without parsing brittle DOMs.</div>
+          <div>• <strong>Zero monthly minimum</strong>: start with $1 free trial and top up from $10 anytime.</div>`;
+      } else {
+        const ep = document.getElementById("ldxEp").value;
+        compCost = vol * 0.008;
+        compLbl = "Local Data Exchange ($8.00/1K records)";
+        eiRate = 0.001389;
+        eiRateLbl = "$1.39/1K";
+        body = { platform: "google_maps_reviews", action: ep, params: ep === "search" ? { keyword: val } : { url: val } };
+        document.getElementById("whyBox").innerHTML = `
+          <div style="font-weight:900;margin-bottom:4px;">Why Local Intelligence Pipelines Switch to EveryInfra</div>
+          <div>• <strong>5.8× lower per-1K cost</strong>: flat $1.39/1K for live Google Maps search, business profiles &amp; customer reviews (vs $8.00/1K).</div>
+          <div>• <strong>Real-time + multi-platform</strong>: combine Maps with Yelp, TripAdvisor, Apple Maps, LinkedIn &amp; 145 total platforms on 1 key.</div>
+          <div>• <strong>Zero subscription lock-in</strong>: pay only for successful calls with hard per-key USD spend limits.</div>`;
+      }
+
+      const eiGross = vol * eiRate;
+      const tier = rolling(eiGross);
+      const eiNet = eiGross * tier.mult;
+      const save = Math.max(0, compCost - eiNet);
+      const pct = compCost > 0 ? (save / compCost) * 100 : 0;
+      const mult = eiNet > 0 ? compCost / eiNet : 1;
+
+      document.getElementById("saveBig").textContent = `${fmt(save)} / mo (${pct.toFixed(1)}%)`;
+      document.getElementById("saveSub").textContent = `${vol.toLocaleString()} req/mo · ${mult.toFixed(1)}× cheaper on EveryInfra`;
+      document.getElementById("compLbl").textContent = compLbl;
+      document.getElementById("compCost").textContent = `${fmt(compCost)}/mo`;
+      document.getElementById("eiRate").textContent = eiRateLbl;
+      document.getElementById("eiTier").textContent = tier.label;
+      document.getElementById("eiCost").textContent = `${fmt(eiNet)}/mo`;
+      document.getElementById("multVal").textContent = `${mult.toFixed(1)}× cheaper`;
+
+      let code = "";
+      if (curTab === "curl") {
+        code = `curl -X POST "${epUrl}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(body)}'`;
+      } else if (curTab === "python") {
+        code = `import os, httpx\n\nresp = httpx.post(\n    "${epUrl}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(body, null, 2)},\n    timeout=30,\n)\nresp.raise_for_status()\nprint(resp.json())`;
+      } else if (curTab === "node") {
+        code = `const res = await fetch("${epUrl}", {\n  method: "POST",\n  headers: { "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${JSON.stringify(body, null, 2)})\n});\nconsole.log(await res.json());`;
+      } else {
+        code = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp/all", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } } }, null, 2);
+      }
+      document.getElementById("codeOut").textContent = code;
+    }
+
+    document.querySelectorAll(".chip").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        vendor = b.dataset.v;
+        document.getElementById("enrichBox").style.display = vendor === "enrich" ? "block" : "none";
+        document.getElementById("massiveBox").style.display = vendor === "massive" ? "block" : "none";
+        document.getElementById("ldxBox").style.display = vendor === "ldx" ? "block" : "none";
+        syncDefaults();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curTab = b.dataset.tab;
+        render();
+      });
+    });
+
+    ["enrichPlan", "enrichEp", "massiveMode", "ldxEp"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", () => { syncDefaults(); render(); });
+    });
+    ["volSlider", "paramInp"].forEach((id) => document.getElementById(id).addEventListener("input", render));
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      const b = document.getElementById("copyBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => (b.textContent = "Copy Code"), 1300);
+    });
+
+    render();
+  </script>
+</body>
+</html>
