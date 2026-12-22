@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "EveryInfra: Trích Xuất Dữ Liệu JSON & MCP"
+    "message": "EveryInfra: Web Scraper, Phụ Đề & JSON/CSV"
   },
   "extDesc": {
-    "message": "Chuyển trang web và video công khai thành JSON, phụ đề, CSV, bảng tính và mã API hoặc MCP chỉ với 1 nhấp, không cần cookie."
+    "message": "Web scraper và tải phụ đề video 1 nhấp sang JSON, CSV Excel UTF-8, bảng tính TSV và mã API/MCP — không cần đăng nhập hay cookie."
   },
   "extActionTitle": {
     "message": "EveryInfra: Trích xuất JSON / CSV / MCP"

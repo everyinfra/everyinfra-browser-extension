@@ -103,7 +103,7 @@ JS
 echo "[3/5] Brand, hold & JS syntax compliance check..."
 node --check "$DIR/popup.js"
 node --check "$DIR/url_matcher.js"
-if grep -rnE "product_detail|SOC 2|ISO 27001|ZDR|CAPTCHA|credits|apify|creem|kyrenpay|USDC|W-9|W-8BEN" \
+if grep -rniE "product_detail|SOC 2|ISO 27001|\bZDR\b|CAPTCHA|\bcredits?\b|apify|serper|creem|kyrenpay|\bUSDC\b|W-9|W-8BEN|oauth\s*2\.[01]" \
   "$DIR/manifest.json" "$DIR/manifest.firefox.json" "$DIR/popup.html" "$DIR/popup.js" "$DIR/url_matcher.js" "$DIR/_locales"; then
   echo "FAIL: Forbidden term detected in extension runtime files!" >&2
   exit 1

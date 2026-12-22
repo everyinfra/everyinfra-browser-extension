@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "EveryInfra: Ekstrak Data Web JSON, CSV & MCP"
+    "message": "EveryInfra: Web Scraper ke JSON, CSV & MCP"
   },
   "extDesc": {
-    "message": "Ubah halaman web dan video publik jadi JSON, transkrip, CSV, tabel, dan kode API atau MCP dalam 1 klik tanpa cookie dan login."
+    "message": "Web scraper & ekstraktor transkrip 1 klik ke JSON, CSV Excel UTF-8, tabel TSV, dan kode API atau MCP tanpa cookie dan login."
   },
   "extActionTitle": {
     "message": "EveryInfra: Ekstrak JSON / CSV / MCP"
