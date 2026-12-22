@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TwitterAPI.io 終了(HTTP 410) 即時移行ツール → 現役31 X API · EveryInfra</title>
+  <meta name="description" content="終了した api.twitterapi.io/twitter/* のURLやcURLを EveryInfra 現役31種の X/Twitter 同期API（$0.56/1K〜・月額$0）へ自動変換。" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/066b55ad70c5cb1412f9a126ac106d415.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/066b55ad70c5cb1412f9a126ac106d415.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --mint-hi:#2dd48f; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --err:#fef2f2; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .alert-bar { margin-top:16px; padding:11px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--err); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .alert-pill { padding:4px 10px; border-radius:7px; background:var(--coral); color:#ffffff; font-weight:900; font-size:12px; border:1.5px solid var(--ink); }
+    h1 { font-size:34px; line-height:1.08; font-weight:900; letter-spacing:-0.03em; margin:16px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 16px; max-width:880px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.95fr 1.05fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    .card-mint { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:14px 16px; margin-top:14px; }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:11px 0 5px; }
+    label:first-child { margin-top:0; }
+    textarea, input[type="range"] { width:100%; }
+    textarea { min-height:110px; padding:10px 12px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:12px; line-height:1.45; resize:vertical; }
+    .match-box { margin-top:10px; padding:10px 12px; border-radius:9px; background:var(--ok); border:1.5px solid var(--teal); font-size:12.5px; color:#065f46; font-weight:700; }
+    .match-box.err { background:var(--err); border-color:var(--coral); color:#991b1b; }
+    .stat-box { background:#ffffff; border:2px solid var(--ink); border-radius:10px; padding:11px 13px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--soft); font-size:13px; }
+    .srow:last-child { border-bottom:none; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+    .tab { padding:6px 11px; border:1.5px solid #d1d5db; border-radius:7px; background:var(--surface); color:var(--muted); font-weight:800; font-size:12px; cursor:pointer; }
+    .tab.active { background:var(--ink); border-color:var(--ink); color:#ffffff; }
+    .btn-sec { padding:6px 11px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    pre { margin:0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:13px; font-size:11.8px; line-height:1.48; overflow:auto; white-space:pre-wrap; word-break:break-word; min-height:220px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-top:12px; }
+    th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--soft); }
+    th { font-size:10.5px; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--ink); }
+    .cta-bar { margin-top:20px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/twitterapi-io-migration-tool.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/twitterapi-io-migration-tool.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/twitterapi-io-migration-tool.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/twitterapi-io-migration-tool.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/twitterapi-io-migration-tool.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/twitterapi-io-migration-tool.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <main class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,201 Platform APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../twitterapi-io-migration-tool.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../zh/twitterapi-io-migration-tool.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">日本語</span><a href="../ko/twitterapi-io-migration-tool.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a><a href="../pt-br/twitterapi-io-migration-tool.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <header class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        <span>EveryInfra</span>
+        <span class="mono" style="font-size:12.5px;color:#4b5563;">/ TWITTERAPI.IO HTTP 410 MIGRATION TOOL</span>
+      </div>
+      <div class="mono" style="font-size:12.5px;font-weight:700;">31 Live Sync X Endpoints · from $0.56/1K · $0/mo</div>
+    </header>
+
+    <div class="alert-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="alert-pill mono">HTTP 410 DISCONTINUED</span>
+        <span style="font-weight:800;font-size:13.5px;">TwitterAPI.io permanently shut down Dec 19, 2026 (<code class="mono">service_discontinued</code>) — convert broken calls in 30 seconds.</span>
+      </div>
+      <span class="mono" style="font-size:12px;font-weight:800;color:#991b1b;">Zero $200–$5,000/mo X API lock-in</span>
+    </div>
+
+    <h1>TwitterAPI.io 終了(410) 対応・即時移行ツール</h1>
+    <p class="sub">停止したエンドポイントを21ルート自動マッピングし、本番投入可能な cURL・Python・Node.js・Remote MCP コードを即生成します。</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-sample="user_info">User Profile</button>
+      <button class="chip" type="button" data-sample="last_tweets">User Tweets</button>
+      <button class="chip" type="button" data-sample="adv_search">Advanced Search</button>
+      <button class="chip" type="button" data-sample="replies">Tweet Replies</button>
+      <button class="chip" type="button" data-sample="followers">Followers List</button>
+      <button class="chip" type="button" data-sample="tweet_by_id">Tweet by ID</button>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <label for="raw-in">Paste Broken api.twitterapi.io URL or cURL Command</label>
+        <textarea id="raw-in"></textarea>
+        <div id="match-box" class="match-box mono"></div>
+
+        <div class="card-mint">
+          <label for="vol" style="color:#111827;margin-top:0;">Monthly X / Twitter API Volume: <span id="vol-label" class="mono">250,000 calls / mo</span></label>
+          <input id="vol" type="range" min="0" max="5" step="1" value="2" />
+          <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:4px;">
+            <span>50K</span><span>100K</span><span>250K</span><span>500K</span><span>1M</span><span>5M</span>
+          </div>
+
+          <div class="stat-box">
+            <div class="srow"><span>TwitterAPI.io</span><strong class="mono" style="color:#991b1b;">HTTP 410 (Shut Down)</strong></div>
+            <div class="srow"><span>Official X API (Basic / Pro)</span><strong id="x-cost" class="mono">$200 – $5,000 / mo</strong></div>
+            <div class="srow"><span>EveryInfra (<span id="rate-tag">$0.56/1K</span>)</span><strong id="ei-cost" class="mono" style="color:#065f46;">$140.00 / mo</strong></div>
+            <div class="srow"><span>Rolling 30-Day Top-Up Tier</span><strong id="ei-tier" class="mono">Standard (0%)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs mono">
+          <button class="tab active" data-lang="curl" type="button">cURL</button>
+          <button class="tab" data-lang="python" type="button">Python</button>
+          <button class="tab" data-lang="node" type="button">Node.js</button>
+          <button class="tab" data-lang="mcp" type="button">Remote MCP</button>
+          <button id="copy-btn" class="btn-sec" style="margin-left:auto;" type="button">Copy Code</button>
+        </div>
+
+        <pre id="code-out" class="mono"></pre>
+
+        <table>
+          <thead><tr><th>TwitterAPI.io Path (410)</th><th>EveryInfra Action</th><th>Required Params</th><th>USD / 1K</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">/twitter/user/info</td><td class="mono">profile</td><td class="mono">username</td><td class="mono">$0.56</td></tr>
+            <tr><td class="mono">/twitter/user/last_tweets</td><td class="mono">user_posts</td><td class="mono">username</td><td class="mono">$0.56</td></tr>
+            <tr><td class="mono">/twitter/tweet/advanced_search</td><td class="mono">search</td><td class="mono">keyword</td><td class="mono">$0.79</td></tr>
+            <tr><td class="mono">/twitter/tweets</td><td class="mono">post</td><td class="mono">id</td><td class="mono">$0.56</td></tr>
+            <tr><td class="mono">/twitter/tweet/replies</td><td class="mono">comments</td><td class="mono">id</td><td class="mono">$0.56</td></tr>
+            <tr><td class="mono">/twitter/user/followers</td><td class="mono">followers_list</td><td class="mono">username</td><td class="mono">$0.56</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:16px;">31 live sync X/Twitter endpoints + 143 more platforms under one API key.</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">$1 free trial on signup · $0/mo subscription · Rolling 30-day top-up discounts (10%/20%/30%) · Balance never expires.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/auth/logto/login?first_screen=register&amp;ref=g2-ft-twapi-b1" target="_blank" rel="noopener noreferrer">$1 無料枠で X API を復旧 →</a>
+        <a class="cta-btn" style="background:#ffffff;color:#111827;border:2px solid #111827;" href="./index.html">All 8 Free Tools</a>
+      </div>
+    </section>
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>米国登記法人 <strong>EveryInfra LLC</strong> が運営 · 145 プラットフォーム · 1,201 プラットフォーム API · 17 検索ツール · $0.56/1,000回〜（USD従量）</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-twapi-ja" target="_blank" rel="noopener">トラスト</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-twapi-ja" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-twapi-ja" target="_blank" rel="noopener">プライバシー</a></div></footer><!-- G2-TRUST-END -->
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const VOLS = [50000, 100000, 250000, 500000, 1000000, 5000000];
+
+    const SAMPLES = {
+      user_info: `curl -X GET "https://api.twitterapi.io/twitter/user/info?userName=elonmusk" \\\n  -H "X-API-Key: your_old_key"`,
+      last_tweets: `https://api.twitterapi.io/twitter/user/last_tweets?userName=OpenAI`,
+      adv_search: `curl -X GET "https://api.twitterapi.io/twitter/tweet/advanced_search?query=ai+agents+mcp&queryType=Latest" -H "X-API-Key: old_key"`,
+      replies: `https://api.twitterapi.io/twitter/tweet/replies?tweetId=1865000000000000000`,
+      followers: `https://api.twitterapi.io/twitter/user/followers?userName=stripe`,
+      tweet_by_id: `https://api.twitterapi.io/twitter/tweets?tweet_ids=1865000000000000000`,
+    };
+
+    let activeLang = "curl";
+    let currentRate = 0.556;
+
+    function parseTwitterApiIo(raw) {
+      const urlMatch = raw.match(/https?:\/\/[^\s"'\\]+/);
+      const candidate = urlMatch ? urlMatch[0] : raw.trim();
+      let u;
+      try { u = new URL(candidate); } catch (_) { return null; }
+      const p = u.pathname.replace(/\/+$/, "").toLowerCase();
+      const q = u.searchParams;
+      const uname = (q.get("userName") || q.get("username") || q.get("screen_name") || "elonmusk").replace(/^@/, "");
+      const tid = (q.get("tweetId") || q.get("tweet_id") || (q.get("tweet_ids") || "").split(",")[0] || q.get("id") || "1865000000000000000").trim();
+      const kw = (q.get("query") || q.get("q") || q.get("keyword") || "ai agents").trim();
+      const cid = q.get("community_id") || q.get("communityId") || "1493446837214187523";
+      const lid = q.get("list_id") || q.get("listId") || "1234567890";
+
+      const routes = [
+        [/\/twitter\/user\/info$/, "profile", { username: uname }, 0.556],
+        [/\/twitter\/user\/last_tweets$/, "user_posts", { username: uname }, 0.556],
+        [/\/twitter\/user\/followers$/, "followers_list", { username: uname }, 0.556],
+        [/\/twitter\/user\/followings$/, "following_list", { username: uname }, 0.556],
+        [/\/twitter\/user\/search$/, "search_users", { keyword: kw }, 0.556],
+        [/\/twitter\/user\/batch_info_by_ids$/, "profiles_by_ids", { user_ids: (q.get("userIds") || "44196397").split(",") }, 0.806],
+        [/\/twitter\/user\/check_follow_relationship$/, "check_follow", { username: q.get("source_user_name") || uname, target_username: q.get("target_user_name") || "OpenAI" }, 0.806],
+        [/\/twitter\/user\/mentions$/, "user_replies", { username: uname }, 0.806],
+        [/\/twitter\/tweet\/advanced_search$/, "search", { keyword: kw }, 0.792],
+        [/\/twitter\/tweets$/, "post", { id: tid }, 0.556],
+        [/\/twitter\/tweet\/replies$/, "comments", { id: tid }, 0.556],
+        [/\/twitter\/tweet\/retweeters$/, "retweeters", { id: tid }, 0.806],
+        [/\/twitter\/tweet\/quotes$/, "quotes", { id: tid }, 0.556],
+        [/\/twitter\/tweet\/thread_context$/, "thread", { url: `https://x.com/i/status/${tid}` }, 2.153],
+        [/\/twitter\/trends$/, "trending", {}, 0.556],
+        [/\/twitter\/community\/info$/, "community_info", { community_id: cid }, 0.806],
+        [/\/twitter\/community\/tweets$/, "community_posts", { community_id: cid }, 0.806],
+        [/\/twitter\/community\/members$/, "community_members", { community_id: cid }, 0.556],
+        [/\/twitter\/list\/tweets$/, "list_posts", { list_id: lid }, 0.556],
+        [/\/twitter\/list\/members$/, "list_members", { list_id: lid }, 0.556],
+        [/\/twitter\/list\/followers$/, "list_followers", { list_id: lid }, 0.556],
+      ];
+
+      for (const [re, action, params, per1k] of routes) {
+        if (re.test(p)) return { path: p, action, params, per1k };
+      }
+      return { path: p || "/twitter/user/info", action: "profile", params: { username: uname }, per1k: 0.556, fallback: true };
+    }
+
+    function fmtUsd(n) {
+      return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderCost() {
+      const vol = VOLS[Number($("vol").value) || 0];
+      $("vol-label").textContent = `${vol.toLocaleString()} calls / mo`;
+      $("rate-tag").textContent = `$${currentRate.toFixed(2)}/1K`;
+      const rawEi = (vol / 1000) * currentRate;
+      let mult = 1.0, tier = "Standard (0%)";
+      if (rawEi >= 2000) { mult = 0.7; tier = "30% Off ($2,000+ / 30d)"; }
+      else if (rawEi >= 1000) { mult = 0.8; tier = "20% Off ($1,000+ / 30d)"; }
+      else if (rawEi >= 500) { mult = 0.9; tier = "10% Off ($500+ / 30d)"; }
+      $("ei-cost").textContent = `${fmtUsd(rawEi * mult)} / mo`;
+      $("ei-tier").textContent = tier;
+      $("x-cost").textContent = vol <= 50000 ? "$200 / mo (Basic cap)" : "$5,000 / mo (Pro tier)";
+    }
+
+    function renderAll() {
+      const m = parseTwitterApiIo($("raw-in").value);
+      const box = $("match-box");
+      if (!m) {
+        box.className = "match-box err mono";
+        box.textContent = "Paste a valid https://api.twitterapi.io/twitter/... URL or curl command above.";
+        return;
+      }
+      currentRate = m.per1k;
+      box.className = "match-box mono";
+      box.textContent = m.fallback
+        ? `Mapped generic path (${m.path}) -> platform="twitter", action="${m.action}" ($${m.per1k.toFixed(2)}/1K sync)`
+        : `Matched ${m.path} -> platform="twitter", action="${m.action}" ($${m.per1k.toFixed(2)}/1K sync · live verified)`;
+
+      const body = { platform: "twitter", action: m.action, params: m.params };
+      const compact = JSON.stringify(body);
+      const pretty = JSON.stringify(body, null, 2);
+
+      const snippets = {
+        curl: `# Drop-in replacement for discontinued ${m.path} (HTTP 410)\ncurl -X POST "https://api.everyinfra.com/api/v1/social" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${compact.replace(/'/g, "'\\''")}'`,
+        python: `import os, httpx\n\n# Drop-in replacement for discontinued TwitterAPI.io (${m.path})\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${pretty},\n    timeout=60,\n)\nprint(resp.json())`,
+        node: `// Drop-in replacement for discontinued TwitterAPI.io (${m.path})\nconst res = await fetch("https://api.everyinfra.com/api/v1/social", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${pretty}),\n});\nconsole.log(await res.json());`,
+        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp/all) in Claude / Cursor / Codex:\nFetch structured X/Twitter data using EveryInfra platform="twitter" action="${m.action}" params=${compact}.`
+      };
+      $("code-out").textContent = snippets[activeLang] || snippets.curl;
+      renderCost();
+    }
+
+    document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+      $("raw-in").value = SAMPLES[b.dataset.sample];
+      renderAll();
+    }));
+    $("raw-in").addEventListener("input", renderAll);
+    $("vol").addEventListener("input", renderCost);
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      activeLang = b.dataset.lang;
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+      renderAll();
+    }));
+    $("copy-btn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("code-out").textContent);
+      $("copy-btn").textContent = "Copied!";
+      setTimeout(() => { $("copy-btn").textContent = "Copy Code"; }, 1200);
+    });
+
+    $("raw-in").value = SAMPLES.user_info;
+    renderAll();
+  </script>
+</body>
+</html>

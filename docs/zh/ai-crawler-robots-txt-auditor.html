@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RFC 9309 全球 22 大 AI 爬虫 robots.txt 合规审计器 · EveryInfra</title>
+  <meta name="description" content="按 RFC 9309 最长前缀匹配实时审计 22 个 AI 搜索/训练/区域爬虫（OAI-SearchBot/ClaudeBot/PerplexityBot/Yeti），一键生成放行搜索拦截训练模板。" />
+  <meta property="og:title" content="RFC 9309 全球 22 大 AI 爬虫 robots.txt 合规审计器 · EveryInfra" />
+  <meta property="og:description" content="按 RFC 9309 最长前缀匹配实时审计 22 个 AI 搜索/训练/区域爬虫（OAI-SearchBot/ClaudeBot/PerplexityBot/Yeti），一键生成放行搜索拦截训练模板。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ai-crawler-robots-txt-auditor.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/ac1099ae146c10426eb48cbe75896910739.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/ac1099ae146c10426eb48cbe75896910739.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --err:#fef2f2; --warn:#fffbeb; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .banner { margin-top:16px; padding:11px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--warn); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .pill { padding:4px 10px; border-radius:7px; background:var(--ink); color:#ffffff; font-weight:900; font-size:12px; }
+    h1 { font-size:32px; line-height:1.08; font-weight:900; letter-spacing:-0.03em; margin:16px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:920px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.92fr 1.08fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0 0 6px; }
+    textarea { width:100%; min-height:220px; padding:10px 12px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:11.6px; line-height:1.45; resize:vertical; }
+    .score-strip { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px; }
+    .kpi { border:2px solid var(--ink); border-radius:10px; padding:10px 12px; background:var(--bg); }
+    .kpi span { display:block; font-size:10.5px; font-weight:800; text-transform:uppercase; color:var(--muted); }
+    .kpi strong { font-size:22px; font-weight:900; }
+    .cat-title { font-size:11px; font-weight:900; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:10px 0 6px; }
+    .bot-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; }
+    .bot { display:flex; justify-content:space-between; align-items:center; padding:6px 9px; border:1.5px solid var(--ink); border-radius:8px; font-size:11.6px; font-weight:700; }
+    .bot.allow { background:var(--ok); border-color:var(--teal); color:#065f46; }
+    .bot.block { background:var(--err); border-color:var(--coral); color:#991b1b; }
+    .btag { font-size:10px; font-weight:900; padding:2px 6px; border-radius:5px; border:1px solid currentColor; }
+    .warn-box { margin-top:10px; padding:9px 11px; border-radius:9px; background:var(--err); border:1.5px solid var(--coral); font-size:12px; color:#991b1b; font-weight:700; }
+    .ok-box { margin-top:10px; padding:9px 11px; border-radius:9px; background:var(--ok); border:1.5px solid var(--teal); font-size:12px; color:#065f46; font-weight:700; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 6px; }
+    .tab { padding:5px 9px; border:1.5px solid var(--ink); border-radius:7px; background:var(--bg); font-weight:800; font-size:11.5px; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#ffffff; }
+    pre { margin:0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:10px 12px; font-size:11.2px; line-height:1.42; overflow:auto; white-space:pre-wrap; max-height:185px; }
+    .btn-sec { padding:5px 10px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:11.5px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    .cta-bar { margin-top:18px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-crawler-robots-txt-auditor.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/ai-crawler-robots-txt-auditor.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/ai-crawler-robots-txt-auditor.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/ai-crawler-robots-txt-auditor.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/ai-crawler-robots-txt-auditor.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-crawler-robots-txt-auditor.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,201 Platform APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../ai-crawler-robots-txt-auditor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">中文</span><a href="../ja/ai-crawler-robots-txt-auditor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><a href="../ko/ai-crawler-robots-txt-auditor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a><a href="../pt-br/ai-crawler-robots-txt-auditor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · RFC 9309 AI Crawler robots.txt Matrix Auditor
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← 全部 27 个免费工具</a> · 22 Global Bots · RFC 9309
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">RFC 9309 · 22-BOT AI MATRIX</span>
+        <span style="font-size:13px;font-weight:800;">Audit AI Search vs Training crawlers (<code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>GPTBot</code>, <code>Google-Extended</code>, <code>Yeti</code>, <code>Content-Signal</code>)</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">100% browser-side</span>
+    </div>
+
+    <h1>RFC 9309 22 大 AI 爬虫 robots.txt 矩阵审计器</h1>
+    <p class="sub">离线检测网站 <code>robots.txt</code> 对 7 大 AI 搜索、9 大模型训练与 6 大区域爬虫的放行策略及 <code>Content-Signal</code> 配置。</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-sample="accidental">1. Accidental AI Search Block</button>
+      <button class="chip" type="button" data-sample="balanced">2. Allow Search / Block Training (Ideal)</button>
+      <button class="chip" type="button" data-sample="strict">3. Blanket Disallow /</button>
+      <button class="chip" type="button" data-sample="open">4. Full Open + Content-Signal</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <label style="margin:0;">1. Paste Your Site's <code>robots.txt</code></label>
+          <span id="sigPill" class="mono" style="font-size:11px;font-weight:800;color:var(--teal);"></span>
+        </div>
+        <textarea id="robotsInput" spellcheck="false"></textarea>
+        <div id="diagBox"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <label style="margin:0;">3. 1-Click RFC 9309 Recommended Generator</label>
+          <button class="btn-sec" id="copyGenBtn" type="button">Copy Snippet</button>
+        </div>
+        <div class="tabs">
+          <button class="tab active" type="button" data-gen="balanced">Allow AI Search · Block Training</button>
+          <button class="tab" type="button" data-gen="open">Allow All AI Search &amp; GEO</button>
+        </div>
+        <pre id="genOut" class="mono"></pre>
+      </div>
+
+      <div class="card">
+        <label>2. 22-Crawler Live RFC 9309 Evaluation (Root Path <code>/</code>)</label>
+        <div class="score-strip">
+          <div class="kpi" style="background:var(--mint);"><span>AI Search Citations</span><strong id="kpiSearch" class="mono">7/7</strong></div>
+          <div class="kpi"><span>Training Crawlers</span><strong id="kpiTrain" class="mono">0/9</strong></div>
+          <div class="kpi"><span>Global Engines</span><strong id="kpiReg" class="mono">6/6</strong></div>
+        </div>
+
+        <div class="cat-title">AI Search &amp; Live Retrieval (7 — Keep Allowed for GEO Citations)</div>
+        <div id="gridSearch" class="bot-grid"></div>
+
+        <div class="cat-title">AI Training &amp; Foundation Crawlers (9 — Optional Block)</div>
+        <div id="gridTrain" class="bot-grid"></div>
+
+        <div class="cat-title">Global &amp; Regional Search Engines (6 — Google / Bing / Naver / Yandex)</div>
+        <div id="gridReg" class="bot-grid"></div>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Monitor how AI search &amp; live SERPs cite your domain at $0.6944/1K</div>
+        <div style="font-size:12.5px;font-weight:700;">Automate domain GEO audits across 145 platforms (1,201 platform APIs) &amp; live web search — $1 free trial, $0/mo.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-robotsai-zh" target="_blank" rel="noopener">获取 AI 搜索与抓取 API（$1 试用）→</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/docs?ref=g2-robotsai-zh" target="_blank" rel="noopener">Read Search API Docs</a>
+      </div>
+    </div>
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>由正规美国企业 <strong>EveryInfra LLC</strong> 运营 · 145 平台 · 1,201 平台 API · 17 搜索工具 · 低至 $0.56/千次（纯 USD 按量）</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-robotsai-zh" target="_blank" rel="noopener">信任与安全</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-robotsai-zh" target="_blank" rel="noopener">DPA 协议</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-robotsai-zh" target="_blank" rel="noopener">隐私政策</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+
+  <script>
+    const SAMPLES = {
+      accidental: `# Common mistake: blocking all AI bots kills ChatGPT & Perplexity search citations\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: Claude-SearchBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml`,
+      balanced: `# Recommended RFC 9309: Allow AI Search citations, opt out of model training\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\n# Allow AI Search & Live Retrieval\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: Claude-User\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Perplexity-User\nAllow: /\n\n# Block Model Training Crawlers\nUser-agent: GPTBot\nDisallow: /\nUser-agent: ClaudeBot\nDisallow: /\nUser-agent: Google-Extended\nDisallow: /\nUser-agent: CCBot\nDisallow: /\nUser-agent: Bytespider\nDisallow: /\nUser-agent: Applebot-Extended\nDisallow: /\n\nSitemap: https://example.com/sitemap.xml`,
+      strict: `User-agent: *\nDisallow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /`,
+      open: `User-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\nSitemap: https://example.com/sitemap.xml`
+    };
+
+    const BOTS = {
+      search: [
+        { ua: "OAI-SearchBot", label: "OpenAI Search" },
+        { ua: "ChatGPT-User", label: "ChatGPT Fetch" },
+        { ua: "Claude-SearchBot", label: "Claude Search" },
+        { ua: "Claude-User", label: "Claude Fetch" },
+        { ua: "PerplexityBot", label: "Perplexity Search" },
+        { ua: "Perplexity-User", label: "Perplexity Fetch" },
+        { ua: "YouBot", label: "You.com Search" }
+      ],
+      train: [
+        { ua: "GPTBot", label: "OpenAI Train" },
+        { ua: "ClaudeBot", label: "Anthropic Train" },
+        { ua: "Google-Extended", label: "Gemini Train" },
+        { ua: "Meta-ExternalAgent", label: "Meta AI" },
+        { ua: "Bytespider", label: "ByteDance" },
+        { ua: "CCBot", label: "Common Crawl" },
+        { ua: "Applebot-Extended", label: "Apple AI" },
+        { ua: "Amazonbot", label: "Amazon AI" },
+        { ua: "cohere-ai", label: "Cohere" }
+      ],
+      regional: [
+        { ua: "Googlebot", label: "Google" },
+        { ua: "Bingbot", label: "Bing / Copilot" },
+        { ua: "YandexBot", label: "Yandex (RU)" },
+        { ua: "Yeti", label: "Naver (KR)" },
+        { ua: "Baiduspider", label: "Baidu (CN)" },
+        { ua: "DuckAssistBot", label: "DuckDuckGo AI" }
+      ]
+    };
+
+    const GENERATORS = {
+      balanced: `# RFC 9309 Best Practice: Allow AI Search & Citations, Block Training\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=no\n\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: Claude-SearchBot\nUser-agent: Claude-User\nUser-agent: PerplexityBot\nUser-agent: Perplexity-User\nUser-agent: YouBot\nAllow: /\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nUser-agent: Meta-ExternalAgent\nUser-agent: CCBot\nUser-agent: Bytespider\nUser-agent: Applebot-Extended\nDisallow: /\n\nSitemap: https://yourdomain.com/sitemap.xml`,
+      open: `# Maximum AI Search & GEO Visibility (All 22 Crawlers Allowed)\nUser-agent: *\nAllow: /\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\nSitemap: https://yourdomain.com/sitemap.xml`
+    };
+
+    let activeGen = "balanced";
+
+    function parseRobots(text) {
+      const groups = [];
+      let current = null;
+      let hasContentSignal = false;
+      let hasSitemap = false;
+      let sawDirective = false;
+
+      for (const rawLine of (text || "").split(/\r?\n/)) {
+        const line = rawLine.replace(/#.*$/, "").trim();
+        if (!line) continue;
+        const m = line.match(/^([a-zA-Z-]+)\s*:\s*(.*)$/);
+        if (!m) continue;
+        const key = m[1].toLowerCase();
+        const val = m[2].trim();
+
+        if (key === "content-signal") hasContentSignal = true;
+        if (key === "sitemap" && val) hasSitemap = true;
+
+        if (key === "user-agent") {
+          if (!current || sawDirective) {
+            current = { agents: [], rules: [] };
+            groups.push(current);
+            sawDirective = false;
+          }
+          current.agents.push(val.toLowerCase());
+        } else if ((key === "allow" || key === "disallow") && current) {
+          sawDirective = true;
+          current.rules.push({ type: key, path: val });
+        }
+      }
+      return { groups, hasContentSignal, hasSitemap };
+    }
+
+    function evalBot(parsed, ua) {
+      const target = ua.toLowerCase();
+      let matchedRules = [];
+      let source = "default";
+
+      for (const g of parsed.groups) {
+        if (g.agents.includes(target)) {
+          matchedRules = matchedRules.concat(g.rules);
+          source = "explicit";
+        }
+      }
+      if (matchedRules.length === 0) {
+        for (const g of parsed.groups) {
+          if (g.agents.includes("*")) {
+            matchedRules = matchedRules.concat(g.rules);
+            source = "wildcard";
+          }
+        }
+      }
+
+      // RFC 9309 longest-path match on "/"
+      let bestLen = -1;
+      let bestAllow = true;
+      for (const r of matchedRules) {
+        if (r.type === "disallow" && r.path === "") continue;
+        if (r.path === "/" || r.path === "/*") {
+          const len = r.path.length;
+          if (len > bestLen || (len === bestLen && r.type === "allow")) {
+            bestLen = len;
+            bestAllow = r.type === "allow";
+          }
+        }
+      }
+      return { allowed: bestAllow, source };
+    }
+
+    function renderGroup(elId, list, parsed) {
+      let allowCount = 0;
+      const blockedNames = [];
+      const html = list.map(b => {
+        const res = evalBot(parsed, b.ua);
+        if (res.allowed) allowCount++;
+        else blockedNames.push(b.ua);
+        const cls = res.allowed ? "allow" : "block";
+        const tag = res.allowed ? (res.source === "explicit" ? "ALLOW" : "OPEN") : "BLOCKED";
+        return `<div class="bot ${cls}">
+          <div><span class="mono">${b.ua}</span> <span style="opacity:0.75;font-weight:600;">· ${b.label}</span></div>
+          <span class="btag mono">${tag}</span>
+        </div>`;
+      }).join("");
+      document.getElementById(elId).innerHTML = html;
+      return { allowCount, total: list.length, blockedNames };
+    }
+
+    function render() {
+      const txt = document.getElementById("robotsInput").value;
+      const parsed = parseRobots(txt);
+
+      const sRes = renderGroup("gridSearch", BOTS.search, parsed);
+      const tRes = renderGroup("gridTrain", BOTS.train, parsed);
+      const rRes = renderGroup("gridReg", BOTS.regional, parsed);
+
+      document.getElementById("kpiSearch").textContent = `${sRes.allowCount}/${sRes.total}`;
+      document.getElementById("kpiTrain").textContent = `${tRes.allowCount}/${tRes.total}`;
+      document.getElementById("kpiReg").textContent = `${rRes.allowCount}/${rRes.total}`;
+
+      document.getElementById("sigPill").textContent =
+        `Content-Signal: ${parsed.hasContentSignal ? "YES" : "MISSING"} · Sitemap: ${parsed.hasSitemap ? "YES" : "MISSING"}`;
+
+      const diag = document.getElementById("diagBox");
+      if (sRes.blockedNames.length > 0) {
+        diag.className = "warn-box";
+        diag.textContent = `Warning: ${sRes.blockedNames.length} AI search/citation bot(s) blocked (${sRes.blockedNames.join(", ")}). Your pages will drop out of live ChatGPT / Claude / Perplexity citations. Copy the balanced snippet below to allow search while keeping training blocked.`;
+      } else if (rRes.blockedNames.length > 0) {
+        diag.className = "warn-box";
+        diag.textContent = `Warning: Regional search bot(s) blocked (${rRes.blockedNames.join(", ")}). Verify whether blocking Yandex/Naver/Baidu is intentional.`;
+      } else {
+        diag.className = "ok-box";
+        diag.textContent = `Healthy GEO Policy: All 7 AI search/citation crawlers & all 6 global search engines are allowed (${tRes.total - tRes.allowCount}/${tRes.total} training bots opted out).`;
+      }
+
+      document.getElementById("genOut").textContent = GENERATORS[activeGen];
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("robotsInput").value = SAMPLES[btn.dataset.sample];
+        render();
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        activeGen = btn.dataset.gen;
+        render();
+      });
+    });
+
+    document.getElementById("robotsInput").addEventListener("input", render);
+    document.getElementById("copyGenBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("genOut").textContent);
+      const b = document.getElementById("copyGenBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy Snippet"; }, 1400);
+    });
+
+    document.getElementById("robotsInput").value = SAMPLES.accidental;
+    render();
+  </script>
+</body>
+</html>

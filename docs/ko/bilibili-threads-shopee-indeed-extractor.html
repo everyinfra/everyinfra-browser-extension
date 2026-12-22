@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bilibili 자막·Threads·Shopee·Indeed·Etsy 실시간 JSON/CSV 추출기 · EveryInfra</title>
+  <meta name="description" content="로그인 없이 $0.05 샌드박스로 Bilibili 자막($0.79/1K)·Threads($0.56/1K)·Shopee·Indeed·Etsy 데이터를 즉시 추출하고 JSON·UTF-8 CSV·Sheets TSV로 내보내세요." />
+  <meta property="og:title" content="Bilibili 자막·Threads·Shopee·Indeed·Etsy 실시간 JSON/CSV 추출기 · EveryInfra" />
+  <meta property="og:description" content="로그인 없이 $0.05 샌드박스로 Bilibili 자막($0.79/1K)·Threads($0.56/1K)·Shopee·Indeed·Etsy 데이터를 즉시 추출하고 JSON·UTF-8 CSV·Sheets TSV로 내보내세요." />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --amber:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:24px 28px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1.5px solid #e5e7eb; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; }
+    .banner { margin:14px 0 16px; background:#ecfdf5; border:2px solid var(--ink); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill { background:var(--ink); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    h1 { font-size:30px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:920px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .chip { background:var(--surface); border:1.8px solid var(--ink); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip.active, .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.95fr 1.25fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:15px; padding:18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 5px; }
+    label:first-child { margin-top:0; }
+    select, input[type="text"] { width:100%; border:2px solid var(--ink); border-radius:10px; padding:9px 11px; font:13px/1.3 "SF Mono",ui-monospace,Menlo,monospace; font-weight:700; background:var(--bg); color:var(--ink); }
+    .run-row { display:flex; gap:9px; margin-top:14px; flex-wrap:wrap; }
+    .btn-primary { background:var(--ink); color:#fff; border:2px solid var(--ink); border-radius:10px; padding:9px 15px; font-weight:800; font-size:13px; cursor:pointer; }
+    .btn-primary:hover { background:#1f2937; }
+    .btn-sec { background:var(--surface); border:1.8px solid var(--ink); border-radius:9px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .btn-sec:hover { background:var(--mint); }
+    .status { margin-top:12px; font-size:12px; font-weight:800; padding:8px 10px; border-radius:9px; border:1.5px solid var(--ink); background:var(--amber); }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    .tab { border:1.8px solid var(--ink); background:var(--bg); padding:5px 10px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; }
+    pre { margin:10px 0 0; background:#f8fafc; border:1.8px solid var(--ink); border-radius:10px; padding:12px; font-size:12px; line-height:1.45; overflow:auto; max-height:370px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .cta-bar { margin-top:18px; background:#ecfdf5; border:2px solid var(--ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:13px; padding:9px 15px; border-radius:10px; }
+    .trust { margin-top:16px; padding-top:12px; border-top:1.5px solid #e5e7eb; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:12px; font-weight:700; color:var(--muted); }
+    .trust a { color:var(--ink); }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/bilibili-threads-shopee-indeed-extractor.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/bilibili-threads-shopee-indeed-extractor.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/bilibili-threads-shopee-indeed-extractor.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/bilibili-threads-shopee-indeed-extractor.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/bilibili-threads-shopee-indeed-extractor.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/bilibili-threads-shopee-indeed-extractor.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,201 Platform APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../bilibili-threads-shopee-indeed-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../zh/bilibili-threads-shopee-indeed-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="../ja/bilibili-threads-shopee-indeed-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">한국어</span><a href="../pt-br/bilibili-threads-shopee-indeed-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · 5-Platform Blue-Ocean Live Extractor
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← 전체 27개 무료 도구</a> · 145 Platforms · 1,201 APIs
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">LIVE $0.05 SANDBOX</span>
+        <span style="font-size:13px;font-weight:800;">Extract <strong>Bilibili Subtitles</strong> ($0.79/1K), <strong>Threads</strong> ($0.56/1K), <strong>Shopee</strong>, <strong>Indeed</strong> &amp; <strong>Etsy</strong> → JSON, UTF-8 CSV, Sheets TSV &amp; MCP</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">No login · Zero cookies</span>
+    </div>
+
+    <h1>Bilibili · Threads · Shopee · Indeed · Etsy 5대 플랫폼 추출기</h1>
+    <p class="sub">검증된 동기 엔드포인트를 브라우저에서 바로 실행해 JSON, 한글/한자 깨짐 없는 UTF-8 CSV, Sheets TSV 및 MCP 코드로 변환합니다.</p>
+
+    <div class="chips">
+      <button class="chip active" type="button" data-p="bilibili">1. Bilibili (Subtitles / Video / Danmaku)</button>
+      <button class="chip" type="button" data-p="threads">2. Threads (Profile / Posts / Search)</button>
+      <button class="chip" type="button" data-p="shopee">3. Shopee (Product / Shop / Trends)</button>
+      <button class="chip" type="button" data-p="indeed">4. Indeed (Jobs / Reviews / Salaries)</button>
+      <button class="chip" type="button" data-p="etsy">5. Etsy (Search / Product / Shop)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label for="actionSel">1. Verified Sync Endpoint (Sandbox-Safe &le; $0.006)</label>
+        <select id="actionSel"></select>
+
+        <label id="paramLbl" for="paramInput">2. Target Input</label>
+        <input id="paramInput" type="text" value="" />
+
+        <div class="run-row">
+          <button class="btn-primary" id="runLiveBtn" type="button">Run Live ($0.05 Sandbox) →</button>
+          <button class="btn-sec" id="loadSampleBtn" type="button">Load Sample Output</button>
+        </div>
+
+        <div class="status mono" id="statusBox">Ready · Click "Run Live" to fetch real JSON (no signup required) or switch code tabs on the right.</div>
+
+        <div style="margin-top:14px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:11px;font-size:12px;">
+          <div style="font-weight:900;margin-bottom:4px;">Transparent Flat USD Pricing (Verified Live Catalog)</div>
+          <div id="priceNote" class="mono" style="color:var(--teal);font-weight:800;"></div>
+          <div style="color:var(--muted);margin-top:4px;">$0/month minimum · Rolling 30-day top-up tiers (10% at $500 · 20% at $1,000 · 30% at $2,000).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="json">JSON</button>
+            <button class="tab" type="button" data-tab="csv">CSV (UTF-8)</button>
+            <button class="tab" type="button" data-tab="tsv">Sheets TSV</button>
+            <button class="tab" type="button" data-tab="curl">cURL</button>
+            <button class="tab" type="button" data-tab="python">Python</button>
+            <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sec" id="copyBtn" type="button">Copy</button>
+            <button class="btn-sec" id="dlBtn" type="button">Download</button>
+          </div>
+        </div>
+        <pre id="outPre" class="mono"></pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Scale to 145 platforms &amp; 1,201 platform APIs — start with $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">1 stateless HTTPS Remote MCP endpoint · Hard per-key USD spend caps · Zero proxy setup.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/docs?ref=g2-ft-bore4-ko" target="_blank" rel="noopener">$1 무료 체험 API 키 발급 →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-ft-bore4-ko" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+
+    <footer class="trust">
+      <div>Operated by <strong>EveryInfra LLC</strong> (US Registered Entity) · 145 Platforms · 1,201 Platform APIs · 17 Search Tools · Starting from $0.56/1K USD</div>
+      <div>
+        <a href="https://everyinfra.com/en/trust?ref=g2-ft-bore4-ko" target="_blank" rel="noopener">Trust &amp; Security</a> ·
+        <a href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-bore4-ko" target="_blank" rel="noopener">DPA</a> ·
+        <a href="https://everyinfra.com/en/privacy?ref=g2-ft-bore4-ko" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PLATFORMS = {
+      bilibili: {
+        label: "Bilibili",
+        actions: [
+          { action: "subtitles", param: "url", label: "bilibili.subtitles ($0.79/1K · Native Captions)", price: "$0.792 / 1K requests", placeholder: "https://www.bilibili.com/video/BV1xx411c7mD", sample: [{ start_s: 0.4, end_s: 4.2, text: "Welcome to the Bilibili structured subtitle extractor demo." }, { start_s: 4.3, end_s: 8.8, text: "Export clean timestamped captions to JSON, UTF-8 CSV or Sheets TSV." }] },
+          { action: "video", param: "url", label: "bilibili.video ($0.56/1K · Video Metadata)", price: "$0.556 / 1K requests", placeholder: "https://www.bilibili.com/video/BV1xx411c7mD", sample: [{ bvid: "BV1xx411c7mD", title: "Sample Bilibili Video", views: 184200, likes: 12400, duration_s: 412 }] },
+          { action: "danmaku", param: "url", label: "bilibili.danmaku ($0.56/1K · Bullet Comments)", price: "$0.556 / 1K requests", placeholder: "https://www.bilibili.com/video/BV1xx411c7mD", sample: [{ time_s: 12.4, text: "Super clear explanation!", color: "#ffffff" }, { time_s: 29.1, text: "Bookmarking this workflow", color: "#00ffcc" }] }
+        ]
+      },
+      threads: {
+        label: "Threads",
+        actions: [
+          { action: "profile", param: "username", label: "threads.profile ($0.56/1K · Profile Bio & Stats)", price: "$0.556 / 1K requests", placeholder: "zuck", sample: [{ username: "zuck", followers: 5210000, verified: true, bio: "Building community & AI infrastructure." }] },
+          { action: "user_posts", param: "username", label: "threads.user_posts ($0.56/1K · Recent Posts)", price: "$0.556 / 1K requests", placeholder: "zuck", sample: [{ post_id: "th_9021", text: "Shipping new open-weight benchmarks today.", likes: 18400, replies: 920 }] },
+          { action: "search", param: "keyword", label: "threads.search ($0.78/1K · Keyword Search)", price: "$0.778 / 1K requests", placeholder: "ai agents", sample: [{ post_id: "th_9440", author: "dev_notes", text: "Comparing Remote MCP servers for live social data.", likes: 412 }] }
+        ]
+      },
+      shopee: {
+        label: "Shopee",
+        actions: [
+          { action: "product_detail", param: "url", label: "shopee.product_detail ($1.39/1K · Price & Stock)", price: "$1.389 / 1K requests", placeholder: "https://shopee.sg/product/12345/67890", sample: [{ item_id: "67890", title: "Mechanical Keyboard 75% Hot-Swap", price_usd: 54.90, rating: 4.9, sold_count: 2340 }] },
+          { action: "shop_info", param: "shop", label: "shopee.shop_info ($0.56/1K · Store Profile)", price: "$0.556 / 1K requests", placeholder: "officialstore", sample: [{ shop: "officialstore", followers: 89200, rating: 4.92, response_rate: "98%" }] },
+          { action: "trending_searches", param: "", label: "shopee.trending_searches ($0.56/1K · Trends)", price: "$0.556 / 1K requests", placeholder: "(no input required)", sample: [{ rank: 1, keyword: "usb-c hub", growth: "+140%" }, { rank: 2, keyword: "portable monitor", growth: "+88%" }] }
+        ]
+      },
+      indeed: {
+        label: "Indeed",
+        actions: [
+          { action: "search", param: "keyword", label: "indeed.search ($1.39/1K · Job Listings)", price: "$1.389 / 1K requests", placeholder: "ai engineer", sample: [{ job_id: "ind_101", title: "Senior AI Systems Engineer", company: "Northstar Labs", location: "Remote US", salary: "$175K - $215K" }] },
+          { action: "salaries", param: "company", label: "indeed.salaries ($1.39/1K · Company Comp)", price: "$1.389 / 1K requests", placeholder: "stripe", sample: [{ company: "stripe", role: "Staff Software Engineer", avg_usd: 268000, samples: 142 }] },
+          { action: "company_reviews", param: "company", label: "indeed.company_reviews ($1.39/1K · Reviews)", price: "$1.389 / 1K requests", placeholder: "stripe", sample: [{ company: "stripe", rating: 4.1, title: "High engineering bar and crisp docs", date: "2026-12-10" }] }
+        ]
+      },
+      etsy: {
+        label: "Etsy",
+        actions: [
+          { action: "search", param: "keyword", label: "etsy.search ($1.39/1K · Marketplace Search)", price: "$1.389 / 1K requests", placeholder: "minimalist desk mat", sample: [{ listing_id: "et_7712", title: "Wool Felt Minimalist Desk Mat", price_usd: 38.00, reviews: 1290, shop: "NordicDeskCo" }] },
+          { action: "product_detail", param: "url", label: "etsy.product_detail ($1.39/1K · Listing JSON)", price: "$1.389 / 1K requests", placeholder: "https://www.etsy.com/listing/1234567890", sample: [{ listing_id: "1234567890", title: "Handcrafted Leather Cable Organizer", price_usd: 24.50, in_stock: true, favorites: 842 }] },
+          { action: "shop", param: "shop", label: "etsy.shop ($1.39/1K · Shop Sales & Reviews)", price: "$1.389 / 1K requests", placeholder: "NordicDeskCo", sample: [{ shop: "NordicDeskCo", total_sales: 14820, rating: 4.95, listings: 64 }] }
+        ]
+      }
+    };
+
+    let curP = "bilibili";
+    let curAIdx = 0;
+    let curTab = "json";
+    let curRows = PLATFORMS.bilibili.actions[0].sample;
+    let sandboxToken = null;
+
+    function curAction() { return PLATFORMS[curP].actions[curAIdx]; }
+
+    function populateActions() {
+      const sel = document.getElementById("actionSel");
+      sel.innerHTML = "";
+      PLATFORMS[curP].actions.forEach((a, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = a.label;
+        sel.appendChild(opt);
+      });
+      curAIdx = 0;
+      syncActionUI();
+    }
+
+    function syncActionUI() {
+      const a = curAction();
+      const inp = document.getElementById("paramInput");
+      document.getElementById("paramLbl").textContent = a.param ? `2. Required Parameter: ${a.param}` : "2. No Required Parameter";
+      inp.value = a.param ? a.placeholder : "";
+      inp.disabled = !a.param;
+      document.getElementById("priceNote").textContent = `${curP}.${a.action} · ${a.price} · sync`;
+      curRows = a.sample;
+      renderOut();
+    }
+
+    function normalizeRows(data) {
+      if (Array.isArray(data)) return data.length ? data : [{ empty: true }];
+      if (data && typeof data === "object") {
+        for (const k of ["data", "items", "results", "list", "subtitles", "posts", "jobs"]) {
+          if (Array.isArray(data[k]) && data[k].length) return data[k];
+        }
+        return [data];
+      }
+      return [{ value: String(data) }];
+    }
+
+    function toDelim(rows, sep) {
+      const norm = normalizeRows(rows).slice(0, 200);
+      const keys = [...new Set(norm.flatMap((r) => (r && typeof r === "object" ? Object.keys(r) : ["value"])))];
+      const esc = (v) => {
+        const s = v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v));
+        if (sep === "\t") return s.replace(/[\t\r\n]+/g, " ");
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      return [keys.join(sep), ...norm.map((r) => keys.map((k) => esc(r && typeof r === "object" ? r[k] : r)).join(sep))].join("\n");
+    }
+
+    function buildPayload() {
+      const a = curAction();
+      const val = document.getElementById("paramInput").value.trim();
+      const params = a.param ? { [a.param]: val || a.placeholder } : {};
+      return { platform: curP, action: a.action, params };
+    }
+
+    function renderOut() {
+      const payload = buildPayload();
+      let txt = "";
+      if (curTab === "json") txt = JSON.stringify(curRows, null, 2);
+      else if (curTab === "csv") txt = toDelim(curRows, ",");
+      else if (curTab === "tsv") txt = toDelim(curRows, "\t");
+      else if (curTab === "curl") {
+        txt = `curl -X POST "https://api.everyinfra.com/api/v1/social" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(payload)}'`;
+      } else if (curTab === "python") {
+        txt = `import os, httpx\n\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(payload, null, 2)},\n    timeout=30,\n)\nresp.raise_for_status()\nprint(resp.json())`;
+      } else {
+        txt = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp/all", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } } }, null, 2);
+      }
+      document.getElementById("outPre").textContent = txt;
+    }
+
+    async function runLive() {
+      const box = document.getElementById("statusBox");
+      box.textContent = "Requesting anonymous $0.05 sandbox token...";
+      try {
+        if (!sandboxToken) {
+          const tr = await fetch("https://api.everyinfra.com/api/v1/sandbox/token", { method: "POST" });
+          if (!tr.ok) throw new Error(`Sandbox token HTTP ${tr.status}`);
+          const tj = await tr.json();
+          sandboxToken = tj.token || tj.api_key || tj.sandbox_token;
+          if (!sandboxToken) throw new Error("No sandbox token returned");
+        }
+        box.textContent = `Calling live ${curP}.${curAction().action}...`;
+        const res = await fetch("https://api.everyinfra.com/api/v1/social", {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${sandboxToken}`, "Content-Type": "application/json" },
+          body: JSON.stringify(buildPayload())
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || data.error || `HTTP ${res.status}`);
+        curRows = data;
+        box.textContent = `Live OK (HTTP ${res.status}) · Switch JSON / CSV / Sheets TSV tabs to export.`;
+        renderOut();
+      } catch (err) {
+        box.textContent = `Live sandbox note: ${err.message}. Showing verified sample schema (copy cURL/Python to run with your $1 trial key).`;
+        curRows = curAction().sample;
+        renderOut();
+      }
+    }
+
+    document.querySelectorAll(".chip").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curP = b.dataset.p;
+        populateActions();
+      });
+    });
+
+    document.getElementById("actionSel").addEventListener("change", (e) => {
+      curAIdx = Number(e.target.value) || 0;
+      syncActionUI();
+    });
+
+    document.getElementById("paramInput").addEventListener("input", renderOut);
+    document.getElementById("runLiveBtn").addEventListener("click", runLive);
+    document.getElementById("loadSampleBtn").addEventListener("click", () => {
+      curRows = curAction().sample;
+      document.getElementById("statusBox").textContent = "Loaded verified sample output.";
+      renderOut();
+    });
+
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curTab = b.dataset.tab;
+        renderOut();
+      });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById("outPre").textContent);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => (btn.textContent = "Copy"), 1300);
+    });
+
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const txt = document.getElementById("outPre").textContent;
+      const isCsv = curTab === "csv";
+      const ext = curTab === "python" ? "py" : curTab === "curl" ? "sh" : curTab === "tsv" ? "tsv" : isCsv ? "csv" : "json";
+      const blob = new Blob([isCsv ? "\uFEFF" + txt : txt], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `everyinfra-${curP}-${curAction().action}.${ext}`;
+      a.click();
+    });
+
+    populateActions();
+  </script>
+</body>
+</html>
