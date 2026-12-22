@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "EveryInfra: Web Verisi JSON, CSV ve MCP"
+    "message": "EveryInfra: Web Scraper — JSON, CSV ve MCP"
   },
   "extDesc": {
-    "message": "Herkese açık sayfaları ve videoları çerez veya giriş olmadan tek tıkla JSON, transkript, CSV, tablo ve API veya MCP koduna çevirin."
+    "message": "Tek tıkla web scraper ve video transkript çıkarıcı: çerez veya giriş olmadan JSON, Excel CSV, tablo TSV ve API/MCP kodu alın."
   },
   "extActionTitle": {
     "message": "EveryInfra: JSON / CSV / MCP Çıkarıcı"

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "EveryInfra: Парсер данных в JSON, CSV и MCP"
+    "message": "EveryInfra: Парсер сайтов в JSON, CSV и MCP"
   },
   "extDesc": {
-    "message": "Извлекайте публичные страницы и видео в JSON, субтитры, CSV, таблицы и код API или MCP в 1 клик без куки и телеметрии."
+    "message": "Парсер сайтов и видео в 1 клик: JSON, субтитры, CSV для Excel, таблицы TSV и код API/MCP без куки, входа и телеметрии."
   },
   "extActionTitle": {
     "message": "EveryInfra: JSON / CSV / Таблицы / MCP"

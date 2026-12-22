@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "EveryInfra: Web Data to JSON, CSV & MCP"
+    "message": "EveryInfra: Web Scraper to JSON, CSV & MCP"
   },
   "extDesc": {
-    "message": "Extract public web pages and videos into structured JSON, transcripts, CSV, Sheets TSV, and API or MCP code without cookies."
+    "message": "1-click web data scraper & transcript extractor to JSON, UTF-8 CSV, Sheets TSV & API/MCP code. Zero telemetry, zero cookies."
   },
   "extActionTitle": {
     "message": "EveryInfra: Extract JSON / CSV / Sheets / MCP"

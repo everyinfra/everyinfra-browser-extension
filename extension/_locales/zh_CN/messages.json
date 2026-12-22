@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "EveryInfra：网页数据提取 JSON、CSV 与 MCP"
+    "message": "EveryInfra：网页爬虫与字幕提取 JSON/CSV/MCP"
   },
   "extDesc": {
-    "message": "一键将公开网页与视频提取为结构化 JSON、时间轴字幕、CSV、表格及 API 与 MCP 代码，免登录且零 Cookie 零遥测。"
+    "message": "一键网页爬虫与视频字幕提取：输出结构化 JSON、Excel 零乱码 UTF-8 CSV、表格 TSV 与 API/MCP 代码，免登录零 Cookie 零遥测。"
   },
   "extActionTitle": {
     "message": "EveryInfra：一键提取 JSON / CSV / MCP"

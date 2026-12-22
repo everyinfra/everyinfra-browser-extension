@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extName__",
   "short_name": "EveryInfra",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "__MSG_extDesc__",
   "homepage_url": "https://everyinfra.com/en/docs",
   "browser_specific_settings": {

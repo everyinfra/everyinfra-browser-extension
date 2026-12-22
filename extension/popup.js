@@ -1,4 +1,4 @@
-/* EveryInfra Multi-Browser Extension MV3 Popup Controller (Chrome / Edge / Firefox · v0.1.4)
+/* EveryInfra Multi-Browser Extension MV3 Popup Controller (Chrome / Edge / Firefox · v0.1.5)
  * Uses live POST https://api.everyinfra.com/api/v1/sandbox/token ($0.05 zero-login sandbox)
  * or optional user production API key stored locally in extension storage.local.
  */
