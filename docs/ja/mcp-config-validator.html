@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MCP設定(mcp.json)バリデーター＆6大AIクライアント生成 · EveryInfra</title>
+  <meta name="description" content="mcp.json の構文ミス・servers/mcpServers不整合・APIキー直書きを即検出し、Cursor/Claude Code/Claude Desktop/VS Code/Windsurf向け設定を生成。" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/8d5125bfa69e104a1d7833646ed48a64d.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/8d5125bfa69e104a1d7833646ed48a64d.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --err:#fef2f2; --warn:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1100px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid #e5e7eb; gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .mark { width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--mint); display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; }
+    h1 { font-size:33px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:18px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 18px; max-width:860px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0 0 6px; }
+    textarea, input { width:100%; padding:10px 12px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-size:12px; }
+    textarea { min-height:220px; font-family:"SF Mono",ui-monospace,Menlo,monospace; line-height:1.48; resize:vertical; }
+    .tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:6px 10px; border:1.5px solid #d1d5db; border-radius:7px; background:var(--surface); color:var(--muted); font-weight:800; font-size:11.5px; cursor:pointer; }
+    .tab.active { background:var(--ink); border-color:var(--ink); color:#ffffff; }
+    .btn { padding:8px 14px; border:2px solid var(--ink); border-radius:9px; background:var(--mint); color:var(--ink); font-weight:900; font-size:12.5px; cursor:pointer; box-shadow:3px 3px 0 var(--ink); }
+    .btn-sec { padding:6px 11px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    .finding { padding:9px 11px; border-radius:9px; border:1.5px solid var(--ink); margin-top:8px; font-size:12.5px; font-weight:600; }
+    .finding.ok { background:var(--ok); border-color:var(--teal); color:#065f46; }
+    .finding.warn { background:var(--warn); border-color:#d97706; color:#92400e; }
+    .finding.err { background:var(--err); border-color:var(--coral); color:#991b1b; }
+    pre { margin:0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:13px; font-size:12px; line-height:1.48; overflow:auto; white-space:pre-wrap; word-break:break-word; min-height:205px; }
+    .cta-bar { margin-top:20px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/mcp-config-validator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-config-validator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-config-validator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/mcp-config-validator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <main class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,201 Platform APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../mcp-config-validator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../zh/mcp-config-validator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">日本語</span><a href="../ko/mcp-config-validator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a><a href="../pt-br/mcp-config-validator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <header class="top">
+      <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg> EveryInfra <span class="mono" style="font-size:12.5px;color:#4b5563;">/ MCP CONFIG VALIDATOR &amp; GENERATOR</span></div>
+      <div class="mono" style="font-size:12.5px;font-weight:700;">100% Client-Side · Remote MCP: api.everyinfra.com/mcp/all</div>
+    </header>
+
+    <h1>mcp.json 設定チェッカー＆6大AIクライアント自動生成</h1>
+    <p class="sub">ローカル完結でMCP設定の誤りを修正し、145媒体対応のステートレス Remote MCP 接続JSONを1クリック出力します。</p>
+
+    <section class="grid">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+          <label style="margin:0;" for="cfg-in">1. Paste Your mcp.json / claude_desktop_config.json</label>
+          <div style="display:flex;gap:6px;">
+            <button id="load-valid" class="btn-sec" type="button">Valid Sample</button>
+            <button id="load-broken" class="btn-sec" type="button">Test Leak + Typo</button>
+          </div>
+        </div>
+        <textarea id="cfg-in"></textarea>
+        <div id="findings"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+          <label style="margin:0;">2. 1-Click Remote MCP Generator (145 Platforms · 1,201 APIs)</label>
+          <button id="copy-gen" class="btn-sec mono" type="button">Copy Snippet</button>
+        </div>
+
+        <div class="tabs mono">
+          <button class="tab active" data-client="cursor" type="button">Cursor</button>
+          <button class="tab" data-client="claude-code" type="button">Claude Code</button>
+          <button class="tab" data-client="claude-desktop" type="button">Claude Desktop</button>
+          <button class="tab" data-client="vscode" type="button">VS Code</button>
+          <button class="tab" data-client="codex" type="button">Codex CLI</button>
+          <button class="tab" data-client="windsurf" type="button">Windsurf</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+          <div><label for="srv-name">Server Key Name</label><input id="srv-name" class="mono" value="everyinfra" /></div>
+          <div><label for="env-var">API Key Env Var</label><input id="env-var" class="mono" value="EVERYINFRA_API_KEY" /></div>
+        </div>
+
+        <pre id="gen-out" class="mono"></pre>
+        <div class="mono" style="margin-top:8px;font-size:11.5px;color:#4b5563;">
+          Endpoint: <strong>https://api.everyinfra.com/mcp/all</strong> · Flat USD from $0.56/1K · $0/mo
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:16px;">Connect 145 platforms &amp; 1,201 platform APIs in one Remote MCP URL.</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">Zero monthly fees · $1 free trial on signup · Balance never expires.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/mcp-server?ref=g2-ft-mcpval-ja" target="_blank" rel="noopener noreferrer">Remote MCP を $1 枠で接続 →</a>
+        <a class="cta-btn" style="background:#ffffff;color:#111827;border:2px solid #111827;" href="./index.html">All 6 Free Tools</a>
+      </div>
+    </section>
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>米国登記法人 <strong>EveryInfra LLC</strong> が運営 · 145 プラットフォーム · 1,201 プラットフォーム API · 17 検索ツール · $0.56/1,000回〜（USD従量）</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-mcpval-ja" target="_blank" rel="noopener">トラスト</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-mcpval-ja" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-mcpval-ja" target="_blank" rel="noopener">プライバシー</a></div></footer><!-- G2-TRUST-END -->
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const SAMPLE_VALID = JSON.stringify({
+      mcpServers: {
+        everyinfra: {
+          url: "https://api.everyinfra.com/mcp/all",
+          headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" }
+        }
+      }
+    }, null, 2);
+
+    const SAMPLE_BROKEN = JSON.stringify({
+      servers: {
+        everyinfra: {
+          url: "http://api.everyinfra.com/mcp/all",
+          headers: { Authorization: "Bearer ei_live_demo_hardcoded_secret_123456" }
+        },
+        brokenLocal: { args: ["-y", "example-mcp"] }
+      }
+    }, null, 2);
+
+    let activeClient = "cursor";
+
+    function validateConfig() {
+      const box = $("findings");
+      const raw = $("cfg-in").value.trim();
+      const out = [];
+      if (!raw) {
+        box.innerHTML = `<div class="finding warn">Paste an mcp.json object to validate.</div>`;
+        return;
+      }
+      let obj;
+      try {
+        obj = JSON.parse(raw);
+      } catch (e) {
+        box.innerHTML = `<div class="finding err">JSON Syntax Error: ${e.message.replace(/</g, "&lt;")}</div>`;
+        return;
+      }
+      const rootKey = obj.mcpServers ? "mcpServers" : obj.servers ? "servers" : null;
+      if (!rootKey) {
+        out.push({ kind: "err", msg: "Missing top-level 'mcpServers' (Claude/Cursor/Windsurf) or 'servers' (VS Code) key." });
+      } else {
+        if (rootKey === "servers") {
+          out.push({ kind: "warn", msg: "Top-level key is 'servers' (VS Code format). Cursor / Claude Desktop / Windsurf expect 'mcpServers'." });
+        } else {
+          out.push({ kind: "ok", msg: `Valid root key '${rootKey}' with ${Object.keys(obj[rootKey] || {}).length} server(s) detected.` });
+        }
+        for (const [name, cfg] of Object.entries(obj[rootKey] || {})) {
+          if (!cfg || typeof cfg !== "object") {
+            out.push({ kind: "err", msg: `Server '${name}' must be an object.` });
+            continue;
+          }
+          if (!cfg.url && !cfg.command) {
+            out.push({ kind: "err", msg: `Server '${name}' is missing both 'url' (Remote MCP) and 'command' (local stdio).` });
+          }
+          if (cfg.url && cfg.url.startsWith("http://") && !cfg.url.includes("localhost") && !cfg.url.includes("127.0.0.1")) {
+            out.push({ kind: "warn", msg: `Server '${name}' uses plain HTTP (${cfg.url}). Switch to HTTPS for Bearer auth safety.` });
+          }
+          const str = JSON.stringify(cfg);
+          if (/Bearer\s+(ei_live_|sk-|ghp_|xoxb-)[A-Za-z0-9_-]{8,}/.test(str)) {
+            out.push({ kind: "err", msg: `Secret Leak Risk in '${name}': hardcoded API key found! Replace with an environment variable like \${EVERYINFRA_API_KEY}.` });
+          }
+          if (cfg.url && cfg.url.startsWith("https://") && !/Bearer\s+(ei_live_|sk-)/.test(str)) {
+            out.push({ kind: "ok", msg: `Server '${name}' Remote HTTPS MCP endpoint passed all checks.` });
+          }
+        }
+      }
+      box.innerHTML = out.map((f) => `<div class="finding ${f.kind}">${f.msg.replace(/</g, "&lt;")}</div>`).join("");
+    }
+
+    function renderGenerator() {
+      const name = ($("srv-name").value.trim() || "everyinfra").replace(/[^a-zA-Z0-9_-]/g, "");
+      const env = ($("env-var").value.trim() || "EVERYINFRA_API_KEY").replace(/[^A-Z0-9_]/g, "");
+      const url = "https://api.everyinfra.com/mcp/all";
+      const map = {
+        cursor: `// File: .cursor/mcp.json\n` + JSON.stringify({
+          mcpServers: { [name]: { url, headers: { Authorization: `Bearer \${env:${env}}` } } }
+        }, null, 2),
+        "claude-code": `# Run in terminal (adds Remote Streamable HTTP MCP):\nclaude mcp add --transport http ${name} ${url} \\\n  --header "Authorization: Bearer \${${env}}"`,
+        "claude-desktop": `// File: claude_desktop_config.json\n` + JSON.stringify({
+          mcpServers: {
+            [name]: {
+              command: "npx",
+              args: ["-y", "mcp-remote", url, "--header", `Authorization:Bearer \${${env}}`],
+              env: { [env]: "ei_live_replace_me" }
+            }
+          }
+        }, null, 2),
+        vscode: `// File: .vscode/mcp.json\n` + JSON.stringify({
+          inputs: [{ type: "promptString", id: env, description: "EveryInfra API Key", password: true }],
+          servers: { [name]: { type: "http", url, headers: { Authorization: `Bearer \${input:${env}}` } } }
+        }, null, 2),
+        codex: `# File: ~/.codex/config.toml\n[mcp_servers.${name}]\nurl = "${url}"\nbearer_token_env_var = "${env}"`,
+        windsurf: `// File: ~/.codeium/windsurf/mcp_config.json\n` + JSON.stringify({
+          mcpServers: { [name]: { serverUrl: url, headers: { Authorization: `Bearer \${${env}}` } } }
+        }, null, 2),
+      };
+      $("gen-out").textContent = map[activeClient] || map.cursor;
+    }
+
+    $("cfg-in").value = SAMPLE_VALID;
+    $("cfg-in").addEventListener("input", validateConfig);
+    $("load-valid").addEventListener("click", () => { $("cfg-in").value = SAMPLE_VALID; validateConfig(); });
+    $("load-broken").addEventListener("click", () => { $("cfg-in").value = SAMPLE_BROKEN; validateConfig(); });
+    $("srv-name").addEventListener("input", renderGenerator);
+    $("env-var").addEventListener("input", renderGenerator);
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      activeClient = b.dataset.client;
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+      renderGenerator();
+    }));
+    $("copy-gen").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("gen-out").textContent);
+      $("copy-gen").textContent = "Copied!";
+      setTimeout(() => { $("copy-gen").textContent = "Copy Snippet"; }, 1200);
+    });
+
+    validateConfig();
+    renderGenerator();
+  </script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SerpApi → EveryInfra 省 90%–95% 一键迁移器与故障备援 · EveryInfra</title>
+  <meta name="description" content="应对 SerpApi 延迟与高单价：粘贴 serpapi.com/search.json 或 GoogleSearch 代码，1 秒映射 Google/Maps/YouTube/Amazon 至 EveryInfra $0.56–$0.6944/1K。" />
+  <meta property="og:title" content="SerpApi → EveryInfra 省 90%–95% 一键迁移器与故障备援 · EveryInfra" />
+  <meta property="og:description" content="应对 SerpApi 延迟与高单价：粘贴 serpapi.com/search.json 或 GoogleSearch 代码，1 秒映射 Google/Maps/YouTube/Amazon 至 EveryInfra $0.56–$0.6944/1K。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/serpapi-to-everyinfra-migrator.html" />
+  <meta property="og:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og-serpapi-migrator.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og-serpapi-migrator.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --err:#fef2f2; --warn:#fffbeb; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .alert-bar { margin-top:16px; padding:11px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--warn); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .alert-pill { padding:4px 10px; border-radius:7px; background:var(--coral); color:#ffffff; font-weight:900; font-size:12px; border:1.5px solid var(--ink); }
+    h1 { font-size:33px; line-height:1.08; font-weight:900; letter-spacing:-0.03em; margin:16px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 16px; max-width:880px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.95fr 1.05fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    .card-mint { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:14px 16px; margin-top:14px; }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:10px 0 5px; }
+    label:first-child { margin-top:0; }
+    textarea, input[type="range"] { width:100%; }
+    textarea { min-height:125px; padding:10px 12px; border:2px solid var(--ink); border-radius:9px; background:var(--surface); color:var(--ink); font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:11.8px; line-height:1.45; resize:vertical; }
+    .match-box { margin-top:10px; padding:9px 11px; border-radius:9px; background:var(--ok); border:1.5px solid var(--teal); font-size:12px; color:#065f46; font-weight:700; }
+    .stat-box { background:#ffffff; border:2px solid var(--ink); border-radius:10px; padding:11px 13px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--soft); font-size:13px; }
+    .srow:last-child { border-bottom:none; }
+    .big-save { font-size:36px; font-weight:900; line-height:1.05; letter-spacing:-0.03em; margin:4px 0; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+    .tab { padding:6px 11px; border:1.5px solid #d1d5db; border-radius:7px; background:var(--surface); color:var(--muted); font-weight:800; font-size:12px; cursor:pointer; }
+    .tab.active { background:var(--ink); border-color:var(--ink); color:#ffffff; }
+    .btn-sec { padding:6px 11px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    pre { margin:0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:13px; font-size:11.6px; line-height:1.48; overflow:auto; white-space:pre-wrap; word-break:break-word; min-height:225px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-top:12px; }
+    th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--soft); }
+    th { font-size:10.5px; text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--ink); }
+    .cta-bar { margin-top:20px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/serpapi-to-everyinfra-migrator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/serpapi-to-everyinfra-migrator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/serpapi-to-everyinfra-migrator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/serpapi-to-everyinfra-migrator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/serpapi-to-everyinfra-migrator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/serpapi-to-everyinfra-migrator.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <main class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,201 Platform APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../serpapi-to-everyinfra-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">中文</span><a href="../ja/serpapi-to-everyinfra-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><a href="../ko/serpapi-to-everyinfra-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a><a href="../pt-br/serpapi-to-everyinfra-migrator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <header class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        <span>EveryInfra</span>
+        <span class="mono" style="font-size:12.5px;color:#4b5563;">/ SERPAPI TO EVERYINFRA DROP-IN MIGRATOR</span>
+      </div>
+      <div class="mono" style="font-size:12.5px;font-weight:700;">$0.6944/1K Search · Up to 95% Cheaper · $0/mo</div>
+    </header>
+
+    <div class="alert-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="alert-pill mono">SERPAPI OUTAGE / 93% SAVINGS</span>
+        <span style="font-weight:800;font-size:13.5px;">Hit by SerpApi <code class="mono">site:</code> failures, Google API degradation, or $75–$1,000/mo subscriptions? Migrate in 60 seconds.</span>
+      </div>
+      <span class="mono" style="font-size:12px;font-weight:800;color:#92400e;">$10–$15/1K → $0.6944/1K</span>
+    </div>
+
+    <h1>SerpApi → EveryInfra 一键替换迁移器（最高省 95%）</h1>
+    <p class="sub">自动映射 8 大引擎（<code>google</code>、<code>google_maps</code>、<code>youtube</code>、<code>amazon</code> 等），一口价 $0.6944/1K 告别月租与高额超费。</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-sample="google">engine=google (site: query)</button>
+      <button class="chip" type="button" data-sample="gmaps">engine=google_maps</button>
+      <button class="chip" type="button" data-sample="greviews">engine=google_maps_reviews</button>
+      <button class="chip" type="button" data-sample="youtube">engine=youtube</button>
+      <button class="chip" type="button" data-sample="amazon">engine=amazon</button>
+      <button class="chip" type="button" data-sample="py">Python GoogleSearch()</button>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <label for="raw-in">Paste SerpApi URL, cURL, or Python/JS GoogleSearch Snippet</label>
+        <textarea id="raw-in"></textarea>
+        <div id="match-box" class="match-box mono"></div>
+
+        <div class="card-mint">
+          <label for="vol" style="color:#111827;margin-top:0;">Monthly Searches: <span id="vol-label" class="mono">30,000 / mo</span></label>
+          <input id="vol" type="range" min="0" max="5" step="1" value="2" />
+          <div class="mono" style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:4px;">
+            <span>5K</span><span>15K</span><span>30K</span><span>60K</span><span>120K</span><span>500K</span>
+          </div>
+          <div id="save-big" class="big-save">$254.17 / mo saved</div>
+          <div id="save-pct" class="mono" style="font-size:12.5px;font-weight:800;">92.4% cheaper · Balance never expires</div>
+
+          <div class="stat-box">
+            <div class="srow"><span>SerpApi Monthly Plan (<span id="serp-tier">Big Data</span>)</span><strong id="serp-cost" class="mono">$275.00</strong></div>
+            <div class="srow"><span>EveryInfra (<span id="rate-tag">$0.6944/1K</span>)</span><strong id="ei-cost" class="mono" style="color:#065f46;">$20.83</strong></div>
+            <div class="srow"><span>Rolling 30-Day Top-Up Tier</span><strong id="ei-tier" class="mono">Standard (0%)</strong></div>
+            <div class="srow"><span>Annual Savings (12 Months)</span><strong id="annual-save" class="mono" style="color:#0d9488;">$3,050.04</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs mono">
+          <button class="tab active" data-lang="curl" type="button">cURL</button>
+          <button class="tab" data-lang="python" type="button">Python</button>
+          <button class="tab" data-lang="node" type="button">Node.js</button>
+          <button class="tab" data-lang="mcp" type="button">Remote MCP</button>
+          <button id="copy-btn" class="btn-sec" style="margin-left:auto;" type="button">Copy Code</button>
+        </div>
+
+        <pre id="code-out" class="mono"></pre>
+
+        <table>
+          <thead><tr><th>SerpApi Engine</th><th>EveryInfra Endpoint</th><th>Tool / Action</th><th>USD / 1K</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">google / bing</td><td class="mono">/api/v1/search</td><td class="mono">tool="web"</td><td class="mono">$0.6944</td></tr>
+            <tr><td class="mono">google_images</td><td class="mono">/api/v1/search</td><td class="mono">tool="media"</td><td class="mono">$0.6944</td></tr>
+            <tr><td class="mono">google_news</td><td class="mono">/api/v1/search</td><td class="mono">tool="news"</td><td class="mono">$0.6944</td></tr>
+            <tr><td class="mono">google_scholar</td><td class="mono">/api/v1/search</td><td class="mono">tool="scholar"</td><td class="mono">$0.6944</td></tr>
+            <tr><td class="mono">google_maps</td><td class="mono">/api/v1/social</td><td class="mono">google_maps_reviews.search</td><td class="mono">$1.39</td></tr>
+            <tr><td class="mono">youtube / amazon</td><td class="mono">/api/v1/social</td><td class="mono">youtube.video / amazon.profile</td><td class="mono">$0.56–$1.39</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:16px;">One key for Web Search, Google Maps, YouTube, Amazon &amp; 135 more platforms.</div>
+        <div style="font-size:13px;font-weight:600;margin-top:3px;">$1 free trial on signup · $0/mo subscription · Rolling 30-day volume discounts (10%/20%/30%) · Balance never expires.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/auth/logto/login?first_screen=register&amp;ref=g2-ft-serpapi-a" target="_blank" rel="noopener noreferrer">领 $1 试用切换 SERP API →</a>
+        <a class="cta-btn" style="background:#ffffff;color:#111827;border:2px solid #111827;" href="./index.html">All 14 Free Tools</a>
+      </div>
+    </section>
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>由正规美国企业 <strong>EveryInfra LLC</strong> 运营 · 145 平台 · 1,201 平台 API · 17 搜索工具 · 低至 $0.56/千次（纯 USD 按量）</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-serpapi-zh" target="_blank" rel="noopener">信任与安全</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-serpapi-zh" target="_blank" rel="noopener">DPA 协议</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-serpapi-zh" target="_blank" rel="noopener">隐私政策</a></div></footer><!-- G2-TRUST-END -->
+  </main>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+
+    const TIERS = [
+      { vol: 5000,   serpUsd: 75,   name: "Developer ($75/5K)" },
+      { vol: 15000,  serpUsd: 150,  name: "Production ($150/15K)" },
+      { vol: 30000,  serpUsd: 275,  name: "Big Data ($275/30K)" },
+      { vol: 60000,  serpUsd: 550,  name: "Scale 60K ($550)" },
+      { vol: 120000, serpUsd: 1000, name: "Scale 120K ($1,000)" },
+      { vol: 500000, serpUsd: 3750, name: "Enterprise 500K" },
+    ];
+
+    const SAMPLES = {
+      google: `https://serpapi.com/search.json?engine=google&q=site:docs.stripe.com+webhooks&num=10&api_key=YOUR_OLD_KEY`,
+      gmaps: `https://serpapi.com/search.json?engine=google_maps&q=specialty+coffee+singapore&type=search&api_key=YOUR_OLD_KEY`,
+      greviews: `https://serpapi.com/search.json?engine=google_maps_reviews&data_id=0x31da190000:0x12345&api_key=YOUR_OLD_KEY`,
+      youtube: `https://serpapi.com/search.json?engine=youtube&search_query=mcp+server+tutorial&api_key=YOUR_OLD_KEY`,
+      amazon: `https://serpapi.com/search.json?engine=amazon&k=B0D1XD1ZV3&amazon_domain=amazon.com&api_key=YOUR_OLD_KEY`,
+      py: `from serpapi import GoogleSearch\nparams = {\n  "engine": "google",\n  "q": "site:github.com mcp remote server",\n  "num": 10,\n  "api_key": "secret"\n}\nresults = GoogleSearch(params).get_dict()`,
+    };
+
+    let activeLang = "curl";
+    let currentRate = 0.6944;
+
+    function extractParam(raw, names) {
+      const urlMatch = raw.match(/https?:\/\/[^\s"'\\]+/);
+      if (urlMatch) {
+        try {
+          const u = new URL(urlMatch[0]);
+          for (const n of names) {
+            const v = u.searchParams.get(n);
+            if (v) return v;
+          }
+        } catch (_) {}
+      }
+      for (const n of names) {
+        const re = new RegExp(`["']?${n}["']?\\s*[:=]\\s*["']([^"']+)["']`, "i");
+        const m = raw.match(re);
+        if (m) return m[1];
+      }
+      return "";
+    }
+
+    function mapSerpApi(raw) {
+      const engine = (extractParam(raw, ["engine"]) || "google").toLowerCase();
+      const q = extractParam(raw, ["q", "search_query", "k", "keyword"]) || "structured web data api";
+      const num = Number(extractParam(raw, ["num"])) || 10;
+
+      if (engine === "google_maps") {
+        return {
+          engine, endpoint: "/api/v1/social", rate: 1.39,
+          body: { platform: "google_maps_reviews", action: "search", params: { keyword: q } },
+          mcp: `Search local places via EveryInfra platform="google_maps_reviews" action="search" params={"keyword":${JSON.stringify(q)}}.`
+        };
+      }
+      if (engine === "google_maps_reviews") {
+        const url = "https://www.google.com/maps/place/Marina+Bay+Sands/";
+        return {
+          engine, endpoint: "/api/v1/social", rate: 1.39,
+          body: { platform: "google_maps_reviews", action: "reviews", params: { url } },
+          mcp: `Fetch Google Maps reviews via EveryInfra platform="google_maps_reviews" action="reviews" params={"url":"${url}"}.`
+        };
+      }
+      if (engine === "youtube") {
+        return {
+          engine, endpoint: "/api/v1/social", rate: 0.56,
+          body: { platform: "youtube", action: "search", params: { keyword: q } },
+          mcp: `Search YouTube via EveryInfra platform="youtube" action="search" params={"keyword":${JSON.stringify(q)}}.`
+        };
+      }
+      if (engine === "amazon") {
+        const isAsin = /^[A-Z0-9]{10}$/i.test(q.trim());
+        const body = isAsin
+          ? { platform: "amazon", action: "profile", params: { url: `https://www.amazon.com/dp/${q.trim().toUpperCase()}` } }
+          : { platform: "amazon", action: "search", params: { keyword: q } };
+        return {
+          engine, endpoint: "/api/v1/social", rate: 1.39, body,
+          mcp: `Fetch Amazon data via EveryInfra platform="amazon" action="${body.action}" params=${JSON.stringify(body.params)}.`
+        };
+      }
+      if (engine === "google_images") {
+        return {
+          engine, endpoint: "/api/v1/search", rate: 0.6944,
+          body: { tool: "media", kind: "image", q, num, page: 1 },
+          mcp: `Search images via EveryInfra search tool="media" kind="image" q=${JSON.stringify(q)}.`
+        };
+      }
+      if (engine === "google_news") {
+        return {
+          engine, endpoint: "/api/v1/search", rate: 0.6944,
+          body: { tool: "news", q, num, page: 1 },
+          mcp: `Search news via EveryInfra search tool="news" q=${JSON.stringify(q)}.`
+        };
+      }
+      if (engine === "google_scholar") {
+        return {
+          engine, endpoint: "/api/v1/search", rate: 0.6944,
+          body: { tool: "scholar", q, num, page: 1 },
+          mcp: `Search academic papers via EveryInfra search tool="scholar" q=${JSON.stringify(q)}.`
+        };
+      }
+      return {
+        engine, endpoint: "/api/v1/search", rate: 0.6944,
+        body: { tool: "web", q, num, page: 1 },
+        mcp: `Search the web via EveryInfra search tool="web" q=${JSON.stringify(q)} num=${num} page=1.`
+      };
+    }
+
+    function fmtUsd(n) {
+      return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function renderCost() {
+      const t = TIERS[Number($("vol").value) || 0];
+      $("vol-label").textContent = `${t.vol.toLocaleString()} / mo`;
+      $("serp-tier").textContent = t.name;
+      $("serp-cost").textContent = fmtUsd(t.serpUsd);
+      $("rate-tag").textContent = `$${currentRate}/1K`;
+
+      const rawEi = (t.vol / 1000) * currentRate;
+      let mult = 1.0, tier = "Standard (0%)";
+      if (rawEi >= 2000) { mult = 0.7; tier = "30% Off ($2,000+ / 30d)"; }
+      else if (rawEi >= 1000) { mult = 0.8; tier = "20% Off ($1,000+ / 30d)"; }
+      else if (rawEi >= 500) { mult = 0.9; tier = "10% Off ($500+ / 30d)"; }
+      const eiUsd = rawEi * mult;
+      const save = Math.max(0, t.serpUsd - eiUsd);
+      const pct = t.serpUsd > 0 ? (save / t.serpUsd) * 100 : 0;
+
+      $("ei-cost").textContent = fmtUsd(eiUsd);
+      $("ei-tier").textContent = tier;
+      $("save-big").textContent = `${fmtUsd(save)} / mo saved`;
+      $("save-pct").textContent = `${pct.toFixed(1)}% cheaper · $0/mo subscription · Balance never expires`;
+      $("annual-save").textContent = fmtUsd(save * 12);
+    }
+
+    function renderAll() {
+      const m = mapSerpApi($("raw-in").value);
+      currentRate = m.rate;
+      $("match-box").textContent = `Mapped engine="${m.engine}" -> POST https://api.everyinfra.com${m.endpoint} ($${m.rate}/1K flat USD)`;
+
+      const compact = JSON.stringify(m.body);
+      const pretty = JSON.stringify(m.body, null, 2);
+
+      const snips = {
+        curl: `# Drop-in replacement for SerpApi engine=${m.engine} ($${m.rate}/1K)\ncurl -X POST "https://api.everyinfra.com${m.endpoint}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${compact.replace(/'/g, "'\\''")}'`,
+        python: `import os, httpx\n\n# Replaces serpapi.GoogleSearch(engine="${m.engine}")\nresp = httpx.post(\n    "https://api.everyinfra.com${m.endpoint}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${pretty},\n    timeout=45,\n)\nprint(resp.json())`,
+        node: `// Replaces serpapi getJson({ engine: "${m.engine}" })\nconst res = await fetch("https://api.everyinfra.com${m.endpoint}", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${pretty}),\n});\nconsole.log(await res.json());`,
+        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp/all):\n${m.mcp}`
+      };
+      $("code-out").textContent = snips[activeLang] || snips.curl;
+      renderCost();
+    }
+
+    document.querySelectorAll("[data-sample]").forEach((b) => b.addEventListener("click", () => {
+      $("raw-in").value = SAMPLES[b.dataset.sample];
+      renderAll();
+    }));
+    $("raw-in").addEventListener("input", renderAll);
+    $("vol").addEventListener("input", renderCost);
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      activeLang = b.dataset.lang;
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+      renderAll();
+    }));
+    $("copy-btn").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("code-out").textContent);
+      $("copy-btn").textContent = "Copied!";
+      setTimeout(() => { $("copy-btn").textContent = "Copy Code"; }, 1200);
+    });
+
+    $("raw-in").value = SAMPLES.google;
+    renderAll();
+  </script>
+</body>
+</html>
