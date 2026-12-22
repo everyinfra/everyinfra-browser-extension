@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Podgląd JSON Social Media i Konwerter CSV/Sheets/TypeScript · EveryInfra</title>
+  <meta name="description" content="Pobieraj dane na żywo z YouTube, TikToka, Threads, Google Maps i Shopee w darmowym sandboxie $0,05 lub wklej JSON/SRT/VTT — eksportuj do tabeli, UTF-8 CSV, Sheets TSV i TypeScript." />
+  <meta property="og:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og-srt-vtt-converter.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og-srt-vtt-converter.jpg" />
+  <style>
+    :root {
+      --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --subtle:#f3f4f6;
+      --ink:#111827; --muted:#4b5563; --mint:#34d399; --mint-hi:#2dd48f;
+      --teal:#0d9488; --coral:#ff5c35; --soft:#d1d5db; --ok:#ecfdf5; --err:#fef2f2;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; padding:24px; color:var(--ink);
+      background:var(--page);
+      background-image:radial-gradient(#d1d5db 1px, transparent 1px);
+      background-size:20px 20px;
+      font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+    }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap {
+      max-width:1120px; margin:0 auto; background:var(--bg);
+      border:2.5px solid var(--ink); border-radius:20px;
+      padding:26px 30px 28px; box-shadow:8px 8px 0 var(--ink);
+    }
+    .top {
+      display:flex; justify-content:space-between; align-items:center;
+      padding-bottom:15px; border-bottom:1.5px solid #e5e7eb; gap:12px; flex-wrap:wrap;
+    }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; letter-spacing:-0.02em; }
+    .mark {
+      width:32px; height:32px; border-radius:8px; background:var(--ink); color:var(--mint);
+      display:inline-flex; align-items:center; justify-content:center; font-size:14px; font-weight:900;
+    }
+    .top-meta { font-size:12.5px; font-weight:700; color:var(--muted); display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .top-meta a { color:var(--teal); text-decoration:none; font-weight:800; }
+    .top-meta a:hover { text-decoration:underline; }
+    h1 { font-size:34px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:18px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 18px; max-width:860px; }
+    .mode-bar { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .mode-btn {
+      padding:8px 14px; border:2px solid var(--ink); border-radius:10px;
+      background:var(--surface); color:var(--ink); font-weight:800; font-size:13px; cursor:pointer;
+    }
+    .mode-btn.active { background:var(--ink); color:#ffffff; box-shadow:3px 3px 0 var(--mint); }
+    .card {
+      background:var(--surface); border:2px solid var(--ink); border-radius:14px;
+      padding:18px 20px; box-shadow:5px 5px 0 var(--ink);
+    }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px; }
+    .chip {
+      padding:6px 11px; border-radius:8px; border:1.5px solid var(--ink);
+      background:var(--bg); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer;
+      box-shadow:2px 2px 0 var(--ink);
+    }
+    .chip:hover { background:var(--mint); transform:translate(-1px,-1px); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:6px; }
+    .input-row { display:grid; grid-template-columns: 1fr 240px 180px; gap:10px; align-items:end; }
+    @media (max-width:840px) { .input-row { grid-template-columns:1fr; } }
+    input[type="url"], input[type="text"], select, textarea {
+      width:100%; padding:10px 12px; border:2px solid var(--ink); border-radius:9px;
+      background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:600;
+    }
+    textarea { min-height:130px; font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:12px; line-height:1.45; resize:vertical; }
+    .btn-primary {
+      padding:10px 16px; border:2px solid var(--ink); border-radius:9px;
+      background:var(--mint); color:var(--ink); font-weight:900; font-size:13.5px; cursor:pointer;
+      box-shadow:3px 3px 0 var(--ink);
+    }
+    .btn-primary:hover { background:var(--mint-hi); transform:translate(-1px,-1px); }
+    .btn-primary:disabled { opacity:0.6; cursor:wait; transform:none; }
+    .btn-sec {
+      padding:6px 11px; border:1.5px solid var(--ink); border-radius:7px;
+      background:var(--surface); color:var(--ink); font-weight:800; font-size:12px; cursor:pointer;
+    }
+    .btn-sec:hover { background:var(--mint); }
+    .status {
+      margin-top:12px; padding:9px 12px; border-radius:9px; border:1.5px solid var(--soft);
+      font-size:12.5px; font-weight:700; background:var(--surface);
+    }
+    .status.ok { background:var(--ok); border-color:var(--teal); color:#065f46; }
+    .status.err { background:var(--err); border-color:var(--coral); color:#991b1b; }
+    .out-head {
+      display:flex; align-items:center; gap:6px; margin-top:18px; flex-wrap:wrap;
+      justify-content:space-between;
+    }
+    .tabs { display:flex; gap:5px; flex-wrap:wrap; }
+    .tab {
+      padding:6px 11px; border:1.5px solid var(--soft); border-radius:7px;
+      background:var(--surface); color:var(--muted); font-weight:800; font-size:12px; cursor:pointer;
+    }
+    .tab.active { background:var(--ink); border-color:var(--ink); color:#ffffff; }
+    .actions { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+    .filter-in { width:190px !important; padding:5px 9px !important; font-size:12px !important; }
+    .table-box {
+      margin-top:10px; max-height:360px; overflow:auto; border:2px solid var(--ink);
+      border-radius:11px; background:#ffffff;
+    }
+    table { width:100%; border-collapse:collapse; font-size:12.5px; }
+    th, td {
+      text-align:left; padding:8px 10px; border-bottom:1px solid #e5e7eb;
+      vertical-align:top; max-width:340px; word-break:break-word;
+    }
+    th { position:sticky; top:0; background:#f3f4f6; font-weight:800; border-bottom:2px solid var(--ink); font-size:11.5px; }
+    pre {
+      margin:10px 0 0; max-height:360px; overflow:auto; padding:14px; border-radius:11px;
+      background:#ffffff; border:2px solid var(--ink); font-size:12px; line-height:1.48;
+      white-space:pre-wrap; word-break:break-word;
+    }
+    .cta-grid { display:grid; grid-template-columns: 1.2fr 0.8fr; gap:16px; margin-top:20px; }
+    @media (max-width:800px) { .cta-grid { grid-template-columns:1fr; } }
+    .cta-card {
+      background:var(--mint); border:2px solid var(--ink); border-radius:14px;
+      padding:16px 20px; box-shadow:5px 5px 0 var(--ink);
+      display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;
+    }
+    .cta-btn {
+      display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff;
+      text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; white-space:nowrap;
+    }
+    .cta-btn:hover { background:#1f2937; }
+    .hidden { display:none !important; }
+    .foot { margin-top:16px; font-size:12px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/social-json-instant-viewer.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/social-json-instant-viewer.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <main class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 145 Platforms · 1,269 Platform APIs · 17 AI Search Tools</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../social-json-instant-viewer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../de/social-json-instant-viewer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">DE</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">PL</span><a href="../pt-br/social-json-instant-viewer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a><a href="../zh/social-json-instant-viewer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="../ja/social-json-instant-viewer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><a href="../ko/social-json-instant-viewer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a></div></div><!-- G2-LANGBAR-END -->
+    <header class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        <span>EveryInfra</span>
+        <span class="mono" style="font-size:12.5px;color:#4b5563;">/ INSTANT JSON · TRANSCRIPT · SHEETS VIEWER</span>
+      </div>
+      <div class="top-meta mono">
+        <span>16 auto-sites · 145 platforms · 1,269 APIs</span>
+        <a href="https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk" target="_blank" rel="noopener noreferrer">Chrome Extension ↗</a>
+        <a href="https://everyinfra.com/en/mcp-server?ref=g2-geoarb-pl" target="_blank" rel="noopener noreferrer">Remote MCP ↗</a>
+      </div>
+    </header>
+
+    <h1>Natychmiastowy Podgląd JSON i Konwerter CSV / Sheets / TypeScript</h1>
+    <p class="sub">Testuj bez logowania i bez plików cookie w darmowym <strong>sandboxie $0,05</strong> i jednym kliknięciem pobieraj czyste pliki JSON, CSV z UTF-8 BOM (polskie znaki w Excelu), TSV i kod API.</p>
+
+    <div class="mode-bar">
+      <button id="mode-live" class="mode-btn active" type="button">1. Live URL Sandbox Fetch (16 Sites)</button>
+      <button id="mode-offline" class="mode-btn" type="button">2. Offline Paste / Drop JSON · SRT · VTT (100% Local)</button>
+    </div>
+
+    <section id="panel-live" class="card">
+      <label>1-Click Live Examples (Zero Setup · Zero Login)</label>
+      <div class="chips">
+        <button class="chip" type="button" data-url="https://www.youtube.com/watch?v=9bZkp7q19f0">▶ YouTube Transcript ($0.56/1K)</button>
+        <button class="chip" type="button" data-url="https://www.google.com/maps/search/coffee+shops+singapore">▶ Google Maps Leads ($1.39/1K)</button>
+        <button class="chip" type="button" data-url="https://shopee.sg/apple.flagship.store">▶ Shopee Shop ($0.56/1K)</button>
+        <button class="chip" type="button" data-url="https://www.threads.net/@zuck">▶ Threads Profile ($0.56/1K)</button>
+        <button class="chip" type="button" data-url="https://www.linkedin.com/company/stripe/">▶ LinkedIn Company ($0.56/1K)</button>
+        <button class="chip" type="button" data-sample="transcript">⚡ Load Offline Sample (0ms)</button>
+      </div>
+
+      <div class="input-row">
+        <div>
+          <label for="url-in">Public URL (16 Auto-Detected Sites)</label>
+          <input id="url-in" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div>
+          <label for="act-sel">Detected Capability</label>
+          <select id="act-sel"><option value="">Paste a supported URL…</option></select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button id="fetch-btn" class="btn-primary" style="width:100%;" type="button">▶ Extract Live</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-offline" class="card hidden">
+      <label for="raw-in">Paste Raw JSON, SRT, or VTT — or Load Instant Sample (Runs 100% in Browser, Zero Network)</label>
+      <textarea id="raw-in" placeholder='{"segments":[{"start":0,"dur":3.4,"text":"Hello world"}]}'></textarea>
+      <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button id="parse-btn" class="btn-primary" type="button">Convert Offline Now</button>
+        <button class="btn-sec" type="button" data-sample="transcript">Sample: YouTube Transcript JSON</button>
+        <button class="btn-sec" type="button" data-sample="gmaps">Sample: Google Maps Leads JSON</button>
+        <button class="btn-sec" type="button" data-sample="srt">Sample: SRT Subtitles</button>
+      </div>
+    </section>
+
+    <div id="status" class="status mono hidden"></div>
+
+    <section id="out-section" class="hidden">
+      <div class="out-head">
+        <div class="tabs mono">
+          <button class="tab active" data-tab="table" type="button">Table (<span id="row-cnt">0</span>)</button>
+          <button class="tab" data-tab="json" type="button">JSON</button>
+          <button class="tab" data-tab="csv" type="button">CSV (Excel)</button>
+          <button class="tab" data-tab="tsv" type="button">Sheets (TSV)</button>
+          <button class="tab" data-tab="srt" type="button">SRT / VTT</button>
+          <button class="tab" data-tab="md" type="button">Markdown</button>
+          <button class="tab" data-tab="ts" type="button">TypeScript</button>
+          <button class="tab" data-tab="code" type="button">cURL / Py / MCP</button>
+        </div>
+        <div class="actions">
+          <input id="filter-in" class="filter-in" type="text" placeholder="Filter table rows…" />
+          <button id="copy-btn" class="btn-sec mono" type="button">Copy</button>
+          <button id="dl-btn" class="btn-sec mono" type="button">Download</button>
+        </div>
+      </div>
+
+      <div id="view-table" class="table-box"></div>
+      <pre id="view-pre" class="mono hidden"></pre>
+    </section>
+
+    <section class="cta-grid">
+      <div class="cta-card">
+        <div>
+          <div style="font-weight:900;font-size:16px;">Need this in production pipelines or AI agents?</div>
+          <div style="font-size:13px;font-weight:600;margin-top:3px;">Flat USD from $0.56/1K · $0/mo · Balance never expires · 145 platforms &amp; 1,269 APIs.</div>
+        </div>
+        <a class="cta-btn" href="https://everyinfra.com/auth/logto/login?first_screen=register&amp;ref=g2-ft-viewer-b1" target="_blank" rel="noopener noreferrer">
+          Get $1 Free API Key →
+        </a>
+      </div>
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div>
+          <div style="font-weight:900;font-size:15px;">Extract straight from any browser tab</div>
+          <div style="font-size:12.5px;color:#4b5563;">Zero telemetry · Zero cookies · Chrome / Edge / Firefox</div>
+        </div>
+        <a class="btn-sec mono" style="text-decoration:none;" href="https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk" target="_blank" rel="noopener noreferrer">
+          Install Extension ↗
+        </a>
+      </div>
+    </section>
+
+    
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>Operator: <strong>EveryInfra LLC</strong> (spółka USA) · 145 platform · 1 269 API platformowych · 17 narzędzi wyszukiwania AI · od $0,56/1K USD</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-geoarb-pl" target="_blank" rel="noopener">Bezpieczeństwo</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-geoarb-pl" target="_blank" rel="noopener">Umowa DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-geoarb-pl" target="_blank" rel="noopener">Prywatność</a></div></footer><!-- G2-TRUST-END -->
+  </main>
+
+  <script>
+    "use strict";
+    const API_BASE = "https://api.everyinfra.com";
+    const $ = (id) => document.getElementById(id);
+
+    const SAMPLES = {
+      transcript: {
+        platform: "youtube",
+        action: "transcript",
+        language: "en",
+        data: {
+          segments: [
+            { start: 0.0, dur: 3.4, text: "Welcome to EveryInfra structured web data APIs." },
+            { start: 3.4, dur: 4.1, text: "Convert YouTube, TikTok, Threads, Shopee, and Google Maps into clean JSON." },
+            { start: 7.5, dur: 3.8, text: "Export directly to Excel UTF-8 CSV, Google Sheets TSV, SRT, or Remote MCP." }
+          ]
+        }
+      },
+      gmaps: {
+        platform: "google_maps_reviews",
+        action: "search",
+        data: {
+          places: [
+            { name: "Nylon Coffee Roasters", rating: 4.8, reviews: 912, category: "Cafe", address: "4 Everton Park, Singapore", price_level: "$$" },
+            { name: "Tiong Hoe Specialty Coffee", rating: 4.7, reviews: 785, category: "Coffee Shop", address: "170 Stirling Rd, Singapore", price_level: "$$" },
+            { name: "Chye Seng Huat Hardware", rating: 4.5, reviews: 2140, category: "Coffee Roasters", address: "150 Tyrwhitt Rd, Singapore", price_level: "$$" }
+          ]
+        }
+      },
+      srt: `1\n00:00:00,000 --> 00:00:03,400\nWelcome to EveryInfra instant converter.\n\n2\n00:00:03,400 --> 00:00:07,500\nPaste any SRT, VTT, or JSON payload to export CSV, Sheets TSV, or Markdown.`
+    };
+
+    function matchUrl(rawUrl) {
+      let u;
+      try { u = new URL(rawUrl); } catch (_) { return null; }
+      const host = u.hostname.replace(/^www\./, "").toLowerCase();
+      const path = u.pathname || "/";
+      if (host === "youtube.com" || host === "m.youtube.com" || host === "youtu.be") {
+        if (host === "youtu.be" || (path === "/watch" && u.searchParams.has("v")) || path.startsWith("/shorts/")) {
+          return { platform: "youtube", actions: [
+            { action: "transcript", label: "YouTube Transcript ($0.56/1K)", params: { url: rawUrl } },
+            { action: "video", label: "YouTube Video Metadata ($0.56/1K)", params: { url: rawUrl } },
+            { action: "comments", label: "YouTube Comments ($0.56/1K)", params: { url: rawUrl } },
+          ]};
+        }
+      }
+      if (host.endsWith("tiktok.com")) {
+        if (/\/video\/\d+/.test(path) || host === "vm.tiktok.com" || host === "vt.tiktok.com") {
+          return { platform: "tiktok", actions: [
+            { action: "transcript", label: "TikTok Transcript ($0.56/1K)", params: { url: rawUrl } },
+            { action: "video", label: "TikTok Video Metadata ($0.56/1K)", params: { url: rawUrl } },
+            { action: "comments", label: "TikTok Comments ($0.56/1K)", params: { url: rawUrl } },
+          ]};
+        }
+        const m = path.match(/^\/@([^/?#]+)/);
+        if (m) return { platform: "tiktok", actions: [{ action: "profile", label: "TikTok Profile ($0.56/1K)", params: { username: m[1] } }] };
+      }
+      if (host === "threads.net" || host === "threads.com") {
+        if (/^\/@[^/]+\/post\/[^/]+/.test(path)) {
+          return { platform: "threads", actions: [
+            { action: "post_detail", label: "Threads Post ($0.56/1K)", params: { url: rawUrl } },
+            { action: "comments", label: "Threads Replies ($0.56/1K)", params: { url: rawUrl } },
+          ]};
+        }
+        const m = path.match(/^\/@([^/?#]+)\/?$/);
+        if (m) return { platform: "threads", actions: [
+          { action: "profile", label: "Threads Profile ($0.56/1K)", params: { username: m[1] } },
+          { action: "user_posts", label: "Threads Posts ($0.56/1K)", params: { username: m[1] } },
+          { action: "followers", label: "Threads Followers ($0.56/1K)", params: { username: m[1] } },
+        ]};
+      }
+      if (/^shopee\.[a-z.]+$/.test(host)) {
+        if (/-i\.(\d+)\.(\d+)/.test(path) || /^\/product\/(\d+)\/(\d+)/.test(path)) {
+          return { platform: "shopee", actions: [
+            { action: "product_specs", label: "Shopee Specs ($0.56/1K)", params: { url: rawUrl } },
+            { action: "profile", label: "Shopee Full Product ($5.60/1K)", params: { url: rawUrl } },
+          ]};
+        }
+        const m = path.match(/^\/([a-zA-Z0-9._-]{2,64})\/?$/);
+        if (m) return { platform: "shopee", actions: [
+          { action: "shop_info", label: "Shopee Shop Info ($0.56/1K)", params: { shop: m[1] } },
+          { action: "shop", label: "Shopee Shop Listings ($1.39/1K)", params: { shop: m[1] } },
+        ]};
+      }
+      if (/^(?:maps\.)?google\.[a-z.]+$/.test(host) && (path.startsWith("/maps") || host.startsWith("maps.google."))) {
+        if (path.includes("/maps/place/") || path.startsWith("/place/")) {
+          return { platform: "google_maps_reviews", actions: [
+            { action: "profile", label: "Google Maps Place ($1.39/1K)", params: { url: rawUrl } },
+            { action: "reviews", label: "Google Maps Reviews ($1.39/1K)", params: { url: rawUrl } },
+          ]};
+        }
+        const m = path.match(/\/(?:maps\/)?search\/([^/?#]+)/);
+        if (m) return { platform: "google_maps_reviews", actions: [
+          { action: "search", label: "Google Maps Search ($1.39/1K)", params: { keyword: decodeURIComponent(m[1]).replace(/\+/g, " ") } },
+        ]};
+      }
+      if (host.endsWith("linkedin.com")) {
+        const cm = path.match(/^\/company\/([^/?#]+)/);
+        if (cm) return { platform: "linkedin", actions: [
+          { action: "company_profile", label: "LinkedIn Company ($0.56/1K)", params: { company: decodeURIComponent(cm[1]) } },
+          { action: "employees", label: "LinkedIn Employees ($0.79/1K)", params: { company: decodeURIComponent(cm[1]) } },
+        ]};
+        const pm = path.match(/^\/in\/([^/?#]+)/);
+        if (pm) return { platform: "linkedin", actions: [
+          { action: "person_profile", label: "LinkedIn Person ($0.78/1K)", params: { username: decodeURIComponent(pm[1]) } },
+        ]};
+      }
+      if (/^amazon\.[a-z.]+$/.test(host) && /\/(?:dp|gp\/product)\/[A-Z0-9]{10}/i.test(path)) {
+        return { platform: "amazon", actions: [
+          { action: "profile", label: "Amazon Product ($1.39/1K)", params: { url: rawUrl } },
+          { action: "reviews", label: "Amazon Reviews ($1.39/1K)", params: { url: rawUrl } },
+        ]};
+      }
+      if (host === "x.com" || host === "twitter.com") {
+        const sm = path.match(/^\/[^/]+\/status\/(\d+)/);
+        if (sm) return { platform: "twitter", actions: [
+          { action: "post", label: "X Post ($0.56/1K)", params: { id: sm[1] } },
+          { action: "comments", label: "X Replies ($0.56/1K)", params: { id: sm[1] } },
+        ]};
+        const um = path.match(/^\/([a-zA-Z0-9_]{1,20})\/?$/);
+        if (um) return { platform: "twitter", actions: [{ action: "profile", label: "X Profile ($0.56/1K)", params: { username: um[1] } }] };
+      }
+      if (host.endsWith("reddit.com") && /^\/r\/[^/]+\/comments\//.test(path)) {
+        return { platform: "reddit", actions: [
+          { action: "post_detail", label: "Reddit Post ($0.56/1K)", params: { url: rawUrl } },
+          { action: "comments", label: "Reddit Comments ($0.79/1K)", params: { url: rawUrl } },
+        ]};
+      }
+      if (host === "github.com") {
+        const rm = path.match(/^\/([a-zA-Z0-9_.-]+)\/([a-zA-Z0-9_.-]+)(?:\/|$)/);
+        if (rm) return { platform: "github", actions: [
+          { action: "repository", label: "GitHub Repo ($0.96/1K)", params: { url: `https://github.com/${rm[1]}/${rm[2]}` } },
+        ]};
+      }
+      if (host === "instagram.com") {
+        if (/^\/(p|reel|reels)\//.test(path)) return { platform: "instagram", actions: [{ action: "post", label: "Instagram Post ($0.56/1K)", params: { url: rawUrl } }] };
+        const um = path.match(/^\/([a-zA-Z0-9._]{2,30})\/?$/);
+        if (um) return { platform: "instagram", actions: [{ action: "profile", label: "Instagram Profile ($0.56/1K)", params: { username: um[1] } }] };
+      }
+      if (host.endsWith("bilibili.com") && path.includes("/video/")) {
+        return { platform: "bilibili", actions: [{ action: "subtitles", label: "Bilibili Subtitles ($0.79/1K)", params: { url: rawUrl } }] };
+      }
+      if (host.endsWith("douyin.com") && (path.includes("/video/") || u.searchParams.has("modal_id"))) {
+        return { platform: "douyin", actions: [{ action: "transcript", label: "Douyin Transcript ($0.56/1K)", params: { url: rawUrl } }] };
+      }
+      if (host.endsWith("xiaohongshu.com") && (path.includes("/explore/") || path.includes("/discovery/item/"))) {
+        return { platform: "xiaohongshu", actions: [{ action: "note", label: "Xiaohongshu Note ($5.56/1K)", params: { url: rawUrl } }] };
+      }
+      if (host.endsWith("zhihu.com") && (path.startsWith("/question/") || path.startsWith("/p/"))) {
+        return { platform: "zhihu", actions: [{ action: "content_detail", label: "Zhihu Content ($0.56/1K)", params: { url: rawUrl } }] };
+      }
+      if ((host.endsWith("yangkeduo.com") || host.endsWith("pinduoduo.com")) && u.searchParams.get("goods_id")) {
+        return { platform: "pinduoduo", actions: [{ action: "subsidy_check", label: "Pinduoduo Subsidy Check ($6.00/1K)", params: { product_ids: [u.searchParams.get("goods_id")] } }] };
+      }
+      return null;
+    }
+
+    function parseSrtOrVtt(raw) {
+      const blocks = raw.replace(/\r\n/g, "\n").replace(/^WEBVTT[^\n]*\n+/, "").trim().split(/\n\s*\n/);
+      const out = [];
+      for (const b of blocks) {
+        const lines = b.split("\n").map((s) => s.trim()).filter(Boolean);
+        const timeIdx = lines.findIndex((l) => l.includes("-->"));
+        if (timeIdx === -1) continue;
+        const [s, e] = lines[timeIdx].split("-->").map((x) => x.trim());
+        out.push({ index: out.length + 1, start: s, end: e, text: lines.slice(timeIdx + 1).join(" ") });
+      }
+      return out.length ? { segments: out } : null;
+    }
+
+    function fmtTime(sec, comma) {
+      const n = Math.max(0, Number(sec) || 0);
+      const hh = String(Math.floor(n / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((n % 3600) / 60)).padStart(2, "0");
+      const ss = String(Math.floor(n % 60)).padStart(2, "0");
+      const ms = String(Math.round((n - Math.floor(n)) * 1000)).padStart(3, "0");
+      return `${hh}:${mm}:${ss}${comma ? "," : "."}${ms}`;
+    }
+
+    function extractRows(data) {
+      const root = data && typeof data === "object" && data.data ? data.data : data;
+      let rows = null;
+      if (Array.isArray(root)) rows = root;
+      else if (root && typeof root === "object") {
+        for (const k of ["segments", "transcript", "places", "comments", "items", "employees", "reviews", "results", "posts", "list"]) {
+          if (Array.isArray(root[k]) && root[k].length) { rows = root[k]; break; }
+        }
+        if (!rows) rows = [root];
+      } else rows = [{ value: root }];
+      const flatRows = rows.map((r) => (r && typeof r === "object" && !Array.isArray(r) ? r : { value: r }));
+      const headers = [];
+      const seen = new Set();
+      flatRows.slice(0, 100).forEach((r) => Object.keys(r).forEach((k) => { if (!seen.has(k)) { seen.add(k); headers.push(k); } }));
+      return { headers, flatRows };
+    }
+
+    function csvCell(v) {
+      if (v === null || v === undefined) return "";
+      const s = typeof v === "object" ? JSON.stringify(v) : String(v);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+    function tsvCell(v) {
+      if (v === null || v === undefined) return "";
+      return (typeof v === "object" ? JSON.stringify(v) : String(v)).replace(/[\t\r\n]+/g, " ");
+    }
+    function mdCell(v) {
+      if (v === null || v === undefined) return "";
+      return (typeof v === "object" ? JSON.stringify(v) : String(v)).replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
+    }
+
+    function toSrtVtt(flatRows) {
+      if (!flatRows.length || !("text" in flatRows[0])) {
+        return "# No timestamped transcript segments found in this payload.\n# Load a YouTube / TikTok / Douyin / Bilibili transcript or paste SRT/VTT.";
+      }
+      const srt = flatRows.map((r, i) => {
+        const start = typeof r.start === "string" && r.start.includes(":") ? r.start.replace(".", ",") : fmtTime(r.start || 0, true);
+        const end = r.end
+          ? (typeof r.end === "string" && r.end.includes(":") ? r.end.replace(".", ",") : fmtTime(r.end, true))
+          : fmtTime((Number(r.start) || 0) + (Number(r.dur || r.duration) || 3), true);
+        return `${i + 1}\n${start} --> ${end}\n${r.text || ""}`;
+      }).join("\n\n");
+      const vtt = "WEBVTT\n\n" + srt.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+      return `=== SRT FORMAT ===\n${srt}\n\n=== WEBVTT FORMAT ===\n${vtt}`;
+    }
+
+    function toTsInterface(headers, flatRows) {
+      const sample = flatRows[0] || {};
+      const fields = headers.map((h) => {
+        const v = sample[h];
+        const t = v === null || v === undefined ? "unknown" : Array.isArray(v) ? "unknown[]" : typeof v;
+        const safeKey = /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(h) ? h : JSON.stringify(h);
+        return `  ${safeKey}: ${t};`;
+      });
+      return `export interface EveryInfraRecord {\n${fields.join("\n")}\n}\n`;
+    }
+
+    function buildCode(meta) {
+      if (!meta) return "# Select or extract a live URL above to generate cURL, Python & Remote MCP snippets.";
+      const body = JSON.stringify({ platform: meta.platform, action: meta.action, params: meta.params });
+      const pretty = JSON.stringify({ platform: meta.platform, action: meta.action, params: meta.params }, null, 2);
+      return [
+        "# 1. cURL",
+        `curl -X POST "${API_BASE}/api/v1/social" \\`,
+        `  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\`,
+        `  -H "Content-Type: application/json" \\`,
+        `  -d '${body.replace(/'/g, "'\\''")}'`,
+        "",
+        "# 2. Python (httpx)",
+        `import os, httpx`,
+        `resp = httpx.post("${API_BASE}/api/v1/social", headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}, json=${pretty}, timeout=60)`,
+        `print(resp.json())`,
+        "",
+        "# 3. Remote MCP (https://api.everyinfra.com/mcp/all)",
+        `Fetch structured data via EveryInfra platform="${meta.platform}" action="${meta.action}" params=${body}.`
+      ].join("\n");
+    }
+
+    let state = { match: null, headers: [], rows: [], outputs: {}, tab: "table", sbxToken: "" };
+
+    function setStatus(msg, kind) {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = `status mono ${kind || ""}`;
+      el.classList.remove("hidden");
+    }
+
+    function renderTable(filterText) {
+      const q = (filterText || "").toLowerCase().trim();
+      const rows = q ? state.rows.filter((r) => JSON.stringify(r).toLowerCase().includes(q)) : state.rows;
+      $("row-cnt").textContent = String(rows.length);
+      const ths = state.headers.map((h) => `<th>${h.replace(/</g, "&lt;")}</th>`).join("");
+      const trs = rows.slice(0, 500).map((r) =>
+        `<tr>${state.headers.map((h) => {
+          const val = r[h] === null || r[h] === undefined ? "" : (typeof r[h] === "object" ? JSON.stringify(r[h]) : String(r[h]));
+          return `<td>${val.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</td>`;
+        }).join("")}</tr>`
+      ).join("");
+      $("view-table").innerHTML = `<table><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>`;
+    }
+
+    function showTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "table") {
+        $("view-table").classList.remove("hidden");
+        $("view-pre").classList.add("hidden");
+        $("filter-in").classList.remove("hidden");
+      } else {
+        $("view-table").classList.add("hidden");
+        $("view-pre").classList.remove("hidden");
+        $("filter-in").classList.add("hidden");
+        $("view-pre").textContent = state.outputs[tab] || "";
+      }
+    }
+
+    function populateOutputs(data, meta) {
+      const { headers, flatRows } = extractRows(data);
+      state.headers = headers;
+      state.rows = flatRows;
+      const csv = [headers.map(csvCell).join(","), ...flatRows.map((r) => headers.map((h) => csvCell(r[h])).join(","))].join("\n");
+      const tsv = [headers.map(tsvCell).join("\t"), ...flatRows.map((r) => headers.map((h) => tsvCell(r[h])).join("\t"))].join("\n");
+      const md = [
+        `| ${headers.map(mdCell).join(" | ")} |`,
+        `| ${headers.map(() => "---").join(" | ")} |`,
+        ...flatRows.slice(0, 200).map((r) => `| ${headers.map((h) => mdCell(r[h])).join(" | ")} |`)
+      ].join("\n");
+      state.outputs = {
+        json: JSON.stringify(data, null, 2),
+        csv,
+        tsv,
+        srt: toSrtVtt(flatRows),
+        md,
+        ts: toTsInterface(headers, flatRows),
+        code: buildCode(meta),
+      };
+      $("out-section").classList.remove("hidden");
+      renderTable($("filter-in").value);
+      showTab("table");
+    }
+
+    function syncUrlInput(val) {
+      const m = matchUrl(val.trim());
+      state.match = m;
+      const sel = $("act-sel");
+      sel.innerHTML = "";
+      if (!m) {
+        sel.innerHTML = `<option value="">Paste a supported public URL…</option>`;
+        return;
+      }
+      m.actions.forEach((a, i) => {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = a.label;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function runLiveFetch() {
+      if (!state.match) { setStatus("Please enter a valid supported URL (or click a 1-click example chip above).", "err"); return; }
+      const act = state.match.actions[Number($("act-sel").value) || 0];
+      const btn = $("fetch-btn");
+      btn.disabled = true;
+      setStatus(`Calling EveryInfra live sandbox (${state.match.platform}.${act.action})…`);
+      const t0 = performance.now();
+      try {
+        if (!state.sbxToken) {
+          const tkRes = await fetch(`${API_BASE}/api/v1/sandbox/token`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ ref: "g2-ft-viewer-b1", client_name: "standalone-json-viewer" }),
+          });
+          const tk = await tkRes.json().catch(() => ({}));
+          if (!tkRes.ok || !tk.token) throw new Error(tk.message || `Sandbox unavailable (HTTP ${tkRes.status})`);
+          state.sbxToken = tk.token;
+        }
+        const res = await fetch(`${API_BASE}/api/v1/social`, {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${state.sbxToken}` },
+          body: JSON.stringify({ platform: state.match.platform, action: act.action, params: act.params }),
+        });
+        const ms = Math.round(performance.now() - t0);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.message || data.error?.message || `HTTP ${res.status}`);
+        populateOutputs(data, { platform: state.match.platform, action: act.action, params: act.params });
+        setStatus(`HTTP 200 · ${ms}ms · ${state.rows.length} rows extracted via free $0.05 sandbox`, "ok");
+      } catch (err) {
+        setStatus(err.message || "Request failed", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function runOfflineConvert() {
+      const raw = $("raw-in").value.trim();
+      if (!raw) { setStatus("Paste JSON, SRT, or VTT text first.", "err"); return; }
+      try {
+        const parsed = JSON.parse(raw);
+        populateOutputs(parsed, null);
+        setStatus(`Converted JSON locally (0 network) · ${state.rows.length} rows ready for CSV / Sheets / Markdown / TypeScript`, "ok");
+      } catch (_) {
+        const subs = parseSrtOrVtt(raw);
+        if (!subs) { setStatus("Could not parse as JSON, SRT, or VTT.", "err"); return; }
+        populateOutputs(subs, null);
+        setStatus(`Parsed ${subs.segments.length} SRT/VTT subtitle cues locally`, "ok");
+      }
+    }
+
+    $("mode-live").addEventListener("click", () => {
+      $("mode-live").classList.add("active"); $("mode-offline").classList.remove("active");
+      $("panel-live").classList.remove("hidden"); $("panel-offline").classList.add("hidden");
+    });
+    $("mode-offline").addEventListener("click", () => {
+      $("mode-offline").classList.add("active"); $("mode-live").classList.remove("active");
+      $("panel-offline").classList.remove("hidden"); $("panel-live").classList.add("hidden");
+    });
+    $("url-in").addEventListener("input", (e) => syncUrlInput(e.target.value));
+    $("fetch-btn").addEventListener("click", runLiveFetch);
+    $("parse-btn").addEventListener("click", runOfflineConvert);
+    $("filter-in").addEventListener("input", (e) => renderTable(e.target.value));
+
+    document.querySelectorAll("[data-url]").forEach((el) => {
+      el.addEventListener("click", () => {
+        $("url-in").value = el.dataset.url;
+        syncUrlInput(el.dataset.url);
+        runLiveFetch();
+      });
+    });
+    document.querySelectorAll("[data-sample]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const k = el.dataset.sample;
+        const payload = SAMPLES[k];
+        if (typeof payload === "string") {
+          $("mode-offline").click();
+          $("raw-in").value = payload;
+          runOfflineConvert();
+        } else {
+          $("raw-in").value = JSON.stringify(payload, null, 2);
+          populateOutputs(payload, { platform: payload.platform, action: payload.action, params: { url: "https://www.youtube.com/watch?v=9bZkp7q19f0" } });
+          setStatus(`Loaded instant offline sample (${payload.platform}.${payload.action}) · ${state.rows.length} rows`, "ok");
+        }
+      });
+    });
+
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
+
+    $("copy-btn").addEventListener("click", async () => {
+      const key = state.tab === "table" ? "tsv" : state.tab;
+      await navigator.clipboard.writeText(state.outputs[key] || "");
+      $("copy-btn").textContent = key === "tsv" ? "Paste in Sheets!" : "Copied!";
+      setTimeout(() => { $("copy-btn").textContent = "Copy"; }, 1400);
+    });
+
+    $("dl-btn").addEventListener("click", () => {
+      const key = state.tab === "table" ? "csv" : state.tab;
+      const extMap = { json: "json", csv: "csv", tsv: "tsv", srt: "srt", md: "md", ts: "ts", code: "txt" };
+      const content = state.outputs[key] || "";
+      if (!content) return;
+      const body = (key === "csv" || key === "tsv") ? `\uFEFF${content}` : content;
+      const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `everyinfra-export.${extMap[key] || "txt"}`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    // Boot with instant offline transcript sample preloaded so first-time visitors see live Table/CSV/Sheets/SRT immediately
+    populateOutputs(SAMPLES.transcript, { platform: "youtube", action: "transcript", params: { url: "https://www.youtube.com/watch?v=9bZkp7q19f0" } });
+  </script>
+</body>
+</html>

@@ -20,11 +20,11 @@
 | **Microsoft Edge / Manual Load** | [Download Latest Releases](https://github.com/everyinfra/everyinfra-browser-extension/releases) | Chrome, Edge & Firefox MV3 zips |
 | **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Instant $10 Prepaid Key](https://everyinfra.com/en/prepaid?ref=g2-gh-ext-b1) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) | `145` platforms · `1,269` platform APIs (plus `17` standalone search tools) |
 
-## 30 Free Zero-Login Developer & Data Tools (155 Localized Pages Live Across 5 Languages)
+## 30 Free Zero-Login Developer & Data Tools (177 Localized Pages Live Across 7 Languages)
 
-Try all 30 standalone browser utilities directly — **100% localized across `EN / 中文 / 日本語 / 한국어 / PT-BR`** (`155` static `hreflang`-linked pages + `sitemap.xml`), operated by **EveryInfra LLC** (US Registered Entity):
+Try all 30 standalone browser utilities directly — localized across **`EN / DE / PL / PT-BR / 中文 / 日本語 / 한국어`** (`177` static `hreflang`-linked pages + `sitemap.xml`), operated by **EveryInfra LLC** (US Registered Entity):
 
-👉 **[English Hub](https://everyinfra.github.io/everyinfra-browser-extension/)** · **[中文](https://everyinfra.github.io/everyinfra-browser-extension/zh/)** · **[日本語](https://everyinfra.github.io/everyinfra-browser-extension/ja/)** · **[한국어](https://everyinfra.github.io/everyinfra-browser-extension/ko/)** · **[Português (BR)](https://everyinfra.github.io/everyinfra-browser-extension/pt-br/)**
+👉 **[English Hub](https://everyinfra.github.io/everyinfra-browser-extension/)** · **[Deutsch (DE)](https://everyinfra.github.io/everyinfra-browser-extension/de/)** · **[Polski (PL)](https://everyinfra.github.io/everyinfra-browser-extension/pl/)** · **[Português (BR)](https://everyinfra.github.io/everyinfra-browser-extension/pt-br/)** · **[中文](https://everyinfra.github.io/everyinfra-browser-extension/zh/)** · **[日本語](https://everyinfra.github.io/everyinfra-browser-extension/ja/)** · **[한국어](https://everyinfra.github.io/everyinfra-browser-extension/ko/)**
 
 1. **[Social Fetch Alternative & Drop-In Migrator (145 vs 88 Platforms · `$0.56/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/socialfetch-to-everyinfra-migrator.html)** — Compare Social Fetch (`$2.36/1K` PAYG `$59` min, `5×` LinkedIn multiplier, default auto-refill) vs EveryInfra (`145` platforms, `1,269` APIs, `$10` instant prepaid key).
 2. **[Olostep Alternative & Scrape/Search/Map Migrator (`$0.6944/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/olostep-to-everyinfra-migrator.html)** — Replace Olostep (`$1.60/1K` starter, `$5/1K` Web Map, 6-month balance expiry) with flat `$0.6944/1K` Read/Search/Map/Crawl + `145` dedicated structured platforms (balance never expires).
