@@ -6,7 +6,7 @@
   <title>Claude Opus 5.6 &amp; Sonnet 5.6 + MCP Data Tool Cost Calculator · EveryInfra</title>
   <meta name="description" content="Calculate monthly AI agent costs combining Claude Sonnet 5.6 ($2/$10 per 1M tokens) or Opus 5.6 ($4/$20) with EveryInfra pay-as-you-go MCP data tools from $0.56/1K ($0/mo) vs monthly subscriptions." />
   <meta property="og:title" content="Claude 5.6 (Opus $4/$20 &amp; Sonnet $2/$10) + MCP Data Cost Calculator · EveryInfra" />
-  <meta property="og:description" content="Estimate full-stack Claude 5.6 agent token spend + live 138-platform Remote MCP data costs ($0.56/1K, $0/mo) vs fixed monthly scraping plans." />
+  <meta property="og:description" content="Estimate full-stack Claude 5.6 (Opus $4/$20 1M context &amp; Sonnet $2/$10) token spend + live 139-platform Remote MCP data costs ($0.56/1K, $0/mo) vs fixed monthly plans." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/claude-5-6-mcp-cost-calculator.html" />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/3c954067ed9de3652759f0bfe1018b1025.jpg" />
@@ -63,14 +63,14 @@
         EveryInfra · Claude 5.6 + MCP Data Tool Cost Calculator
       </div>
       <div style="font-size:12px;font-weight:700;color:var(--muted);">
-        <a href="./index.html" style="color:var(--ink);font-weight:800;">← All 18 Free Tools</a> · 138 Platforms · 1,142 APIs
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← All 22 Free Tools</a> · 139 Platforms · 1,151 APIs
       </div>
     </div>
 
     <div class="banner">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="pill mono">CLAUDE 5.6 PRICING</span>
-        <span style="font-size:13px;font-weight:800;">Model full-stack agent TCO: <strong>Sonnet 5.6 ($2/$10 per 1M)</strong> &amp; <strong>Opus 5.6 ($4/$20 per 1M)</strong> + live Remote MCP data from <strong>$0.56/1K</strong> ($0/mo)</span>
+        <span style="font-size:13px;font-weight:800;">Model full-stack agent TCO: <strong>Opus 5.6 ($4/$20 · 1M context · Vision/Video)</strong> &amp; <strong>Sonnet 5.6 ($2/$10)</strong> + Remote MCP data from <strong>$0.56/1K</strong> ($0/mo)</span>
       </div>
       <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">100% browser-side</span>
     </div>
@@ -83,6 +83,7 @@
       <button class="chip" type="button" data-preset="growth">2. Social &amp; Transcripts (500/d · Sonnet)</button>
       <button class="chip" type="button" data-preset="leadgen">3. B2B LinkedIn (1K/d · Opus)</button>
       <button class="chip" type="button" data-preset="scale">4. Enterprise Fleet (5K/d · Sonnet)</button>
+      <button class="chip" type="button" data-preset="opus1m">5. Opus 5.6 1M Video/Transcript (200/d)</button>
     </div>
 
     <div class="grid">
@@ -91,11 +92,11 @@
         <div class="model-btns">
           <button class="mbtn active" type="button" data-model="sonnet">
             <strong>Claude Sonnet 5.6</strong>
-            <span class="mono">$2.00 in / $10.00 out · Free default</span>
+            <span class="mono">$2.00 in / $10.00 out · Fast coding &amp; search</span>
           </button>
           <button class="mbtn" type="button" data-model="opus">
             <strong>Claude Opus 5.6</strong>
-            <span class="mono">$4.00 in / $20.00 out · Frontier reasoning</span>
+            <span class="mono">$4.00 in / $20.00 out · 1M ctx · Vision/Video</span>
           </button>
         </div>
 
@@ -105,8 +106,8 @@
         <label class="row-val" for="callsSlider"><span>3. MCP Data Tool Calls per Task</span><strong id="callsVal" class="mono" style="color:var(--ink);">4 calls (60,000/mo)</strong></label>
         <input id="callsSlider" type="range" min="1" max="20" step="1" value="4" />
 
-        <label class="row-val" for="inTokSlider"><span>4. Avg Input Tokens per Task (Context + JSON)</span><strong id="inTokVal" class="mono" style="color:var(--ink);">6,000 tokens</strong></label>
-        <input id="inTokSlider" type="range" min="1000" max="40000" step="1000" value="6000" />
+        <label class="row-val" for="inTokSlider"><span>4. Avg Input Tokens per Task (up to 250K / 1M ctx)</span><strong id="inTokVal" class="mono" style="color:var(--ink);">6,000 tokens</strong></label>
+        <input id="inTokSlider" type="range" min="1000" max="250000" step="1000" value="6000" />
 
         <label class="row-val" for="outTokSlider"><span>5. Avg Output Tokens per Task</span><strong id="outTokVal" class="mono" style="color:var(--ink);">1,200 tokens</strong></label>
         <input id="outTokSlider" type="range" min="200" max="8000" step="200" value="1200" />
@@ -157,7 +158,7 @@
 
     <div class="cta-bar">
       <div>
-        <div style="font-weight:900;font-size:15.5px;">Pair Claude 5.6 with 138 live platforms &amp; 1,142 platform APIs — $1 free trial</div>
+        <div style="font-weight:900;font-size:15.5px;">Pair Claude 5.6 with 139 live platforms &amp; 1,151 platform APIs — $1 free trial</div>
         <div style="font-size:12.5px;font-weight:700;">Zero monthly subscription · Hard per-key USD spend caps · One stateless Remote MCP endpoint.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
@@ -177,7 +178,8 @@
       indie: { model: "sonnet", tasks: 100, calls: 3, inTok: 4000, outTok: 1000, mix: "0.6944|199" },
       growth: { model: "sonnet", tasks: 500, calls: 5, inTok: 6000, outTok: 1200, mix: "0.56|149" },
       leadgen: { model: "opus", tasks: 1000, calls: 4, inTok: 8000, outTok: 1600, mix: "0.778|299" },
-      scale: { model: "sonnet", tasks: 5000, calls: 6, inTok: 10000, outTok: 1400, mix: "0.56|149" }
+      scale: { model: "sonnet", tasks: 5000, calls: 6, inTok: 10000, outTok: 1400, mix: "0.56|149" },
+      opus1m: { model: "opus", tasks: 200, calls: 6, inTok: 80000, outTok: 2000, mix: "0.56|149" }
     };
 
     let currentModel = "sonnet";
