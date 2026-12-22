@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Claude Opus 5.6 ($4/$20・1M) & Sonnet 5.6 + MCP コスト計算機 · EveryInfra</title>
+  <meta name="description" content="Claude Opus 5.6 ($4/$20・1Mコンテキスト/映像認識) と Sonnet 5.6 ($2/$10) のトークン費用＋EveryInfra 139媒体 Remote MCP 従量コスト($0.56/1K・月額$0)を無料試算。" />
+  <meta property="og:title" content="Claude Opus 5.6 ($4/$20・1M) & Sonnet 5.6 + MCP コスト計算機 · EveryInfra" />
+  <meta property="og:description" content="Claude Opus 5.6 ($4/$20・1Mコンテキスト/映像認識) と Sonnet 5.6 ($2/$10) のトークン費用＋EveryInfra 139媒体 Remote MCP 従量コスト($0.56/1K・月額$0)を無料試算。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/claude-5-6-mcp-cost-calculator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/3c954067ed9de3652759f0bfe1018b1025.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/21/3c954067ed9de3652759f0bfe1018b1025.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --coral:#ff5c35; --ok:#ecfdf5; --warn:#fffbeb; --soft:#e5e7eb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14.5px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:26px 30px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1.5px solid var(--soft); gap:10px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:18px; }
+    .banner { margin-top:16px; padding:11px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--warn); display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .pill { padding:4px 10px; border-radius:7px; background:var(--ink); color:#ffffff; font-weight:900; font-size:12px; }
+    h1 { font-size:32px; line-height:1.08; font-weight:900; letter-spacing:-0.03em; margin:16px 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:920px; }
+    .chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:14px; }
+    .chip { padding:6px 10px; border:1.5px solid var(--ink); border-radius:8px; background:var(--surface); font-weight:800; font-size:12px; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:14px; padding:18px 20px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:11px 0 5px; }
+    label:first-child { margin-top:0; }
+    .row-val { display:flex; justify-content:space-between; align-items:center; }
+    input[type="range"], select { width:100%; }
+    select { padding:7px 10px; border:2px solid var(--ink); border-radius:8px; background:var(--surface); color:var(--ink); font-weight:700; font-size:12.5px; }
+    .model-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .mbtn { padding:10px 12px; border:2px solid var(--ink); border-radius:10px; background:var(--bg); text-align:left; cursor:pointer; font-family:inherit; }
+    .mbtn.active { background:var(--ink); color:#ffffff; }
+    .mbtn strong { display:block; font-size:13.5px; }
+    .mbtn span { font-size:11.5px; opacity:0.85; }
+    .hero-cost { background:var(--mint); border:2px solid var(--ink); border-radius:12px; padding:14px 16px; }
+    .big-num { font-size:36px; font-weight:900; line-height:1.05; letter-spacing:-0.03em; margin:4px 0; }
+    .stat-box { background:#ffffff; border:2px solid var(--ink); border-radius:10px; padding:10px 13px; margin-top:10px; }
+    .srow { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px dashed var(--soft); font-size:12.8px; gap:8px; }
+    .srow:last-child { border-bottom:none; }
+    .bar-wrap { margin-top:10px; height:12px; border:1.5px solid var(--ink); border-radius:999px; overflow:hidden; display:flex; background:#ffffff; }
+    .bar-llm { background:var(--ink); height:100%; }
+    .bar-data { background:var(--teal); height:100%; }
+    pre { margin:8px 0 0; background:var(--bg); border:2px solid var(--ink); border-radius:10px; padding:11px; font-size:11.3px; line-height:1.45; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+    .btn-sec { padding:5px 10px; border:1.5px solid var(--ink); border-radius:7px; background:var(--surface); color:var(--ink); font-weight:800; font-size:11.5px; cursor:pointer; }
+    .btn-sec:hover { background:var(--mint); }
+    .cta-bar { margin-top:18px; background:var(--mint); border:2px solid var(--ink); border-radius:14px; padding:16px 20px; box-shadow:5px 5px 0 var(--ink); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; padding:10px 16px; background:var(--ink); color:#ffffff; text-decoration:none; border-radius:9px; font-weight:800; font-size:13px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/claude-5-6-mcp-cost-calculator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/claude-5-6-mcp-cost-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/claude-5-6-mcp-cost-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/claude-5-6-mcp-cost-calculator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/claude-5-6-mcp-cost-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/claude-5-6-mcp-cost-calculator.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 139 Platforms · 1,151 APIs</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../claude-5-6-mcp-cost-calculator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../zh/claude-5-6-mcp-cost-calculator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">日本語</span><a href="../ko/claude-5-6-mcp-cost-calculator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a><a href="../pt-br/claude-5-6-mcp-cost-calculator.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · Claude 5.6 + MCP Data Tool Cost Calculator
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="../index.html" style="color:var(--ink);font-weight:800;">← 全 24 無料ツール一覧</a> · 139 Platforms · 1,151 APIs
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">CLAUDE 5.6 PRICING</span>
+        <span style="font-size:13px;font-weight:800;">Model full-stack agent TCO: <strong>Opus 5.6 ($4/$20 · 1M context · Vision/Video)</strong> &amp; <strong>Sonnet 5.6 ($2/$10)</strong> + Remote MCP data from <strong>$0.56/1K</strong> ($0/mo)</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">100% browser-side</span>
+    </div>
+
+    <h1>Claude Opus 5.6 & Sonnet 5.6 + MCP エージェント費用計算機</h1>
+    <p class="sub">1日のタスク数とMCPツール呼出数を入力し、<strong>Claude 5.6 トークン費</strong>と<strong>ライブデータAPI層</strong>を瞬時に分離試算。固定月額スクレイパーと $0.56/1K USD従量課金を比較できます。</p>
+
+    <div class="chips">
+      <button class="chip" type="button" data-preset="indie">1. Solo Research (100/d · Sonnet)</button>
+      <button class="chip" type="button" data-preset="growth">2. Social &amp; Transcripts (500/d · Sonnet)</button>
+      <button class="chip" type="button" data-preset="leadgen">3. B2B LinkedIn (1K/d · Opus)</button>
+      <button class="chip" type="button" data-preset="scale">4. Enterprise Fleet (5K/d · Sonnet)</button>
+      <button class="chip" type="button" data-preset="opus1m">5. Opus 5.6 1M Video/Transcript (200/d)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label>1. Select Claude 5.6 Model (Input / Output per 1M Tokens)</label>
+        <div class="model-btns">
+          <button class="mbtn active" type="button" data-model="sonnet">
+            <strong>Claude Sonnet 5.6</strong>
+            <span class="mono">$2.00 in / $10.00 out · Fast coding &amp; search</span>
+          </button>
+          <button class="mbtn" type="button" data-model="opus">
+            <strong>Claude Opus 5.6</strong>
+            <span class="mono">$4.00 in / $20.00 out · 1M ctx · Vision/Video</span>
+          </button>
+        </div>
+
+        <label class="row-val" for="tasksSlider"><span>2. Daily Agent Tasks</span><strong id="tasksVal" class="mono" style="color:var(--ink);">500 / day (15,000/mo)</strong></label>
+        <input id="tasksSlider" type="range" min="20" max="5000" step="20" value="500" />
+
+        <label class="row-val" for="callsSlider"><span>3. MCP Data Tool Calls per Task</span><strong id="callsVal" class="mono" style="color:var(--ink);">4 calls (60,000/mo)</strong></label>
+        <input id="callsSlider" type="range" min="1" max="20" step="1" value="4" />
+
+        <label class="row-val" for="inTokSlider"><span>4. Avg Input Tokens per Task (up to 250K / 1M ctx)</span><strong id="inTokVal" class="mono" style="color:var(--ink);">6,000 tokens</strong></label>
+        <input id="inTokSlider" type="range" min="1000" max="250000" step="1000" value="6000" />
+
+        <label class="row-val" for="outTokSlider"><span>5. Avg Output Tokens per Task</span><strong id="outTokVal" class="mono" style="color:var(--ink);">1,200 tokens</strong></label>
+        <input id="outTokSlider" type="range" min="200" max="8000" step="200" value="1200" />
+
+        <label for="dataMix">6. Primary Live Data MCP Workload</label>
+        <select id="dataMix">
+          <option value="0.56|149">Social &amp; Video Transcripts — YouTube/TikTok/IG/X ($0.56/1K vs $149/mo sub)</option>
+          <option value="0.6944|199" selected>Web Search &amp; URL Read — /api/v1/search ($0.6944/1K vs $199/mo sub)</option>
+          <option value="0.778|299">B2B LinkedIn Profiles &amp; Companies ($0.778/1K vs $299/mo sub)</option>
+          <option value="1.389|249">E-Commerce &amp; Local — Amazon &amp; Google Maps ($1.389/1K vs $249/mo sub)</option>
+        </select>
+      </div>
+
+      <div class="card">
+        <div class="hero-cost">
+          <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;">Estimated Monthly Full-Stack Agent Cost (30 Days)</div>
+          <div class="big-num mono" id="totalCost">$401.66 / mo</div>
+          <div style="font-size:12.5px;font-weight:800;" id="splitSummary">LLM Tokens: $360.00 (89.6%) · EveryInfra MCP Data: $41.66 (10.4%)</div>
+          <div class="bar-wrap">
+            <div id="barLlm" class="bar-llm" style="width:90%;"></div>
+            <div id="barData" class="bar-data" style="width:10%;"></div>
+          </div>
+          <div class="stat-box">
+            <div class="srow"><span id="llmLabel">Claude Sonnet 5.6 ($2/$10 per 1M)</span><strong class="mono" id="llmCost">$360.00/mo</strong></div>
+            <div class="srow"><span>EveryInfra MCP Data (<span id="eiRate" class="mono">$0.6944/1K</span> · <span id="eiTier">Flat PAYG</span>)</span><strong class="mono" id="eiCost" style="color:var(--teal);">$41.66/mo</strong></div>
+            <div class="srow"><span>Typical Fixed Monthly Data Subscription</span><strong class="mono" id="subCost">$199.00/mo</strong></div>
+            <div class="srow"><span>Data-Layer Savings with EveryInfra ($0/mo)</span><strong class="mono" id="dataSave" style="color:#065f46;">Save $157.34/mo (79.1%)</strong></div>
+          </div>
+          <div style="font-size:11px;font-weight:700;margin-top:7px;">Rolling 30-day top-up discounts: 10% at $500 · 20% at $1,000 · 30% at $2,000. Balance never expires.</div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+          <label style="margin:0;">Stateless Remote MCP Config (Claude Desktop / Claude Code / Cursor)</label>
+          <button class="btn-sec" id="copyMcpBtn" type="button">Copy JSON</button>
+        </div>
+        <pre id="mcpOut" class="mono">{
+  "mcpServers": {
+    "everyinfra": {
+      "url": "https://api.everyinfra.com/mcp/all",
+      "headers": {
+        "Authorization": "Bearer ${EVERYINFRA_API_KEY}"
+      }
+    }
+  }
+}</pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Pair Claude 5.6 with 139 live platforms &amp; 1,151 platform APIs — $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">Zero monthly subscription · Hard per-key USD spend caps · One stateless Remote MCP endpoint.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/en/mcp-server?ref=g2-claude56-ja" target="_blank" rel="noopener">Remote MCP を $1 無料枠で試す →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-claude56-ja" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+      <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>米国登記法人 <strong>EveryInfra LLC</strong> が運営 · 139 プラットフォーム · 1,151 プラットフォーム API · 17 検索ツール · $0.56/1,000回〜（USD従量）</div><div><a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-claude56-ja" target="_blank" rel="noopener">トラスト</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-claude56-ja" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-claude56-ja" target="_blank" rel="noopener">プライバシー</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+
+  <script>
+    const MODELS = {
+      sonnet: { name: "Claude Sonnet 5.6", inRate: 2.0, outRate: 10.0, tag: "$2/$10 per 1M" },
+      opus: { name: "Claude Opus 5.6", inRate: 4.0, outRate: 20.0, tag: "$4/$20 per 1M" }
+    };
+
+    const PRESETS = {
+      indie: { model: "sonnet", tasks: 100, calls: 3, inTok: 4000, outTok: 1000, mix: "0.6944|199" },
+      growth: { model: "sonnet", tasks: 500, calls: 5, inTok: 6000, outTok: 1200, mix: "0.56|149" },
+      leadgen: { model: "opus", tasks: 1000, calls: 4, inTok: 8000, outTok: 1600, mix: "0.778|299" },
+      scale: { model: "sonnet", tasks: 5000, calls: 6, inTok: 10000, outTok: 1400, mix: "0.56|149" },
+      opus1m: { model: "opus", tasks: 200, calls: 6, inTok: 80000, outTok: 2000, mix: "0.56|149" }
+    };
+
+    let currentModel = "sonnet";
+
+    function rollingDiscount(gross) {
+      if (gross >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (gross >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (gross >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function fmt(n) {
+      return "$" + n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function render() {
+      const m = MODELS[currentModel];
+      const tasksDay = Number(document.getElementById("tasksSlider").value);
+      const callsPerTask = Number(document.getElementById("callsSlider").value);
+      const inTok = Number(document.getElementById("inTokSlider").value);
+      const outTok = Number(document.getElementById("outTokSlider").value);
+      const [rateStr, subStr] = document.getElementById("dataMix").value.split("|");
+      const dataRate = Number(rateStr);
+      const subBase = Number(subStr);
+
+      const monthlyTasks = tasksDay * 30;
+      const monthlyCalls = monthlyTasks * callsPerTask;
+
+      document.getElementById("tasksVal").textContent = `${tasksDay.toLocaleString()} / day (${monthlyTasks.toLocaleString()}/mo)`;
+      document.getElementById("callsVal").textContent = `${callsPerTask} calls (${monthlyCalls.toLocaleString()}/mo)`;
+      document.getElementById("inTokVal").textContent = `${inTok.toLocaleString()} tokens`;
+      document.getElementById("outTokVal").textContent = `${outTok.toLocaleString()} tokens`;
+
+      const llmInCost = (monthlyTasks * inTok / 1e6) * m.inRate;
+      const llmOutCost = (monthlyTasks * outTok / 1e6) * m.outRate;
+      const llmTotal = llmInCost + llmOutCost;
+
+      const eiGross = (monthlyCalls / 1000) * dataRate;
+      const tier = rollingDiscount(eiGross);
+      const eiNet = eiGross * tier.mult;
+
+      // Subscription baseline scales into higher tier if call volume exceeds 100K/mo
+      const subCost = monthlyCalls > 500000 ? subBase * 3 : (monthlyCalls > 150000 ? subBase * 2 : subBase);
+      const grandTotal = llmTotal + eiNet;
+      const llmPct = grandTotal > 0 ? (llmTotal / grandTotal) * 100 : 50;
+      const dataPct = 100 - llmPct;
+
+      const saveUsd = subCost - eiNet;
+      const savePct = subCost > 0 ? (saveUsd / subCost) * 100 : 0;
+
+      document.getElementById("totalCost").textContent = `${fmt(grandTotal)} / mo`;
+      document.getElementById("splitSummary").textContent = `LLM Tokens: ${fmt(llmTotal)} (${llmPct.toFixed(1)}%) · EveryInfra MCP Data: ${fmt(eiNet)} (${dataPct.toFixed(1)}%)`;
+      document.getElementById("barLlm").style.width = `${Math.max(4, Math.min(96, llmPct))}%`;
+      document.getElementById("barData").style.width = `${Math.max(4, Math.min(96, dataPct))}%`;
+
+      document.getElementById("llmLabel").textContent = `${m.name} (${m.tag})`;
+      document.getElementById("llmCost").textContent = `${fmt(llmTotal)}/mo`;
+      document.getElementById("eiRate").textContent = `$${dataRate}/1K`;
+      document.getElementById("eiTier").textContent = tier.label;
+      document.getElementById("eiCost").textContent = `${fmt(eiNet)}/mo`;
+      document.getElementById("subCost").textContent = `${fmt(subCost)}/mo`;
+
+      const ds = document.getElementById("dataSave");
+      if (saveUsd >= 0) {
+        ds.textContent = `Save ${fmt(saveUsd)}/mo (${savePct.toFixed(1)}%)`;
+        ds.style.color = "#065f46";
+      } else {
+        ds.textContent = `Volume tier active (${tier.label})`;
+        ds.style.color = "#0d9488";
+      }
+    }
+
+    document.querySelectorAll(".mbtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mbtn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentModel = btn.dataset.model;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        currentModel = p.model;
+        document.querySelectorAll(".mbtn").forEach(b => b.classList.toggle("active", b.dataset.model === p.model));
+        document.getElementById("tasksSlider").value = p.tasks;
+        document.getElementById("callsSlider").value = p.calls;
+        document.getElementById("inTokSlider").value = p.inTok;
+        document.getElementById("outTokSlider").value = p.outTok;
+        document.getElementById("dataMix").value = p.mix;
+        render();
+      });
+    });
+
+    ["tasksSlider", "callsSlider", "inTokSlider", "outTokSlider", "dataMix"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    document.getElementById("copyMcpBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("mcpOut").textContent);
+      const b = document.getElementById("copyMcpBtn");
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = "Copy JSON"; }, 1400);
+    });
+
+    render();
+  </script>
+</body>
+</html>
