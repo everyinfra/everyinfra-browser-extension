@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KI-Modelle, LLM-Preise & Inference-Anbieter API Explorer ($0,56/1K) · EveryInfra</title>
+  <meta name="description" content="Vergleiche LLM-Spezifikationen, Cloud-Preise & Anbieter (platform: ai_models) ab $0,56/1K USD ($0/Monat) kostenlos in der $0,05-Sandbox → JSON, CSV & Remote MCP." />
+  <meta property="og:title" content="KI-Modelle, LLM-Preise & Inference-Anbieter API Explorer ($0,56/1K) · EveryInfra" />
+  <meta property="og:description" content="Vergleiche LLM-Spezifikationen, Cloud-Preise & Anbieter (platform: ai_models) ab $0,56/1K USD ($0/Monat) kostenlos in der $0,05-Sandbox → JSON, CSV & Remote MCP." />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --amber:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:24px 28px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1.5px solid #e5e7eb; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; }
+    .banner { margin:14px 0 16px; background:#ecfdf5; border:2px solid var(--ink); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill { background:var(--ink); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    h1 { font-size:29px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:940px; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+    .chip { background:var(--surface); border:1.8px solid var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip.active, .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.95fr 1.25fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:15px; padding:18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 5px; }
+    label:first-child { margin-top:0; }
+    input[type="text"], input[type="range"] { width:100%; }
+    input[type="text"] { border:2px solid var(--ink); border-radius:10px; padding:9px 11px; font:13px/1.3 "SF Mono",ui-monospace,Menlo,monospace; font-weight:700; background:var(--bg); color:var(--ink); }
+    .opt-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:560px) { .opt-row { grid-template-columns:1fr; } }
+    .run-row { display:flex; gap:9px; margin-top:12px; flex-wrap:wrap; }
+    .btn-primary { background:var(--ink); color:#fff; border:2px solid var(--ink); border-radius:10px; padding:9px 15px; font-weight:800; font-size:13px; cursor:pointer; }
+    .btn-sec { background:var(--surface); border:1.8px solid var(--ink); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .btn-sec:hover { background:var(--mint); }
+    .status { margin-top:12px; font-size:12px; font-weight:800; padding:8px 10px; border-radius:9px; border:1.5px solid var(--ink); background:var(--amber); }
+    .cost-card { margin-top:14px; background:#f8fafc; border:1.8px solid var(--ink); border-radius:11px; padding:12px; }
+    .srow { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; padding:3px 0; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    .tab { border:1.8px solid var(--ink); background:var(--bg); padding:5px 10px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; }
+    pre { margin:10px 0 0; background:#f8fafc; border:1.8px solid var(--ink); border-radius:10px; padding:12px; font-size:12px; line-height:1.45; overflow:auto; max-height:380px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .cta-bar { margin-top:18px; background:#ecfdf5; border:2px solid var(--ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:13px; padding:9px 15px; border-radius:10px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/ai-models-llm-pricing-api-explorer.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-models-llm-pricing-api-explorer.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 156 Platforms · 1,595 Platform APIs · 11 Categories · 17 AI Search Tools</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../ai-models-llm-pricing-api-explorer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">DE</span><a href="../pl/ai-models-llm-pricing-api-explorer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PL</a><a href="../pt-br/ai-models-llm-pricing-api-explorer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a><a href="../zh/ai-models-llm-pricing-api-explorer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="../ja/ai-models-llm-pricing-api-explorer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><a href="../ko/ai-models-llm-pricing-api-explorer.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg>
+        EveryInfra · AI Models &amp; LLM Pricing API
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">
+        <a href="./index.html" style="color:var(--ink);font-weight:800;">← Alle 28 Top-Tools (DE)</a> · 156 Platforms · 1,595 APIs
+      </div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">AI_MODELS · 15 SYNC ENDPOINTS</span>
+        <span style="font-size:13px;font-weight:800;">Live LLM model specs, cloud pricing, vendors &amp; side-by-side comparisons from <strong>$0.56/1K USD</strong> ($0/mo)</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">7 live $0.05 sandbox endpoints</span>
+    </div>
+
+    <h1>KI-Modelle, LLM-Preise & Inference-Anbieter API Explorer</h1>
+    <p class="sub">Teste 7 synchrone <strong>ai_models</strong>-Endpunkte (<code>model_detail</code>, <code>cloud_pricing_detail</code>, <code>compare_models</code> ab $0,56/1K) live in der $0,05-Sandbox.</p>
+
+    <div class="chips" id="epChips"></div>
+
+    <div class="grid">
+      <div class="card">
+        <label id="paramLbl" for="paramVal">1. Required Parameter: model_id</label>
+        <input id="paramVal" type="text" value="anthropic/claude-sonnet-4" />
+
+        <div class="opt-row" id="optRow" style="display:none;">
+          <div>
+            <label id="opt1Lbl" for="opt1Val">Optional: keyword</label>
+            <input id="opt1Val" type="text" value="" placeholder="e.g. claude" />
+          </div>
+          <div>
+            <label id="opt2Lbl" for="opt2Val">Optional: limit</label>
+            <input id="opt2Val" type="text" value="" placeholder="e.g. 20" />
+          </div>
+        </div>
+
+        <div class="run-row">
+          <button class="btn-primary" id="runLiveBtn" type="button">Run Live ($0.05 Sandbox) →</button>
+          <button class="btn-sec" id="sampleBtn" type="button">Reset Sample</button>
+        </div>
+
+        <div class="status mono" id="statusBox">Ready · ai_models.model_detail ($0.56/1K) is $0.05 sandbox-safe on POST https://api.everyinfra.com/api/v1/social.</div>
+
+        <div class="cost-card">
+          <label for="volSlider" style="margin-top:0;">2. Monthly AI Router &amp; FinOps Volume Estimator</label>
+          <input id="volSlider" type="range" min="1000" max="500000" step="1000" value="50000" />
+          <div class="srow"><span>Selected Endpoint</span><strong class="mono" id="epCostLbl">ai_models.model_detail ($0.556/1K)</strong></div>
+          <div class="srow"><span>Monthly Requests</span><strong class="mono" id="volLbl">50,000 req/mo</strong></div>
+          <div class="srow"><span>EveryInfra Flat USD (<span id="tierLbl">Flat PAYG</span>)</span><strong class="mono" id="netCostLbl" style="color:var(--teal);">$27.80/mo</strong></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:5px;">$0/mo minimum · Balance never expires · Rolling 30-day top-up tiers: 10% at $500 · 20% at $1,000 · 30% at $2,000.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="tabs">
+            <button class="tab active" type="button" data-tab="json">JSON</button>
+            <button class="tab" type="button" data-tab="csv">CSV (UTF-8)</button>
+            <button class="tab" type="button" data-tab="tsv">Sheets TSV</button>
+            <button class="tab" type="button" data-tab="ts">TypeScript</button>
+            <button class="tab" type="button" data-tab="curl">cURL</button>
+            <button class="tab" type="button" data-tab="python">Python</button>
+            <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn-sec" id="copyBtn" type="button">Copy</button>
+            <button class="btn-sec" id="dlBtn" type="button">Download</button>
+          </div>
+        </div>
+        <pre id="outPre" class="mono"></pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div style="font-weight:900;font-size:15.5px;">Power AI routers, FinOps cost trackers &amp; model deprecation alerts across 15 endpoints — $1 free trial</div>
+        <div style="font-size:12.5px;font-weight:700;">156 platforms · 1,595 platform APIs · 11 categories + 17 AI search tools · <a href="https://everyinfra.com/en/built?ref=g2-ft-aimodels-de" target="_blank" rel="noopener" style="color:var(--ink);">Built with EveryInfra ↗</a></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/app?ref=g2-ft-aimodels-de&amp;ui_locales=en" target="_blank" rel="noopener">AI Models API testen ($1 Start) →</a>
+        <a class="cta-btn" style="background:var(--surface);color:var(--ink);border:2px solid var(--ink);" href="https://everyinfra.com/en/pricing?ref=g2-ft-aimodels-de" target="_blank" rel="noopener">View USD Pricing</a>
+      </div>
+    </div>
+
+    <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>Betrieben von <strong>EveryInfra LLC</strong> (US-Gesellschaft) · 156 Plattformen · 1.595 Plattform-APIs · 11 Kategorien · 17 KI-Suchtools · ab $0,56/1K USD</div><div><a style="color:#111827;" href="https://everyinfra.com/en/built?ref=g2-ft-aimodels-de" target="_blank" rel="noopener">Showcase</a> · <a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-aimodels-de" target="_blank" rel="noopener">Sicherheit & Trust</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-aimodels-de" target="_blank" rel="noopener">AVV / DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-aimodels-de" target="_blank" rel="noopener">Datenschutz</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+
+  <script>
+    const EPS = [
+      {
+        action: "model_detail", param: "model_id", price: 0.000556, sandbox: true, def: "anthropic/claude-sonnet-4",
+        opts: [],
+        sample: [{ model_id: "anthropic/claude-sonnet-4", context_length: 200000, input_price_per_m: 3.0, output_price_per_m: 15.0, modalities: ["text", "image"] }]
+      },
+      {
+        action: "cloud_pricing_detail", param: "model_key", price: 0.000556, sandbox: true, def: "gpt-4o",
+        opts: [],
+        sample: [{ model_key: "gpt-4o", provider: "openai", input_cost_per_token: 0.0000025, output_cost_per_token: 0.00001, max_tokens: 128000 }]
+      },
+      {
+        action: "model_spec_detail", param: "model_id", price: 0.000556, sandbox: true, def: "gemini-2.5-pro",
+        opts: [{ key: "provider_id", label: "Required: provider_id", def: "google" }],
+        sample: [{ provider_id: "google", model_id: "gemini-2.5-pro", context_window: 1000000, tool_call: true, reasoning: true }]
+      },
+      {
+        action: "inference_providers", param: "", price: 0.003, sandbox: true, def: "",
+        opts: [{ key: "keyword", label: "Optional: keyword", def: "together" }],
+        sample: [{ provider: "Together", headquarters_country: "US", datacenter_country: "US" }]
+      },
+      {
+        action: "model_vendors", param: "", price: 0.003, sandbox: true, def: "",
+        opts: [{ key: "keyword", label: "Optional: keyword", def: "google" }],
+        sample: [{ vendor: "Google", model_count: 42 }, { vendor: "Anthropic", model_count: 18 }]
+      },
+      {
+        action: "compare_models", param: "model_ids", price: 0.004, sandbox: true, def: "gpt-4o,claude-sonnet-4",
+        opts: [],
+        sample: [{ model_id: "gpt-4o", input_per_m: 2.5, output_per_m: 10.0 }, { model_id: "claude-sonnet-4", input_per_m: 3.0, output_per_m: 15.0 }]
+      },
+      {
+        action: "market_stats", param: "", price: 0.006, sandbox: true, def: "",
+        opts: [],
+        sample: [{ total_models: 420, open_weight_models: 185, providers: 58 }]
+      },
+      {
+        action: "price_ranking", param: "", price: 0.008, sandbox: false, def: "",
+        opts: [{ key: "keyword", label: "Optional: keyword", def: "flash" }],
+        sample: [{ rank: 1, model: "gemini-2.5-flash", input_per_m: 0.15, output_per_m: 0.60 }]
+      },
+      {
+        action: "model_deprecations", param: "", price: 0.008, sandbox: false, def: "",
+        opts: [{ key: "keyword", label: "Optional: keyword", def: "claude" }],
+        sample: [{ model: "legacy-model-v1", deprecation_date: "2026-12-31", replacement: "v2" }]
+      }
+    ];
+
+    let epIdx = 0;
+    let tab = "json";
+    let rows = EPS[0].sample;
+    let token = null;
+
+    function rolling(gross) {
+      if (gross >= 2000) return { mult: 0.70, label: "30% rolling 30d" };
+      if (gross >= 1000) return { mult: 0.80, label: "20% rolling 30d" };
+      if (gross >= 500) return { mult: 0.90, label: "10% rolling 30d" };
+      return { mult: 1.00, label: "Flat PAYG" };
+    }
+
+    function curEp() { return EPS[epIdx]; }
+
+    function buildChips() {
+      const wrap = document.getElementById("epChips");
+      wrap.innerHTML = "";
+      EPS.forEach((e, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (i === epIdx ? " active" : "");
+        const tag = e.sandbox ? "" : " · Prod Key";
+        b.textContent = `${e.action} ($${(e.price * 1000).toFixed(2)}/1K${tag})`;
+        b.addEventListener("click", () => { epIdx = i; syncEp(); });
+        wrap.appendChild(b);
+      });
+    }
+
+    function syncEp() {
+      buildChips();
+      const e = curEp();
+      const inp = document.getElementById("paramVal");
+      document.getElementById("paramLbl").textContent = e.param ? `1. Required Parameter: ${e.param}` : "1. No Required Parameter";
+      inp.value = e.def;
+      inp.disabled = !e.param;
+
+      const optRow = document.getElementById("optRow");
+      const o1Wrap = document.getElementById("opt1Val").parentElement;
+      const o2Wrap = document.getElementById("opt2Val").parentElement;
+      if (e.opts.length > 0) {
+        optRow.style.display = "grid";
+        document.getElementById("opt1Lbl").textContent = e.opts[0].label;
+        document.getElementById("opt1Val").value = e.opts[0].def;
+        o1Wrap.style.display = "block";
+        o2Wrap.style.display = "none";
+        document.getElementById("opt2Val").value = "";
+      } else {
+        optRow.style.display = "none";
+        document.getElementById("opt1Val").value = "";
+        document.getElementById("opt2Val").value = "";
+      }
+      document.getElementById("runLiveBtn").textContent = e.sandbox ? "Run Live ($0.05 Sandbox) →" : "Show Prod Key Code & Sample →";
+      document.getElementById("statusBox").textContent = e.sandbox
+        ? `Ready · ai_models.${e.action} ($${(e.price * 1000).toFixed(2)}/1K) is $0.05 sandbox-safe on POST https://api.everyinfra.com/api/v1/social.`
+        : `Production key endpoint · ai_models.${e.action} ($${(e.price * 1000).toFixed(2)}/1K) exceeds the $0.006/call anonymous sandbox ceiling — run with your $1 trial key.`;
+      rows = e.sample;
+      renderAll();
+    }
+
+    function normalizeRows(d) {
+      if (Array.isArray(d)) return d.length ? d : [{ empty: true }];
+      if (d && typeof d === "object") {
+        for (const k of ["data", "items", "results", "models", "providers", "vendors"]) {
+          if (Array.isArray(d[k]) && d[k].length) return d[k];
+        }
+        return [d];
+      }
+      return [{ value: String(d) }];
+    }
+
+    function toDelim(d, sep) {
+      const list = normalizeRows(d).slice(0, 200);
+      const keys = [...new Set(list.flatMap((r) => (r && typeof r === "object" ? Object.keys(r) : ["value"])))];
+      const esc = (v) => {
+        const s = v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v));
+        if (sep === "\t") return s.replace(/[\t\r\n]+/g, " ");
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      return [keys.join(sep), ...list.map((r) => keys.map((k) => esc(r && typeof r === "object" ? r[k] : r)).join(sep))].join("\n");
+    }
+
+    function inferTs(d, iface) {
+      const item = normalizeRows(d)[0] || {};
+      const lines = Object.entries(item).map(([k, v]) => {
+        let t = "unknown";
+        if (typeof v === "string") t = "string";
+        else if (typeof v === "number") t = "number";
+        else if (typeof v === "boolean") t = "boolean";
+        else if (Array.isArray(v)) t = "unknown[]";
+        else if (v && typeof v === "object") t = "Record<string, unknown>";
+        return `  ${/^[a-zA-Z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${t};`;
+      });
+      return `export interface ${iface} {\n${lines.join("\n")}\n}`;
+    }
+
+    function payload() {
+      const e = curEp();
+      const params = {};
+      if (e.param) {
+        const raw = document.getElementById("paramVal").value.trim() || e.def;
+        params[e.param] = e.param === "model_ids" ? raw.split(",").map((x) => x.trim()).filter(Boolean) : raw;
+      }
+      if (e.opts[0]) {
+        const v = document.getElementById("opt1Val").value.trim();
+        if (v) params[e.opts[0].key] = v;
+      }
+      return { platform: "ai_models", action: e.action, params };
+    }
+
+    function renderCost() {
+      const e = curEp();
+      const vol = Number(document.getElementById("volSlider").value);
+      const gross = vol * e.price;
+      const t = rolling(gross);
+      const net = gross * t.mult;
+      document.getElementById("epCostLbl").textContent = `ai_models.${e.action} ($${(e.price * 1000).toFixed(3)}/1K)`;
+      document.getElementById("volLbl").textContent = `${vol.toLocaleString()} req/mo`;
+      document.getElementById("tierLbl").textContent = t.label;
+      document.getElementById("netCostLbl").textContent = `$${net.toFixed(2)}/mo`;
+    }
+
+    function renderOutput() {
+      const p = payload();
+      const pre = document.getElementById("outPre");
+      if (tab === "json") {
+        pre.textContent = JSON.stringify(rows, null, 2);
+      } else if (tab === "csv") {
+        pre.textContent = toDelim(rows, ",");
+      } else if (tab === "tsv") {
+        pre.textContent = toDelim(rows, "\t");
+      } else if (tab === "ts") {
+        pre.textContent = inferTs(rows, "AiModelItem");
+      } else if (tab === "curl") {
+        pre.textContent = `curl -sS -X POST https://api.everyinfra.com/api/v1/social \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(p)}'`;
+      } else if (tab === "python") {
+        pre.textContent = `import os, httpx\n\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(p, null, 4)},\n    timeout=30,\n)\nprint(resp.json())`;
+      } else {
+        pre.textContent = JSON.stringify({
+          mcpServers: {
+            everyinfra: {
+              url: "https://api.everyinfra.com/mcp/all",
+              headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" }
+            }
+          },
+          example_tool_call: p
+        }, null, 2);
+      }
+    }
+
+    function renderAll() { renderCost(); renderOutput(); }
+
+    async function runLive() {
+      const e = curEp();
+      const box = document.getElementById("statusBox");
+      if (!e.sandbox) {
+        tab = "curl";
+        document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "curl"));
+        renderAll();
+        box.textContent = `Switched to cURL · ai_models.${e.action} ($${(e.price * 1000).toFixed(2)}/1K) runs on your $1 trial or production key.`;
+        return;
+      }
+      box.textContent = "Requesting anonymous $0.05 sandbox token...";
+      try {
+        if (!token) {
+          const tr = await fetch("https://api.everyinfra.com/api/v1/sandbox/token", { method: "POST" });
+          const tj = await tr.json();
+          token = tj.token || tj.api_key || tj.access_token || "";
+        }
+        if (!token) throw new Error("Sandbox token unavailable");
+        box.textContent = `Calling POST /api/v1/social (ai_models.${e.action})...`;
+        const res = await fetch("https://api.everyinfra.com/api/v1/social", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify(payload())
+        });
+        const data = await res.json();
+        rows = data;
+        renderAll();
+        box.textContent = `Live HTTP ${res.status} · ai_models.${e.action} succeeded via $0.05 sandbox.`;
+      } catch (err) {
+        box.textContent = `Live sandbox error: ${err.message} (sample data preserved).`;
+      }
+    }
+
+    document.getElementById("runLiveBtn").addEventListener("click", runLive);
+    document.getElementById("sampleBtn").addEventListener("click", syncEp);
+    document.getElementById("volSlider").addEventListener("input", renderCost);
+    document.getElementById("paramVal").addEventListener("input", renderOutput);
+    document.getElementById("opt1Val").addEventListener("input", renderOutput);
+    document.querySelectorAll(".tab").forEach((b) => {
+      b.addEventListener("click", () => {
+        tab = b.dataset.tab;
+        document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+        renderOutput();
+      });
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("outPre").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => { document.getElementById("copyBtn").textContent = "Copy"; }, 1200);
+    });
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const ext = tab === "csv" ? "csv" : tab === "tsv" ? "tsv" : tab === "ts" ? "ts" : tab === "python" ? "py" : tab === "curl" ? "sh" : "json";
+      const content = (tab === "csv" ? "\uFEFF" : "") + document.getElementById("outPre").textContent;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `ai_models_${curEp().action}.${ext}`;
+      a.click();
+    });
+    syncEp();
+  </script>
+</body>
+</html>
