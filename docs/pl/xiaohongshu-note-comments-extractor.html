@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ekstraktor postów, komentarzy i produktów Xiaohongshu (RedNote) API · EveryInfra</title>
+  <meta name="description" content="Przetestuj 6 zweryfikowanych endpointów Xiaohongshu (RedNote) w piaskownicy $0,05 ($5,56/1K USD, $0/mies.) i eksportuj do JSON, CSV oraz Remote MCP." />
+  <meta property="og:title" content="Ekstraktor postów, komentarzy i produktów Xiaohongshu (RedNote) API · EveryInfra" />
+  <meta property="og:description" content="Przetestuj 6 zweryfikowanych endpointów Xiaohongshu (RedNote) w piaskownicy $0,05 ($5,56/1K USD, $0/mies.) i eksportuj do JSON, CSV oraz Remote MCP." />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --mint:#34d399; --teal:#0d9488; --amber:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:22px; background:var(--page); background-image:radial-gradient(#d1d5db 1px,transparent 1px); background-size:20px 20px; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; }
+    .mono { font-family:"SF Mono",ui-monospace,Menlo,monospace; }
+    .wrap { max-width:1120px; margin:0 auto; background:var(--bg); border:2.5px solid var(--ink); border-radius:20px; padding:24px 28px; box-shadow:8px 8px 0 var(--ink); }
+    .top { display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1.5px solid #e5e7eb; flex-wrap:wrap; gap:10px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; }
+    .banner { margin:14px 0 16px; background:#ecfdf5; border:2px solid var(--ink); border-radius:12px; padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .pill { background:var(--ink); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:800; }
+    h1 { font-size:29px; line-height:1.1; font-weight:900; letter-spacing:-0.03em; margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0 0 14px; max-width:940px; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px; }
+    .chip { background:var(--surface); border:1.8px solid var(--ink); border-radius:999px; padding:5px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .chip.active, .chip:hover { background:var(--mint); }
+    .grid { display:grid; grid-template-columns:0.95fr 1.25fr; gap:18px; }
+    @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:2px solid var(--ink); border-radius:15px; padding:18px; box-shadow:5px 5px 0 var(--ink); }
+    label { display:block; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:12px 0 5px; }
+    label:first-child { margin-top:0; }
+    input[type="text"], input[type="range"] { width:100%; }
+    input[type="text"] { border:2px solid var(--ink); border-radius:10px; padding:9px 11px; font:13px/1.3 "SF Mono",ui-monospace,Menlo,monospace; font-weight:700; background:var(--bg); color:var(--ink); }
+    .run-row { display:flex; gap:9px; margin-top:12px; flex-wrap:wrap; }
+    .btn-primary { background:var(--ink); color:#fff; border:2px solid var(--ink); border-radius:10px; padding:9px 15px; font-weight:800; font-size:13px; cursor:pointer; }
+    .btn-sec { background:var(--surface); border:1.8px solid var(--ink); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:800; cursor:pointer; box-shadow:2px 2px 0 var(--ink); }
+    .btn-sec:hover { background:var(--mint); }
+    .status { margin-top:12px; font-size:12px; font-weight:800; padding:8px 10px; border-radius:9px; border:1.5px solid var(--ink); background:var(--amber); }
+    .cost-card { margin-top:14px; background:#f8fafc; border:1.8px solid var(--ink); border-radius:11px; padding:12px; }
+    .srow { display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; padding:4px 0; border-bottom:1px dashed #e5e7eb; }
+    .srow:last-child { border-bottom:none; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; }
+    .tab { border:1.8px solid var(--ink); background:var(--bg); padding:5px 10px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; }
+    pre { margin:10px 0 0; background:#f8fafc; border:1.8px solid var(--ink); border-radius:10px; padding:12px; font-size:12px; line-height:1.45; overflow:auto; max-height:380px; color:var(--ink); white-space:pre-wrap; word-break:break-word; }
+    .cta-bar { margin-top:18px; background:#ecfdf5; border:2px solid var(--ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .cta-btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; font-weight:800; font-size:13px; padding:9px 15px; border-radius:10px; }
+    .cta-btn-sec { display:inline-block; background:#fff; color:var(--ink); border:2px solid var(--ink); text-decoration:none; font-weight:800; font-size:13px; padding:7px 14px; border-radius:10px; }
+  </style>
+  <!-- G2-HREFLANG-START -->
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/xiaohongshu-note-comments-extractor.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/xiaohongshu-note-comments-extractor.html" />
+  <!-- G2-HREFLANG-END -->
+</head>
+<body>
+  <div class="wrap">
+    <!-- G2-LANGBAR-START --><div class="g2-langbar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #d1d5db;font-size:11.5px;"><span style="font-weight:800;color:#4b5563;">EveryInfra LLC (US) · 176 platform · 1 820 funkcji · 17 narzędzi AI Search</span><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;"><a href="../xiaohongshu-note-comments-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">EN</a><a href="../de/xiaohongshu-note-comments-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">DE</a><span style="background:#111827;color:#fff;padding:2px 8px;border-radius:999px;font-weight:800;">PL</span><a href="../pt-br/xiaohongshu-note-comments-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">PT-BR</a><a href="../zh/xiaohongshu-note-comments-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">中文</a><a href="../ja/xiaohongshu-note-comments-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">日本語</a><a href="../ko/xiaohongshu-note-comments-extractor.html" style="color:#111827;text-decoration:none;padding:2px 7px;border:1.5px solid #111827;border-radius:999px;font-weight:800;background:#fff;">한국어</a></div></div><!-- G2-LANGBAR-END -->
+    <div class="top">
+      <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 128 128" style="display:block;flex-shrink:0;" aria-label="EveryInfra"><rect x="1.79" y="1.79" width="124.42" height="124.42" rx="26.37" fill="#faf9f7" stroke="#111827" stroke-width="5"/><g transform="translate(26.880,26.880) scale(0.072500)"><g fill="#141414"><path d="M108 80H430C470 80 490 100 490 140V292C490 396 410 480 306 480H108C64 480 40 456 40 412V164C40 112 64 80 108 80Z"/><path d="M610 80H842C930 80 984 134 984 222V694C984 740 968 773 936 805L918 823C896 845 864 845 842 823L703 684C666 647 646 602 640 549C632 478 607 436 586 417C562 395 550 359 550 313V140C550 100 570 80 610 80Z"/><path d="M108 560H312C390 560 430 582 480 625C516 656 558 674 606 672C636 671 658 682 679 703L790 814C815 839 815 880 790 905C765 930 736 944 698 944H184C108 944 70 906 70 830V598C70 573 83 560 108 560Z"/></g><path d="M492 472C517 442 552 442 577 472C609 510 627 545 625 578C622 619 583 641 536 641C488 641 449 619 447 578C445 545 463 510 492 472Z" fill="#0ACAB5"/></g></svg> EveryInfra · Xiaohongshu (RedNote) Note & Comments Extractor</div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);"><a href="./index.html" style="color:var(--ink);font-weight:800;">← All 57 Free Tools</a> · 176 Platforms · 1,820 Capabilities + 17 AI Search</div>
+    </div>
+
+    <div class="banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="pill mono">XIAOHONGSHU · 23 APIS · $5.56/1K</span>
+        <span style="font-size:13px;font-weight:800;">Extract RedNote notes, comments, search, videos & product listings ($5.56/1K USD, $0/mo, no account login) · Failed synchronous calls are not charged</span>
+      </div>
+      <span class="mono" style="font-size:11.5px;font-weight:800;color:var(--muted);">6 live $0.05 sandbox endpoints</span>
+    </div>
+
+    <h1>Ekstraktor postów, komentarzy i produktów Xiaohongshu (RedNote) API</h1>
+    <p class="sub">Przetestuj 6 zweryfikowanych endpointów Xiaohongshu (RedNote) w piaskownicy $0,05 ($5,56/1K USD, $0/mies.) i eksportuj do JSON, CSV oraz Remote MCP.</p>
+
+    <div class="chips" id="epChips"></div>
+
+    <div class="grid">
+      <div class="card">
+        <label id="paramLbl" for="paramVal">1. Required Parameter</label>
+        <input id="paramVal" type="text" value="" />
+        <div id="p2Wrap" style="display:none;">
+          <label id="param2Lbl" for="param2Val">2. Second Required Parameter</label>
+          <input id="param2Val" type="text" value="" />
+        </div>
+        <div class="run-row">
+          <button type="button" class="btn-primary" id="runLiveBtn">Run Live ($0.05 Sandbox) →</button>
+          <button type="button" class="btn-sec" id="sampleBtn">Load Sample</button>
+        </div>
+        <div class="status" id="statusBox">Ready.</div>
+        <div class="cost-card">
+          <div class="srow"><span>Endpoint Flat Rate</span><strong id="epCostLbl" class="mono"></strong></div>
+          <label for="volSlider" style="margin-top:8px;">Monthly Volume: <span id="volLbl" class="mono">50,000 req/mo</span></label>
+          <input id="volSlider" type="range" min="1000" max="500000" step="1000" value="50000" />
+          <div class="srow"><span>Estimated Monthly Spend (Flat USD)</span><strong id="netCostLbl" class="mono"></strong></div>
+          <div class="srow"><span>Failed Sync Calls / Monthly Fee</span><strong class="mono">$0 · $0/mo · Balance never expires</strong></div>
+          <div class="srow"><span>Single Top-Up Bonus (through 2027-01-03)</span><strong class="mono">+$15 ($100) to +$1,750 ($5,000)</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="json">JSON</button>
+            <button type="button" class="tab" data-tab="csv">CSV</button>
+            <button type="button" class="tab" data-tab="tsv">Sheets TSV</button>
+            <button type="button" class="tab" data-tab="curl">cURL</button>
+            <button type="button" class="tab" data-tab="python">Python</button>
+            <button type="button" class="tab" data-tab="mcp">Remote MCP</button>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-sec" id="copyBtn">Copy</button>
+            <button type="button" class="btn-sec" id="dlBtn">Download</button>
+          </div>
+        </div>
+        <pre id="outPre" class="mono"></pre>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div style="max-width:640px;">
+        <div style="font-weight:900;font-size:15px;">Need batch volume? One API key unlocks 176 platforms &amp; 1,820 capabilities + 17 AI search tools</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:2px;">Flat USD pay-as-you-go (from $0.56/1K · $0/mo · $10 min top-up · balance never expires · Failed synchronous calls are not charged). Holiday single top-up bonus +$15–+$1,750 through 2027-01-03.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="cta-btn" href="https://everyinfra.com/app?ref=g2-ft-xhs-1227&amp;ui_locales=en" target="_blank" rel="noopener">Open Console ($1 Free Trial) →</a>
+        <a class="cta-btn-sec" href="https://everyinfra.com/en/prepaid?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">Instant Prepaid Key ($10+) →</a>
+        <a class="cta-btn-sec" href="https://everyinfra.com/en/xiaohongshu-api?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">See Xiaohongshu API →</a>
+        <a class="cta-btn-sec" href="https://everyinfra.com/en/pricing?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">USD Pricing →</a>
+      </div>
+    </div>
+
+    <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>Operated by <strong>EveryInfra LLC</strong> (US Registered Entity) · 176 Platforms · 1,820 Capabilities · 17 AI Search Tools · Failed synchronous calls are not charged</div><div><a style="color:#111827;" href="https://everyinfra.com/en/built?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">Built</a> · <a style="color:#111827;" href="https://everyinfra.com/en/pricing?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">Pricing</a> · <a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">Trust</a> · <a style="color:#111827;" href="https://everyinfra.com/en/terms?ref=g2-ft-xhs-1227" target="_blank" rel="noopener">Terms</a></div></footer><!-- G2-TRUST-END -->
+  </div>
+  <script>
+    const EPS = [
+      { "platform": "xiaohongshu", "action": "note", "price": 0.005556, "p1": "url", "d1": "https://www.xiaohongshu.com/explore/6760a1b20000000001020304", "sample": [{ "note_id": "6760a1b20000000001020304", "title": "2026 护肤成分横评实测", "likes": 8420, "collected": 3910, "comments": 612 }] },
+      { "platform": "xiaohongshu", "action": "comments", "price": 0.005556, "p1": "url", "d1": "https://www.xiaohongshu.com/explore/6760a1b20000000001020304", "sample": [{ "comment_id": "x_c1", "author": "skin_research", "content": "油敏皮用这款多久见效？求链接", "likes": 94 }] },
+      { "platform": "xiaohongshu", "action": "search", "price": 0.005556, "p1": "keyword", "d1": "跨境选品", "sample": [{ "note_id": "n_101", "title": "北美家居爆品复盘", "likes": 2150, "type": "normal" }] },
+      { "platform": "xiaohongshu", "action": "video", "price": 0.005556, "p1": "url", "d1": "https://www.xiaohongshu.com/explore/6760a1b20000000001020304", "sample": [{ "note_id": "6760a1b20000000001020304", "duration_sec": 58, "likes": 4300 }] },
+      { "platform": "xiaohongshu", "action": "product_search", "price": 0.005556, "p1": "keyword", "d1": "精华液", "sample": [{ "product_id": "p_901", "title": "修护精华 50ml", "price_cny": 269, "sales": "1万+" }] },
+      { "platform": "xiaohongshu", "action": "profile", "price": 0.005556, "p1": "user_id", "d1": "5f8a12340000000001001234", "sample": [{ "user_id": "5f8a12340000000001001234", "nickname": "成分党评测", "followers": 186000 }] },
+      { "platform": "xiaohongshu", "action": "transcript", "price": 0.016667, "sandbox": false, "p1": "url", "d1": "https://www.xiaohongshu.com/explore/6760a1b20000000001020304", "sample": [{ "start": 0.0, "end": 5.0, "text": "本期小红书视频口播转文字示例，支持生产 Key 批量提取。" }] }
+    ];
+    let epIdx = 0, tab = "json", rows = EPS[0].sample, token = null;
+    const curEp = () => EPS[epIdx];
+    function buildChips() {
+      const wrap = document.getElementById("epChips");
+      wrap.innerHTML = "";
+      EPS.forEach((e, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip" + (i === epIdx ? " active" : "");
+        const tag = e.sandbox === false ? " · Prod Key" : "";
+        b.textContent = `${e.platform}.${e.action} ($${(e.price * 1000).toFixed(2)}/1K${tag})`;
+        b.addEventListener("click", () => { epIdx = i; syncEp(); });
+        wrap.appendChild(b);
+      });
+    }
+    function syncEp() {
+      buildChips();
+      const e = curEp();
+      const p1 = document.getElementById("paramVal");
+      document.getElementById("paramLbl").textContent = e.p1 ? `1. Required: ${e.p1}` : "1. No Required Parameter";
+      p1.value = e.d1 || ""; p1.disabled = !e.p1;
+      const p2Wrap = document.getElementById("p2Wrap");
+      if (e.p2) {
+        p2Wrap.style.display = "block";
+        document.getElementById("param2Lbl").textContent = `2. Required: ${e.p2}`;
+        document.getElementById("param2Val").value = e.d2 || "";
+      } else {
+        p2Wrap.style.display = "none";
+        document.getElementById("param2Val").value = "";
+      }
+      document.getElementById("runLiveBtn").textContent = e.sandbox === false ? "Show Prod Key Code & Sample →" : "Run Live ($0.05 Sandbox) →";
+      document.getElementById("statusBox").textContent = e.sandbox === false
+        ? `Production key endpoint · ${e.platform}.${e.action} ($${(e.price * 1000).toFixed(2)}/1K) runs on your $1 trial or Prepaid key. Failed synchronous calls are not charged.`
+        : `Ready · ${e.platform}.${e.action} ($${(e.price * 1000).toFixed(2)}/1K) is $0.05 sandbox-safe on POST https://api.everyinfra.com/api/v1/social.`;
+      rows = e.sample;
+      renderAll();
+    }
+    function normalizeRows(d) {
+      if (Array.isArray(d)) return d.length ? d : [{ empty: true }];
+      if (d && typeof d === "object") {
+        for (const k of ["data", "items", "results", "comments", "segments", "subtitles", "notes"]) {
+          if (Array.isArray(d[k]) && d[k].length) return d[k];
+        }
+        return [d];
+      }
+      return [{ value: String(d) }];
+    }
+    function toDelim(d, sep) {
+      const list = normalizeRows(d).slice(0, 200);
+      const keys = [...new Set(list.flatMap((r) => (r && typeof r === "object" ? Object.keys(r) : ["value"])))];
+      const esc = (v) => {
+        const s = v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v));
+        if (sep === "\t") return s.replace(/[\t\r\n]+/g, " ");
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      return [keys.join(sep), ...list.map((r) => keys.map((k) => esc(r && typeof r === "object" ? r[k] : r)).join(sep))].join("\n");
+    }
+    function payload() {
+      const e = curEp();
+      const params = {};
+      if (e.p1) params[e.p1] = document.getElementById("paramVal").value.trim() || e.d1;
+      if (e.p2) params[e.p2] = document.getElementById("param2Val").value.trim() || e.d2;
+      return { platform: e.platform, action: e.action, params };
+    }
+    function renderCost() {
+      const e = curEp();
+      const vol = Number(document.getElementById("volSlider").value);
+      document.getElementById("epCostLbl").textContent = `${e.platform}.${e.action} ($${(e.price * 1000).toFixed(2)}/1K)`;
+      document.getElementById("volLbl").textContent = `${vol.toLocaleString()} req/mo`;
+      document.getElementById("netCostLbl").textContent = `$${(vol * e.price).toFixed(2)}/mo`;
+    }
+    function renderOutput() {
+      const p = payload();
+      const pre = document.getElementById("outPre");
+      if (tab === "json") pre.textContent = JSON.stringify(rows, null, 2);
+      else if (tab === "csv") pre.textContent = toDelim(rows, ",");
+      else if (tab === "tsv") pre.textContent = toDelim(rows, "\t");
+      else if (tab === "curl") pre.textContent = `curl -sS -X POST https://api.everyinfra.com/api/v1/social \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(p)}'`;
+      else if (tab === "python") pre.textContent = `import os, httpx\n\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(p, null, 4)},\n    timeout=30,\n)\nprint(resp.json())`;
+      else pre.textContent = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp/all", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } }, example_tool_call: p }, null, 2);
+    }
+    function renderAll() { renderCost(); renderOutput(); }
+    async function runLive() {
+      const e = curEp();
+      const box = document.getElementById("statusBox");
+      if (e.sandbox === false) {
+        tab = "curl";
+        document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === "curl"));
+        renderOutput();
+        box.textContent = `Switched to cURL · ${e.platform}.${e.action} ($${(e.price * 1000).toFixed(2)}/1K) runs on your $1 trial or Prepaid key.`;
+        return;
+      }
+      box.textContent = "Requesting anonymous $0.05 sandbox token...";
+      try {
+        if (!token) {
+          const tr = await fetch("https://api.everyinfra.com/api/v1/sandbox/token", { method: "POST" });
+          const tj = await tr.json();
+          token = tj.token || tj.api_key || tj.access_token || "";
+        }
+        if (!token) throw new Error("Sandbox token unavailable");
+        box.textContent = `Calling POST /api/v1/social (${e.platform}.${e.action})...`;
+        const res = await fetch("https://api.everyinfra.com/api/v1/social", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify(payload())
+        });
+        rows = await res.json();
+        renderAll();
+        box.textContent = `Live HTTP ${res.status} · ${e.platform}.${e.action} succeeded via $0.05 sandbox.`;
+      } catch (err) {
+        box.textContent = `Live sandbox error: ${err.message} (sample preserved).`;
+      }
+    }
+    document.getElementById("runLiveBtn").addEventListener("click", runLive);
+    document.getElementById("sampleBtn").addEventListener("click", syncEp);
+    document.getElementById("volSlider").addEventListener("input", renderCost);
+    document.getElementById("paramVal").addEventListener("input", renderOutput);
+    document.getElementById("param2Val").addEventListener("input", renderOutput);
+    document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === b));
+      renderOutput();
+    }));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("outPre").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => { document.getElementById("copyBtn").textContent = "Copy"; }, 1200);
+    });
+    document.getElementById("dlBtn").addEventListener("click", () => {
+      const ext = tab === "csv" ? "csv" : tab === "tsv" ? "tsv" : tab === "python" ? "py" : tab === "curl" ? "sh" : "json";
+      const content = (tab === "csv" ? "\uFEFF" : "") + document.getElementById("outPre").textContent;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${curEp().platform}_${curEp().action}.${ext}`;
+      a.click();
+    });
+    syncEp();
+  </script>
+</body>
+</html>
