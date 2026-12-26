@@ -1,4 +1,4 @@
-/* EveryInfra Multi-Browser Extension MV3 Popup Controller (Chrome / Edge / Firefox · v0.1.5)
+/* EveryInfra Multi-Browser Extension MV3 Popup Controller (Chrome / Edge / Firefox · v0.1.7)
  * Uses live POST https://api.everyinfra.com/api/v1/sandbox/token ($0.05 zero-login sandbox)
  * or optional user production API key stored locally in extension storage.local.
  */
@@ -262,6 +262,8 @@
   async function init() {
     const meta = getStoreMeta();
     const utm = `utm_source=${meta.source}&utm_medium=extension&utm_campaign=${meta.campaign}`;
+    $("prepaid-link").href = `https://everyinfra.com/en/prepaid?${utm}`;
+    $("key-prepaid-link").href = `https://everyinfra.com/en/prepaid?${utm}`;
     $("upgrade-link").href = `https://everyinfra.com/auth/logto/login?first_screen=register&${utm}`;
     $("docs-link").href = `https://everyinfra.com/en/mcp-server?${utm}`;
 

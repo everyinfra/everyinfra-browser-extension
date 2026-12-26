@@ -2,25 +2,26 @@
   <img src="./store-assets/promo-marquee-1400x560.png" alt="EveryInfra: 1-Click Web Data to JSON, Sheets & Remote MCP" width="100%" />
 </p>
 
-# EveryInfra Browser Extension (`v0.1.5` · Chrome / Edge / Firefox MV3)
+# EveryInfra Browser Extension (`v0.1.7` · Chrome / Edge / Firefox MV3)
 
-**1-Click structured JSON, timestamped transcripts, UTF-8 Excel CSV, Google Sheets TSV, and Remote MCP snippets (`https://api.everyinfra.com/mcp/all`) across 16 auto-detected sites** — backed by **150+ platforms, 1,600+ platform APIs (11 categories) & 17 standalone AI search tools**.
+**1-Click structured JSON, timestamped transcripts, UTF-8 Excel CSV, Google Sheets TSV, and Remote MCP snippets (`https://api.everyinfra.com/mcp/all`) across 16 auto-detected sites** — backed by **176 platforms, 1,820 capabilities (`Data APIs` + `SEO / GEO`) & 17 standalone AI search tools**.
 
 - **Zero telemetry · Zero cookies · Zero DOM injection**: uses only `activeTab`, `storage`, and `clipboardWrite` (`Firefox data_collection_permissions: ["none"]`).
 - **0-config first open**: built-in **$0.05 zero-login sandbox** + 5 live 1-click example chips work even from a blank tab.
-- **Flat USD pricing**: from **$0.56 / 1,000 requests**, **$0/mo**, balance never expires, `$1` free trial on signup.
+- **Flat USD pay-as-you-go**: from **$0.56 / 1,000 requests**, **$0/mo**, **`$10` minimum top-up**, **failed synchronous calls are not charged**, balance never expires, `$1` free trial on signup. Single top-up bonus tiers (`$100→+$15`, `$500→+$100`, `$1,000→+$250`, `$3,000→+$900`, `$5,000→+$1,750` holiday boost through `2027-01-03 23:59 SGT`; regular `+$10`–`+$1,500`).
 - **11 native `_locales/` languages**: `en`, `ru`, `zh_TW`, `zh_CN`, `es`, `pt_BR`, `ja`, `de`, `tr`, `vi`, `id`.
 
-## Install & Releases
+## Install & Releases (Store + Direct Non-Store `.zip`)
 
 | Channel | Link | Status |
 |---|---|---|
-| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | Live (`v0.1.5` published!) |
-| **Firefox Add-ons (AMO)** | [everyinfra-json-mcp on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | Submitted (`v0.1.2` in review · `v0.1.5` ready) |
-| **Microsoft Edge / Manual Load** | [Download Latest Releases](https://github.com/everyinfra/everyinfra-browser-extension/releases) | Chrome, Edge & Firefox MV3 zips |
+| **Firefox Add-ons (AMO)** | [Install `everyinfra-json-mcp` on AMO](https://addons.mozilla.org/en-US/firefox/addon/everyinfra-json-mcp/) | **Live (`v0.1.7` published & approved!)** |
+| **Chrome Web Store** | [Install on Chrome Web Store](https://chromewebstore.google.com/detail/gnmkblkcbedikacekhcbjklafgdifknk) | **Live (`v0.1.5` published; `v0.1.7` `.zip` ready below)** |
+| **Direct Non-Store Install (Chrome / Edge / Firefox)** | [GitHub Release `v0.1.7` `.zip` + SHA-256](https://github.com/everyinfra/everyinfra-browser-extension/releases/tag/v0.1.7) | Load unpacked in `chrome://extensions` or `edge://extensions` (no store account needed) |
+| **Prepaid API Key (No Signup)** | [everyinfra.com/en/prepaid](https://everyinfra.com/en/prepaid?ref=g2-gh-ext-b1) | Instant API key from `$10` flat USD |
 | **n8n Verified Integration** | [n8n.io/integrations/everyinfra](https://n8n.io/integrations/everyinfra/) | Live official verified n8n node |
 | **Built with EveryInfra (Showcase)** | [everyinfra.com/en/built](https://everyinfra.com/en/built?ref=g2-gh-ext-b1) | Live playable demos &amp; official open-source integrations |
-| **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Start $1 Free Trial](https://everyinfra.com/app?ref=g2-gh-ext-b1&ui_locales=en) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) | `150+` platforms · `1,600+` platform APIs · `11` categories (plus `17` standalone AI search tools) |
+| **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Start $1 Free Trial](https://everyinfra.com/app?ref=g2-gh-ext-b1&ui_locales=en) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) | `176` platforms · `1,820` capabilities + `17` standalone AI search tools |
 
 ## 51 Free Zero-Login Developer & Data Tools (324 Localized Pages Live Across 7 Languages)
 
@@ -60,7 +61,7 @@ Try all 51 standalone browser utilities directly — localized across **`EN / DE
 5. **[Kalshi & Polymarket Odds Arbitrage & JSON API Builder](https://everyinfra.github.io/everyinfra-browser-extension/kalshi-polymarket-odds-json-builder.html)** — Calculate cross-venue implied probabilities & arbitrage spreads + generate live `kalshi.markets` & `polymarket.{markets,events,trades}` API/MCP code (`$6.81/1K`, `$0/mo`).
 6. **[Firecrawl v1 SDK & Crawl to EveryInfra Migrator (Shim + Native `$0.694/1K`)](https://everyinfra.github.io/everyinfra-browser-extension/firecrawl-v1-to-everyinfra-migrator.html)** — Convert `FirecrawlApp` Python/Node SDK, LangChain `FireCrawlLoader` & `/v1/crawl` calls to verified EveryInfra `/api/v1/search` (`read`/`crawl`/`map`/`web` at `$0.6944/1K`) or 1-line Shim (`$0/mo`, hard per-key USD caps).
 2. **[Bright Data to EveryInfra TCO & Drop-In Migrator](https://everyinfra.github.io/everyinfra-browser-extension/brightdata-to-everyinfra-tco-migrator.html)** — Compare Bright Data proxy GB billing + Web Unlocker + monthly commitments against EveryInfra flat USD (`$0.56/1K`, `$0/mo`, zero proxy config, `156` platforms & `1,595` platform APIs).
-3. **[RapidAPI to EveryInfra Migrator & Zero-Overage USD Calculator](https://everyinfra.github.io/everyinfra-browser-extension/rapidapi-to-everyinfra-migrator.html)** — Replace scattered `*.rapidapi-host.example` subscriptions and soft-limit overage risks with 1 key across 156 platforms (`1,595` platform APIs) from `$0.56/1K`, `$0/mo`, rolling 30-day volume tiers & hard per-key USD spend caps.
+3. **[RapidAPI to EveryInfra Migrator & Zero-Overage USD Calculator](https://everyinfra.github.io/everyinfra-browser-extension/rapidapi-to-everyinfra-migrator.html)** — Replace scattered `*.rapidapi-host.example` subscriptions and soft-limit overage risks with 1 key across 176 platforms (`1,820` capabilities) from `$0.56/1K`, `$0/mo`, single top-up bonus tiers & hard per-key USD spend caps.
 4. **[RFC 9309 AI Crawler `robots.txt` Matrix Auditor (22 Bots + `Content-Signal`)](https://everyinfra.github.io/everyinfra-browser-extension/ai-crawler-robots-txt-auditor.html)** — Audit 22 global AI search, training & regional crawlers (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `GPTBot`, `Google-Extended`, `Yeti`, `YandexBot`) and generate an Allow-Search / Block-Training `robots.txt` in 1 click.
 5. **[SKILL.md & Agent Skill Security Scanner (8 JFrog LeaderboardCoup IoCs)](https://everyinfra.github.io/everyinfra-browser-extension/skills-md-security-scanner.html)** — Zero-upload browser scanner for `SKILL.md`, `.mjs`, and `.zip` skill bundles flagging `Action-Required`, `vm.runInThisContext`, self-overwriting scripts, `EtherHiding` RPC, `*.surge.sh`, `/mnt/c`, `dxgibudget.exe` & zero-width injection with A–F grading.
 6. **[Claude Opus 5.6 & Sonnet 5.6 + MCP Data Cost Calculator](https://everyinfra.github.io/everyinfra-browser-extension/claude-5-6-mcp-cost-calculator.html)** — Model full-stack Claude Sonnet 5.6 (`$2/$10`) & Opus 5.6 (`$4/$20`) token spend plus EveryInfra `$0.56/1K` Remote MCP data costs vs fixed monthly subscriptions.
@@ -73,12 +74,12 @@ Try all 51 standalone browser utilities directly — localized across **`EN / DE
 13. **[TwitterAPI.io Shutdown (HTTP 410) Drop-In Migration Tool](https://everyinfra.github.io/everyinfra-browser-extension/twitterapi-io-migration-tool.html)** — Paste any broken `api.twitterapi.io/twitter/*` URL or `curl` to auto-generate EveryInfra cURL, Python, Node.js & Remote MCP replacements across 31 live sync X/Twitter endpoints from `$0.56/1K`.
 14. **[Google Custom Search JSON API Shutdown (Jan 1, 2027) Migration Calculator](https://everyinfra.github.io/everyinfra-browser-extension/google-cse-migration-calculator.html)** — Calculate 86% savings (`$0.6944/1K` vs `$5/1K`, no `10K/day` cap) & generate drop-in cURL, Python, Node.js & Remote MCP code with automatic HTTP 422 pitfall fixes.
 15. **[JSON-LD Schema Markup Validator & AI Search (GEO) Generator](https://everyinfra.github.io/everyinfra-browser-extension/serp-schema-jsonld-validator.html)** — Validate & generate `SoftwareApplication`, `FAQPage`, `Product` & `TechArticle` JSON-LD for Google Rich Results and AI search citations.
-16. **[Actor CU & Proxy Cost-to-EveryInfra Estimator](https://everyinfra.github.io/everyinfra-browser-extension/actor-cu-cost-estimator.html)** — Compare monthly Actor plan + CU + proxy overhead vs flat USD from `$0.56/1K` (`$0/mo`, rolling 30-day volume tiers).
+16. **[Actor CU & Proxy Cost-to-EveryInfra Estimator](https://everyinfra.github.io/everyinfra-browser-extension/actor-cu-cost-estimator.html)** — Compare monthly Actor plan + CU + proxy overhead vs flat USD from `$0.56/1K` (`$0/mo`, failed synchronous calls are not charged).
 17. **[Social & Transcript JSON Instant Viewer & Converter](https://everyinfra.github.io/everyinfra-browser-extension/social-json-instant-viewer.html)** — Live 16-site `$0.05` sandbox fetch or offline JSON/SRT/VTT → Table, UTF-8 Excel CSV, Google Sheets TSV, SRT/VTT, Markdown, TypeScript & cURL/Python/MCP.
 18. **[MCP Config (`mcp.json`) Validator & Multi-Client Generator](https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html)** — Catch JSON syntax bugs, `servers` vs `mcpServers` mismatches, and hardcoded key leaks; generate Remote MCP configs for Cursor, Claude Code, Claude Desktop, VS Code, Codex & Windsurf.
 19. **[TikTok, Instagram, X & Shopee JSON Field Explorer](https://everyinfra.github.io/everyinfra-browser-extension/social-json-path-explorer.html)** — Flatten nested social/e-commerce payloads and click any row to copy exact `JSONPath`, `jq`, Python, and JS accessors.
 20. **[AI Crawler `robots.txt` & `llms.txt` Auditor + Generator](https://everyinfra.github.io/everyinfra-browser-extension/robots-and-llms-txt-checker.html)** — Audit `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, `PerplexityBot` & `Google-Extended` rules and generate an `llmstxt.org` file in 1 click.
-21. **[Web Data API Cost & TCO Calculator](https://everyinfra.github.io/everyinfra-browser-extension/api-tco-calculator.html)** — Compare flat USD pay-as-you-go API costs (`$0.56/1K`, `$0/mo`, `10%/20%/30%` rolling 30-day volume tiers) vs monthly subscriptions.
+21. **[Web Data API Cost & TCO Calculator](https://everyinfra.github.io/everyinfra-browser-extension/api-tco-calculator.html)** — Compare flat USD pay-as-you-go API costs (`$0.56/1K`, `$0/mo`, single top-up bonus tiers, balance never expires) vs monthly subscriptions.
 22. **[URL to cURL, Python & Remote MCP Converter](https://everyinfra.github.io/everyinfra-browser-extension/curl-to-api-mcp.html)** — Convert any public URL into production cURL, Python `httpx`, TypeScript, and Remote MCP prompts.
 
 ## 16 Auto-Detected Platforms (`41` Sandbox-Safe Sync Actions)

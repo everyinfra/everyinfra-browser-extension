@@ -110,7 +110,12 @@ if [ -n "${EXTRA_DENYLIST_REGEX:-}" ]; then
     exit 1
   fi
 fi
-echo "OK syntax + zero forbidden terms across runtime & 11 _locales"
+if grep -rniE "\b(138|145|156|157|159|160|171)\s+platforms|1,?(134|142|269|583|595|606|639|640|713|753)\s+(platform\s+)?APIs" \
+  "$DIR/manifest.json" "$DIR/manifest.firefox.json" "$DIR/popup.html" "$DIR/popup.js" "$DIR/url_matcher.js" "$DIR/_locales"; then
+  echo "FAIL: Stale catalog count detected in extension runtime files!" >&2
+  exit 1
+fi
+echo "OK syntax + zero forbidden terms + zero stale counts across runtime & 11 _locales"
 
 VER="$(python3 -c "import json; print(json.load(open('$DIR/manifest.json'))['version'])")"
 
