@@ -192,11 +192,11 @@
           mcpServers: { [name]: { url, headers: { Authorization: `Bearer \${env:${env}}` } } }
         }, null, 2),
         "claude-code": `# Run in terminal (adds Remote Streamable HTTP MCP):\nclaude mcp add --transport http ${name} ${url} \\\n  --header "Authorization: Bearer \${${env}}"`,
-        "claude-desktop": `// File: claude_desktop_config.json\n` + JSON.stringify({
+        "claude-desktop": `// Tip: Claude Desktop supports native Remote Connectors (Settings > Connectors > https://api.everyinfra.com/mcp/all).\n// Legacy stdio fallback (pinned mcp-remote@0.19.1) — File: claude_desktop_config.json\n` + JSON.stringify({
           mcpServers: {
             [name]: {
               command: "npx",
-              args: ["-y", "mcp-remote", url, "--header", `Authorization:Bearer \${${env}}`],
+              args: ["-y", "mcp-remote@0.19.1", url, "--header", `Authorization:Bearer \${${env}}`],
               env: { [env]: "ei_live_replace_me" }
             }
           }
