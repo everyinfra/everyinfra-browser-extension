@@ -23,7 +23,7 @@
 | **Built with EveryInfra (Showcase)** | [everyinfra.com/en/built](https://everyinfra.com/en/built?ref=g2-gh-ext-b1) | Live playable demos &amp; official open-source integrations |
 | **Official Docs & Remote MCP** | [everyinfra.com/en/mcp-server](https://everyinfra.com/en/mcp-server?ref=g2-gh-ext-b1) · [Get Prepaid API Key ($10 min)](https://everyinfra.com/app?ref=g2-gh-ext-b1&ui_locales=en) · [Pricing](https://everyinfra.com/en/pricing?ref=g2-gh-ext-b1) | `184` platforms · `1,903` capabilities + `17` standalone AI search tools |
 
-## 60 Free Zero-Login Developer & Data Tools (387 Localized Pages Live Across 7 Languages)
+## 61 Free Zero-Login Developer & Data Tools (394 Localized Pages Live Across 7 Languages)
 
 Try all 60 standalone browser utilities directly — localized across **`EN / DE / PL / PT-BR / 中文 / 日本語 / 한국어`** (`324` static `hreflang`-linked pages + `sitemap.xml`), operated by **EveryInfra LLC** (US Registered Entity):
 

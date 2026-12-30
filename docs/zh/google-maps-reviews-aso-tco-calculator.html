@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Google Maps 评论 / App Store & Google Play ASO / Amazon API 2027 成本算账器 · EveryInfra</title>
+  <meta name="description" content="免费免登录 2027 API 成本对比与代码生成器：Google Maps 评论 ($1.39/1K)、App Store & Google Play ASO ($1.39/1K)、Amazon 评论 ($1.39/1K)、Instagram 视频转写 ($0.93/1K)。184 平台 · 1,903 能力 + 17 AI 搜索工具，同步调用失败不收费。" />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-aso-tco-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html" />
+  <meta property="og:title" content="Google Maps 评论 / App Store & Google Play ASO / Amazon API 2027 成本算账器 · EveryInfra" />
+  <meta property="og:description" content="免费免登录 2027 API 成本对比与代码生成器：Google Maps 评论 ($1.39/1K)、App Store & Google Play ASO ($1.39/1K)、Amazon 评论 ($1.39/1K)、Instagram 视频转写 ($0.93/1K)。184 平台 · 1,903 能力 + 17 AI 搜索工具，同步调用失败不收费。" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --teal:#0d9488; --teal-bg:#f0fdfa; --blue:#1d4ed8; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 6px 24px rgba(15,23,42,.05); }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:800; font-size:15px; }
+    .badge { display:inline-block; margin-top:16px; padding:4px 10px; border-radius:999px; background:var(--teal-bg); color:var(--teal); font-size:12px; font-weight:800; border:1px solid #99f6e4; }
+    h1 { font-size:clamp(24px,3.2vw,34px); line-height:1.2; margin:10px 0 8px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:15px; margin:0 0 20px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-bottom:20px; }
+    .panel { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    label { display:block; font-size:13px; font-weight:700; margin:12px 0 6px; color:var(--ink); }
+    select, input[type="text"], input[type="number"] { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:14px; background:#fff; color:var(--ink); }
+    input[type="range"] { width:100%; accent-color:var(--teal); margin-top:8px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .kpi .k { font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; }
+    .kpi .v { font-size:22px; font-weight:800; color:var(--ink); margin-top:2px; font-variant-numeric:tabular-nums; }
+    .kpi.hi { border-color:var(--teal); background:var(--teal-bg); }
+    .kpi.hi .v { color:#0f766e; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:700; font-size:12px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .tab { border:1px solid #cbd5e1; background:#fff; color:var(--ink); padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    pre { margin:0; padding:14px; border-radius:12px; background:#0f172a; color:#e2e8f0; overflow:auto; font-size:12.5px; line-height:1.5; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .btn { display:inline-block; padding:10px 16px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid transparent; cursor:pointer; }
+    .btn-primary { background:#0f766e; color:#fff; }
+    .btn-sec { background:#1d4ed8; color:#fff; }
+    .btn-out { background:#fff; color:#0f172a; border-color:#cbd5e1; }
+    .links-bar { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; font-size:12.5px; }
+    .links-bar a { color:#0f766e; font-weight:700; text-decoration:none; }
+    footer { margin-top:20px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M9 11h14v3H12.5v3.5H21v3h-8.5V24H23v3H9V11z" fill="#ffffff"/></svg>
+        <span>EveryInfra Free Tools</span>
+      </a>
+      <div style="font-size:12.5px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <a href="./index.html" style="color:var(--ink);font-weight:700;text-decoration:none;">← 返回全部 61 款免费工具</a>
+        <span><a href="../google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">en</a> · <a href="../zh/google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">zh-Hans</a> · <a href="../ja/google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">ja</a> · <a href="../ko/google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">ko</a> · <a href="../de/google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">de</a> · <a href="../pt-br/google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">pt-BR</a> · <a href="../pl/google-maps-reviews-aso-tco-calculator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">pl</a></span>
+      </div>
+    </header>
+
+    <div class="badge">工具 #61 · 2027 地图评论 / ASO / 电商成本算账器</div>
+    <h1>Google Maps 评论、App Store / Google Play ASO 与 Amazon API 算账器</h1>
+    <p class="sub">实时对比纯美元按量预付（$0 月费）与传统 ASO 席位订阅、算力计费爬虫栈的年度总成本。184 平台 · 1,903 数据能力 + 17 AI 搜索工具 · 同步调用失败不收费（Failed synchronous calls are not charged）。</p>
+
+    <div class="grid2">
+      <div class="panel">
+        <label for="workload">1. 选择现网实核接口（官方 USD/千次价格）</label>
+        <select id="workload">
+          <option value="gmaps">Google Maps Reviews · google_maps_reviews.reviews ($1.39/1K)</option>
+          <option value="appstore">Apple App Store Reviews · app_store.reviews ($1.39/1K)</option>
+          <option value="appstore_kw">Apple App Store ASO Keywords · app_store.keywords_for_app ($11.51/1K)</option>
+          <option value="gplay">Google Play Reviews · google_play.reviews ($1.39/1K)</option>
+          <option value="amazon">Amazon Product Reviews · amazon.reviews ($1.39/1K)</option>
+          <option value="amazon_search">Amazon Search · amazon.search ($2.24/1K)</option>
+          <option value="ig_tr">Instagram Post Transcript · instagram.post_transcript ($0.93/1K)</option>
+        </select>
+
+        <label for="volK">2. 月调用量（千次请求 / 月）: <strong id="volLbl">100K</strong></label>
+        <input id="volK" type="number" min="1" max="5000" step="5" value="100" />
+        <input id="volRange" type="range" min="10" max="2000" step="10" value="100" />
+
+        <label for="targetParam">3. 目标参数（URL / app_id / 关键词，用于生成可执行代码）</label>
+        <input id="targetParam" type="text" value="https://www.google.com/maps/place/Austin+Central+Library" />
+
+        <div class="cta-row">
+          <a id="ctaLanding" class="btn btn-primary" href="https://everyinfra.com/en/google-maps-reviews-api?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">查看 Google Maps 评论 API ↗</a>
+          <a class="btn btn-sec" href="https://everyinfra.com/en/prepaid?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">$10 预付秒拿 API Key ↗</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">月度成本对比与年度节省测算（USD）</div>
+        <div class="kpi-grid">
+          <div class="kpi hi"><div class="k">EveryInfra Flat USD / mo</div><div class="v" id="kEi">$139</div></div>
+          <div class="kpi"><div class="k">Annual Savings vs Alt</div><div class="v" id="kSave">$3,732</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Provider / Stack</th><th>Monthly USD</th><th>Annual USD</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+        <div style="font-size:12px;color:#0f766e;font-weight:700;margin-top:10px;">$0/mo subscription · Min $10 prepaid · Failed synchronous calls are not charged.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <strong style="font-size:13.5px;">一键复制生产代码（cURL · Python · Node.js · Remote MCP）</strong>
+        <button id="copyBtn" class="btn btn-out" style="padding:6px 12px;font-size:12px;">复制代码</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="curl">cURL</button>
+        <button class="tab" data-tab="py">Python</button>
+        <button class="tab" data-tab="node">Node.js</button>
+        <button class="tab" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="codeOut"></pre>
+      <div class="links-bar">
+        <a href="https://everyinfra.com/en/google-maps-reviews-api?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Google Maps Reviews API ↗</a>
+        <a href="https://everyinfra.com/en/app-store-api?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">App Store API ↗</a>
+        <a href="https://everyinfra.com/en/google-play-api?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Google Play API ↗</a>
+        <a href="https://everyinfra.com/en/amazon-api?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Amazon API ↗</a>
+        <a href="https://everyinfra.com/en/instagram-api/post_transcript?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Instagram Transcript API ↗</a>
+        <a href="https://everyinfra.com/en/alternatives/google-custom-search?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Google CSE 2027 Alternative ↗</a>
+        <a href="https://everyinfra.com/en/mcp-server.md?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Remote MCP 接入文档 ↗</a>
+        <a href="https://everyinfra.com/en/pricing?ref=g2-ft-gmaps-aso-zh" target="_blank" rel="noopener noreferrer">Full Pricing (184 Platforms) ↗</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>零遥测 · EveryInfra LLC 运营 · 184 平台 · 1,903 数据能力 + 17 AI 搜索工具 · $10 预付美元按量（$0/月）· 同步调用失败不收费（Failed synchronous calls are not charged）。</span>
+      <span>Verified live catalog rates (USD/1K) · 2026-12-31</span>
+    </footer>
+  </div>
+
+  <script>
+  (function() {
+    const REF = "g2-ft-gmaps-aso-zh";
+    const COPIED_LBL = "\u5df2\u590d\u5236\uff01";
+    const COPY_LBL = "\u590d\u5236\u4ee3\u7801";
+    const WORKLOADS = {
+      gmaps: {
+        platform: "google_maps_reviews", action: "reviews", paramKey: "url",
+        sample: "https://www.google.com/maps/place/Austin+Central+Library",
+        rate1k: 1.39, landing: "https://everyinfra.com/en/google-maps-reviews-api?ref=" + REF,
+        alts: [
+          { name: "Outscraper (paid tier ~$3.00/1K)", calc: k => k * 3.00 },
+          { name: "Apify CU + Proxy (est. $4.50/1K)", calc: k => k * 4.50 },
+          { name: "SerpApi ($15.00/1K dev plan)", calc: k => k * 15.00 }
+        ]
+      },
+      appstore: {
+        platform: "app_store", action: "reviews", paramKey: "app_id",
+        sample: "389801252",
+        rate1k: 1.39, landing: "https://everyinfra.com/en/app-store-api?ref=" + REF,
+        alts: [
+          { name: "ASO Suite Seat Floor ($299/mo + overage)", calc: k => 299 + k * 1.50 },
+          { name: "SerpApi ($15.00/1K)", calc: k => k * 15.00 },
+          { name: "DIY Proxy + Parser Maint ($180/mo)", calc: k => 180 + k * 0.90 }
+        ]
+      },
+      appstore_kw: {
+        platform: "app_store", action: "keywords_for_app", paramKey: "app_id",
+        sample: "389801252",
+        rate1k: 11.51, landing: "https://everyinfra.com/en/app-store-api?ref=" + REF,
+        alts: [
+          { name: "Enterprise ASO Seat ($499/mo + tier)", calc: k => 499 + k * 14.0 },
+          { name: "Manual Multi-Region Proxy Stack", calc: k => 240 + k * 16.0 }
+        ]
+      },
+      gplay: {
+        platform: "google_play", action: "reviews", paramKey: "app_id",
+        sample: "com.spotify.music",
+        rate1k: 1.39, landing: "https://everyinfra.com/en/google-play-api?ref=" + REF,
+        alts: [
+          { name: "ASO Suite Seat Floor ($299/mo)", calc: k => 299 + k * 1.50 },
+          { name: "SerpApi ($15.00/1K)", calc: k => k * 15.00 },
+          { name: "DIY Mobile Proxy Stack ($180/mo)", calc: k => 180 + k * 0.95 }
+        ]
+      },
+      amazon: {
+        platform: "amazon", action: "reviews", paramKey: "url",
+        sample: "https://www.amazon.com/dp/B09V3KXJPB",
+        rate1k: 1.39, landing: "https://everyinfra.com/en/amazon-api?ref=" + REF,
+        alts: [
+          { name: "Oxylabs / Rainforest (~$4.00/1K)", calc: k => k * 4.00 },
+          { name: "Bright Data E-Commerce (~$5.00/1K)", calc: k => k * 5.00 }
+        ]
+      },
+      amazon_search: {
+        platform: "amazon", action: "search", paramKey: "keyword",
+        sample: "ergonomic mechanical keyboard",
+        rate1k: 2.24, landing: "https://everyinfra.com/en/amazon-api?ref=" + REF,
+        alts: [
+          { name: "Oxylabs / Rainforest (~$4.00/1K)", calc: k => k * 4.00 },
+          { name: "SerpApi ($15.00/1K)", calc: k => k * 15.00 }
+        ]
+      },
+      ig_tr: {
+        platform: "instagram", action: "post_transcript", paramKey: "url",
+        sample: "https://www.instagram.com/reel/C8example/",
+        rate1k: 0.93, landing: "https://everyinfra.com/en/instagram-api/post_transcript?ref=" + REF,
+        alts: [
+          { name: "Download + Whisper GPU + Proxy (~$3.80/1K)", calc: k => k * 3.80 },
+          { name: "Managed Social Scraper (~$5.00/1K)", calc: k => k * 5.00 }
+        ]
+      }
+    };
+
+    let activeTab = "curl";
+    const wlEl = document.getElementById("workload");
+    const volEl = document.getElementById("volK");
+    const rngEl = document.getElementById("volRange");
+    const volLbl = document.getElementById("volLbl");
+    const paramEl = document.getElementById("targetParam");
+    const kEi = document.getElementById("kEi");
+    const kSave = document.getElementById("kSave");
+    const cmpBody = document.getElementById("cmpBody");
+    const codeOut = document.getElementById("codeOut");
+    const ctaLanding = document.getElementById("ctaLanding");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function fmtUsd(n) {
+      return "$" + Math.round(n).toLocaleString("en-US");
+    }
+
+    function renderCode(w, val) {
+      const payload = JSON.stringify({ platform: w.platform, action: w.action, params: { [w.paramKey]: val } }, null, 2);
+      if (activeTab === "curl") {
+        return "curl -X POST \"https://api.everyinfra.com/api/v1/social/call\" \\\n" +
+          "  -H \"Authorization: Bearer $EVERYINFRA_API_KEY\" \\\n" +
+          "  -H \"Content-Type: application/json\" \\\n" +
+          "  -d '" + JSON.stringify({ platform: w.platform, action: w.action, params: { [w.paramKey]: val } }) + "'";
+      }
+      if (activeTab === "py") {
+        return "import os, requests\n\nresp = requests.post(\n" +
+          "    \"https://api.everyinfra.com/api/v1/social/call\",\n" +
+          "    headers={\"Authorization\": f\"Bearer {os.environ['EVERYINFRA_API_KEY']}\" },\n" +
+          "    json=" + payload + ",\n" +
+          "    timeout=30,\n)\nprint(resp.json())";
+      }
+      if (activeTab === "node") {
+        return "const resp = await fetch(\"https://api.everyinfra.com/api/v1/social/call\", {\n" +
+          "  method: \"POST\",\n" +
+          "  headers: {\n" +
+          "    \"Authorization\": \"Bearer \" + process.env.EVERYINFRA_API_KEY,\n" +
+          "    \"Content-Type\": \"application/json\"\n" +
+          "  },\n" +
+          "  body: JSON.stringify(" + payload + ")\n});\nconsole.log(await resp.json());";
+      }
+      return JSON.stringify({
+        mcpServers: {
+          everyinfra: {
+            url: "https://api.everyinfra.com/mcp/all",
+            headers: { Authorization: "Bearer YOUR_EVERYINFRA_API_KEY" }
+          }
+        },
+        example_tool_call: { platform: w.platform, action: w.action, [w.paramKey]: val }
+      }, null, 2);
+    }
+
+    function update(resetParam) {
+      const w = WORKLOADS[wlEl.value];
+      if (resetParam) paramEl.value = w.sample;
+      const k = Math.max(1, Number(volEl.value) || 100);
+      volLbl.textContent = k.toLocaleString("en-US") + "K";
+      const eiMo = k * w.rate1k;
+      const benchMo = w.alts[0].calc(k);
+      const saveYr = Math.max(0, (benchMo - eiMo) * 12);
+      kEi.textContent = fmtUsd(eiMo);
+      kSave.textContent = fmtUsd(saveYr);
+      ctaLanding.href = w.landing;
+
+      const rows = [
+        `<tr><td><strong>EveryInfra (${w.rate1k.toFixed(2)}/1K · $0/mo)</strong></td><td><strong>${fmtUsd(eiMo)}</strong></td><td><strong>${fmtUsd(eiMo*12)}</strong></td></tr>`
+      ].concat(w.alts.map(a => {
+        const m = a.calc(k);
+        return `<tr><td>${a.name}</td><td>${fmtUsd(m)}</td><td>${fmtUsd(m*12)}</td></tr>`;
+      }));
+      cmpBody.innerHTML = rows.join("");
+      codeOut.textContent = renderCode(w, paramEl.value || w.sample);
+    }
+
+    wlEl.addEventListener("change", () => update(true));
+    volEl.addEventListener("input", () => { rngEl.value = Math.min(2000, Number(volEl.value) || 10); update(false); });
+    rngEl.addEventListener("input", () => { volEl.value = rngEl.value; update(false); });
+    paramEl.addEventListener("input", () => update(false));
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        update(false);
+      });
+    });
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(codeOut.textContent);
+      copyBtn.textContent = COPIED_LBL;
+      setTimeout(() => { copyBtn.textContent = COPY_LBL; }, 1400);
+    });
+    update(false);
+  })();
+  </script>
+</body>
+</html>
