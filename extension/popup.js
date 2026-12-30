@@ -165,7 +165,7 @@
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.token) {
-      throw new Error(data.message || data.error?.message || `Sandbox limit reached (HTTP ${res.status}). Sign up for $1 free trial.`);
+      throw new Error(data.message || data.error?.message || `Sandbox limit reached (HTTP ${res.status}). Sign up for $10 min prepaid · $0/mo.`);
     }
     const expMs = data.expires_at ? Date.parse(data.expires_at) : now + 23 * 3600 * 1000;
     await storageSet({ ei_sbx_token: data.token, ei_sbx_exp: expMs });
