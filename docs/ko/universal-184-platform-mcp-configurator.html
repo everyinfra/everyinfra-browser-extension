@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>전체 184개 플랫폼 통합 MCP 설정 생성기 (dsh · Cursor · Claude · n8n) · EveryInfra</title>
+  <meta name="description" content="로그인 없는 2027 통합 MCP 설정 생성기: 184개 데이터 플랫폼(1,913개 기능) + 17개 AI 검색 도구를 검색·필터링하고 실시간 USD/1K 단가를 확인해 DeepSeek Harness(dsh cordis.patch.yml toolLoading: on-demand), Cursor, Claude, n8n 설정을 원클릭 생성." />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/universal-184-platform-mcp-configurator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/universal-184-platform-mcp-configurator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="전체 184개 플랫폼 통합 MCP 설정 생성기 (dsh · Cursor · Claude · n8n) · EveryInfra" />
+  <meta property="og:description" content="로그인 없는 2027 통합 MCP 설정 생성기: 184개 데이터 플랫폼(1,913개 기능) + 17개 AI 검색 도구를 검색·필터링하고 실시간 USD/1K 단가를 확인해 DeepSeek Harness(dsh cordis.patch.yml toolLoading: on-demand), Cursor, Claude, n8n 설정을 원클릭 생성." />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ko/universal-184-platform-mcp-configurator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="전체 184개 플랫폼 통합 MCP 설정 생성기 (dsh · Cursor · Claude · n8n) · EveryInfra" />
+  <meta name="twitter:description" content="로그인 없는 2027 통합 MCP 설정 생성기: 184개 데이터 플랫폼(1,913개 기능) + 17개 AI 검색 도구를 검색·필터링하고 실시간 USD/1K 단가를 확인해 DeepSeek Harness(dsh cordis.patch.yml toolLoading: on-demand), Cursor, Claude, n8n 설정을 원클릭 생성." />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "전체 184개 플랫폼 통합 MCP 설정 생성기 (dsh · Cursor · Claude · n8n)", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/universal-184-platform-mcp-configurator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "로그인 없는 2027 통합 MCP 설정 생성기: 184개 데이터 플랫폼(1,913개 기능) + 17개 AI 검색 도구를 검색·필터링하고 실시간 USD/1K 단가를 확인해 DeepSeek Harness(dsh cordis.patch.yml toolLoading: on-demand), Cursor, Claude, n8n 설정을 원클릭 생성.", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/mcp-server"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which MCP clients work with EveryInfra's 184-platform Remote MCP server?", "acceptedAnswer": {"@type": "Answer", "text": "EveryInfra exposes all 184 data platforms (1,913 capabilities) and 17 AI search tools over one Streamable HTTP endpoint (https://api.everyinfra.com/mcp) compatible with DeepSeek Harness (dsh cordis.patch.yml with toolLoading: on-demand), Cursor (.cursor/mcp.json), Claude Desktop / Claude Code, and n8n MCP Client Tool."}}, {"@type": "Question", "name": "How is EveryInfra Remote MCP billed?", "acceptedAnswer": {"@type": "Answer", "text": "USD pay-as-you-go with $0/mo base and $10 minimum prepaid top-up. Core data routes start at $0.56/1K and AI web search starts at $0.694/1K; Failed synchronous calls are not charged, and balance checks via everyinfra_get_account are free."}}]}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0f766e; --accent2:#4f46e5; --warnbg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:24px 18px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .back { color:var(--accent2); text-decoration:none; font-weight:600; font-size:14px; }
+    .langs a { color:var(--muted); text-decoration:none; font-size:12px; margin-left:8px; padding:3px 7px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+    .langs a.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .hero-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+    .badge { display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+    .llm-btn { padding:7px 13px; border-radius:8px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; font-weight:700; font-size:12.5px; cursor:pointer; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; letter-spacing:-0.02em; }
+    .sub { margin:0 0 20px; color:var(--muted); font-size:15px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .ctrl-row { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:12px; }
+    @media (max-width:680px) { .ctrl-row { grid-template-columns:1fr; } }
+    input[type="text"], input[type="number"] { width:100%; padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    label { display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:4px; }
+    .cats { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+    .cat-btn { padding:5px 10px; border-radius:999px; border:1px solid var(--line); background:#f8fafc; font-size:12px; font-weight:600; cursor:pointer; color:#334155; }
+    .cat-btn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .plat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px; max-height:330px; overflow-y:auto; padding:4px; border:1px solid var(--line); border-radius:10px; background:#f8fafc; }
+    .pcard { display:flex; flex-direction:column; gap:2px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:12.5px; text-align:left; }
+    .pcard.sel { background:#ecfdf5; border:2px solid #059669; }
+    .pcard .pn { font-weight:800; color:var(--ink); display:flex; justify-content:space-between; gap:4px; }
+    .pcard .pm { font-size:11.5px; color:var(--muted); }
+    .pcard .pr { font-size:11.5px; font-weight:700; color:#065f46; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .kpi.hi { background:#ecfdf5; border-color:#6ee7b7; }
+    .kpi .k { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .v { font-size:21px; font-weight:800; margin-top:4px; color:var(--ink); }
+    .kpi.hi .v { color:#065f46; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:7px 12px; border:1px solid var(--line); background:#f8fafc; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .copy-btn { padding:6px 13px; border:none; border-radius:7px; background:var(--accent); color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13.5px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.teal { background:var(--accent); color:#fff; border-color:var(--accent); }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← 전체 70개 무료 도구</a>
+      <nav class="langs" aria-label="Languages">
+        <a href="https://everyinfra.github.io/everyinfra-browser-extension/universal-184-platform-mcp-configurator.html" class="">en</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/universal-184-platform-mcp-configurator.html" class="">zh-Hans</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/universal-184-platform-mcp-configurator.html" class="">ja</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/universal-184-platform-mcp-configurator.html" class="cur">ko</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/universal-184-platform-mcp-configurator.html" class="">de</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/universal-184-platform-mcp-configurator.html" class="">pt-BR</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/universal-184-platform-mcp-configurator.html" class="">pl</a>
+      </nav>
+    </div>
+
+    <div class="hero-bar">
+      <span class="badge">도구 #70 마일스톤 · 184개 플랫폼 + 17 AI 검색 · 4종 클라이언트 지원</span>
+      <button type="button" class="llm-btn" id="copyLlmBtn">LLM용 설정 복사 (Copy for LLM)</button>
+    </div>
+    <h1>전체 184개 플랫폼 통합 MCP 설정 생성기 (dsh · Cursor · Claude · n8n)</h1>
+    <p class="sub">184개 데이터 플랫폼(1,913개 기능)과 17개 AI 검색 도구를 카테고리별로 검색하고 실시간 USD/1K 단가를 확인한 뒤 DeepSeek Harness(cordis.patch.yml toolLoading: on-demand), Cursor, Claude Desktop/Code, n8n 설정을 즉시 생성하세요. Failed synchronous calls are not charged.</p>
+
+    <section class="card">
+      <h2>1. 184개 플랫폼 + 17개 AI 검색 도구 검색 및 선택</h2>
+      <div class="ctrl-row">
+        <div>
+          <label for="qSearch">Search 184 data platforms &amp; 17 AI search tools (<span id="matchCount">201</span> shown)</label>
+          <input id="qSearch" type="text" placeholder="201개 플랫폼·검색 도구 필터링 (예: shopify, reddit, tiktok, indeed, yandex, crawl)..." />
+        </div>
+        <div>
+          <label for="mVolK">선택 플랫폼당 월간 호출량 (천 건)</label>
+          <input id="mVolK" type="number" min="0.1" max="5000" step="0.5" value="5" />
+        </div>
+      </div>
+      <div class="cats" id="catBar"></div>
+      <div class="plat-grid" id="platGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="code-hdr">
+        <h2 style="margin:0;">2. 4개 클라이언트 원클릭 MCP 설정 및 월간 USD 추정</h2>
+        <button type="button" class="copy-btn" id="copyBtn">설정 복사</button>
+      </div>
+      <div class="kpis" id="kpiGrid"></div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="dsh">DeepSeek Harness (dsh)</button>
+        <button type="button" class="tab" data-tab="cursor">Cursor (.cursor/mcp.json)</button>
+        <button type="button" class="tab" data-tab="claude">Claude Code &amp; Desktop</button>
+        <button type="button" class="tab" data-tab="n8n">n8n MCP Client</button>
+        <button type="button" class="tab" data-tab="verify">Verify Key (Free) &amp; Calls</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section class="lim-box">
+      <h3>투명한 범위 및 2가지 중립적 한계</h3>
+      <ul>
+        <li><strong>공개 읽기 및 검색 전용(쓰기·비공개 계정 작업 불가):</strong> 게시물 작성, DM, 관리자 쓰기 작업은 공식 플랫폼 OAuth 또는 SDK가 필요합니다.</li>
+        <li><strong>API 키 필요 및 엔드포인트 단가 범위 확인:</strong> 익명 무료 프록시가 아닌 $10 선불 종량제(월 $0)이며 특수 엔드포인트는 $0.56/1K보다 높으므로 각 플랫폼 단가 범위를 확인하고 무료 <code>everyinfra_get_account</code>로 키를 검증하세요.</li>
+      </ul>
+    </section>
+
+    <div class="ctas">
+      <a class="btn pri" href="https://everyinfra.com/en/mcp-server?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">Remote MCP 서버 문서 ↗</a>
+      <a class="btn teal" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">$10 선불 키 발급 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">공식 API 비용 계산기 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/pricing?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">전체 USD 요금 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">API Docs ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/search/web?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">AI Web Search ($0.694/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/shopify-api?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">Shopify API ($0.67/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/tiktok-api?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">TikTok API ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/reddit-api?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">Reddit API ($0.56/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/indeed-api?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">Indeed API ($0.67/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/yandex-api/image_search?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">Yandex Image ($1.11/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/xiaohongshu-api?ref=g2-mcp-cfg-0101" target="_blank" rel="noopener">Xiaohongshu API ↗</a>
+    </div>
+
+    <footer>텔레메트리 제로 · 184개 플랫폼 / 1,913개 기능 + 17 AI 검색 · EveryInfra LLC · $10 선불 USD($0/월) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+  <script>
+  (() => {
+    const ITEMS = [{"id":"crawl","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"crawl","kind":"search"},{"id":"crosscheck","cat":"ai_search","n":1,"min":2.778,"max":2.778,"act":"crosscheck","kind":"search"},{"id":"deep","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"deep","kind":"search"},{"id":"forum","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"forum","kind":"search"},{"id":"harvest","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"harvest","kind":"search"},{"id":"lens","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"lens","kind":"search"},{"id":"map","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"map","kind":"search"},{"id":"media","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"media","kind":"search"},{"id":"news","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"news","kind":"search"},{"id":"places","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"places","kind":"search"},{"id":"read","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"read","kind":"search"},{"id":"scholar","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"scholar","kind":"search"},{"id":"semantic","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"semantic","kind":"search"},{"id":"shopping","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"shopping","kind":"search"},{"id":"similar","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"similar","kind":"search"},{"id":"suggest","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"suggest","kind":"search"},{"id":"web","cat":"ai_search","n":1,"min":0.694,"max":0.694,"act":"web","kind":"search"},{"id":"academic_data","cat":"knowledge","n":16,"min":0.556,"max":19.597,"act":"biomed_detail","kind":"data"},{"id":"agoda","cat":"travel","n":3,"min":0.556,"max":0.556,"act":"city_search","kind":"data"},{"id":"ai_answers","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"ai_models","cat":"knowledge","n":15,"min":0.556,"max":8.0,"act":"cloud_pricing_detail","kind":"data"},{"id":"airbnb","cat":"travel","n":5,"min":1.389,"max":1.389,"act":"calendar","kind":"data"},{"id":"alibaba1688","cat":"ecommerce","n":38,"min":1.278,"max":30.0,"act":"factory_profile","kind":"data"},{"id":"alibaba_intl","cat":"ecommerce","n":18,"min":0.792,"max":30.0,"act":"buying_request_detail","kind":"data"},{"id":"aliexpress","cat":"ecommerce","n":7,"min":1.389,"max":1.389,"act":"product_detail","kind":"data"},{"id":"amap","cat":"maps","n":3,"min":4.792,"max":48.0,"act":"directions","kind":"data"},{"id":"amazon","cat":"ecommerce","n":20,"min":0.556,"max":33.333,"act":"categories","kind":"data"},{"id":"app_store","cat":"ecommerce","n":13,"min":1.389,"max":30.0,"act":"profile","kind":"data"},{"id":"apple_maps","cat":"maps","n":3,"min":0.556,"max":1.0,"act":"places","kind":"data"},{"id":"arxiv","cat":"knowledge","n":3,"min":1.194,"max":18.403,"act":"paper_detail","kind":"data"},{"id":"ats_jobs","cat":"jobs","n":17,"min":0.556,"max":30.0,"act":"job_detail","kind":"data"},{"id":"backlinks","cat":"ai_seo","n":8,"min":40.875,"max":102.0,"act":"summary","kind":"data"},{"id":"baidu_hot","cat":"social","n":1,"min":10.597,"max":10.597,"act":"trending","kind":"data"},{"id":"baidu_maps","cat":"maps","n":2,"min":4.806,"max":9.417,"act":"search","kind":"data"},{"id":"bangumi","cat":"knowledge","n":3,"min":16.667,"max":30.0,"act":"subject_detail","kind":"data"},{"id":"behance","cat":"social","n":5,"min":0.556,"max":9.597,"act":"project_detail","kind":"data"},{"id":"bilibili","cat":"video","n":47,"min":0.556,"max":45.0,"act":"comment_replies","kind":"data"},{"id":"bing","cat":"ai_seo","n":1,"min":0.556,"max":0.556,"act":"search","kind":"data"},{"id":"bing_maps","cat":"maps","n":2,"min":0.556,"max":0.556,"act":"place_detail","kind":"data"},{"id":"bluesky","cat":"social","n":10,"min":0.667,"max":1.5,"act":"likers","kind":"data"},{"id":"booking","cat":"travel","n":4,"min":1.389,"max":1.389,"act":"prices","kind":"data"},{"id":"capterra","cat":"lead_gen","n":2,"min":1.389,"max":1.389,"act":"category","kind":"data"},{"id":"chatgpt","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"china_icp","cat":"business","n":1,"min":11.111,"max":11.111,"act":"company_apps","kind":"data"},{"id":"clutch","cat":"lead_gen","n":3,"min":1.389,"max":1.389,"act":"company","kind":"data"},{"id":"cn_tender","cat":"business","n":4,"min":0.792,"max":32.0,"act":"tender_detail","kind":"data"},{"id":"company_data","cat":"business","n":4,"min":0.556,"max":20.0,"act":"brand_search","kind":"data"},{"id":"company_registry","cat":"business","n":19,"min":0.792,"max":32.0,"act":"bic_lookup","kind":"data"},{"id":"copilot","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"coupang","cat":"ecommerce","n":7,"min":0.792,"max":29.764,"act":"korea_search","kind":"data"},{"id":"craigslist","cat":"ecommerce","n":5,"min":0.556,"max":1.389,"act":"areas","kind":"data"},{"id":"crexi","cat":"knowledge","n":2,"min":1.389,"max":1.389,"act":"property_detail","kind":"data"},{"id":"crypto_market","cat":"finance","n":38,"min":0.556,"max":40.042,"act":"klines","kind":"data"},{"id":"crypto_news","cat":"finance","n":2,"min":4.806,"max":4.806,"act":"feed","kind":"data"},{"id":"dailymotion","cat":"video","n":9,"min":1.389,"max":3.833,"act":"channel","kind":"data"},{"id":"deviantart","cat":"social","n":8,"min":1.389,"max":144.0,"act":"gallery","kind":"data"},{"id":"dewu","cat":"ecommerce","n":3,"min":1.222,"max":10.236,"act":"product_detail","kind":"data"},{"id":"dianping","cat":"maps","n":11,"min":3.0,"max":30.0,"act":"hot_rank_areas","kind":"data"},{"id":"dice","cat":"jobs","n":1,"min":1.389,"max":1.389,"act":"search","kind":"data"},{"id":"discord","cat":"social","n":6,"min":0.556,"max":3.194,"act":"server_info","kind":"data"},{"id":"discourse","cat":"social","n":3,"min":3.361,"max":9.597,"act":"topic_detail","kind":"data"},{"id":"dongchedi","cat":"ecommerce","n":4,"min":3.0,"max":50.875,"act":"video_categories","kind":"data"},{"id":"douban","cat":"social","n":11,"min":0.556,"max":28.792,"act":"group_info","kind":"data"},{"id":"douyin","cat":"social","n":64,"min":0.556,"max":30.0,"act":"comment_replies","kind":"data"},{"id":"douyu","cat":"video","n":3,"min":0.833,"max":80.042,"act":"room_detail","kind":"data"},{"id":"dribbble","cat":"social","n":8,"min":1.389,"max":108.0,"act":"search","kind":"data"},{"id":"duckduckgo","cat":"ai_seo","n":1,"min":0.556,"max":0.556,"act":"search","kind":"data"},{"id":"duckduckgo_maps","cat":"maps","n":1,"min":0.556,"max":0.556,"act":"search","kind":"data"},{"id":"ebay","cat":"ecommerce","n":10,"min":0.667,"max":3.0,"act":"seller_feedback","kind":"data"},{"id":"economic_data","cat":"business","n":15,"min":0.792,"max":80.0,"act":"exchange_rates","kind":"data"},{"id":"etsy","cat":"ecommerce","n":6,"min":0.556,"max":1.389,"act":"shop_listings","kind":"data"},{"id":"eventbrite","cat":"knowledge","n":17,"min":0.556,"max":30.0,"act":"event_detail","kind":"data"},{"id":"expedia","cat":"travel","n":4,"min":1.389,"max":1.389,"act":"car_rental","kind":"data"},{"id":"facebook","cat":"social","n":21,"min":0.556,"max":16.0,"act":"event_detail","kind":"data"},{"id":"fanqie","cat":"video","n":3,"min":3.0,"max":30.0,"act":"categories","kind":"data"},{"id":"fda","cat":"business","n":8,"min":18.389,"max":24.0,"act":"recall_stats","kind":"data"},{"id":"flickr","cat":"social","n":10,"min":0.556,"max":24.0,"act":"photo_detail","kind":"data"},{"id":"g2","cat":"lead_gen","n":7,"min":1.389,"max":1.389,"act":"alternatives","kind":"data"},{"id":"gab","cat":"social","n":4,"min":1.389,"max":1.389,"act":"post","kind":"data"},{"id":"gemini","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"github","cat":"knowledge","n":29,"min":0.556,"max":40.0,"act":"discussion_detail","kind":"data"},{"id":"glassdoor","cat":"jobs","n":6,"min":1.389,"max":1.389,"act":"interviews","kind":"data"},{"id":"google_ads_transparency","cat":"ai_seo","n":9,"min":0.681,"max":79.194,"act":"ads","kind":"data"},{"id":"google_ai_mode","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"google_ai_overview","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"google_jobs","cat":"jobs","n":2,"min":0.597,"max":0.597,"act":"job_detail","kind":"data"},{"id":"google_maps_reviews","cat":"maps","n":7,"min":0.556,"max":15.361,"act":"business_posts","kind":"data"},{"id":"google_news","cat":"ai_seo","n":13,"min":0.597,"max":16.0,"act":"article_link","kind":"data"},{"id":"google_play","cat":"ecommerce","n":20,"min":0.556,"max":16.667,"act":"books","kind":"data"},{"id":"google_shopping","cat":"ai_seo","n":1,"min":0.792,"max":0.792,"act":"search","kind":"data"},{"id":"google_trends","cat":"ai_seo","n":3,"min":0.556,"max":8.806,"act":"interest_by_region","kind":"data"},{"id":"gov_contracts","cat":"business","n":23,"min":0.958,"max":44.792,"act":"us_grant_detail","kind":"data"},{"id":"grokipedia","cat":"knowledge","n":1,"min":1.194,"max":1.194,"act":"article","kind":"data"},{"id":"guba","cat":"finance","n":2,"min":16.667,"max":30.0,"act":"post_detail","kind":"data"},{"id":"hackernews","cat":"social","n":7,"min":0.556,"max":14.403,"act":"user_info","kind":"data"},{"id":"hongguo","cat":"video","n":27,"min":1.597,"max":30.0,"act":"categories","kind":"data"},{"id":"huggingface","cat":"knowledge","n":7,"min":0.556,"max":30.0,"act":"dataset_detail","kind":"data"},{"id":"hupu","cat":"social","n":3,"min":16.667,"max":30.0,"act":"thread_detail","kind":"data"},{"id":"huya","cat":"video","n":1,"min":0.833,"max":0.833,"act":"profile","kind":"data"},{"id":"indeed","cat":"jobs","n":6,"min":0.667,"max":1.389,"act":"job_detail","kind":"data"},{"id":"instagram","cat":"social","n":40,"min":0.556,"max":8.806,"act":"audio_posts","kind":"data"},{"id":"iqiyi","cat":"video","n":10,"min":0.556,"max":41.194,"act":"video_heat","kind":"data"},{"id":"jd","cat":"ecommerce","n":16,"min":2.444,"max":28.806,"act":"answers","kind":"data"},{"id":"juejin","cat":"social","n":4,"min":14.389,"max":16.667,"act":"articles","kind":"data"},{"id":"kalshi","cat":"finance","n":27,"min":0.556,"max":30.0,"act":"event_detail","kind":"data"},{"id":"keeta","cat":"maps","n":1,"min":30.0,"max":30.0,"act":"restaurants","kind":"data"},{"id":"keywords","cat":"ai_seo","n":5,"min":40.806,"max":224.403,"act":"ideas","kind":"data"},{"id":"kleinanzeigen","cat":"ecommerce","n":1,"min":8.458,"max":8.458,"act":"search","kind":"data"},{"id":"kuaishou","cat":"social","n":18,"min":0.556,"max":16.667,"act":"user_posts","kind":"data"},{"id":"lazada","cat":"ecommerce","n":2,"min":0.556,"max":5.597,"act":"product_detail","kind":"data"},{"id":"lemmy","cat":"social","n":14,"min":0.556,"max":8.403,"act":"comment_detail","kind":"data"},{"id":"linkedin","cat":"lead_gen","n":18,"min":0.556,"max":12.0,"act":"comments","kind":"data"},{"id":"lobsters","cat":"social","n":9,"min":0.792,"max":30.0,"act":"comments","kind":"data"},{"id":"lowendtalk","cat":"social","n":4,"min":0.792,"max":0.792,"act":"category_posts","kind":"data"},{"id":"maoyan","cat":"video","n":16,"min":3.0,"max":203.194,"act":"cinema_filters","kind":"data"},{"id":"mastodon","cat":"social","n":22,"min":0.556,"max":30.0,"act":"hashtag_detail","kind":"data"},{"id":"mcp_registry","cat":"knowledge","n":10,"min":0.556,"max":17.986,"act":"server_detail","kind":"data"},{"id":"medium","cat":"social","n":15,"min":0.556,"max":30.0,"act":"tag_info","kind":"data"},{"id":"meituan","cat":"maps","n":9,"min":3.0,"max":30.0,"act":"food_filters","kind":"data"},{"id":"mercari","cat":"ecommerce","n":2,"min":0.556,"max":12.0,"act":"product_detail","kind":"data"},{"id":"natural_hazards","cat":"knowledge","n":20,"min":0.556,"max":39.194,"act":"earthquake_detail","kind":"data"},{"id":"naukri","cat":"jobs","n":2,"min":1.389,"max":1.389,"act":"company_jobs","kind":"data"},{"id":"naver","cat":"ai_seo","n":11,"min":1.194,"max":46.389,"act":"news_comments","kind":"data"},{"id":"netease_music","cat":"video","n":35,"min":0.556,"max":30.0,"act":"comments","kind":"data"},{"id":"nextdoor","cat":"social","n":3,"min":1.389,"max":10.542,"act":"directory","kind":"data"},{"id":"nodeseek","cat":"social","n":5,"min":0.792,"max":6.0,"act":"category_posts","kind":"data"},{"id":"odysee","cat":"video","n":14,"min":0.556,"max":32.0,"act":"user_live","kind":"data"},{"id":"olx","cat":"ecommerce","n":1,"min":1.194,"max":1.194,"act":"product_detail","kind":"data"},{"id":"owler","cat":"lead_gen","n":1,"min":1.194,"max":1.194,"act":"company","kind":"data"},{"id":"ozon","cat":"ecommerce","n":2,"min":1.431,"max":14.236,"act":"product_detail","kind":"data"},{"id":"package_registry","cat":"knowledge","n":14,"min":0.556,"max":60.0,"act":"npm_downloads","kind":"data"},{"id":"patreon","cat":"social","n":4,"min":1.389,"max":24.0,"act":"explore","kind":"data"},{"id":"perplexity","cat":"ai_seo","n":1,"min":1.25,"max":1.25,"act":"answer","kind":"data"},{"id":"pinduoduo","cat":"ecommerce","n":17,"min":3.0,"max":30.0,"act":"categories","kind":"data"},{"id":"pinterest","cat":"social","n":56,"min":0.556,"max":47.833,"act":"ad_detail","kind":"data"},{"id":"polymarket","cat":"finance","n":13,"min":0.556,"max":20.0,"act":"trader_profile","kind":"data"},{"id":"product_recalls","cat":"business","n":10,"min":0.556,"max":3.0,"act":"us_recall_detail","kind":"data"},{"id":"producthunt","cat":"social","n":7,"min":0.597,"max":30.0,"act":"post_detail","kind":"data"},{"id":"ptt","cat":"social","n":6,"min":0.639,"max":12.792,"act":"comments","kind":"data"},{"id":"quora","cat":"social","n":6,"min":1.389,"max":1.389,"act":"answers","kind":"data"},{"id":"realtor","cat":"knowledge","n":3,"min":1.389,"max":1.389,"act":"property_detail","kind":"data"},{"id":"reddit","cat":"social","n":26,"min":0.556,"max":72.0,"act":"post_detail","kind":"data"},{"id":"roblox","cat":"ecommerce","n":4,"min":0.556,"max":10.389,"act":"game_stats","kind":"data"},{"id":"rumble","cat":"video","n":6,"min":1.389,"max":1.389,"act":"comments","kind":"data"},{"id":"seek","cat":"jobs","n":5,"min":0.556,"max":8.958,"act":"company","kind":"data"},{"id":"seo_domains","cat":"ai_seo","n":4,"min":20.611,"max":40.806,"act":"overview","kind":"data"},{"id":"shopee","cat":"ecommerce","n":13,"min":0.556,"max":30.0,"act":"categories","kind":"data"},{"id":"shopify","cat":"ecommerce","n":5,"min":0.667,"max":64.792,"act":"product_detail","kind":"data"},{"id":"similarweb","cat":"ai_seo","n":4,"min":0.639,"max":1.389,"act":"site_traffic","kind":"data"},{"id":"snapchat","cat":"social","n":5,"min":1.389,"max":1.639,"act":"profile","kind":"data"},{"id":"soundcloud","cat":"video","n":28,"min":0.833,"max":3.833,"act":"artist_links","kind":"data"},{"id":"spotify","cat":"video","n":13,"min":0.958,"max":1.389,"act":"show","kind":"data"},{"id":"sspai","cat":"social","n":4,"min":8.0,"max":30.0,"act":"feed","kind":"data"},{"id":"stackoverflow","cat":"social","n":5,"min":0.639,"max":12.792,"act":"post_detail","kind":"data"},{"id":"steam","cat":"ecommerce","n":3,"min":0.556,"max":30.0,"act":"game_detail","kind":"data"},{"id":"stepstone","cat":"jobs","n":4,"min":0.556,"max":5.0,"act":"company","kind":"data"},{"id":"substack","cat":"social","n":8,"min":1.389,"max":1.917,"act":"comments","kind":"data"},{"id":"taobao","cat":"ecommerce","n":10,"min":3.0,"max":27.778,"act":"trending_searches","kind":"data"},{"id":"taptap","cat":"ecommerce","n":3,"min":1.542,"max":15.042,"act":"app_detail","kind":"data"},{"id":"telegram","cat":"social","n":10,"min":0.556,"max":0.806,"act":"channel_posts","kind":"data"},{"id":"temu","cat":"ecommerce","n":2,"min":1.389,"max":2.389,"act":"search","kind":"data"},{"id":"thomasnet","cat":"lead_gen","n":2,"min":1.389,"max":1.389,"act":"company","kind":"data"},{"id":"threads","cat":"social","n":25,"min":0.556,"max":1.264,"act":"comments","kind":"data"},{"id":"tieba","cat":"social","n":3,"min":16.042,"max":42.042,"act":"comments","kind":"data"},{"id":"tiktok","cat":"social","n":51,"min":0.556,"max":12.792,"act":"comment_replies","kind":"data"},{"id":"tokopedia","cat":"ecommerce","n":17,"min":0.556,"max":8.792,"act":"variants","kind":"data"},{"id":"toutiao","cat":"social","n":10,"min":0.556,"max":63.833,"act":"article","kind":"data"},{"id":"trendyol","cat":"ecommerce","n":17,"min":0.597,"max":16.667,"act":"product_detail","kind":"data"},{"id":"tripadvisor","cat":"travel","n":5,"min":1.389,"max":1.389,"act":"attractions","kind":"data"},{"id":"trustpilot","cat":"lead_gen","n":3,"min":1.389,"max":3.028,"act":"profile","kind":"data"},{"id":"truth_social","cat":"social","n":5,"min":1.389,"max":1.389,"act":"post","kind":"data"},{"id":"tumblr","cat":"social","n":8,"min":0.556,"max":40.0,"act":"post_detail","kind":"data"},{"id":"twitch","cat":"video","n":7,"min":1.389,"max":40.0,"act":"clips","kind":"data"},{"id":"twitter","cat":"social","n":40,"min":0.556,"max":2.153,"act":"comments","kind":"data"},{"id":"upwork","cat":"jobs","n":3,"min":0.792,"max":1.389,"act":"job_detail","kind":"data"},{"id":"us_regulations","cat":"business","n":20,"min":1.111,"max":38.389,"act":"document_detail","kind":"data"},{"id":"v2ex","cat":"social","n":7,"min":0.792,"max":31.194,"act":"post_detail","kind":"data"},{"id":"vehicle_data","cat":"business","n":19,"min":0.556,"max":192.0,"act":"vin_decode","kind":"data"},{"id":"vk","cat":"social","n":4,"min":1.194,"max":16.0,"act":"community_info","kind":"data"},{"id":"vulnerabilities","cat":"knowledge","n":16,"min":0.556,"max":30.0,"act":"packages_batch","kind":"data"},{"id":"walmart","cat":"ecommerce","n":11,"min":0.556,"max":2.389,"act":"bestsellers","kind":"data"},{"id":"web","cat":"ai_seo","n":1,"min":1.389,"max":1.389,"act":"search","kind":"data"},{"id":"web_reader","cat":"knowledge","n":4,"min":0.556,"max":1.958,"act":"check_robots","kind":"data"},{"id":"wechat_channels","cat":"social","n":5,"min":6.806,"max":60.0,"act":"video","kind":"data"},{"id":"wechat_minigame","cat":"ecommerce","n":4,"min":0.806,"max":16.0,"act":"app_detail","kind":"data"},{"id":"wechat_oa","cat":"social","n":13,"min":5.556,"max":16.0,"act":"account_principal","kind":"data"},{"id":"weibo","cat":"social","n":65,"min":0.556,"max":30.0,"act":"comments","kind":"data"},{"id":"weidian","cat":"ecommerce","n":4,"min":0.556,"max":19.764,"act":"product_detail","kind":"data"},{"id":"wikipedia","cat":"knowledge","n":5,"min":0.556,"max":86.389,"act":"summary","kind":"data"},{"id":"wildberries","cat":"ecommerce","n":6,"min":0.833,"max":13.597,"act":"product_detail","kind":"data"},{"id":"xianyu","cat":"ecommerce","n":9,"min":0.806,"max":30.0,"act":"trending_searches","kind":"data"},{"id":"xiaohongshu","cat":"social","n":23,"min":5.556,"max":16.667,"act":"comments","kind":"data"},{"id":"xing","cat":"jobs","n":6,"min":1.389,"max":30.0,"act":"company","kind":"data"},{"id":"yahoo_finance","cat":"finance","n":11,"min":0.556,"max":8.0,"act":"quote","kind":"data"},{"id":"yandex","cat":"ai_seo","n":4,"min":1.111,"max":22.389,"act":"image_search","kind":"data"},{"id":"yelp","cat":"maps","n":3,"min":1.389,"max":1.389,"act":"profile","kind":"data"},{"id":"youku","cat":"video","n":7,"min":1.389,"max":64.0,"act":"profile","kind":"data"},{"id":"youtube","cat":"video","n":32,"min":0.556,"max":30.0,"act":"channel_lives","kind":"data"},{"id":"zhihu","cat":"social","n":33,"min":0.556,"max":30.0,"act":"article_comment_config","kind":"data"},{"id":"zhuanzhuan","cat":"ecommerce","n":21,"min":3.0,"max":30.0,"act":"categories","kind":"data"},{"id":"zillow","cat":"knowledge","n":6,"min":0.556,"max":1.389,"act":"agent_detail","kind":"data"}];
+    const COPY_LBL = "\uc124\uc815 \ubcf5\uc0ac";
+    const COPIED_LBL = "\ubcf5\uc0ac\ub428!";
+    const LLM_LBL = "LLM\uc6a9 \uc124\uc815 \ubcf5\uc0ac (Copy for LLM)";
+    const LLM_OK = "LLM\uc6a9 \uc694\uc57d \ubcf5\uc0ac\ub428!";
+
+    const selected = new Set(["search:web", "search:crosscheck", "data:shopify", "data:tiktok", "data:reddit", "data:indeed", "data:yandex"]);
+    let activeCat = "all";
+    let activeTab = "dsh";
+
+    const $ = id => document.getElementById(id);
+    const keyOf = x => x.kind + ":" + x.id;
+    const fmtUsd = n => n < 1 ? "$" + n.toFixed(3) : n < 100 ? "$" + n.toFixed(2) : "$" + Math.round(n).toLocaleString("en-US");
+
+    const catCounts = { all: ITEMS.length };
+    ITEMS.forEach(x => { catCounts[x.cat] = (catCounts[x.cat] || 0) + 1; });
+    const catOrder = ["all", "ai_search", "social", "ecommerce", "ai_seo", "knowledge", "video", "maps", "jobs", "business", "lead_gen", "finance", "travel"];
+    const catLabel = { all: "All", ai_search: "AI Search", social: "Social", ecommerce: "E-Commerce", ai_seo: "AI / SEO", knowledge: "Knowledge", video: "Video", maps: "Maps", jobs: "Jobs", business: "Business", lead_gen: "Lead Gen", finance: "Finance", travel: "Travel" };
+
+    function renderCats() {
+      $("catBar").innerHTML = catOrder.filter(c => catCounts[c]).map(c =>
+        '<button type="button" class="cat-btn' + (c === activeCat ? ' active' : '') + '" data-cat="' + c + '">' + (catLabel[c] || c) + ' (' + catCounts[c] + ')</button>'
+      ).join("");
+      $("catBar").querySelectorAll(".cat-btn").forEach(b => {
+        b.addEventListener("click", () => { activeCat = b.dataset.cat; renderCats(); renderGrid(); });
+      });
+    }
+
+    function renderGrid() {
+      const q = ($("qSearch").value || "").trim().toLowerCase();
+      const filtered = ITEMS.filter(x => {
+        if (activeCat !== "all" && x.cat !== activeCat) return false;
+        if (!q) return true;
+        return x.id.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q) || x.act.toLowerCase().includes(q);
+      });
+      $("matchCount").textContent = String(filtered.length);
+      $("platGrid").innerHTML = filtered.map(x => {
+        const k = keyOf(x);
+        const isSel = selected.has(k);
+        const priceTxt = x.min === x.max ? "$" + x.min.toFixed(2) + "/1K" : "$" + x.min.toFixed(2) + "–$" + x.max.toFixed(2) + "/1K";
+        const meta = x.kind === "search" ? "AI Search Tool" : x.n + " endpoints · " + x.cat;
+        return '<button type="button" class="pcard' + (isSel ? ' sel' : '') + '" data-key="' + k + '">' +
+          '<span class="pn"><span>' + x.id + '</span><span>' + (isSel ? '✓' : '+') + '</span></span>' +
+          '<span class="pm">' + meta + '</span>' +
+          '<span class="pr">' + priceTxt + '</span></button>';
+      }).join("");
+      $("platGrid").querySelectorAll(".pcard").forEach(el => {
+        el.addEventListener("click", () => {
+          const k = el.dataset.key;
+          if (selected.has(k)) selected.delete(k); else selected.add(k);
+          renderGrid();
+          renderOutput();
+        });
+      });
+    }
+
+    function getPicked() {
+      const arr = ITEMS.filter(x => selected.has(keyOf(x)));
+      return arr.length ? arr : [ITEMS[0]];
+    }
+
+    function buildConfig(tabName, picked) {
+      const names = picked.map(x => x.id).join(", ");
+      if (tabName === "dsh") {
+        return [
+          "# cordis.patch.yml — DeepSeek Harness (@deepseek-ai/dsh-mcp-client)",
+          "# Selected (" + picked.length + "): " + names,
+          "# Run: dsh --patch cordis.patch.yml",
+          "- id: mcp-everyinfra",
+          "  name: '@deepseek-ai/dsh-mcp-client'",
+          "  config:",
+          "    serverName: everyinfra",
+          "    transport: streamable-http",
+          "    url: https://api.everyinfra.com/mcp",
+          "    toolLoading: on-demand",
+          "    headers:",
+          "      Authorization: !!js '`Bearer ${process.env.EVERYINFRA_API_KEY}`'"
+        ].join("\n");
+      }
+      if (tabName === "cursor") {
+        return [
+          "// .cursor/mcp.json — Selected (" + picked.length + "): " + names,
+          '{',
+          '  "mcpServers": {',
+          '    "everyinfra": {',
+          '      "url": "https://api.everyinfra.com/mcp",',
+          '      "headers": {',
+          '        "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY"',
+          '      }',
+          '    }',
+          '  }',
+          '}'
+        ].join("\n");
+      }
+      if (tabName === "claude") {
+        return [
+          "# Claude Code (1-line CLI)",
+          'claude mcp add --transport http everyinfra https://api.everyinfra.com/mcp \\',
+          '  --header "Authorization: Bearer $EVERYINFRA_API_KEY"',
+          "",
+          "# Claude Desktop (claude_desktop_config.json)",
+          '{',
+          '  "mcpServers": {',
+          '    "everyinfra": {',
+          '      "command": "npx",',
+          '      "args": ["-y", "mcp-remote", "https://api.everyinfra.com/mcp", "--header", "Authorization: Bearer YOUR_EVERYINFRA_API_KEY"]',
+          '    }',
+          '  }',
+          '}'
+        ].join("\n");
+      }
+      if (tabName === "n8n") {
+        return [
+          "# n8n AI Agent -> Add Tool -> MCP Client Tool",
+          "Transport:        HTTP Streamable",
+          "Endpoint URL:     https://api.everyinfra.com/mcp",
+          "Authentication:   Header Auth",
+          "Header Name:      Authorization",
+          "Header Value:     Bearer YOUR_EVERYINFRA_API_KEY",
+          "",
+          "# Scope hint for Agent system prompt (" + picked.length + " selected):",
+          "# Prefer EveryInfra MCP tools for: " + names,
+          "# Billing: $0/mo USD pay-as-you-go; Failed synchronous calls are not charged."
+        ].join("\n");
+      }
+      const calls = picked.slice(0, 10).map(x =>
+        x.kind === "search"
+          ? '- AI Search: ' + x.id + ' ($' + x.min.toFixed(3) + '/1K)'
+          : '- Data API:  everyinfra_call_api(platform="' + x.id + '", action="' + x.act + '") (from $' + x.min.toFixed(2) + '/1K)'
+      );
+      return [
+        "# 1. Zero-cost API key verification (run in any MCP client chat)",
+        "Call everyinfra_get_account and report my current USD balance.",
+        "",
+        "# 2. Sample calls for your selected platforms (" + picked.length + " checked):",
+        ...calls,
+        "",
+        "# Billing protection: Failed synchronous calls are not charged."
+      ].join("\n");
+    }
+
+    function renderOutput() {
+      const picked = getPicked();
+      const volK = Math.max(0.1, Number($("mVolK").value) || 5);
+      const minMo = picked.reduce((a, x) => a + volK * x.min, 0);
+      const totCaps = picked.reduce((a, x) => a + x.n, 0);
+
+      $("kpiGrid").innerHTML = [
+        '<div class="kpi hi"><div class="k">Est. Monthly Starting USD ($0/mo)</div><div class="v">' + fmtUsd(minMo) + '</div></div>',
+        '<div class="kpi"><div class="k">Selected Platforms / Tools</div><div class="v">' + picked.length + ' / 201</div></div>',
+        '<div class="kpi"><div class="k">Capabilities Unlocked</div><div class="v">' + totCaps.toLocaleString("en-US") + '</div></div>',
+        '<div class="kpi"><div class="k">Full Catalog Behind 1 URL</div><div class="v" style="font-size:16px;">184 · 1,913 + 17</div></div>'
+      ].join("");
+
+      $("codeOut").textContent = buildConfig(activeTab, picked);
+    }
+
+    $("qSearch").addEventListener("input", renderGrid);
+    $("mVolK").addEventListener("input", renderOutput);
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderOutput();
+      });
+    });
+    $("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("codeOut").textContent);
+      $("copyBtn").textContent = COPIED_LBL;
+      setTimeout(() => { $("copyBtn").textContent = COPY_LBL; }, 1400);
+    });
+    $("copyLlmBtn").addEventListener("click", () => {
+      const picked = getPicked();
+      const brief = [
+        "# EveryInfra Universal 184-Platform Remote MCP Setup",
+        "- Endpoint: https://api.everyinfra.com/mcp (184 platforms / 1,913 data capabilities + 17 AI search tools)",
+        "- Billing: USD pay-as-you-go ($0/mo, from $0.56/1K; Failed synchronous calls are not charged)",
+        "- Verify key free: call everyinfra_get_account",
+        "- Docs: https://everyinfra.com/en/mcp-server?ref=g2-mcp-cfg-0101",
+        "",
+        "## DeepSeek Harness (dsh)",
+        "```yaml",
+        buildConfig("dsh", picked),
+        "```",
+        "",
+        "## Cursor",
+        "```json",
+        buildConfig("cursor", picked),
+        "```",
+        "",
+        "## Claude Code / Desktop",
+        buildConfig("claude", picked)
+      ].join("\n");
+      navigator.clipboard.writeText(brief);
+      $("copyLlmBtn").textContent = LLM_OK;
+      setTimeout(() => { $("copyLlmBtn").textContent = LLM_LBL; }, 1500);
+    });
+
+    renderCats();
+    renderGrid();
+    renderOutput();
+  })();
+  </script>
+</body>
+</html>
