@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>求人・採用・不動産データAPIコスト計算機（Indeed / Glassdoor / Google Jobs / Zillow）· EveryInfra</title>
+  <meta name="description" content="登録不要の2027求人＆不動産データAPI計算機：Indeed(6・$0.67〜)・Glassdoor(6・$1.39/1K)・Google Jobs(2・$0.60/1K)・Zillow(6・$0.56〜)の計20稼働エンドポイント実単価を比較。184プラットフォーム・1,913機能+17 AI検索。">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="求人・採用・不動産データAPIコスト計算機（Indeed / Glassdoor / Google Jobs / Zillow）· EveryInfra">
+  <meta property="og:description" content="登録不要の2027求人＆不動産データAPI計算機：Indeed(6・$0.67〜)・Glassdoor(6・$1.39/1K)・Google Jobs(2・$0.60/1K)・Zillow(6・$0.56〜)の計20稼働エンドポイント実単価を比較。184プラットフォーム・1,913機能+17 AI検索。">
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ja/jobs-recruiting-real-estate-data-api-cost-calculator.html">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "求人・採用・不動産データAPIコスト計算機", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ja/jobs-recruiting-real-estate-data-api-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "登録不要の2027求人＆不動産データAPI計算機：Indeed(6・$0.67〜)・Glassdoor(6・$1.39/1K)・Google Jobs(2・$0.60/1K)・Zillow(6・$0.56〜)の計20稼働エンドポイント実単価を比較。184プラットフォーム・1,913機能+17 AI検索。"}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#2563eb; --brand2:#1d4ed8; --warnbg:#fffbeb; --okbg:#ecfdf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:22px 18px 56px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .topbar a { color:var(--brand2); text-decoration:none; font-weight:600; }
+    .hero { background:linear-gradient(135deg,#0f172a,#1e3a8a); color:#fff; border-radius:16px; padding:26px 24px; margin-bottom:20px; }
+    .badge { display:inline-block; background:rgba(96,165,250,.24); border:1px solid rgba(147,197,253,.5); color:#dbeafe; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { margin:0 0 10px; font-size:clamp(22px,3.2vw,31px); line-height:1.22; }
+    .hero p { margin:0 0 16px; color:#bfdbfe; font-size:14.5px; max-width:900px; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:14px; }
+    .ctrl { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .ctrl label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; gap:8px; margin-bottom:6px; }
+    .ctrl input[type=range] { width:100%; accent-color:var(--brand); }
+    .pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:8px; }
+    .pchk { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#f8fafc; font-size:12.5px; cursor:pointer; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .pbtn { border:1px solid #cbd5e1; background:#fff; color:#0f172a; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pbtn:hover { border-color:var(--brand); color:var(--brand); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { border:1px solid var(--line); border-radius:12px; padding:14px; background:#f8fafc; }
+    .kpi.hi { background:var(--okbg); border-color:#6ee7b7; }
+    .kpi .kl { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .kv { font-size:24px; font-weight:800; margin:4px 0 2px; }
+    .kpi .ks { font-size:12px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; font-size:12px; color:#334155; }
+    td a { color:var(--brand2); text-decoration:none; }
+    .tbl-wrap { overflow-x:auto; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { border:1px solid var(--line); background:#f8fafc; padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; background:#0f172a; color:#e2e8f0; padding:14px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap; }
+    .copy-btn { border:1px solid var(--brand); background:var(--brand); color:#fff; padding:7px 13px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .rel-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:18px; }
+    .rel { display:block; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fff; text-decoration:none; color:var(--ink); font-size:12.5px; }
+    .rel strong { display:block; color:#1d4ed8; margin-bottom:3px; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13px; }
+    .btn.pri { background:#60a5fa; color:#0f172a; }
+    .btn.sec { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .btn.out { background:#fff; color:#0f172a; border:1px solid #cbd5e1; }
+    footer { font-size:12.5px; color:var(--muted); text-align:center; padding-top:12px; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">← 全84無料ツールへ戻る</a>
+      <div><a href="https://everyinfra.github.io/everyinfra-browser-extension/jobs-recruiting-real-estate-data-api-cost-calculator.html">en</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/jobs-recruiting-real-estate-data-api-cost-calculator.html">zh-Hans</a> · <strong>ja</strong> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/jobs-recruiting-real-estate-data-api-cost-calculator.html">ko</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/jobs-recruiting-real-estate-data-api-cost-calculator.html">de</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/jobs-recruiting-real-estate-data-api-cost-calculator.html">pt-BR</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/jobs-recruiting-real-estate-data-api-cost-calculator.html">pl</a></div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">ツール #84 · 555ページ · 求人・採用・不動産データAPI（20機能）</div>
+      <h1>求人・採用・不動産データAPIコスト計算機</h1>
+      <p>Indeed(6)・Glassdoor(6)・Google Jobs(2)・Zillow(6)の計20稼働エンドポイント（$0.56〜$1.39/1K）の一括更新コストと差分更新による70%超削減を試算。184プラットフォーム・1,913機能+17 AI検索。Failed synchronous calls are not charged。</p>
+      <div class="hero-actions">
+        <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">$10プリペイドキー取得 ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/indeed-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Indeed API ($0.67/1K) ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/google-jobs-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Google Jobs API ($0.60/1K) ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/zillow-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Zillow API ($0.56〜) ↗</a>
+        <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">求人・不動産API構成をLLM用にコピー</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. 求人・不動産プラットフォーム、月間検索/詳細量、差分更新率を設定</h2>
+      <div class="sliders">
+        <div class="ctrl">
+          <label for="s-srch"><span>プラットフォーム毎の月間検索・一覧取得コール（千件）</span><strong id="v-srch">20K</strong></label>
+          <input id="s-srch" type="range" min="0" max="300" step="5" value="20">
+        </div>
+        <div class="ctrl">
+          <label for="s-det"><span>プラットフォーム毎の月間詳細・給与・物件取得コール（千件）</span><strong id="v-det">30K</strong></label>
+          <input id="s-det" type="range" min="0" max="500" step="5" value="30">
+        </div>
+        <div class="ctrl">
+          <label for="s-hyb"><span>差分更新比率 vs 毎日全件取得（%）</span><strong id="v-hyb">25%</strong></label>
+          <input id="s-hyb" type="range" min="10" max="100" step="5" value="25">
+        </div>
+        <div class="ctrl">
+          <label for="s-retry"><span>他社プロキシ/SERPのリトライロス（%）</span><strong id="v-retry">15%</strong></label>
+          <input id="s-retry" type="range" min="0" max="40" step="1" value="15">
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">対象プラットフォームを選択（実測 USD/1K）：</div>
+      <div class="pgrid">
+        <label class="pchk"><input type="checkbox" class="pbox" value="indeed" checked> <span><strong>Indeed</strong> (6 eps · $0.67–$1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="glassdoor" checked> <span><strong>Glassdoor</strong> (6 eps · $1.39–$1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="google_jobs" checked> <span><strong>Google Jobs</strong> (2 eps · $0.60–$0.60/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="zillow" checked> <span><strong>Zillow (Real Estate)</strong> (6 eps · $1.39–$1.39/1K)</span></label>
+      </div>
+      <div class="presets">
+        <button class="pbtn" type="button" onclick="applyPreset(30,50,25,18,['indeed','glassdoor','google_jobs'])">Job Board &amp; Salary Aggregator (Indeed+Glassdoor+GJobs)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(25,40,20,20,['zillow'])">Real Estate Listing &amp; Zip Monitor (Zillow)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(80,40,30,15,['google_jobs'])">Google Jobs High-Volume ($0.60/1K vs Legacy SERP)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(40,60,25,18,['indeed','glassdoor','google_jobs','zillow'])">Full 4-Platform Recruiting &amp; Property Stack</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 毎日全件同期 vs 差分更新 & 従来プロキシ/SERP比較（USD）</h2>
+      <div class="kpis" id="kpi-row"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Daily Full Sync (USD)</th><th>EveryInfra Incremental (USD)</th><th>Legacy Proxy/SERP Est.</th><th>Monthly Savings</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="ctas">
+        <a class="btn out" href="https://everyinfra.com/en/glassdoor-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Glassdoor API ($1.39/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/linkedin-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">LinkedIn Jobs API ($0.56/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/realtor-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Realtor API ($1.39/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/airbnb-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Airbnb API ($1.39/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/ai-search?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">17 AI Search Tools ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/pricing?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Official Pricing ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/mcp-server?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">Remote MCP ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/docs?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">3. 求人・不動産データ取得コード（Python · Node.js · n8n · Remote MCP）</h2>
+        <button id="btn-copy" class="copy-btn" type="button">コードをコピー</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="py">Python</button>
+        <button class="tab" type="button" data-tab="js">Node.js</button>
+        <button class="tab" type="button" data-tab="n8n">n8n Workflow</button>
+        <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="code-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. 4大求人・不動産プラットフォーム実測単価一覧（20機能）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Exact Platform ID</th><th>Live Endpoints</th><th>Core USD/1K</th><th>Live Verified Actions</th><th>Pricing Note</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><a href="https://everyinfra.com/en/indeed-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer"><strong>Indeed</strong></a></td><td><code>indeed</code></td><td>6</td><td><strong>$0.67–$1.39/1K</strong></td><td>job_detail ($0.67/1K); search, profile, company_reviews, interviews, salaries ($1.39/1K)</td><td>No hidden tier spikes; job_detail is 52% cheaper than search ($0.67 vs $1.39/1K)</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/glassdoor-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer"><strong>Glassdoor</strong></a></td><td><code>glassdoor</code></td><td>6</td><td><strong>$1.39–$1.39/1K</strong></td><td>jobs, search, profile, reviews, salaries, interviews (all flat $1.39/1K)</td><td>Flat $1.39/1K across all 6 employer-brand, salary & interview endpoints</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/google-jobs-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer"><strong>Google Jobs</strong></a></td><td><code>google_jobs</code></td><td>2</td><td><strong>$0.60–$0.60/1K</strong></td><td>search ($0.60/1K), job_detail ($0.60/1K)</td><td>Flat $0.60/1K (15x-25x lower than legacy SERP subscriptions at $9.17-$15/1K)</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/zillow-api?ref=g2-jobs-prop-0101" target="_blank" rel="noopener noreferrer"><strong>Zillow (Real Estate)</strong></a></td><td><code>zillow</code></td><td>6</td><td><strong>$1.39–$1.39/1K</strong></td><td>agent_detail ($0.56/1K); property_detail, search, zip_search, profile, agents ($1.39/1K)</td><td>Flat $1.39/1K property & zip search, $0.56/1K agent details; public read-only listings</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:#475569;margin:10px 0 0;">Adjacent live platforms in the 184-platform catalog: <code>linkedin</code> (18 eps, jobs $0.56/1K, max search $12.00/1K), <code>ats_jobs</code> (17 eps, job_detail $0.56/1K, max salary_benchmarks $30.00/1K), <code>realtor</code> (3 eps, $1.39/1K), and <code>airbnb</code> (5 eps, $1.39/1K).</p>
+    </section>
+
+    <div class="rel-row">
+      <a class="rel" href="./app-store-google-play-saas-launch-intel-api-calculator.html"><strong>#83 · App Store, Google Play &amp; SaaS Intel</strong>Compare 54 endpoints across App Store, Google Play, Product Hunt, HN &amp; G2.</a>
+      <a class="rel" href="./local-reviews-reputation-api-cost-calculator.html"><strong>#82 · 5 Local Reviews &amp; Reputation APIs</strong>Compare Google Maps, TripAdvisor, Yelp, Trustpilot &amp; G2 ($1.39/1K).</a>
+      <a class="rel" href="./mcp-context-token-on-demand-api-cost-calculator.html"><strong>#80 · MCP Context Token &amp; API Cost</strong>Load recruiting &amp; property endpoints on-demand via https://api.everyinfra.com/mcp.</a>
+      <a class="rel" href="./web-scraping-data-api-10-vendor-tco-calculator.html"><strong>#78 · 10-Vendor Annual Scraping TCO</strong>Compare EveryInfra ($0/mo) vs 9 major scraping &amp; proxy API vendors.</a>
+    </div>
+
+    <section class="lim-box">
+      <h3>透明な適用範囲と2つの注意点</h3>
+      <ul>
+        <li><strong>公開情報専用 &amp; カタログ範囲：</strong>公開求人・給与・口コミ・物件のみ対応（非公開MLSデータや自動応募は非対応）。Redfin単体は未収録ですが<code>realtor</code>(3機能)・<code>airbnb</code>(5機能)・<code>linkedin</code>(18機能)・<code>ats_jobs</code>(17機能)が稼働中です。</li>
+        <li><strong>プリペイドUSD &amp; 隣接高単価確認：</strong>$10〜プリペイド（月額$0・同期失敗非課金）で無料枠・専用SLAなし。隣接の<code>ats_jobs.salary_benchmarks</code>($30/1K)や<code>linkedin.search</code>($12/1K)は事前確認してください。</li>
+      </ul>
+    </section>
+
+    <footer>ゼロテレメトリ · EveryInfra LLC運営 · 184プラットフォーム・1,913データ機能+17 AI検索ツール · $10〜プリペイドUSD（月額$0）· Failed synchronous calls are not charged。</footer>
+  </div>
+
+<script>
+const PLATS = [{"id": "indeed", "name": "Indeed", "count": 6, "url": "/en/indeed-api", "srch_usd": 1.39, "detail_usd": 0.67, "eps": "job_detail ($0.67/1K); search, profile, company_reviews, interviews, salaries ($1.39/1K)", "note": "No hidden tier spikes; job_detail is 52% cheaper than search ($0.67 vs $1.39/1K)", "default_on": true}, {"id": "glassdoor", "name": "Glassdoor", "count": 6, "url": "/en/glassdoor-api", "srch_usd": 1.39, "detail_usd": 1.39, "eps": "jobs, search, profile, reviews, salaries, interviews (all flat $1.39/1K)", "note": "Flat $1.39/1K across all 6 employer-brand, salary & interview endpoints", "default_on": true}, {"id": "google_jobs", "name": "Google Jobs", "count": 2, "url": "/en/google-jobs-api", "srch_usd": 0.6, "detail_usd": 0.6, "eps": "search ($0.60/1K), job_detail ($0.60/1K)", "note": "Flat $0.60/1K (15x-25x lower than legacy SERP subscriptions at $9.17-$15/1K)", "default_on": true}, {"id": "zillow", "name": "Zillow (Real Estate)", "count": 6, "url": "/en/zillow-api", "srch_usd": 1.39, "detail_usd": 1.39, "eps": "agent_detail ($0.56/1K); property_detail, search, zip_search, profile, agents ($1.39/1K)", "note": "Flat $1.39/1K property & zip search, $0.56/1K agent details; public read-only listings", "default_on": true}];
+const COPY_TXT = "\u30b3\u30fc\u30c9\u3092\u30b3\u30d4\u30fc";
+const COPIED_TXT = "\u30b3\u30d4\u30fc\u5b8c\u4e86\uff01";
+const LLM_TXT = "\u6c42\u4eba\u30fb\u4e0d\u52d5\u7523API\u69cb\u6210\u3092LLM\u7528\u306b\u30b3\u30d4\u30fc";
+const LLM_COPIED = "\u69cb\u6210\u3092\u30b3\u30d4\u30fc\u6e08\uff01";
+let curTab = "py";
+let lastState = null;
+
+function fmtUsd(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function applyPreset(srch, det, hyb, retry, ids) {
+  document.getElementById("s-srch").value = srch;
+  document.getElementById("s-det").value = det;
+  document.getElementById("s-hyb").value = hyb;
+  document.getElementById("s-retry").value = retry;
+  document.querySelectorAll(".pbox").forEach(cb => { cb.checked = ids.includes(cb.value); });
+  recalc();
+}
+
+function buildSnippets(st) {
+  const py = [
+    "import os, requests",
+    "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
+    "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
+    "",
+    "def call_data(platform, action, params):",
+    "    # Exact live platform IDs · $0/mo · Failed synchronous calls are not charged",
+    "    r = requests.post(\"https://api.everyinfra.com/api/v1/social/call\",",
+    "        headers=HDR, json={\"platform\": platform, \"action\": action, \"params\": params}, timeout=30)",
+    "    r.raise_for_status()",
+    "    return r.json()",
+    "",
+    "# 1. Google Jobs Search ($0.60/1K)",
+    "gj = call_data(\"google_jobs\", \"search\", {\"query\": \"Staff ML Engineer Remote\"})",
+    "# 2. Indeed Job Detail ($0.67/1K)",
+    "ind = call_data(\"indeed\", \"job_detail\", {\"job_id\": \"example_job_id\"})",
+    "# 3. Glassdoor Salaries ($1.39/1K)",
+    "gd = call_data(\"glassdoor\", \"salaries\", {\"company\": \"Stripe\"})",
+    "# 4. Zillow Zip Listing Search ($1.39/1K)",
+    "zil = call_data(\"zillow\", \"zip_search\", {\"zip\": \"94107\"})",
+    "print(bool(gj), bool(ind), bool(gd), bool(zil))"
+  ].join("\n");
+
+  const js = [
+    "const KEY = process.env.EVERYINFRA_API_KEY;",
+    "async function fetchData(platform, action, params) {",
+    "  const r = await fetch(\"https://api.everyinfra.com/api/v1/social/call\", {",
+    "    method: \"POST\",",
+    "    headers: { Authorization: `Bearer ${KEY}`, \"Content-Type\": \"application/json\" },",
+    "    body: JSON.stringify({ platform, action, params })",
+    "  });",
+    "  return r.json();",
+    "}",
+    "Promise.all([",
+    "  fetchData(\"google_jobs\", \"search\", { query: \"Backend Engineer Austin\" }),",
+    "  fetchData(\"zillow\", \"zip_search\", { zip: \"78701\" })",
+    "]).then(console.log);"
+  ].join("\n");
+
+  const n8n = JSON.stringify({
+    name: "EveryInfra Recruiting & Real Estate Incremental Feed",
+    nodes: [
+      {
+        name: "Google Jobs Search ($0.60/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/social/call",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"platform\": \"google_jobs\", \"action\": \"search\", \"params\": {\"query\": \"Senior Data Engineer\"}}"
+        }
+      },
+      {
+        name: "Zillow Zip Search ($1.39/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/social/call",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"platform\": \"zillow\", \"action\": \"zip_search\", \"params\": {\"zip\": \"10001\"}}"
+        }
+      }
+    ]
+  }, null, 2);
+
+  const mcp = JSON.stringify({
+    mcpServers: {
+      everyinfra: {
+        url: "https://api.everyinfra.com/mcp",
+        headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
+        toolLoading: "on-demand",
+        enabledPlatforms: st.selectedIds,
+        notes: "20 core endpoints across indeed/glassdoor/google_jobs/zillow ($0.56-$1.39/1K) · $0/mo · Failed synchronous calls are not charged"
+      }
+    }
+  }, null, 2);
+
+  return { py, js, n8n, mcp };
+}
+
+function recalc() {
+  const srchK = Number(document.getElementById("s-srch").value);
+  const detK = Number(document.getElementById("s-det").value);
+  const hybPct = Number(document.getElementById("s-hyb").value);
+  const retryPct = Number(document.getElementById("s-retry").value);
+
+  document.getElementById("v-srch").textContent = srchK + "K";
+  document.getElementById("v-det").textContent = detK + "K";
+  document.getElementById("v-hyb").textContent = hybPct + "%";
+  document.getElementById("v-retry").textContent = retryPct + "%";
+
+  const checkedIds = Array.from(document.querySelectorAll(".pbox:checked")).map(c => c.value);
+  const selected = PLATS.filter(p => checkedIds.includes(p.id));
+  const hybMult = hybPct / 100;
+  const retryMult = 1 + (retryPct / 100);
+
+  let sumFull = 0, sumHyb = 0, sumLeg = 0;
+  const rows = [];
+
+  selected.forEach(p => {
+    const fullCost = srchK * p.srch_usd + detK * p.detail_usd;
+    const hybCost = fullCost * hybMult;
+    // Legacy SERP/proxy stacks est. (Google Jobs ~$10/1K on SERP subscriptions, others ~$3.50/1K + retry tax)
+    const legRate = p.id === "google_jobs" ? 9.50 : 3.50;
+    const legCost = Math.max(75, (srchK + detK) * legRate * retryMult);
+    const save = Math.max(0, legCost - hybCost);
+    sumFull += fullCost; sumHyb += hybCost; sumLeg += legCost;
+    rows.push(`<tr>
+      <td><strong>${p.name}</strong> (${p.count} eps)</td>
+      <td>${fmtUsd(fullCost)}</td>
+      <td><strong>${fmtUsd(hybCost)}</strong></td>
+      <td>${fmtUsd(legCost)} (est.)</td>
+      <td>${fmtUsd(save)}</td>
+    </tr>`);
+  });
+
+  const saveVsLeg = Math.max(0, sumLeg - sumHyb);
+  const savePct = sumLeg > 0 ? Math.round((saveVsLeg / sumLeg) * 100) : 0;
+
+  document.getElementById("kpi-row").innerHTML = [
+    `<div class="kpi hi"><div class="kl">EveryInfra Incremental Monthly (${selected.length} Platforms)</div><div class="kv">${fmtUsd(sumHyb)}/mo</div><div class="ks">$0/mo floor · 0% retry tax (failed sync calls not charged)</div></div>`,
+    `<div class="kpi"><div class="kl">Daily Full Sync on EveryInfra</div><div class="kv">${fmtUsd(sumFull)}/mo</div><div class="ks">Without incremental change-only refresh</div></div>`,
+    `<div class="kpi"><div class="kl">Legacy Proxy / SERP Stack (est.)</div><div class="kv">${fmtUsd(sumLeg)}/mo</div><div class="ks">Includes ${retryPct}% retry burn + subscription floors (est.)</div></div>`,
+    `<div class="kpi hi"><div class="kl">Estimated Monthly Savings vs Legacy</div><div class="kv">${fmtUsd(saveVsLeg)} (${savePct}%)</div><div class="ks">${fmtUsd(saveVsLeg * 12)}/yr across ${selected.reduce((a,b)=>a+b.count,0)} live endpoints</div></div>`
+  ].join("");
+
+  document.getElementById("cmp-body").innerHTML = rows.length
+    ? rows.join("")
+    : `<tr><td colspan="5">Select at least one platform above to calculate monthly USD.</td></tr>`;
+
+  lastState = { srchK, detK, hybPct, retryPct, selectedIds: checkedIds, sumFull, sumHyb, sumLeg, saveVsLeg, savePct };
+  renderCode();
+}
+
+function renderCode() {
+  const snips = buildSnippets(lastState);
+  document.getElementById("code-box").textContent = snips[curTab];
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curTab = btn.dataset.tab;
+    renderCode();
+  });
+});
+
+document.getElementById("btn-copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("code-box").textContent);
+  const b = document.getElementById("btn-copy");
+  b.textContent = COPIED_TXT;
+  setTimeout(() => { b.textContent = COPY_TXT; }, 1600);
+});
+
+document.getElementById("btn-llm").addEventListener("click", () => {
+  const st = lastState;
+  const brief = [
+    "EveryInfra Jobs, Recruiting & Real Estate Data API Stack (2027-01-01 Live Verified)",
+    "- Live Core Endpoints (20 total): indeed (6 eps, job_detail $0.67/1K, search/salaries/reviews $1.39/1K), glassdoor (6 eps, all $1.39/1K), google_jobs (2 eps, all $0.60/1K), zillow (6 eps, agent_detail $0.56/1K, zip_search/property_detail $1.39/1K)",
+    "- Adjacent Live Platforms: linkedin (18 eps, jobs $0.56/1K), ats_jobs (17 eps, job_detail $0.56/1K), realtor (3 eps, $1.39/1K), airbnb (5 eps, $1.39/1K)",
+    "- Catalog: 184 data platforms (1,913 capabilities) + 17 AI search tools",
+    "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",
+    `- Modeled Cost (${st.selectedIds.join(", ")}): Incremental ${fmtUsd(st.sumHyb)}/mo vs Legacy ${fmtUsd(st.sumLeg)}/mo est. (est. savings ${fmtUsd(st.saveVsLeg)} / ${st.savePct}%)`,
+    "- Remote MCP: https://api.everyinfra.com/mcp (on-demand)",
+    "- Honest Limitations: Public read-only listings (no private MLS or auto-apply; Redfin not standalone); audit adjacent high-tier routes (ats_jobs.salary_benchmarks $30/1K, linkedin.search $12/1K)."
+  ].join("\n");
+  navigator.clipboard.writeText(brief);
+  const b = document.getElementById("btn-llm");
+  b.textContent = LLM_COPIED;
+  setTimeout(() => { b.textContent = LLM_TXT; }, 1600);
+});
+
+["s-srch","s-det","s-hyb","s-retry"].forEach(id => {
+  document.getElementById(id).addEventListener("input", recalc);
+});
+document.querySelectorAll(".pbox").forEach(cb => cb.addEventListener("change", recalc));
+
+recalc();
+</script>
+</body>
+</html>
