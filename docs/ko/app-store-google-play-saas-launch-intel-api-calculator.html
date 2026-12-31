@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>App Store·Google Play·SaaS 런칭 인텔 API 비용 계산기 (App Store / Google Play / Product Hunt / HN / G2) · EveryInfra</title>
+  <meta name="description" content="로그인 없는 2027 앱스토어 & SaaS 런칭 인텔리전스 API 계산기: App Store(13), Google Play(20), Product Hunt(7), Hacker News(7), G2(7) 54개 실시간 엔드포인트 USD/1K 비교. 184 플랫폼 · 1,913 기능 + 17 AI 검색.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="App Store·Google Play·SaaS 런칭 인텔 API 비용 계산기 (App Store / Google Play / Product Hunt / HN / G2) · EveryInfra">
+  <meta property="og:description" content="로그인 없는 2027 앱스토어 & SaaS 런칭 인텔리전스 API 계산기: App Store(13), Google Play(20), Product Hunt(7), Hacker News(7), G2(7) 54개 실시간 엔드포인트 USD/1K 비교. 184 플랫폼 · 1,913 기능 + 17 AI 검색.">
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ko/app-store-google-play-saas-launch-intel-api-calculator.html">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "App Store·Google Play·SaaS 런칭 인텔 API 비용 계산기", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/app-store-google-play-saas-launch-intel-api-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "로그인 없는 2027 앱스토어 & SaaS 런칭 인텔리전스 API 계산기: App Store(13), Google Play(20), Product Hunt(7), Hacker News(7), G2(7) 54개 실시간 엔드포인트 USD/1K 비교. 184 플랫폼 · 1,913 기능 + 17 AI 검색."}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#059669; --brand2:#1d4ed8; --warnbg:#fffbeb; --okbg:#ecfdf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:22px 18px 56px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .topbar a { color:var(--brand2); text-decoration:none; font-weight:600; }
+    .hero { background:linear-gradient(135deg,#0f172a,#065f46); color:#fff; border-radius:16px; padding:26px 24px; margin-bottom:20px; }
+    .badge { display:inline-block; background:rgba(52,211,153,.24); border:1px solid rgba(110,231,183,.5); color:#d1fae5; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { margin:0 0 10px; font-size:clamp(22px,3.2vw,31px); line-height:1.22; }
+    .hero p { margin:0 0 16px; color:#a7f3d0; font-size:14.5px; max-width:900px; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:14px; }
+    .ctrl { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .ctrl label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; gap:8px; margin-bottom:6px; }
+    .ctrl input[type=range] { width:100%; accent-color:var(--brand); }
+    .pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:8px; }
+    .pchk { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#f8fafc; font-size:12.5px; cursor:pointer; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .pbtn { border:1px solid #cbd5e1; background:#fff; color:#0f172a; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pbtn:hover { border-color:var(--brand); color:var(--brand); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { border:1px solid var(--line); border-radius:12px; padding:14px; background:#f8fafc; }
+    .kpi.hi { background:var(--okbg); border-color:#6ee7b7; }
+    .kpi .kl { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .kv { font-size:24px; font-weight:800; margin:4px 0 2px; }
+    .kpi .ks { font-size:12px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; font-size:12px; color:#334155; }
+    td a { color:var(--brand2); text-decoration:none; }
+    .tbl-wrap { overflow-x:auto; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { border:1px solid var(--line); background:#f8fafc; padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; background:#0f172a; color:#e2e8f0; padding:14px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap; }
+    .copy-btn { border:1px solid var(--brand); background:var(--brand); color:#fff; padding:7px 13px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .rel-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:18px; }
+    .rel { display:block; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fff; text-decoration:none; color:var(--ink); font-size:12.5px; }
+    .rel strong { display:block; color:#1d4ed8; margin-bottom:3px; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13px; }
+    .btn.pri { background:#34d399; color:#022c22; }
+    .btn.sec { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .btn.out { background:#fff; color:#0f172a; border:1px solid #cbd5e1; }
+    footer { font-size:12.5px; color:var(--muted); text-align:center; padding-top:12px; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">← 전체 83개 무료 도구</a>
+      <div><a href="https://everyinfra.github.io/everyinfra-browser-extension/app-store-google-play-saas-launch-intel-api-calculator.html">en</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/app-store-google-play-saas-launch-intel-api-calculator.html">zh-Hans</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/app-store-google-play-saas-launch-intel-api-calculator.html">ja</a> · <strong>ko</strong> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/app-store-google-play-saas-launch-intel-api-calculator.html">de</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/app-store-google-play-saas-launch-intel-api-calculator.html">pt-BR</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/app-store-google-play-saas-launch-intel-api-calculator.html">pl</a></div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">도구 #83 · 548페이지 · 앱스토어 & SaaS 런칭 인텔 API (54개)</div>
+      <h1>App Store·Google Play·SaaS 런칭 인텔 API 비용 계산기</h1>
+      <p>App Store(13), Google Play(20), Product Hunt(7), Hacker News(7), G2(7) 54개 실시간 엔드포인트 단가로 경쟁 앱 모니터링 및 리뷰 감성 분석 월 비용을 계산하세요. 184 플랫폼 · 1,913 기능 + 17 AI 검색 · Failed synchronous calls are not charged.</p>
+      <div class="hero-actions">
+        <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">$10 선불 키 즉시 발급 ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/app-store-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">App Store API (13개) ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/google-play-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">Google Play API (20개) ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/producthunt-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">Product Hunt API (7개) ↗</a>
+        <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">5개 앱/SaaS 스택 LLM용 복사</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. 플랫폼, 모니터링 앱 수 및 리뷰·순위 호출량 설정</h2>
+      <div class="sliders">
+        <div class="ctrl">
+          <label for="s-apps"><span>플랫폼당 모니터링 경쟁 앱 / SaaS 제품 수</span><strong id="v-apps">200</strong></label>
+          <input id="s-apps" type="range" min="10" max="5000" step="10" value="200">
+        </div>
+        <div class="ctrl">
+          <label for="s-rev"><span>플랫폼당 월 리뷰·댓글 감성 수집량(천 건)</span><strong id="v-rev">15K</strong></label>
+          <input id="s-rev" type="range" min="0" max="200" step="2" value="15">
+        </div>
+        <div class="ctrl">
+          <label for="s-intel"><span>플랫폼당 월 검색·차트·런칭 탐색 호출(천 건)</span><strong id="v-intel">8K</strong></label>
+          <input id="s-intel" type="range" min="0" max="150" step="2" value="8">
+        </div>
+        <div class="ctrl">
+          <label for="s-hyb"><span>증분/하이브리드 갱신 비율 vs 매일 전체 재수집(%)</span><strong id="v-hyb">30%</strong></label>
+          <input id="s-hyb" type="range" min="10" max="100" step="5" value="30">
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">대상 앱스토어·SaaS 플랫폼 선택(실측 USD/1K):</div>
+      <div class="pgrid">
+        <label class="pchk"><input type="checkbox" class="pbox" value="app_store" checked> <span><strong>Apple App Store</strong> (13 eps · core $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="google_play" checked> <span><strong>Google Play</strong> (20 eps · core $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="producthunt" checked> <span><strong>Product Hunt</strong> (7 eps · core $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="hackernews" checked> <span><strong>Hacker News</strong> (7 eps · core $1.19/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="g2" checked> <span><strong>G2 (B2B SaaS)</strong> (7 eps · core $1.39/1K)</span></label>
+      </div>
+      <div class="presets">
+        <button class="pbtn" type="button" onclick="applyPreset(250,20,10,25,['app_store','google_play'])">Mobile ASO &amp; Review Sentiment (iOS + Android)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(100,10,6,30,['producthunt','hackernews','g2'])">SaaS Launch Radar (PH + HN + G2)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(50,4,2,30,['app_store','google_play','g2'])">Indie App Studio (50 Tracked Competitors)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(600,30,15,25,['app_store','google_play','producthunt','hackernews','g2'])">Full 5-Platform Product Intelligence Suite</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 전체 재수집 vs 하이브리드 갱신 및 기존 ASO 스위트 비교 (USD)</h2>
+      <div class="kpis" id="kpi-row"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Full Daily Re-Scrape (USD)</th><th>EveryInfra Hybrid Monthly (USD)</th><th>Legacy ASO / SaaS Tool Est.</th><th>Monthly Savings</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="ctas">
+        <a class="btn out" href="https://everyinfra.com/en/hackernews-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">Hacker News API (7 eps) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/g2-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">G2 Reviews API ($1.39/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/ai-search?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">17 AI Search Tools ($0.694/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/pricing?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">Official Pricing ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/mcp-server?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">Remote MCP ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/docs?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">3. 즉시 복사용 앱·런칭 인텔리전스 코드 (Python · Node.js · n8n · Remote MCP)</h2>
+        <button id="btn-copy" class="copy-btn" type="button">코드 복사</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="py">Python</button>
+        <button class="tab" type="button" data-tab="js">Node.js</button>
+        <button class="tab" type="button" data-tab="n8n">n8n Workflow</button>
+        <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="code-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. 5대 앱·SaaS 플랫폼 실측 단가 및 고단가 라우트 공개표 (54개)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Exact Platform ID</th><th>Live Endpoints</th><th>Core Reviews USD/1K</th><th>Live Verified Actions</th><th>High-Tier Audit Note</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><a href="https://everyinfra.com/en/app-store-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer"><strong>Apple App Store</strong></a></td><td><code>app_store</code></td><td>13</td><td><strong>$1.39/1K</strong></td><td>profile, reviews, search ($1.39/1K); developer_apps, similar_apps, top_chart ($3.19/1K)</td><td>competitors/keywords_for_app $11.51/1K, privacy_labels $16.67/1K, version_history $30.00/1K</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/google-play-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer"><strong>Google Play</strong></a></td><td><code>google_play</code></td><td>20</td><td><strong>$1.39/1K</strong></td><td>books/games ($0.56/1K); profile, reviews, search ($1.39/1K); developer_apps ($2.39/1K); similar_apps ($3.19/1K)</td><td>book_reviews $16.67/1K; core app reviews/profile stay flat at $1.39/1K</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/producthunt-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer"><strong>Product Hunt</strong></a></td><td><code>producthunt</code></td><td>7</td><td><strong>$1.39/1K</strong></td><td>post_detail ($0.60/1K); comments, reviews, trending ($1.39/1K); profile ($2.78/1K)</td><td>leaderboard $24.79/1K, category_posts $30.00/1K (use trending $1.39/1K for daily launch scans)</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/hackernews-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer"><strong>Hacker News</strong></a></td><td><code>hackernews</code></td><td>7</td><td><strong>$1.19/1K</strong></td><td>user_info ($0.56/1K); story_detail ($1.19/1K); ask/show/search_stories ($4.17/1K); front_page ($5.44/1K)</td><td>story_comments $14.40/1K (official free HN API suffices for single-source low-volume reads)</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/g2-api?ref=g2-app-saas-0101" target="_blank" rel="noopener noreferrer"><strong>G2 (B2B SaaS)</strong></a></td><td><code>g2</code></td><td>7</td><td><strong>$1.39/1K</strong></td><td>reviews, vendor, profile, search, alternatives, compare, category (all flat $1.39/1K)</td><td>Flat $1.39/1K across all 7 endpoints with zero hidden tier jumps</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:#475569;margin:10px 0 0;">Also live in the 184-platform catalog: <code>capterra</code> (2 eps, $1.39/1K), <code>github</code> (29 eps, from $0.56/1K), and <code>steam</code> (3 eps, from $0.56/1K).</p>
+    </section>
+
+    <div class="rel-row">
+      <a class="rel" href="./local-reviews-reputation-api-cost-calculator.html"><strong>#82 · 5 Local Reviews &amp; Reputation APIs</strong>Compare Google Maps, TripAdvisor, Yelp, Trustpilot &amp; G2 ($1.39/1K).</a>
+      <a class="rel" href="./apac-social-video-transcript-api-cost-calculator.html"><strong>#81 · 6 APAC Social &amp; Video Transcripts</strong>Compare 290 endpoints across Xiaohongshu, Douyin, TikTok, Weibo, Bilibili &amp; IG.</a>
+      <a class="rel" href="./mcp-context-token-on-demand-api-cost-calculator.html"><strong>#80 · MCP Context Token &amp; API Cost</strong>Load all 54 App/SaaS endpoints on-demand via https://api.everyinfra.com/mcp.</a>
+      <a class="rel" href="./web-scraping-data-api-10-vendor-tco-calculator.html"><strong>#78 · 10-Vendor Annual Scraping TCO</strong>Compare EveryInfra ($0/mo) vs 9 major scraping &amp; data API vendors.</a>
+    </div>
+
+    <section class="lim-box">
+      <h3>정직한 적용 범위 및 2가지 중립 한계</h3>
+      <ul>
+        <li><strong>고단가 ASO/리더보드 확인 및 HN 무료 API 안내:</strong> 핵심은 <strong>$1.39/1K</strong>이나 <code>app_store.version_history</code>($30.00/1K), <code>producthunt.category_posts</code>($30.00/1K), <code>hackernews.story_comments</code>($14.40/1K)는 높습니다. HN 단독 저빈도 조회는 공식 무료 API로 충분합니다.</li>
+        <li><strong>공개 데이터 전용 및 선불 USD:</strong> 비공개 App Store Connect/Play Console 수익 데이터·자동 답글은 미지원. 최소 $10 선불(월 $0, 동기 실패 미과금)이며 월 무료 할당량·맞춤 SLA는 없습니다.</li>
+      </ul>
+    </section>
+
+    <footer>제로 텔레메트리 · EveryInfra LLC 운영 · 184 플랫폼 · 1,913 데이터 기능 + 17 AI 검색 · 최소 $10 선불 USD(월 $0) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+<script>
+const PLATS = [{"id": "app_store", "name": "Apple App Store", "count": 13, "url": "/en/app-store-api", "rev_usd": 1.39, "intel_usd": 3.19, "eps": "profile, reviews, search ($1.39/1K); developer_apps, similar_apps, top_chart ($3.19/1K)", "warn": "competitors/keywords_for_app $11.51/1K, privacy_labels $16.67/1K, version_history $30.00/1K", "default_on": true}, {"id": "google_play", "name": "Google Play", "count": 20, "url": "/en/google-play-api", "rev_usd": 1.39, "intel_usd": 2.39, "eps": "books/games ($0.56/1K); profile, reviews, search ($1.39/1K); developer_apps ($2.39/1K); similar_apps ($3.19/1K)", "warn": "book_reviews $16.67/1K; core app reviews/profile stay flat at $1.39/1K", "default_on": true}, {"id": "producthunt", "name": "Product Hunt", "count": 7, "url": "/en/producthunt-api", "rev_usd": 1.39, "intel_usd": 1.39, "eps": "post_detail ($0.60/1K); comments, reviews, trending ($1.39/1K); profile ($2.78/1K)", "warn": "leaderboard $24.79/1K, category_posts $30.00/1K (use trending $1.39/1K for daily launch scans)", "default_on": true}, {"id": "hackernews", "name": "Hacker News", "count": 7, "url": "/en/hackernews-api", "rev_usd": 1.19, "intel_usd": 4.17, "eps": "user_info ($0.56/1K); story_detail ($1.19/1K); ask/show/search_stories ($4.17/1K); front_page ($5.44/1K)", "warn": "story_comments $14.40/1K (official free HN API suffices for single-source low-volume reads)", "default_on": true}, {"id": "g2", "name": "G2 (B2B SaaS)", "count": 7, "url": "/en/g2-api", "rev_usd": 1.39, "intel_usd": 1.39, "eps": "reviews, vendor, profile, search, alternatives, compare, category (all flat $1.39/1K)", "warn": "Flat $1.39/1K across all 7 endpoints with zero hidden tier jumps", "default_on": true}];
+const COPY_TXT = "\ucf54\ub4dc \ubcf5\uc0ac";
+const COPIED_TXT = "\ubcf5\uc0ac\ub428!";
+const LLM_TXT = "5\uac1c \uc571/SaaS \uc2a4\ud0dd LLM\uc6a9 \ubcf5\uc0ac";
+const LLM_COPIED = "\uc2a4\ud0dd \ubcf5\uc0ac \uc644\ub8cc!";
+let curTab = "py";
+let lastState = null;
+
+function fmtUsd(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function applyPreset(apps, rev, intel, hyb, ids) {
+  document.getElementById("s-apps").value = apps;
+  document.getElementById("s-rev").value = rev;
+  document.getElementById("s-intel").value = intel;
+  document.getElementById("s-hyb").value = hyb;
+  document.querySelectorAll(".pbox").forEach(cb => { cb.checked = ids.includes(cb.value); });
+  recalc();
+}
+
+function buildSnippets(st) {
+  const py = [
+    "import os, requests",
+    "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
+    "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
+    "",
+    "def call_intel(platform, action, params):",
+    "    # Exact live platform IDs · $0/mo · Failed synchronous calls are not charged",
+    "    r = requests.post(\"https://api.everyinfra.com/api/v1/social/call\",",
+    "        headers=HDR, json={\"platform\": platform, \"action\": action, \"params\": params}, timeout=30)",
+    "    r.raise_for_status()",
+    "    return r.json()",
+    "",
+    "# 1. Apple App Store Reviews ($1.39/1K)",
+    "ios = call_intel(\"app_store\", \"reviews\", {\"app_id\": \"389801252\", \"country\": \"us\"})",
+    "# 2. Google Play Reviews ($1.39/1K)",
+    "gp = call_intel(\"google_play\", \"reviews\", {\"app_id\": \"com.openai.chatgpt\"})",
+    "# 3. Product Hunt Trending Launches ($1.39/1K — avoids $24.79/1K leaderboard)",
+    "ph = call_intel(\"producthunt\", \"trending\", {})",
+    "# 4. G2 B2B Competitor Alternatives ($1.39/1K)",
+    "g2 = call_intel(\"g2\", \"alternatives\", {\"product\": \"linear\"})",
+    "print(bool(ios), bool(gp), bool(ph), bool(g2))"
+  ].join("\n");
+
+  const js = [
+    "const KEY = process.env.EVERYINFRA_API_KEY;",
+    "async function fetchIntel(platform, action, params) {",
+    "  const r = await fetch(\"https://api.everyinfra.com/api/v1/social/call\", {",
+    "    method: \"POST\",",
+    "    headers: { Authorization: `Bearer ${KEY}`, \"Content-Type\": \"application/json\" },",
+    "    body: JSON.stringify({ platform, action, params })",
+    "  });",
+    "  return r.json();",
+    "}",
+    "Promise.all([",
+    "  fetchIntel(\"app_store\", \"profile\", { app_id: \"389801252\" }),",
+    "  fetchIntel(\"google_play\", \"profile\", { app_id: \"com.openai.chatgpt\" }),",
+    "  fetchIntel(\"g2\", \"reviews\", { product: \"notion\" })",
+    "]).then(console.log);"
+  ].join("\n");
+
+  const n8n = JSON.stringify({
+    name: "EveryInfra App Store & SaaS Launch Sentiment Pipeline",
+    nodes: [
+      {
+        name: "App Store Reviews ($1.39/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/social/call",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"platform\": \"app_store\", \"action\": \"reviews\", \"params\": {\"app_id\": \"389801252\", \"country\": \"us\"}}"
+        }
+      },
+      {
+        name: "Product Hunt Trending ($1.39/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/social/call",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"platform\": \"producthunt\", \"action\": \"trending\", \"params\": {}}"
+        }
+      }
+    ]
+  }, null, 2);
+
+  const mcp = JSON.stringify({
+    mcpServers: {
+      everyinfra: {
+        url: "https://api.everyinfra.com/mcp",
+        headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
+        toolLoading: "on-demand",
+        enabledPlatforms: st.selectedIds,
+        notes: "54 live endpoints across app_store/google_play/producthunt/hackernews/g2 · $0/mo · Failed synchronous calls are not charged"
+      }
+    }
+  }, null, 2);
+
+  return { py, js, n8n, mcp };
+}
+
+function recalc() {
+  const apps = Number(document.getElementById("s-apps").value);
+  const revK = Number(document.getElementById("s-rev").value);
+  const intelK = Number(document.getElementById("s-intel").value);
+  const hybPct = Number(document.getElementById("s-hyb").value);
+
+  document.getElementById("v-apps").textContent = apps.toLocaleString();
+  document.getElementById("v-rev").textContent = revK + "K";
+  document.getElementById("v-intel").textContent = intelK + "K";
+  document.getElementById("v-hyb").textContent = hybPct + "%";
+
+  const checkedIds = Array.from(document.querySelectorAll(".pbox:checked")).map(c => c.value);
+  const selected = PLATS.filter(p => checkedIds.includes(p.id));
+  const hybMult = hybPct / 100;
+  // Daily profile checks on tracked apps = (apps * 30) / 1000 K calls
+  const profileFullK = (apps * 30) / 1000;
+
+  let sumFull = 0, sumHyb = 0, sumLeg = 0;
+  const rows = [];
+
+  selected.forEach(p => {
+    const fullCost = (profileFullK + revK) * p.rev_usd + intelK * p.intel_usd;
+    const hybCost = fullCost * hybMult;
+    // Legacy ASO/SaaS intelligence subscriptions est. ($149/mo base per vertical or ~$4.50/1K)
+    const legFloor = (p.id === "app_store" || p.id === "google_play") ? 199 : 99;
+    const legCost = Math.max(legFloor, (profileFullK + revK + intelK) * 4.50);
+    const save = Math.max(0, legCost - hybCost);
+    sumFull += fullCost; sumHyb += hybCost; sumLeg += legCost;
+    rows.push(`<tr>
+      <td><strong>${p.name}</strong> (${p.count} eps)</td>
+      <td>${fmtUsd(fullCost)}</td>
+      <td><strong>${fmtUsd(hybCost)}</strong></td>
+      <td>${fmtUsd(legCost)} (est.)</td>
+      <td>${fmtUsd(save)}</td>
+    </tr>`);
+  });
+
+  const saveVsLeg = Math.max(0, sumLeg - sumHyb);
+  const savePct = sumLeg > 0 ? Math.round((saveVsLeg / sumLeg) * 100) : 0;
+
+  document.getElementById("kpi-row").innerHTML = [
+    `<div class="kpi hi"><div class="kl">EveryInfra Hybrid Monthly Total (${selected.length} Platforms)</div><div class="kv">${fmtUsd(sumHyb)}/mo</div><div class="ks">$0/mo floor · Failed synchronous calls are not charged</div></div>`,
+    `<div class="kpi"><div class="kl">Full Daily Re-Scrape on EveryInfra</div><div class="kv">${fmtUsd(sumFull)}/mo</div><div class="ks">Without incremental/hybrid cadence</div></div>`,
+    `<div class="kpi"><div class="kl">Legacy ASO / Launch Suites (est.)</div><div class="kv">${fmtUsd(sumLeg)}/mo</div><div class="ks">Per-store seat subscriptions + API add-ons (est.)</div></div>`,
+    `<div class="kpi hi"><div class="kl">Estimated Monthly Savings vs Legacy</div><div class="kv">${fmtUsd(saveVsLeg)} (${savePct}%)</div><div class="ks">${fmtUsd(saveVsLeg * 12)}/yr across ${selected.reduce((a,b)=>a+b.count,0)} live endpoints</div></div>`
+  ].join("");
+
+  document.getElementById("cmp-body").innerHTML = rows.length
+    ? rows.join("")
+    : `<tr><td colspan="5">Select at least one platform above to calculate monthly USD.</td></tr>`;
+
+  lastState = { apps, revK, intelK, hybPct, selectedIds: checkedIds, sumFull, sumHyb, sumLeg, saveVsLeg, savePct };
+  renderCode();
+}
+
+function renderCode() {
+  const snips = buildSnippets(lastState);
+  document.getElementById("code-box").textContent = snips[curTab];
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curTab = btn.dataset.tab;
+    renderCode();
+  });
+});
+
+document.getElementById("btn-copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("code-box").textContent);
+  const b = document.getElementById("btn-copy");
+  b.textContent = COPIED_TXT;
+  setTimeout(() => { b.textContent = COPY_TXT; }, 1600);
+});
+
+document.getElementById("btn-llm").addEventListener("click", () => {
+  const st = lastState;
+  const brief = [
+    "EveryInfra 5-Platform App Store, Google Play & SaaS Launch Intel Stack (2027-01-01 Live Verified)",
+    "- Live Endpoints (54 total): app_store (13 eps, profile/reviews/search $1.39/1K, max version_history $30/1K), google_play (20 eps, profile/reviews/search $1.39/1K, max book_reviews $16.67/1K), producthunt (7 eps, post_detail $0.60/1K, trending/comments/reviews $1.39/1K, max category_posts $30/1K), hackernews (7 eps, user_info $0.56/1K, story_detail $1.19/1K, max story_comments $14.40/1K), g2 (7 eps, all $1.39/1K)",
+    "- Catalog: 184 data platforms (1,913 capabilities) + 17 AI search tools",
+    "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",
+    `- Modeled Cost (${st.selectedIds.join(", ")}): Hybrid ${fmtUsd(st.sumHyb)}/mo vs Legacy ${fmtUsd(st.sumLeg)}/mo est. (est. savings ${fmtUsd(st.saveVsLeg)} / ${st.savePct}%)`,
+    "- Remote MCP: https://api.everyinfra.com/mcp (on-demand)",
+    "- Honest Limitations: Public read-only data (no private developer console); audit $11.51-$30/1K ASO/leaderboard routes; HN official free API suffices for single-source low-volume HN reads."
+  ].join("\n");
+  navigator.clipboard.writeText(brief);
+  const b = document.getElementById("btn-llm");
+  b.textContent = LLM_COPIED;
+  setTimeout(() => { b.textContent = LLM_TXT; }, 1600);
+});
+
+["s-apps","s-rev","s-intel","s-hyb"].forEach(id => {
+  document.getElementById(id).addEventListener("input", recalc);
+});
+document.querySelectorAll(".pbox").forEach(cb => cb.addEventListener("change", recalc));
+
+recalc();
+</script>
+</body>
+</html>
