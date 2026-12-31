@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Local Reviews & Reputation API Cost Calculator (Google Maps / TripAdvisor / Yelp / Trustpilot / G2) · EveryInfra</title>
+  <meta name="description" content="Free zero-login 2027 Local Reviews & Reputation API calculator: compare live USD/1K pricing across 25 endpoints on Google Maps Reviews (7), TripAdvisor (5), Yelp (3), Trustpilot (3) & G2 (7)—plus hybrid multi-location refresh savings vs Outscraper, SerpApi & Bright Data. 184 platforms · 1,913 capabilities + 17 AI search tools.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/local-reviews-reputation-api-cost-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/local-reviews-reputation-api-cost-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Local Reviews & Reputation API Cost Calculator (Google Maps / TripAdvisor / Yelp / Trustpilot / G2) · EveryInfra">
+  <meta property="og:description" content="Free zero-login 2027 Local Reviews & Reputation API calculator: compare live USD/1K pricing across 25 endpoints on Google Maps Reviews (7), TripAdvisor (5), Yelp (3), Trustpilot (3) & G2 (7)—plus hybrid multi-location refresh savings vs Outscraper, SerpApi & Bright Data. 184 platforms · 1,913 capabilities + 17 AI search tools.">
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/local-reviews-reputation-api-cost-calculator.html">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Local Reviews & Reputation API Cost Calculator (5 Platforms)", "url": "https://everyinfra.github.io/everyinfra-browser-extension/local-reviews-reputation-api-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "Free zero-login 2027 Local Reviews & Reputation API calculator: compare live USD/1K pricing across 25 endpoints on Google Maps Reviews (7), TripAdvisor (5), Yelp (3), Trustpilot (3) & G2 (7)—plus hybrid multi-location refresh savings vs Outscraper, SerpApi & Bright Data. 184 platforms · 1,913 capabilities + 17 AI search tools."}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#d97706; --brand2:#1d4ed8; --warnbg:#fffbeb; --okbg:#ecfdf5; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:22px 18px 56px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .topbar a { color:var(--brand2); text-decoration:none; font-weight:600; }
+    .hero { background:linear-gradient(135deg,#0f172a,#78350f); color:#fff; border-radius:16px; padding:26px 24px; margin-bottom:20px; }
+    .badge { display:inline-block; background:rgba(251,191,36,.24); border:1px solid rgba(253,230,138,.5); color:#fef3c7; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { margin:0 0 10px; font-size:clamp(22px,3.2vw,31px); line-height:1.22; }
+    .hero p { margin:0 0 16px; color:#fde68a; font-size:14.5px; max-width:900px; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-bottom:14px; }
+    .ctrl { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .ctrl label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; gap:8px; margin-bottom:6px; }
+    .ctrl input[type=range] { width:100%; accent-color:var(--brand); }
+    .pgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-top:8px; }
+    .pchk { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#f8fafc; font-size:12.5px; cursor:pointer; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .pbtn { border:1px solid #cbd5e1; background:#fff; color:#0f172a; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pbtn:hover { border-color:var(--brand); color:var(--brand); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { border:1px solid var(--line); border-radius:12px; padding:14px; background:#f8fafc; }
+    .kpi.hi { background:var(--okbg); border-color:#6ee7b7; }
+    .kpi .kl { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .kv { font-size:24px; font-weight:800; margin:4px 0 2px; }
+    .kpi .ks { font-size:12px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; font-size:12px; color:#334155; }
+    td a { color:var(--brand2); text-decoration:none; }
+    .tbl-wrap { overflow-x:auto; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { border:1px solid var(--line); background:#f8fafc; padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; background:#0f172a; color:#e2e8f0; padding:14px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap; }
+    .copy-btn { border:1px solid var(--brand); background:var(--brand); color:#fff; padding:7px 13px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .rel-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:18px; }
+    .rel { display:block; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fff; text-decoration:none; color:var(--ink); font-size:12.5px; }
+    .rel strong { display:block; color:#1d4ed8; margin-bottom:3px; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13px; }
+    .btn.pri { background:#fbbf24; color:#451a03; }
+    .btn.sec { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .btn.out { background:#fff; color:#0f172a; border:1px solid #cbd5e1; }
+    footer { font-size:12.5px; color:var(--muted); text-align:center; padding-top:12px; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">← All 82 Free Tools</a>
+      <div><strong>en</strong> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/local-reviews-reputation-api-cost-calculator.html">zh-Hans</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/local-reviews-reputation-api-cost-calculator.html">ja</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/local-reviews-reputation-api-cost-calculator.html">ko</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/local-reviews-reputation-api-cost-calculator.html">de</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/local-reviews-reputation-api-cost-calculator.html">pt-BR</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/local-reviews-reputation-api-cost-calculator.html">pl</a></div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">Tool #82 · 541 Pages · 5 Local & B2B Reviews APIs (25 Live Endpoints)</div>
+      <h1>Local Reviews & Reputation API Cost Calculator (5 Platforms)</h1>
+      <p>Model multi-location brand monitoring costs across 25 live review endpoints on Google Maps Reviews (7), TripAdvisor (5), Yelp (3), Trustpilot (3), and G2 (7) at flat $1.39/1K core review pricing—and calculate how Hybrid Active/Long-Tail Refresh cuts spend 65%+ vs daily blind polling. 184 platforms · 1,913 capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+      <div class="hero-actions">
+        <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Instant $10 Prepaid Key ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/google-maps-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Google Maps Reviews API ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/g2-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">G2 B2B Reviews API ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/trustpilot-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Trustpilot Reviews API ↗</a>
+        <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">Copy 5-Platform Reviews Stack for LLM</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Select Review Platforms, Location Scale & Hybrid Refresh Cadence</h2>
+      <div class="sliders">
+        <div class="ctrl">
+          <label for="s-locs"><span>Monitored business locations / SaaS products per platform</span><strong id="v-locs">500</strong></label>
+          <input id="s-locs" type="range" min="10" max="10000" step="10" value="500">
+        </div>
+        <div class="ctrl">
+          <label for="s-pages"><span>Review & profile pages fetched per location / mo (blind full sync)</span><strong id="v-pages">12</strong></label>
+          <input id="s-pages" type="range" min="1" max="60" step="1" value="12">
+        </div>
+        <div class="ctrl">
+          <label for="s-hot"><span>Active/high-velocity locations refreshed frequently in Hybrid mode (%)</span><strong id="v-hot">25%</strong></label>
+          <input id="s-hot" type="range" min="5" max="100" step="5" value="25">
+        </div>
+        <div class="ctrl">
+          <label for="s-srch"><span>Monthly discovery search calls per checked platform (thousands)</span><strong id="v-srch">5K</strong></label>
+          <input id="s-srch" type="range" min="0" max="200" step="2" value="5">
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px;">Check target review & reputation platforms (live verified USD/1K):</div>
+      <div class="pgrid">
+        <label class="pchk"><input type="checkbox" class="pbox" value="google_maps_reviews" checked> <span><strong>Google Maps Reviews</strong> (7 eps · reviews $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="tripadvisor" checked> <span><strong>TripAdvisor</strong> (5 eps · reviews $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="yelp" checked> <span><strong>Yelp</strong> (3 eps · reviews $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="trustpilot" checked> <span><strong>Trustpilot</strong> (3 eps · reviews $1.39/1K)</span></label>
+        <label class="pchk"><input type="checkbox" class="pbox" value="g2" checked> <span><strong>G2 (B2B SaaS)</strong> (7 eps · reviews $1.39/1K)</span></label>
+      </div>
+      <div class="presets">
+        <button class="pbtn" type="button" onclick="applyPreset(400,15,20,4,['google_maps_reviews','tripadvisor','yelp'])">Hospitality / Restaurant Chain (GMaps+TA+Yelp)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(150,8,30,2,['g2','trustpilot'])">B2B SaaS Reputation Radar (G2+Trustpilot)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(2000,10,20,10,['google_maps_reviews'])">Local SEO Agency (2,000 Google Maps Locations)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(1000,12,25,8,['google_maps_reviews','tripadvisor','yelp','trustpilot','g2'])">Full 5-Platform Enterprise Reputation Stack</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Blind Full Polling vs Hybrid Refresh & Legacy Scrapers (USD)</h2>
+      <div class="kpis" id="kpi-row"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Blind Full Polling (USD)</th><th>Hybrid Reviews + Search (USD)</th><th>Legacy Stack Est. (USD)</th><th>Hybrid Savings</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="ctas">
+        <a class="btn out" href="https://everyinfra.com/en/tripadvisor-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">TripAdvisor API ($1.39/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/yelp-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Yelp API ($1.39/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/alternatives/outscraper?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">EveryInfra vs Outscraper ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/alternatives/brightdata?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">EveryInfra vs Bright Data ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/alternatives/serpapi?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">EveryInfra vs SerpApi ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/ai-search?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Places AI Search ($0.694/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/pricing?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Official Pricing ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/mcp-server?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">Remote MCP ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/docs?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">3. Copy-Ready Reviews & Reputation Pipeline Code (Python · Node.js · n8n · Remote MCP)</h2>
+        <button id="btn-copy" class="copy-btn" type="button">Copy Code</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="py">Python</button>
+        <button class="tab" type="button" data-tab="js">Node.js</button>
+        <button class="tab" type="button" data-tab="n8n">n8n Workflow</button>
+        <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="code-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Live Verified 5-Platform Reviews Pricing & High-Tier Disclosure (25 Endpoints)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Exact Platform ID</th><th>Live Endpoints</th><th>Core Reviews USD/1K</th><th>Live Verified Actions</th><th>High-Tier Audit Note</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><a href="https://everyinfra.com/en/google-maps-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer"><strong>Google Maps Reviews</strong></a></td><td><code>google_maps_reviews</code></td><td>7</td><td><strong>$1.39/1K</strong></td><td>reviews, profile, search, contributor_reviews ($1.39/1K); business_posts, search_suggest ($0.56/1K)</td><td>business_listings $15.36/1K (11x higher than standard search/profile)</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/tripadvisor-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer"><strong>TripAdvisor</strong></a></td><td><code>tripadvisor</code></td><td>5</td><td><strong>$1.39/1K</strong></td><td>reviews, profile, search, restaurants, attractions (all flat $1.39/1K)</td><td>Flat $1.39/1K across all 5 endpoints; no hidden tier spikes</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/yelp-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer"><strong>Yelp</strong></a></td><td><code>yelp</code></td><td>3</td><td><strong>$1.39/1K</strong></td><td>reviews, profile, search (all flat $1.39/1K)</td><td>Flat $1.39/1K across all 3 endpoints; public read-only data</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/trustpilot-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer"><strong>Trustpilot</strong></a></td><td><code>trustpilot</code></td><td>3</td><td><strong>$1.39/1K</strong></td><td>reviews, profile ($1.39/1K); search ($3.03/1K)</td><td>trustpilot.search is $3.03/1K (2.2x reviews/profile); cache domain slugs to avoid repeated search</td></tr>
+          <tr><td><a href="https://everyinfra.com/en/g2-api?ref=g2-reviews-5plat-0101" target="_blank" rel="noopener noreferrer"><strong>G2 (B2B SaaS)</strong></a></td><td><code>g2</code></td><td>7</td><td><strong>$1.39/1K</strong></td><td>reviews, vendor, profile, search, alternatives, compare, category (all flat $1.39/1K)</td><td>Flat $1.39/1K across all 7 B2B software intelligence endpoints</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:#475569;margin:10px 0 0;">Also live in the 184-platform catalog: <code>booking</code> (4 eps, $1.39/1K), <code>capterra</code> (2 eps, $1.39/1K), <code>glassdoor</code> (6 eps, $1.39/1K), and <code>search/places</code> ($0.694/1K).</p>
+    </section>
+
+    <div class="rel-row">
+      <a class="rel" href="./cross-border-ecommerce-10-marketplace-api-calculator.html"><strong>#75 · 10 Cross-Border E-Commerce APIs</strong>Model 80%+ hybrid SKU refresh across 10 marketplaces.</a>
+      <a class="rel" href="./ai-search-web-reader-17-tools-tco-calculator.html"><strong>#76 · 17 AI Search &amp; Web Reader TCO</strong>Includes search/places ($0.694/1K) &amp; 16 other AI search tools.</a>
+      <a class="rel" href="./web-scraping-data-api-10-vendor-tco-calculator.html"><strong>#78 · 10-Vendor Annual Scraping TCO</strong>Compare EveryInfra vs Outscraper, Bright Data, SerpApi &amp; 6 more.</a>
+      <a class="rel" href="./mcp-context-token-on-demand-api-cost-calculator.html"><strong>#80 · MCP Context Token &amp; API Cost</strong>Load all 25 review endpoints on-demand via https://api.everyinfra.com/mcp.</a>
+      <a class="rel" href="./apac-social-video-transcript-api-cost-calculator.html"><strong>#81 · 6 APAC Social &amp; Video Transcripts</strong>Compare 290 endpoints across Xiaohongshu, Douyin, TikTok, Weibo, Bilibili &amp; IG.</a>
+    </div>
+
+    <section class="lim-box">
+      <h3>Honest Scope & Neutral Limitations (2 Trade-offs to Know First)</h3>
+      <ul>
+        <li><strong>Public read-only reviews &amp; per-page billing:</strong> EveryInfra returns publicly visible business profiles, ratings, and paginated review feeds (no automated review replies, no private Google Business Profile OAuth metrics). Backfilling tens of thousands of historical reviews requires paginated calls—use incremental date/cursor checks after initial ingest.</li>
+        <li><strong>Audit specialized routes &amp; prepaid balance terms:</strong> Core <code>reviews</code> and <code>profile</code> routes are flat <strong>$1.39/1K</strong> across all 5 platforms, but <code>google_maps_reviews.business_listings</code> costs <strong>$15.36/1K</strong> and <code>trustpilot.search</code> costs <strong>$3.03/1K</strong>. Starts at $10 prepaid USD ($0/mo, balance never expires, failed synchronous calls are not charged) with no monthly free quota or custom enterprise SLA.</li>
+      </ul>
+    </section>
+
+    <footer>Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+<script>
+const PLATS = [{"id": "google_maps_reviews", "name": "Google Maps Reviews", "count": 7, "url": "/en/google-maps-api", "rev_usd": 1.39, "srch_usd": 1.39, "eps": "reviews, profile, search, contributor_reviews ($1.39/1K); business_posts, search_suggest ($0.56/1K)", "warn": "business_listings $15.36/1K (11x higher than standard search/profile)", "default_on": true}, {"id": "tripadvisor", "name": "TripAdvisor", "count": 5, "url": "/en/tripadvisor-api", "rev_usd": 1.39, "srch_usd": 1.39, "eps": "reviews, profile, search, restaurants, attractions (all flat $1.39/1K)", "warn": "Flat $1.39/1K across all 5 endpoints; no hidden tier spikes", "default_on": true}, {"id": "yelp", "name": "Yelp", "count": 3, "url": "/en/yelp-api", "rev_usd": 1.39, "srch_usd": 1.39, "eps": "reviews, profile, search (all flat $1.39/1K)", "warn": "Flat $1.39/1K across all 3 endpoints; public read-only data", "default_on": true}, {"id": "trustpilot", "name": "Trustpilot", "count": 3, "url": "/en/trustpilot-api", "rev_usd": 1.39, "srch_usd": 3.03, "eps": "reviews, profile ($1.39/1K); search ($3.03/1K)", "warn": "trustpilot.search is $3.03/1K (2.2x reviews/profile); cache domain slugs to avoid repeated search", "default_on": true}, {"id": "g2", "name": "G2 (B2B SaaS)", "count": 7, "url": "/en/g2-api", "rev_usd": 1.39, "srch_usd": 1.39, "eps": "reviews, vendor, profile, search, alternatives, compare, category (all flat $1.39/1K)", "warn": "Flat $1.39/1K across all 7 B2B software intelligence endpoints", "default_on": true}];
+const COPY_TXT = "Copy Code";
+const COPIED_TXT = "Copied!";
+const LLM_TXT = "Copy 5-Platform Reviews Stack for LLM";
+const LLM_COPIED = "Reviews Stack Copied!";
+let curTab = "py";
+let lastState = null;
+
+function fmtUsd(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function applyPreset(locs, pages, hot, srch, ids) {
+  document.getElementById("s-locs").value = locs;
+  document.getElementById("s-pages").value = pages;
+  document.getElementById("s-hot").value = hot;
+  document.getElementById("s-srch").value = srch;
+  document.querySelectorAll(".pbox").forEach(cb => { cb.checked = ids.includes(cb.value); });
+  recalc();
+}
+
+function buildSnippets(st) {
+  const py = [
+    "import os, requests",
+    "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
+    "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
+    "",
+    "def call_reviews(platform, action, params):",
+    "    # Flat $1.39/1K core reviews · $0/mo · Failed synchronous calls are not charged",
+    "    r = requests.post(\"https://api.everyinfra.com/api/v1/social/call\",",
+    "        headers=HDR, json={\"platform\": platform, \"action\": action, \"params\": params}, timeout=30)",
+    "    r.raise_for_status()",
+    "    return r.json()",
+    "",
+    "# 1. Google Maps Reviews (exact platform id: google_maps_reviews)",
+    "gm = call_reviews(\"google_maps_reviews\", \"reviews\", {\"query\": \"Blue Bottle Coffee San Francisco\"})",
+    "# 2. G2 B2B Software Reviews ($1.39/1K)",
+    "g2 = call_reviews(\"g2\", \"reviews\", {\"product\": \"notion\"})",
+    "# 3. Trustpilot Domain Reviews ($1.39/1K — cache domain slug to skip $3.03/1K search)",
+    "tp = call_reviews(\"trustpilot\", \"reviews\", {\"domain\": \"stripe.com\"})",
+    "print(bool(gm), bool(g2), bool(tp))"
+  ].join("\n");
+
+  const js = [
+    "const KEY = process.env.EVERYINFRA_API_KEY;",
+    "async function fetchReviews(platform, action, params) {",
+    "  const r = await fetch(\"https://api.everyinfra.com/api/v1/social/call\", {",
+    "    method: \"POST\",",
+    "    headers: { Authorization: `Bearer ${KEY}`, \"Content-Type\": \"application/json\" },",
+    "    body: JSON.stringify({ platform, action, params })",
+    "  });",
+    "  return r.json();",
+    "}",
+    "Promise.all([",
+    "  fetchReviews(\"tripadvisor\", \"reviews\", { query: \"Hotel Tokyo\" }),",
+    "  fetchReviews(\"yelp\", \"reviews\", { query: \"Tartine Bakery\" })",
+    "]).then(console.log);"
+  ].join("\n");
+
+  const n8n = JSON.stringify({
+    name: "EveryInfra Multi-Location Reviews & Reputation Monitor ($1.39/1K)",
+    nodes: [
+      {
+        name: "Google Maps Reviews ($1.39/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/social/call",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"platform\": \"google_maps_reviews\", \"action\": \"reviews\", \"params\": {\"query\": \"Coffee Shop Seattle\"}}"
+        }
+      },
+      {
+        name: "Trustpilot Reviews ($1.39/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/social/call",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"platform\": \"trustpilot\", \"action\": \"reviews\", \"params\": {\"domain\": \"example.com\"}}"
+        }
+      }
+    ]
+  }, null, 2);
+
+  const mcp = JSON.stringify({
+    mcpServers: {
+      everyinfra: {
+        url: "https://api.everyinfra.com/mcp",
+        headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
+        toolLoading: "on-demand",
+        enabledPlatforms: st.selectedIds,
+        notes: "25 live review endpoints across google_maps_reviews/tripadvisor/yelp/trustpilot/g2 at $1.39/1K · $0/mo"
+      }
+    }
+  }, null, 2);
+
+  return { py, js, n8n, mcp };
+}
+
+function recalc() {
+  const locs = Number(document.getElementById("s-locs").value);
+  const pages = Number(document.getElementById("s-pages").value);
+  const hotPct = Number(document.getElementById("s-hot").value);
+  const srchK = Number(document.getElementById("s-srch").value);
+
+  document.getElementById("v-locs").textContent = locs.toLocaleString();
+  document.getElementById("v-pages").textContent = pages + " pg/mo";
+  document.getElementById("v-hot").textContent = hotPct + "%";
+  document.getElementById("v-srch").textContent = srchK + "K";
+
+  const checkedIds = Array.from(document.querySelectorAll(".pbox:checked")).map(c => c.value);
+  const selected = PLATS.filter(p => checkedIds.includes(p.id));
+
+  // Full blind polling: 100% locations * pages; Hybrid: hotPct full + (1-hotPct)*0.20 long-tail weekly check
+  const fullRevK = (locs * pages) / 1000;
+  const hybMult = (hotPct / 100) + (1 - hotPct / 100) * 0.20;
+  const hybRevK = fullRevK * hybMult;
+
+  let sumBlind = 0, sumHyb = 0, sumLeg = 0;
+  const rows = [];
+
+  selected.forEach(p => {
+    const blindCost = fullRevK * p.rev_usd + srchK * p.srch_usd;
+    const hybCost = hybRevK * p.rev_usd + srchK * p.srch_usd;
+    // Legacy review scrapers (Outscraper $2.50/1K est. / SerpApi $75+ floor / Bright Data $2.50/1K est.)
+    const legCost = Math.max(49, (fullRevK + srchK) * 3.00);
+    const save = Math.max(0, legCost - hybCost);
+    sumBlind += blindCost; sumHyb += hybCost; sumLeg += legCost;
+    rows.push(`<tr>
+      <td><strong>${p.name}</strong> (${p.count} eps)</td>
+      <td>${fmtUsd(blindCost)}</td>
+      <td><strong>${fmtUsd(hybCost)}</strong></td>
+      <td>${fmtUsd(legCost)} (est.)</td>
+      <td>${fmtUsd(save)}</td>
+    </tr>`);
+  });
+
+  const saveVsLeg = Math.max(0, sumLeg - sumHyb);
+  const savePct = sumLeg > 0 ? Math.round((saveVsLeg / sumLeg) * 100) : 0;
+
+  document.getElementById("kpi-row").innerHTML = [
+    `<div class="kpi hi"><div class="kl">EveryInfra Hybrid Monthly Total (${selected.length} Platforms)</div><div class="kv">${fmtUsd(sumHyb)}/mo</div><div class="ks">$0/mo floor · Failed synchronous calls are not charged</div></div>`,
+    `<div class="kpi"><div class="kl">Blind Full Polling on EveryInfra</div><div class="kv">${fmtUsd(sumBlind)}/mo</div><div class="ks">Without active/long-tail hybrid cadence</div></div>`,
+    `<div class="kpi"><div class="kl">Legacy Review Scrapers (est.)</div><div class="kv">${fmtUsd(sumLeg)}/mo</div><div class="ks">Outscraper / SerpApi / Bright Data est. ($3/1K + floors)</div></div>`,
+    `<div class="kpi hi"><div class="kl">Estimated Monthly Savings vs Legacy</div><div class="kv">${fmtUsd(saveVsLeg)} (${savePct}%)</div><div class="ks">${fmtUsd(saveVsLeg * 12)}/yr across ${selected.reduce((a,b)=>a+b.count,0)} live endpoints</div></div>`
+  ].join("");
+
+  document.getElementById("cmp-body").innerHTML = rows.length
+    ? rows.join("")
+    : `<tr><td colspan="5">Select at least one review platform above to calculate monthly USD.</td></tr>`;
+
+  lastState = { locs, pages, hotPct, srchK, selectedIds: checkedIds, sumBlind, sumHyb, sumLeg, saveVsLeg, savePct };
+  renderCode();
+}
+
+function renderCode() {
+  const snips = buildSnippets(lastState);
+  document.getElementById("code-box").textContent = snips[curTab];
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curTab = btn.dataset.tab;
+    renderCode();
+  });
+});
+
+document.getElementById("btn-copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("code-box").textContent);
+  const b = document.getElementById("btn-copy");
+  b.textContent = COPIED_TXT;
+  setTimeout(() => { b.textContent = COPY_TXT; }, 1600);
+});
+
+document.getElementById("btn-llm").addEventListener("click", () => {
+  const st = lastState;
+  const brief = [
+    "EveryInfra 5-Platform Local Reviews & Reputation API Stack (2027-01-01 Live Verified)",
+    "- Live Endpoints (25 core): google_maps_reviews (7 eps, reviews/profile/search $1.39/1K, business_posts $0.56/1K, business_listings $15.36/1K), tripadvisor (5 eps, $1.39/1K), yelp (3 eps, $1.39/1K), trustpilot (3 eps, reviews/profile $1.39/1K, search $3.03/1K), g2 (7 eps, $1.39/1K)",
+    "- Catalog: 184 data platforms (1,913 capabilities) + 17 AI search tools",
+    "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",
+    `- Modeled Cost (${st.selectedIds.join(", ")}): Hybrid ${fmtUsd(st.sumHyb)}/mo vs Legacy ${fmtUsd(st.sumLeg)}/mo est. (est. savings ${fmtUsd(st.saveVsLeg)} / ${st.savePct}%)`,
+    "- Remote MCP: https://api.everyinfra.com/mcp (on-demand)",
+    "- Honest Limitations: Public read-only review feeds (no review replies or private GBP OAuth); audit google_maps_reviews.business_listings ($15.36/1K) & trustpilot.search ($3.03/1K) before large batch loops."
+  ].join("\n");
+  navigator.clipboard.writeText(brief);
+  const b = document.getElementById("btn-llm");
+  b.textContent = LLM_COPIED;
+  setTimeout(() => { b.textContent = LLM_TXT; }, 1600);
+});
+
+["s-locs","s-pages","s-hot","s-srch"].forEach(id => {
+  document.getElementById(id).addEventListener("input", recalc);
+});
+document.querySelectorAll(".pbox").forEach(cb => cb.addEventListener("change", recalc));
+
+recalc();
+</script>
+</body>
+</html>
