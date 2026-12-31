@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopify n8n OAuth2 HTTP 403 Fixer & Public Read-Only Migrator (n8n#45957) · EveryInfra</title>
+  <meta name="description" content="Free zero-login 2027 diagnostic tool for Shopify HTTP 403 'Non-expiring access tokens are no longer accepted for the Admin API' (n8n#45957): triage public storefront read-only monitoring ($0.67/1K, 0 OAuth2 via n8n-nodes-everyinfra) vs private Admin writes (keep on Shopify 24h OAuth2 rotation). 184 platforms · 1,913 capabilities + 17 AI search tools." />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/shopify-n8n-oauth2-403-migrator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/shopify-n8n-oauth2-403-migrator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shopify n8n OAuth2 HTTP 403 Fixer & Public Read-Only Migrator (n8n#45957) · EveryInfra" />
+  <meta property="og:description" content="Free zero-login 2027 diagnostic tool for Shopify HTTP 403 'Non-expiring access tokens are no longer accepted for the Admin API' (n8n#45957): triage public storefront read-only monitoring ($0.67/1K, 0 OAuth2 via n8n-nodes-everyinfra) vs private Admin writes (keep on Shopify 24h OAuth2 rotation). 184 platforms · 1,913 capabilities + 17 AI search tools." />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/shopify-n8n-oauth2-403-migrator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shopify n8n OAuth2 HTTP 403 Fixer & Public Read-Only Migrator (n8n#45957) · EveryInfra" />
+  <meta name="twitter:description" content="Free zero-login 2027 diagnostic tool for Shopify HTTP 403 'Non-expiring access tokens are no longer accepted for the Admin API' (n8n#45957): triage public storefront read-only monitoring ($0.67/1K, 0 OAuth2 via n8n-nodes-everyinfra) vs private Admin writes (keep on Shopify 24h OAuth2 rotation). 184 platforms · 1,913 capabilities + 17 AI search tools." />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Shopify n8n OAuth2 HTTP 403 Triage & Public Storefront Migrator", "url": "https://everyinfra.github.io/everyinfra-browser-extension/shopify-n8n-oauth2-403-migrator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free zero-login 2027 diagnostic tool for Shopify HTTP 403 'Non-expiring access tokens are no longer accepted for the Admin API' (n8n#45957): triage public storefront read-only monitoring ($0.67/1K, 0 OAuth2 via n8n-nodes-everyinfra) vs private Admin writes (keep on Shopify 24h OAuth2 rotation). 184 platforms · 1,913 capabilities + 17 AI search tools.", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/shopify-api"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fix Shopify HTTP 403 Non-expiring access tokens are no longer accepted in n8n (n8n#45957)?", "acceptedAnswer": {"@type": "Answer", "text": "First split your workflow by scope: if you only monitor public storefront products, prices, or SKUs, replace the Shopify Admin OAuth2 node with zero-OAuth2 EveryInfra Shopify API ($0.67/1K for products/search/product_detail) via n8n-nodes-everyinfra or HTTP Request. If you read private orders or write inventory/fulfillment, you must migrate to Shopify OAuth2 Client Credentials with 24-hour token refresh."}}, {"@type": "Question", "name": "Does EveryInfra replace Shopify Admin API write operations or private order access?", "acceptedAnswer": {"@type": "Answer", "text": "No. EveryInfra Shopify endpoints are strictly public storefront read-only (products, search, product_detail at $0.67/1K; shop_info at $6.00/1K; collections at $64.79/1K). Failed synchronous calls are not charged, and password-protected stores or Admin write operations remain on official Shopify OAuth2."}}]}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#059669; --accent2:#1d4ed8; --warnbg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .back { color:var(--accent2); text-decoration:none; font-weight:600; font-size:14px; }
+    .langs a { color:var(--muted); text-decoration:none; font-size:12px; margin-left:8px; padding:3px 7px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+    .langs a.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .hero-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+    .badge { display:inline-block; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+    .llm-btn { padding:7px 13px; border-radius:8px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; font-weight:700; font-size:12.5px; cursor:pointer; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; letter-spacing:-0.02em; }
+    .sub { margin:0 0 18px; color:var(--muted); font-size:15px; }
+    .err-box { background:#0f172a; color:#fca5a5; padding:11px 14px; border-radius:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; margin-bottom:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .triage { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:16px; }
+    @media (max-width:700px) { .triage { grid-template-columns:1fr; } }
+    .col-pub { background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:13px; }
+    .col-priv { background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:13px; }
+    .col-pub h3, .col-priv h3 { margin:0 0 8px; font-size:13.5px; }
+    .chk { display:flex; align-items:flex-start; gap:8px; margin-bottom:7px; font-size:13px; cursor:pointer; }
+    .chk input { margin-top:3px; }
+    .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+    label.fld { display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:4px; }
+    input[type="text"], input[type="number"] { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    .verdict { padding:13px 15px; border-radius:10px; font-size:14px; font-weight:700; margin-bottom:14px; }
+    .verdict.ok { background:#dcfce7; color:#166534; border:1px solid #86efac; }
+    .verdict.mix { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+    .verdict.no { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .kpi.hi { background:#ecfdf5; border-color:#6ee7b7; }
+    .kpi .k { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .v { font-size:21px; font-weight:800; margin-top:4px; color:var(--ink); }
+    .kpi.hi .v { color:#065f46; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:7px 12px; border:1px solid var(--line); background:#f8fafc; border-radius:7px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .copy-btn { padding:6px 13px; border:none; border-radius:7px; background:var(--accent); color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13.5px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.grn { background:var(--accent); color:#fff; border-color:var(--accent); }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← All 71 Free Tools</a>
+      <nav class="langs" aria-label="Languages">
+        <a href="https://everyinfra.github.io/everyinfra-browser-extension/shopify-n8n-oauth2-403-migrator.html" class="cur">en</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/shopify-n8n-oauth2-403-migrator.html" class="">zh-Hans</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/shopify-n8n-oauth2-403-migrator.html" class="">ja</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/shopify-n8n-oauth2-403-migrator.html" class="">ko</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/shopify-n8n-oauth2-403-migrator.html" class="">de</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/shopify-n8n-oauth2-403-migrator.html" class="">pt-BR</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/shopify-n8n-oauth2-403-migrator.html" class="">pl</a>
+      </nav>
+    </div>
+
+    <div class="hero-bar">
+      <span class="badge">Tool #71 · Shopify n8n HTTP 403 (n8n#45957) · Honest Scope Triage & Migrator</span>
+      <button type="button" class="llm-btn" id="copyLlmBtn">Copy n8n Fix Brief for LLM</button>
+    </div>
+    <h1>Shopify n8n OAuth2 HTTP 403 Triage & Public Storefront Migrator</h1>
+    <p class="sub">Hit HTTP 403 'Non-expiring access tokens are no longer accepted for the Admin API' (n8n-io/n8n#45957)? First check your honest scope boundary: public storefront read-only monitoring (products, prices, SKUs) migrates to zero-OAuth2 EveryInfra Shopify API ($0.67/1K) + n8n-nodes-everyinfra, while private Admin writes (orders, inventory, fulfillment, customer PII) must stay on Shopify OAuth2 24h Client Credentials rotation. 184 platforms · 1,913 capabilities + 17 AI search tools · Failed synchronous calls are not charged.</p>
+    <div class="err-box">HTTP 403 Forbidden · Non-expiring access tokens are no longer accepted for the Admin API (n8n-io/n8n#45957)</div>
+
+    <section class="card">
+      <h2>1. Honest Scope Triage: What Does Your Broken n8n Shopify Flow Do?</h2>
+      <div class="triage">
+        <div class="col-pub">
+          <h3>Public Storefront Read-Only (0 OAuth2 needed -> Migratable to EveryInfra):</h3>
+          <label class="chk"><input type="checkbox" class="pub-chk" value="products" checked /><span><code>shopify.products</code> · Store catalog &amp; prices (<strong>$0.67/1K</strong>, 100 SKUs/page)</span></label>
+          <label class="chk"><input type="checkbox" class="pub-chk" value="search" checked /><span><code>shopify.search</code> · In-store keyword search (<strong>$0.67/1K</strong>, 50 SKUs/page)</span></label>
+          <label class="chk"><input type="checkbox" class="pub-chk" value="detail" /><span><code>shopify.product_detail</code> · Single SKU variants &amp; barcode (<strong>$0.67/1K</strong>)</span></label>
+          <label class="chk"><input type="checkbox" class="pub-chk" value="shop_info" /><span><code>shopify.shop_info</code> · Store metadata (<strong>$6.00/1K</strong> — higher tier)</span></label>
+          <label class="chk"><input type="checkbox" class="pub-chk" value="collections" /><span><code>shopify.collections</code> · Store collections (<strong>$64.79/1K</strong> — high-tier alert!)</span></label>
+        </div>
+        <div class="col-priv">
+          <h3>Private Admin Write / PII (NOT replaced -> Must stay on Shopify OAuth2 24h rotation):</h3>
+          <label class="chk"><input type="checkbox" class="priv-chk" value="orders" /><span>Read private orders, checkout, refunds, or customer PII</span></label>
+          <label class="chk"><input type="checkbox" class="priv-chk" value="inventory" /><span>Mutate inventory counts, prices, or product metafields</span></label>
+          <label class="chk"><input type="checkbox" class="priv-chk" value="fulfill" /><span>Create fulfillments, draft orders, or Admin webhooks</span></label>
+        </div>
+      </div>
+
+      <div class="grid4">
+        <div>
+          <label class="fld" for="shDom">Target public Shopify storefront domain</label>
+          <input id="shDom" type="text" value="allbirds.com" />
+        </div>
+        <div>
+          <label class="fld" for="shStores">Stores monitored</label>
+          <input id="shStores" type="number" min="1" max="10000" value="25" />
+        </div>
+        <div>
+          <label class="fld" for="shSkus">Avg SKUs / store</label>
+          <input id="shSkus" type="number" min="10" max="50000" value="400" />
+        </div>
+        <div>
+          <label class="fld" for="shRuns">Refreshes / month</label>
+          <input id="shRuns" type="number" min="1" max="720" value="30" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-hdr">
+        <h2 style="margin:0;">2. Scope Verdict, Live USD Cost & Importable n8n Workflow JSON</h2>
+        <button type="button" class="copy-btn" id="copyBtn">Copy Output</button>
+      </div>
+      <div id="verdictBox" class="verdict ok"></div>
+      <div class="kpis" id="kpiGrid"></div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="workflow">Importable n8n Workflow JSON</button>
+        <button type="button" class="tab" data-tab="node">n8n-nodes-everyinfra Setup</button>
+        <button type="button" class="tab" data-tab="oauth24">Shopify 24h OAuth2 Refresh (For Writes)</button>
+        <button type="button" class="tab" data-tab="curl">cURL (Smoke Test)</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section class="lim-box">
+      <h3>Honest Scope & Neutral Limitations (2 Trade-offs to Know First)</h3>
+      <ul>
+        <li><strong>Strictly public storefront read-only (zero Admin write/order/PII access):</strong> EveryInfra does not read private orders, customer emails, draft orders, or mutate inventory/fulfillment, and does not access password-protected stores. Keep all Admin write flows on Shopify OAuth2 Client Credentials (24h token refresh).</li>
+        <li><strong>Watch per-endpoint Shopify pricing before looping:</strong> Core routes <code>shopify.products</code>, <code>shopify.search</code>, and <code>shopify.product_detail</code> cost <strong>$0.67/1K</strong>, whereas sibling routes <code>shopify.shop_info</code> (<strong>$6.00/1K</strong>) and <code>shopify.collections</code> (<strong>$64.79/1K</strong>) cost much more—audit before high-frequency n8n crons.</li>
+      </ul>
+    </section>
+
+    <div class="ctas">
+      <a class="btn pri" href="https://everyinfra.com/en/shopify-api?ref=g2-shopify403-0101" target="_blank" rel="noopener">Shopify API ($0.67/1K) ↗</a>
+      <a class="btn grn" href="https://everyinfra.com/en/prepaid?ref=g2-shopify403-0101" target="_blank" rel="noopener">Instant $10 Prepaid Key ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/shopify-api/products?ref=g2-shopify403-0101" target="_blank" rel="noopener">shopify.products (100/page) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/shopify-api/search?ref=g2-shopify403-0101" target="_blank" rel="noopener">shopify.search ($0.67/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/shopify-api/product_detail?ref=g2-shopify403-0101" target="_blank" rel="noopener">shopify.product_detail ($0.67/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/shopify-api/shop_info?ref=g2-shopify403-0101" target="_blank" rel="noopener">shopify.shop_info ($6.00/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/shopify-api/collections?ref=g2-shopify403-0101" target="_blank" rel="noopener">shopify.collections ($64.79/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-shopify403-0101" target="_blank" rel="noopener">Remote MCP for n8n ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-shopify403-0101" target="_blank" rel="noopener">Full 184-Platform Calculator ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/pricing?ref=g2-shopify403-0101" target="_blank" rel="noopener">USD Pricing ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-shopify403-0101" target="_blank" rel="noopener">API Docs ↗</a>
+    </div>
+
+    <footer>Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+  <script>
+  (() => {
+    const COPY_LBL = "Copy Output";
+    const COPIED_LBL = "Copied!";
+    const LLM_LBL = "Copy n8n Fix Brief for LLM";
+    const LLM_OK = "LLM Brief Copied!";
+    let tab = "workflow";
+
+    const $ = id => document.getElementById(id);
+    const fmtUsd = n => n < 1 ? "$" + n.toFixed(4) : n < 100 ? "$" + n.toFixed(2) : "$" + Math.round(n).toLocaleString("en-US");
+    const cleanDom = s => String(s || "").replace(/[^a-zA-Z0-9.\-]/g, "").trim() || "allbirds.com";
+
+    function buildWorkflowJson(dom) {
+      return JSON.stringify({
+        name: "Shopify Public Monitor (Zero OAuth2 · EveryInfra)",
+        nodes: [
+          {
+            name: "Schedule Trigger",
+            type: "n8n-nodes-base.scheduleTrigger",
+            typeVersion: 1.2,
+            position: [200, 300],
+            parameters: { rule: { interval: [{ field: "hours", hoursInterval: 24 }] } }
+          },
+          {
+            name: "EveryInfra Shopify Products ($0.67/1K)",
+            type: "n8n-nodes-base.httpRequest",
+            typeVersion: 4.2,
+            position: [460, 300],
+            parameters: {
+              method: "POST",
+              url: "https://api.everyinfra.com/api/v1/social/shopify/products",
+              sendHeaders: true,
+              headerParameters: {
+                parameters: [
+                  { name: "Authorization", value: "Bearer {{$env.EVERYINFRA_API_KEY}}" },
+                  { name: "Content-Type", value: "application/json" }
+                ]
+              },
+              sendBody: true,
+              specifyBody: "json",
+              jsonBody: JSON.stringify({ domain: dom, page: 1, limit: 100 })
+            }
+          }
+        ],
+        connections: {
+          "Schedule Trigger": { main: [[{ node: "EveryInfra Shopify Products ($0.67/1K)", type: "main", index: 0 }]] }
+        }
+      }, null, 2);
+    }
+
+    function buildNodeSetup(dom) {
+      return [
+        "# Option A: Community Node (n8n-nodes-everyinfra)",
+        "1. n8n Settings -> Community Nodes -> Install: n8n-nodes-everyinfra",
+        "2. Add Credentials -> EveryInfra API Key (Bearer token from everyinfra.com)",
+        "3. Add Node -> EveryInfra Data API:",
+        "   - Platform: shopify",
+        "   - Action:   products   ($0.67/1K · up to 100 products/page)",
+        '   - Params:   {"domain": "' + dom + '", "page": 1, "limit": 100}',
+        "",
+        "# Option B: n8n AI Agent MCP Client Tool",
+        "   - Transport: HTTP Streamable",
+        "   - URL:       https://api.everyinfra.com/mcp",
+        "   - Header:    Authorization: Bearer YOUR_EVERYINFRA_API_KEY",
+        "# Note: Failed synchronous calls are not charged. Public storefronts only."
+      ].join("\n");
+    }
+
+    function buildOauth24() {
+      return [
+        "# Required for Private Admin Writes (Orders / Inventory / Fulfillment / PII)",
+        "# EveryInfra does NOT replace Admin write scopes — rotate 24h tokens cleanly in n8n:",
+        "1. Create a Shopify Dev Dashboard app using Client Credentials grant",
+        "2. Add an n8n HTTP Request node BEFORE your Admin GraphQL call:",
+        "   POST https://YOUR-STORE.myshopify.com/admin/oauth/access_token",
+        "   Content-Type: application/x-www-form-urlencoded",
+        "   Body: grant_type=client_credentials&client_id={$env.SHOPIFY_CLIENT_ID}&client_secret={$env.SHOPIFY_CLIENT_SECRET}",
+        "3. Pass returned access_token (valid 24h) as header X-Shopify-Access-Token",
+        "4. Offload public storefront catalog/price polling to EveryInfra ($0.67/1K) to keep OAuth2 blast radius minimal."
+      ].join("\n");
+    }
+
+    function buildCurl(dom) {
+      return [
+        '# Public Shopify storefront products ($0.67/1K calls, 100 SKUs/page; failed sync calls free)',
+        'curl -sS -X POST "https://api.everyinfra.com/api/v1/social/shopify/products" \\',
+        '  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\',
+        '  -H "Content-Type: application/json" \\',
+        '  -d \'{"domain":"' + dom + '","page":1,"limit":100}\''
+      ].join("\n");
+    }
+
+    function update() {
+      const pubs = Array.from(document.querySelectorAll(".pub-chk:checked")).map(x => x.value);
+      const privs = Array.from(document.querySelectorAll(".priv-chk:checked")).map(x => x.value);
+      const dom = cleanDom($("shDom").value);
+      const stores = Math.max(1, Number($("shStores").value) || 25);
+      const skus = Math.max(10, Number($("shSkus").value) || 400);
+      const runs = Math.max(1, Number($("shRuns").value) || 30);
+
+      const pagesPerRun = stores * Math.ceil(skus / 100);
+      const coreCalls = (pubs.includes("products") ? pagesPerRun * runs : 0) +
+                        (pubs.includes("search") ? stores * runs : 0) +
+                        (pubs.includes("detail") ? stores * 10 * runs : 0);
+      const infoCalls = pubs.includes("shop_info") ? stores * runs : 0;
+      const collCalls = pubs.includes("collections") ? stores * runs : 0;
+
+      const moCost = (coreCalls / 1000) * 0.67 + (infoCalls / 1000) * 6.00 + (collCalls / 1000) * 64.79;
+
+      const vb = $("verdictBox");
+      if (pubs.length > 0 && privs.length === 0) {
+        vb.className = "verdict ok";
+        vb.textContent = "✅ 100% Zero-OAuth2 Migratable: Your workflow only reads public storefront data. Drop the broken Shopify OAuth2 Admin node and import the n8n JSON below ($0.67/1K core).";
+      } else if (pubs.length > 0 && privs.length > 0) {
+        vb.className = "verdict mix";
+        vb.textContent = "⚡ Hybrid Split Recommended: Move public storefront monitoring to zero-OAuth2 EveryInfra ($0.67/1K), and keep private Admin writes (" + privs.join(", ") + ") on Shopify 24h Client Credentials OAuth2 rotation.";
+      } else if (privs.length > 0) {
+        vb.className = "verdict no";
+        vb.textContent = "🚫 Stay on Official Shopify OAuth2 (24h Rotation): EveryInfra is strictly public read-only and does NOT replace Admin writes (" + privs.join(", ") + "). Use the 24h OAuth2 refresh tab below.";
+      } else {
+        vb.className = "verdict mix";
+        vb.textContent = "Select at least one workflow action above to run scope triage.";
+      }
+
+      const collFlag = pubs.includes("collections") ? "$64.79/1K ALERT" : (pubs.includes("shop_info") ? "$6.00/1K noted" : "$0.67/1K core");
+      $("kpiGrid").innerHTML = [
+        '<div class="kpi hi"><div class="k">Est. Monthly USD ($0/mo floor)</div><div class="v">' + fmtUsd(moCost) + '</div></div>',
+        '<div class="kpi"><div class="k">Public Storefront Calls / mo</div><div class="v">' + Math.round(coreCalls + infoCalls + collCalls).toLocaleString("en-US") + '</div></div>',
+        '<div class="kpi"><div class="k">Rate Tier Check</div><div class="v" style="font-size:16px;">' + collFlag + '</div></div>',
+        '<div class="kpi"><div class="k">OAuth2 Token Churn</div><div class="v" style="font-size:16px;">' + (privs.length ? 'Admin Writes Only' : '0 (Eliminated)') + '</div></div>'
+      ].join("");
+
+      if (tab === "workflow") $("codeOut").textContent = buildWorkflowJson(dom);
+      else if (tab === "node") $("codeOut").textContent = buildNodeSetup(dom);
+      else if (tab === "oauth24") $("codeOut").textContent = buildOauth24();
+      else $("codeOut").textContent = buildCurl(dom);
+    }
+
+    document.querySelectorAll(".pub-chk,.priv-chk").forEach(el => el.addEventListener("change", update));
+    ["shDom","shStores","shSkus","shRuns"].forEach(id => $(id).addEventListener("input", update));
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tab = btn.dataset.tab;
+        update();
+      });
+    });
+    $("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("codeOut").textContent);
+      $("copyBtn").textContent = COPIED_LBL;
+      setTimeout(() => { $("copyBtn").textContent = COPY_LBL; }, 1400);
+    });
+    $("copyLlmBtn").addEventListener("click", () => {
+      const dom = cleanDom($("shDom").value);
+      const brief = [
+        "# Fix Shopify n8n HTTP 403 (n8n#45957: Non-expiring access tokens)",
+        "- Public storefront read-only monitoring (products/search/product_detail $0.67/1K; shop_info $6.00/1K; collections $64.79/1K) -> migrate to zero-OAuth2 EveryInfra via n8n-nodes-everyinfra or HTTP Request (Failed synchronous calls are not charged).",
+        "- Private Admin writes (orders, inventory, fulfillment, customer PII) -> MUST stay on official Shopify OAuth2 Client Credentials 24h rotation.",
+        "- Docs: https://everyinfra.com/en/shopify-api?ref=g2-shopify403-0101",
+        "",
+        "## Importable n8n Workflow JSON",
+        "```json",
+        buildWorkflowJson(dom),
+        "```"
+      ].join("\n");
+      navigator.clipboard.writeText(brief);
+      $("copyLlmBtn").textContent = LLM_OK;
+      setTimeout(() => { $("copyLlmBtn").textContent = LLM_LBL; }, 1500);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
