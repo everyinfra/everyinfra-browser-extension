@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AIエージェント HTTP 429 リトライ税 & Webデータ実質コスト計算機 · EveryInfra</title>
+  <meta name="description" content="登録不要の2027計算機：HTTP 429/403リトライによる実質単価（表示単価÷初回成功率）とレジデンシャルプロキシGB課金（推定）を試算し、EveryInfra（$0.56/1K〜・月額$0・同期失敗課金なし）と比較。184プラットフォーム・1,913機能+17 AI検索。" />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/agent-http-429-retry-tax-cost-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/agent-http-429-retry-tax-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIエージェント HTTP 429 リトライ税 & Webデータ実質コスト計算機 · EveryInfra" />
+  <meta property="og:description" content="登録不要の2027計算機：HTTP 429/403リトライによる実質単価（表示単価÷初回成功率）とレジデンシャルプロキシGB課金（推定）を試算し、EveryInfra（$0.56/1K〜・月額$0・同期失敗課金なし）と比較。184プラットフォーム・1,913機能+17 AI検索。" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ja/agent-http-429-retry-tax-cost-calculator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AIエージェント HTTP 429 リトライ税 & Webデータ実質コスト計算機 · EveryInfra" />
+  <meta name="twitter:description" content="登録不要の2027計算機：HTTP 429/403リトライによる実質単価（表示単価÷初回成功率）とレジデンシャルプロキシGB課金（推定）を試算し、EveryInfra（$0.56/1K〜・月額$0・同期失敗課金なし）と比較。184プラットフォーム・1,913機能+17 AI検索。" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "AIエージェント HTTP 429 リトライ税 & 実質コスト計算機", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ja/agent-http-429-retry-tax-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "登録不要の2027計算機：HTTP 429/403リトライによる実質単価（表示単価÷初回成功率）とレジデンシャルプロキシGB課金（推定）を試算し、EveryInfra（$0.56/1K〜・月額$0・同期失敗課金なし）と比較。184プラットフォーム・1,913機能+17 AI検索。", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/pricing"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do HTTP 429 and 403 retries multiply AI agent web data costs?", "acceptedAnswer": {"@type": "Answer", "text": "When a scraper or proxy bills per attempt or per GB transferred, Effective Cost = Headline Rate / First-Try Success Rate. At a 40% first-try success rate on hard targets, per-attempt billing multiplies your effective cost by 2.5x because 60% of billed attempts return HTTP 429 or 403 with zero usable JSON."}}, {"@type": "Question", "name": "How does EveryInfra protect AI agents from retry billing?", "acceptedAnswer": {"@type": "Answer", "text": "EveryInfra covers 184 platforms, 1,913 data capabilities, and 17 AI search tools starting at $0.56/1K with $0/mo base, and Failed synchronous calls are not charged—keeping your billable multiplier at 1.0x for successful synchronous JSON responses."}}]}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#dc2626; --accent2:#1d4ed8; --warnbg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .back { color:var(--accent2); text-decoration:none; font-weight:600; font-size:14px; }
+    .langs a { color:var(--muted); text-decoration:none; font-size:12px; margin-left:8px; padding:3px 7px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+    .langs a.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .badge { display:inline-block; background:#fef2f2; color:#991b1b; border:1px solid #fecaca; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; letter-spacing:-0.02em; }
+    .sub { margin:0 0 20px; color:var(--muted); font-size:15px; }
+    .formula { background:#0f172a; color:#f8fafc; padding:12px 16px; border-radius:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; margin-bottom:18px; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .preset { padding:6px 12px; border-radius:8px; border:1px solid var(--line); background:#f8fafc; font-size:12.5px; font-weight:700; cursor:pointer; }
+    .preset.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    label { display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px; }
+    input[type="number"], select { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .kpi.hi { background:#fef2f2; border-color:#fca5a5; }
+    .kpi.ok { background:#ecfdf5; border-color:#6ee7b7; }
+    .kpi .k { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .v { font-size:22px; font-weight:800; margin-top:4px; color:var(--ink); }
+    .kpi.hi .v { color:#991b1b; }
+    .kpi.ok .v { color:#065f46; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td { text-align:left; padding:10px 9px; border-bottom:1px solid var(--line); }
+    th { background:#f1f5f9; font-weight:700; color:#334155; }
+    tr.win td { background:#f0fdf4; font-weight:700; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:6px 12px; border:1px solid var(--line); background:#f8fafc; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .copy-btn { padding:6px 13px; border:none; border-radius:7px; background:var(--accent2); color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13.5px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.red { background:var(--accent); color:#fff; border-color:var(--accent); }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← 全67無料ツールへ戻る</a>
+      <nav class="langs" aria-label="Languages">
+        <a href="https://everyinfra.github.io/everyinfra-browser-extension/agent-http-429-retry-tax-cost-calculator.html" class="">en</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/agent-http-429-retry-tax-cost-calculator.html" class="">zh-Hans</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/agent-http-429-retry-tax-cost-calculator.html" class="cur">ja</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/agent-http-429-retry-tax-cost-calculator.html" class="">ko</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/agent-http-429-retry-tax-cost-calculator.html" class="">de</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/agent-http-429-retry-tax-cost-calculator.html" class="">pt-BR</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/agent-http-429-retry-tax-cost-calculator.html" class="">pl</a>
+      </nav>
+    </div>
+
+    <span class="badge">ツール #67 · AI Agent HTTP 429 リトライ税 & 実質コスト監査</span>
+    <h1>AIエージェント HTTP 429 リトライ税 & 実質コスト計算機</h1>
+    <p class="sub">表示単価は初回成功率100%を前提としています。実質コスト = 表示単価 ÷ 初回成功率（成功率40%で請求額は2.5倍）を即時算出し、EveryInfra（$0.56/1K〜・月額$0）と比較。184プラットフォーム・1,913機能+17 AI検索。Failed synchronous calls are not charged。</p>
+    <div class="formula">Effective Cost = Headline Rate &divide; First-Try Success Rate &nbsp;|&nbsp; EveryInfra Sync Multiplier = 1.0x (Failed synchronous calls are not charged)</div>
+
+    <section class="card">
+      <h2>1. 月間必要データ量と初回成功率を入力</h2>
+      <div class="presets">
+        <button type="button" class="preset" data-succ="25">25% Hard Target (4.0x)</button>
+        <button type="button" class="preset active" data-succ="40">40% Blocked Wall (2.5x)</button>
+        <button type="button" class="preset" data-succ="60">60% Moderate (1.67x)</button>
+        <button type="button" class="preset" data-succ="80">80% Light Target (1.25x)</button>
+      </div>
+      <div class="grid2">
+        <div>
+          <label for="aVolK">月間必要JSONレコード数（千件 / 月）</label>
+          <input id="aVolK" type="number" min="1" max="50000" value="100" />
+        </div>
+        <div>
+          <label for="aSucc">対象サイトの初回成功率（%）</label>
+          <input id="aSucc" type="number" min="10" max="100" value="40" />
+        </div>
+        <div>
+          <label for="aComp">試行課金APIの表示単価（USD / 千試行、推定）</label>
+          <input id="aComp" type="number" step="0.1" min="0.1" max="50" value="1.50" />
+        </div>
+        <div>
+          <label for="aGb">住宅プロキシ単価（USD / GB、推定・0.5MB/試行）</label>
+          <input id="aGb" type="number" step="0.5" min="1" max="30" value="8.0" />
+        </div>
+        <div>
+          <label for="aTier">EveryInfra 同期エンドポイント帯</label>
+          <select id="aTier">
+            <option value="0.56">Core Social / Posts ($0.56/1K)</option>
+            <option value="0.694" selected>Web Search Standard ($0.694/1K)</option>
+            <option value="0.79">Reddit Search / Comments ($0.79/1K)</option>
+            <option value="1.39">Deep Search / Reviews ($1.39/1K)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 有効JSON 1,000件あたりの実質単価と年間リトライ税（USD）</h2>
+      <div class="kpis" id="kpiGrid"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Architecture / Billing Model</th>
+              <th>Billable Multiplier</th>
+              <th>Effective $ / 1K Usable JSON</th>
+              <th>Monthly Bill</th>
+              <th>12-Month Bill</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-hdr">
+        <h2 style="margin:0;">即時実行できるエージェント連携コード（cURL · Python · Node.js · Remote MCP）</h2>
+        <button type="button" class="copy-btn" id="copyBtn">コードをコピー</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="curl">cURL</button>
+        <button type="button" class="tab" data-tab="python">Python (Backoff)</button>
+        <button type="button" class="tab" data-tab="node">Node.js</button>
+        <button type="button" class="tab" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section class="lim-box">
+      <h3>中立的な制限事項と2つの注意点</h3>
+      <ul>
+        <li><strong>一部専用エンドポイントは$0.56/1Kより高額：</strong>主力ルートは<strong>$0.56–$1.39/1K</strong>ですが、<code>shopify.collections</code>($64.79/1K)や<code>reddit.user_comments</code>($32.40/1K)・<code>reddit.painpoint</code>($72.00/1K)は高額のため事前確認が必要です。</li>
+        <li><strong>失敗時非課金でもレイテンシは発生：</strong>Failed synchronous calls are not charged は料金を保護しますが、リトライ遅延対策（バックオフ・サーキットブレーカー）は引き続き必要です。184公開プラットフォーム外のログイン必須サイトは対象外です。</li>
+      </ul>
+    </section>
+
+    <div class="ctas">
+      <a class="btn pri" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-t67-ja-calc" target="_blank" rel="noopener">公式184プラットフォーム計算機 ↗</a>
+      <a class="btn red" href="https://everyinfra.com/en/prepaid?ref=g2-t67-ja-prep" target="_blank" rel="noopener">$10 プリペイド Key ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-t67-ja-mcp" target="_blank" rel="noopener">Remote MCP サーバー ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/pricing?ref=g2-t67-ja-prc" target="_blank" rel="noopener">USD 料金表 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/search/web?ref=g2-t67-ja-web" target="_blank" rel="noopener">Web Search ($0.694/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/search/deep?ref=g2-t67-ja-deep" target="_blank" rel="noopener">Deep Search ($1.39/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/apify?ref=g2-t67-ja-apf" target="_blank" rel="noopener">Apify Alternative ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/brightdata?ref=g2-t67-ja-bd" target="_blank" rel="noopener">Bright Data Alternative ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/firecrawl?ref=g2-t67-ja-fc" target="_blank" rel="noopener">Firecrawl Alternative ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/serpapi?ref=g2-t67-ja-serp" target="_blank" rel="noopener">SerpApi Alternative ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-t67-ja-docs" target="_blank" rel="noopener">API Docs ↗</a>
+    </div>
+
+    <footer>テレメトリゼロ · EveryInfra LLC · 184 プラットフォーム · 1,913 機能 + 17 AI検索 · $10 プリペイド USD（月額$0）· Failed synchronous calls are not charged。</footer>
+  </div>
+
+  <script>
+  (() => {
+    const COPY_LBL = "\u30b3\u30fc\u30c9\u3092\u30b3\u30d4\u30fc";
+    const COPIED_LBL = "\u30b3\u30d4\u30fc\u5b8c\u4e86\uff01";
+    let tab = "curl";
+
+    const $ = id => document.getElementById(id);
+    const fmtUsd = n => n < 1 ? "$" + n.toFixed(4) : n < 100 ? "$" + n.toFixed(2) : "$" + Math.round(n).toLocaleString("en-US");
+
+    function update() {
+      const volK = Math.max(1, Number($("aVolK").value) || 100);
+      const succ = Math.min(100, Math.max(10, Number($("aSucc").value) || 40));
+      const compRate = Math.max(0.1, Number($("aComp").value) || 1.50);
+      const proxyGb = Math.max(1, Number($("aGb").value) || 8.0);
+      const eiRate = Number($("aTier").value) || 0.694;
+
+      const mult = 100 / succ;
+      const rawAttemptsK = volK * mult;
+      const wastedK = Math.max(0, rawAttemptsK - volK);
+
+      const compEffPer1k = compRate * mult;
+      const compMo = volK * compEffPer1k;
+
+      // DIY proxy + headless browser est.: 0.5 MB HTML/challenge per attempt = 0.5 GB per 1K attempts + $150/mo floor est.
+      const gbUsed = rawAttemptsK * 0.5;
+      const diyMo = gbUsed * proxyGb + 150;
+      const diyEffPer1k = diyMo / volK;
+
+      const eiMo = volK * eiRate;
+
+      $("kpiGrid").innerHTML = [
+        '<div class="kpi hi"><div class="k">Retry Cost Multiplier (1 / Success)</div><div class="v">' + mult.toFixed(2) + 'x</div></div>',
+        '<div class="kpi"><div class="k">Wasted 429/403 Attempts / mo</div><div class="v">' + Math.round(wastedK).toLocaleString("en-US") + 'K</div></div>',
+        '<div class="kpi ok"><div class="k">EveryInfra / mo (1.0x sync, $0/mo)</div><div class="v">' + fmtUsd(eiMo) + '</div></div>',
+        '<div class="kpi ok"><div class="k">12-Mo Savings vs Per-Attempt</div><div class="v">' + fmtUsd(Math.max(0, (compMo - eiMo) * 12)) + '</div></div>'
+      ].join("");
+
+      $("cmpBody").innerHTML = [
+        '<tr class="win"><td>EveryInfra Sync API (Failed synchronous calls are not charged)</td><td>1.00x (billable)</td><td>$' + eiRate.toFixed(3) + '</td><td>' + fmtUsd(eiMo) + '</td><td>' + fmtUsd(eiMo * 12) + '</td></tr>',
+        '<tr><td>Per-Attempt Scraper ($' + compRate.toFixed(2) + '/1K headline, est.)</td><td>' + mult.toFixed(2) + 'x (' + succ + '% first-try)</td><td>$' + compEffPer1k.toFixed(2) + '</td><td>' + fmtUsd(compMo) + '</td><td>' + fmtUsd(compMo * 12) + '</td></tr>',
+        '<tr><td>DIY Residential Proxy ($' + proxyGb.toFixed(1) + '/GB + $150/mo floor, est.)</td><td>' + mult.toFixed(2) + 'x + ' + Math.round(gbUsed) + ' GB/mo</td><td>$' + diyEffPer1k.toFixed(2) + '</td><td>' + fmtUsd(diyMo) + '</td><td>' + fmtUsd(diyMo * 12) + '</td></tr>'
+      ].join("");
+
+      if (tab === "curl") {
+        $("codeOut").textContent = [
+          'curl -sS -X POST "https://api.everyinfra.com/api/v1/search/web" \\',
+          '  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\',
+          '  -H "Content-Type: application/json" \\',
+          '  -d \'{"query":"ai agent web data api 2027","num":10}\''
+        ].join("\n");
+      } else if (tab === "python") {
+        $("codeOut").textContent = [
+          'import os, time, requests',
+          'for attempt in range(3):',
+          '    r = requests.post(',
+          '        "https://api.everyinfra.com/api/v1/search/web",',
+          '        headers={"Authorization": f"Bearer {os.getenv(\"EVERYINFRA_API_KEY\")}"},',
+          '        json={"query": "ai agent web data api 2027", "num": 10},',
+          '        timeout=30,',
+          '    )',
+          '    if r.status_code == 200:',
+          '        print(r.json())  # Failed synchronous calls are not charged',
+          '        break',
+          '    time.sleep(2 ** attempt)'
+        ].join("\n");
+      } else if (tab === "node") {
+        $("codeOut").textContent = [
+          'const res = await fetch("https://api.everyinfra.com/api/v1/search/web", {',
+          '  method: "POST",',
+          '  headers: {',
+          '    "Authorization": "Bearer " + process.env.EVERYINFRA_API_KEY,',
+          '    "Content-Type": "application/json"',
+          '  },',
+          '  body: JSON.stringify({ query: "ai agent web data api 2027", num: 10 })',
+          '});',
+          'console.log(await res.json()); // $0.694/1K; failed sync calls are not charged'
+        ].join("\n");
+      } else {
+        $("codeOut").textContent = [
+          '{',
+          '  "mcpServers": {',
+          '    "everyinfra": {',
+          '      "url": "https://api.everyinfra.com/mcp",',
+          '      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }',
+          '    }',
+          '  }',
+          '}',
+          '// 184 platforms · 1,913 data capabilities + 17 AI search tools behind 1 clean MCP endpoint'
+        ].join("\n");
+      }
+    }
+
+    document.querySelectorAll(".preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        $("aSucc").value = btn.dataset.succ;
+        update();
+      });
+    });
+    ["aVolK","aSucc","aComp","aGb","aTier"].forEach(id => $(id).addEventListener("input", update));
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tab = btn.dataset.tab;
+        update();
+      });
+    });
+    $("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("codeOut").textContent);
+      $("copyBtn").textContent = COPIED_LBL;
+      setTimeout(() => { $("copyBtn").textContent = COPY_LBL; }, 1400);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
