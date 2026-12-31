@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estimador 2027: Migração Google CSE & Custo de Resultados Vazios · EveryInfra</title>
+  <meta name="description" content="Estimador gratuito sem login: compare Google CSE ($5/1K, encerrando em 2027-01-01) e APIs de $30/1K que cobram resultados vazios vs EveryInfra Standard ($0.694/1K) e Deep ($1.39/1K, 21.6x mais barato). 184 plataformas · 1,913 recursos + 17 buscas IA." />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-cse-2027-empty-result-cost-estimator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-cse-2027-empty-result-cost-estimator.html" />
+  <meta property="og:title" content="Estimador 2027: Migração Google CSE & Custo de Resultados Vazios · EveryInfra" />
+  <meta property="og:description" content="Estimador gratuito sem login: compare Google CSE ($5/1K, encerrando em 2027-01-01) e APIs de $30/1K que cobram resultados vazios vs EveryInfra Standard ($0.694/1K) e Deep ($1.39/1K, 21.6x mais barato). 184 plataformas · 1,913 recursos + 17 buscas IA." />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <style>
+    :root { --bg:#fbfbf9; --page:#f4f4f0; --surface:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --teal:#0d9488; --teal-bg:#f0fdfa; --amber:#b45309; --amber-bg:#fffbeb; --blue:#1d4ed8; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:24px; background:var(--page); color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .wrap { max-width:1020px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:28px; box-shadow:0 6px 24px rgba(15,23,42,.05); }
+    header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+    .brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:800; font-size:15px; }
+    .badge { display:inline-block; margin-top:16px; padding:4px 10px; border-radius:999px; background:var(--amber-bg); color:var(--amber); font-size:12px; font-weight:800; border:1px solid #fde68a; }
+    h1 { font-size:clamp(24px,3.2vw,34px); line-height:1.2; margin:10px 0 8px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:15px; margin:0 0 20px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; margin-bottom:20px; }
+    .panel { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    h2 { font-size:16px; margin:0 0 10px; color:var(--ink); }
+    label { display:block; font-size:12.5px; font-weight:700; margin:10px 0 5px; color:var(--ink); }
+    select, input[type="text"], input[type="number"] { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:10px; font-size:14px; background:#fff; color:var(--ink); }
+    input[type="range"] { width:100%; accent-color:var(--teal); margin-top:6px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px; }
+    .kpi .k { font-size:11px; color:var(--muted); font-weight:700; text-transform:uppercase; }
+    .kpi .v { font-size:20px; font-weight:800; color:var(--ink); margin-top:2px; font-variant-numeric:tabular-nums; }
+    .kpi.hi { border-color:var(--teal); background:var(--teal-bg); }
+    .kpi.hi .v { color:#0f766e; }
+    .kpi.warn { border-color:#f59e0b; background:var(--amber-bg); }
+    .kpi.warn .v { color:#b45309; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:12.5px; }
+    th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:700; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .tab { border:1px solid #cbd5e1; background:#fff; color:var(--ink); padding:6px 12px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer; }
+    .tab.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    pre { margin:0; padding:14px; border-radius:12px; background:#0f172a; color:#e2e8f0; overflow:auto; font-size:12.5px; line-height:1.5; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+    .btn { display:inline-block; padding:9px 15px; border-radius:10px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid transparent; cursor:pointer; }
+    .btn-primary { background:#0f766e; color:#fff; }
+    .btn-sec { background:#1d4ed8; color:#fff; }
+    .btn-out { background:#fff; color:#0f172a; border-color:#cbd5e1; }
+    .links-bar { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; font-size:12.5px; }
+    .links-bar a { color:#0f766e; font-weight:700; text-decoration:none; }
+    footer { margin-top:20px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f766e"/><path d="M9 11h14v3H12.5v3.5H21v3h-8.5V24H23v3H9V11z" fill="#ffffff"/></svg>
+        <span>EveryInfra Free Tools</span>
+      </a>
+      <div style="font-size:12.5px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
+        <a href="./index.html" style="color:var(--ink);font-weight:700;text-decoration:none;">← Todas as 63 ferramentas grátis</a>
+        <span><a href="../google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">en</a> · <a href="../zh/google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">zh-Hans</a> · <a href="../ja/google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">ja</a> · <a href="../ko/google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">ko</a> · <a href="../de/google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">de</a> · <a href="../pt-br/google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">pt-BR</a> · <a href="../pl/google-cse-2027-empty-result-cost-estimator.html" style="color:var(--teal);font-weight:700;text-decoration:none;">pl</a></span>
+      </div>
+    </header>
+
+    <div class="badge">Ferramenta #63 · Fim do Google CSE 2027-01-01 & Auditoria de Resultados Vazios</div>
+    <h1>Estimador de Migração Google CSE 2027 & Resultados Vazios</h1>
+    <p class="sub">Meça o desperdício de APIs que cobram resultados vazios ($30/1K) e simule a migração do Google CSE ($5/1K -> $0.694/1K Standard ou $1.39/1K Deep, 21.6x mais barato). 184 plataformas · 1,913 recursos + 17 buscas IA. Failed synchronous calls are not charged.</p>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>1. Volume Mensal de Busca e Taxa de Resultados Vazios</h2>
+        <label for="volK">Requisições de busca por mês (milhares / mês): <strong id="volLbl">200K</strong></label>
+        <input id="volK" type="number" min="1" max="5000" step="10" value="200" />
+        <input id="volRng" type="range" min="10" max="2000" step="10" value="200" />
+
+        <label for="emptyPct">Taxa estimada de resultados vazios (%): <strong id="emptyLbl">20%</strong></label>
+        <input id="emptyPct" type="range" min="5" max="50" step="1" value="20" />
+
+        <label for="tierSel">Camada de busca EveryInfra</label>
+        <select id="tierSel">
+          <option value="standard">EveryInfra Standard Web Search ($0.694/1K · /en/search/web)</option>
+          <option value="deep">EveryInfra Deep Search ($1.39/1K · 21.6x vs $30/1K · /en/search/deep)</option>
+        </select>
+
+        <label for="qInput">Consulta de exemplo (para gerar código)</label>
+        <input id="qInput" type="text" value="google customsearch v1 2027 migration api" />
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://everyinfra.com/en/alternatives/google-custom-search?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Alternativa Google CSE 2027 ↗</a>
+          <a class="btn btn-sec" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Calculadora Oficial de API ↗</a>
+          <a class="btn btn-out" href="https://everyinfra.com/en/prepaid?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Chave Pré-Paga $10 ↗</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Custo Real e Desperdício em Resultados Vazios (USD)</h2>
+        <div class="kpi-grid">
+          <div class="kpi hi"><div class="k">EveryInfra / mês ($0 assinatura)</div><div class="v" id="kEi">$139</div></div>
+          <div class="kpi warn"><div class="k">Desperdício anual em resultados vazios ($30/1K)</div><div class="v" id="kWaste">$14,400</div></div>
+          <div class="kpi"><div class="k">Economia em 12 meses vs Google CSE</div><div class="v" id="kSaveCse">$10,334</div></div>
+          <div class="kpi"><div class="k">Economia em 12 meses vs API $30/1K</div><div class="v" id="kSaveQov">$70,334</div></div>
+        </div>
+        <table>
+          <thead><tr><th>Search API (USD/1K)</th><th>Monthly</th><th>Annual</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+        <div style="font-size:12px;color:#0f766e;font-weight:700;margin-top:10px;">184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid ($0/mo) · Failed synchronous calls are not charged.</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <strong style="font-size:13.5px;">Código 2027 Pronto para Produção (cURL · Python · Node.js · Remote MCP)</strong>
+        <button id="copyBtn" class="btn btn-out" style="padding:6px 12px;font-size:12px;">Copiar Código</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="curl">cURL</button>
+        <button class="tab" data-tab="py">Python</button>
+        <button class="tab" data-tab="node">Node.js</button>
+        <button class="tab" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="codeOut"></pre>
+      <div class="links-bar">
+        <a href="https://everyinfra.com/en/alternatives/google-custom-search?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Google CSE 2027 Alternative ↗</a>
+        <a href="https://everyinfra.com/en/search/web?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Standard Web Search ($0.694/1K) ↗</a>
+        <a href="https://everyinfra.com/en/search/deep?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Deep Search ($1.39/1K · 21.6x vs $30/1K) ↗</a>
+        <a href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">On-Site API Cost Calculator ↗</a>
+        <a href="https://everyinfra.com/en/mcp-server?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Remote MCP Server ↗</a>
+        <a href="https://everyinfra.com/en/pricing?ref=g2-ft-empty-cse-pt" target="_blank" rel="noopener noreferrer">Full Pricing (184 Platforms / 1,913 APIs) ↗</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>Zero telemetria · EveryInfra LLC · 184 plataformas · 1,913 recursos + 17 buscas IA · Mín. $10 pré-pago USD ($0/mês) · Failed synchronous calls are not charged.</span>
+      <span>Verified live rates · 2026-12-31</span>
+    </footer>
+  </div>
+
+  <script>
+  (function() {
+    const COPIED_LBL = "Copiado!";
+    const COPY_LBL = "Copiar C\u00f3digo";
+    const TIERS = {
+      standard: { label: "EveryInfra Standard Web ($0.694/1K)", tool: "web", rate: 0.694 },
+      deep: { label: "EveryInfra Deep Search ($1.39/1K · 21.6x vs $30)", tool: "deep", rate: 1.39 }
+    };
+    let activeTab = "curl";
+    const volK = document.getElementById("volK");
+    const volRng = document.getElementById("volRng");
+    const volLbl = document.getElementById("volLbl");
+    const emptyPct = document.getElementById("emptyPct");
+    const emptyLbl = document.getElementById("emptyLbl");
+    const tierSel = document.getElementById("tierSel");
+    const qInput = document.getElementById("qInput");
+    const kEi = document.getElementById("kEi");
+    const kWaste = document.getElementById("kWaste");
+    const kSaveCse = document.getElementById("kSaveCse");
+    const kSaveQov = document.getElementById("kSaveQov");
+    const cmpBody = document.getElementById("cmpBody");
+    const codeOut = document.getElementById("codeOut");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function fmtUsd(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+
+    function renderCode(toolName, q) {
+      const payload = JSON.stringify({ tool: toolName, params: { q: q, num: 10 } }, null, 2);
+      if (activeTab === "curl") {
+        return "curl -X POST \"https://api.everyinfra.com/api/v1/search\" \\\n" +
+          "  -H \"Authorization: Bearer $EVERYINFRA_API_KEY\" \\\n" +
+          "  -H \"Content-Type: application/json\" \\\n" +
+          "  -d '" + JSON.stringify({ tool: toolName, params: { q: q, num: 10 } }) + "'";
+      }
+      if (activeTab === "py") {
+        return "import os, requests\n\nresp = requests.post(\n" +
+          "    \"https://api.everyinfra.com/api/v1/search\",\n" +
+          "    headers={\"Authorization\": f\"Bearer {os.environ['EVERYINFRA_API_KEY']}\" },\n" +
+          "    json=" + payload + ",\n" +
+          "    timeout=20,\n)\nprint(resp.json())";
+      }
+      if (activeTab === "node") {
+        return "const resp = await fetch(\"https://api.everyinfra.com/api/v1/search\", {\n" +
+          "  method: \"POST\",\n" +
+          "  headers: {\n" +
+          "    \"Authorization\": \"Bearer \" + process.env.EVERYINFRA_API_KEY,\n" +
+          "    \"Content-Type\": \"application/json\"\n" +
+          "  },\n" +
+          "  body: JSON.stringify(" + payload + ")\n});\nconsole.log(await resp.json());";
+      }
+      return JSON.stringify({
+        mcpServers: {
+          everyinfra: {
+            url: "https://api.everyinfra.com/mcp/all",
+            headers: { Authorization: "Bearer YOUR_EVERYINFRA_API_KEY" }
+          }
+        },
+        example_call: { tool: toolName, q: q, num: 10 }
+      }, null, 2);
+    }
+
+    function update() {
+      const k = Math.max(1, Number(volK.value) || 200);
+      const ePct = Math.max(0, Math.min(80, Number(emptyPct.value) || 20));
+      const tier = TIERS[tierSel.value] || TIERS.standard;
+      volLbl.textContent = k.toLocaleString("en-US") + "K";
+      emptyLbl.textContent = ePct + "%";
+
+      const eiMo = k * tier.rate;
+      const cseMo = k * 5.00;
+      const serpMo = k * 15.00;
+      const qovMo = k * 30.00;
+      const qovEmptyYr = qovMo * (ePct / 100) * 12;
+
+      kEi.textContent = fmtUsd(eiMo);
+      kWaste.textContent = fmtUsd(qovEmptyYr);
+      kSaveCse.textContent = fmtUsd(Math.max(0, (cseMo - eiMo) * 12));
+      kSaveQov.textContent = fmtUsd(Math.max(0, (qovMo - eiMo) * 12));
+
+      cmpBody.innerHTML =
+        "<tr><td><strong>" + tier.label + "</strong></td><td><strong>" + fmtUsd(eiMo) + "</strong></td><td><strong>" + fmtUsd(eiMo*12) + "</strong></td></tr>" +
+        "<tr><td>Google CSE ($5.00/1K · Sunset 2027-01-01)</td><td>" + fmtUsd(cseMo) + "</td><td>" + fmtUsd(cseMo*12) + "</td></tr>" +
+        "<tr><td>SerpApi ($15.00/1K dev plan)</td><td>" + fmtUsd(serpMo) + "</td><td>" + fmtUsd(serpMo*12) + "</td></tr>" +
+        "<tr><td>Qovia Search API ($30.00/1K · empty results charged)</td><td>" + fmtUsd(qovMo) + "</td><td>" + fmtUsd(qovMo*12) + "</td></tr>";
+
+      codeOut.textContent = renderCode(tier.tool, qInput.value || "google customsearch v1 2027 migration api");
+    }
+
+    volK.addEventListener("input", () => { volRng.value = Math.min(2000, Number(volK.value) || 10); update(); });
+    volRng.addEventListener("input", () => { volK.value = volRng.value; update(); });
+    emptyPct.addEventListener("input", update);
+    tierSel.addEventListener("change", update);
+    qInput.addEventListener("input", update);
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        update();
+      });
+    });
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(codeOut.textContent);
+      copyBtn.textContent = COPIED_LBL;
+      setTimeout(() => { copyBtn.textContent = COPY_LBL; }, 1400);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
