@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Agent MCP 컨텍스트 토큰 & API 비용 계산기 (온디맨드 로딩 vs 전체 스키마) · EveryInfra</title>
+  <meta name="description" content="로그인 없는 2027 MCP 컨텍스트 토큰 & API 비용 계산기: Claude·Cursor·DeepSeek Harness에서 100~1,930개 도구 스키마 일괄 로딩 대비 온디맨드 로딩(3~5개 + mcpslim) 및 월 $0 종량제 API 비용 비교. 184 플랫폼 · 1,913 기능 + 17 AI 검색.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/mcp-context-token-on-demand-api-cost-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-context-token-on-demand-api-cost-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Agent MCP 컨텍스트 토큰 & API 비용 계산기 (온디맨드 로딩 vs 전체 스키마) · EveryInfra">
+  <meta property="og:description" content="로그인 없는 2027 MCP 컨텍스트 토큰 & API 비용 계산기: Claude·Cursor·DeepSeek Harness에서 100~1,930개 도구 스키마 일괄 로딩 대비 온디맨드 로딩(3~5개 + mcpslim) 및 월 $0 종량제 API 비용 비교. 184 플랫폼 · 1,913 기능 + 17 AI 검색.">
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-context-token-on-demand-api-cost-calculator.html">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Agent MCP 컨텍스트 토큰 & API 비용 계산기 (온디맨드 vs 전체)", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-context-token-on-demand-api-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "로그인 없는 2027 MCP 컨텍스트 토큰 & API 비용 계산기: Claude·Cursor·DeepSeek Harness에서 100~1,930개 도구 스키마 일괄 로딩 대비 온디맨드 로딩(3~5개 + mcpslim) 및 월 $0 종량제 API 비용 비교. 184 플랫폼 · 1,913 기능 + 17 AI 검색."}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#4f46e5; --brand2:#1d4ed8; --warnbg:#fffbeb; --okbg:#ecfdf5; --badbg:#fef2f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1100px; margin:0 auto; padding:22px 18px 56px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .topbar a { color:var(--brand2); text-decoration:none; font-weight:600; }
+    .hero { background:linear-gradient(135deg,#0f172a,#312e81); color:#fff; border-radius:16px; padding:26px 24px; margin-bottom:20px; }
+    .badge { display:inline-block; background:rgba(129,140,248,.24); border:1px solid rgba(165,180,252,.5); color:#e0e7ff; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { margin:0 0 10px; font-size:clamp(22px,3.2vw,31px); line-height:1.22; }
+    .hero p { margin:0 0 16px; color:#c7d2fe; font-size:14.5px; max-width:900px; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .sel-row { margin-bottom:14px; }
+    .sel-row select { width:100%; max-width:440px; padding:9px 12px; border:1px solid #cbd5e1; border-radius:9px; font-size:13.5px; font-weight:600; background:#fff; }
+    .sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+    .ctrl { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .ctrl label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; gap:8px; margin-bottom:6px; }
+    .ctrl input[type=range] { width:100%; accent-color:var(--brand); }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .pbtn { border:1px solid #cbd5e1; background:#fff; color:#0f172a; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pbtn:hover { border-color:var(--brand); color:var(--brand); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { border:1px solid var(--line); border-radius:12px; padding:14px; background:#f8fafc; }
+    .kpi.hi { background:var(--okbg); border-color:#6ee7b7; }
+    .kpi.bad { background:var(--badbg); border-color:#fca5a5; }
+    .kpi .kl { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .kv { font-size:24px; font-weight:800; margin:4px 0 2px; }
+    .kpi .ks { font-size:12px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; font-size:12px; color:#334155; }
+    .tbl-wrap { overflow-x:auto; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { border:1px solid var(--line); background:#f8fafc; padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; background:#0f172a; color:#e2e8f0; padding:14px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap; }
+    .copy-btn { border:1px solid var(--brand); background:var(--brand); color:#fff; padding:7px 13px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .rel-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:18px; }
+    .rel { display:block; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fff; text-decoration:none; color:var(--ink); font-size:12.5px; }
+    .rel strong { display:block; color:#1d4ed8; margin-bottom:3px; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13px; }
+    .btn.pri { background:#818cf8; color:#1e1b4b; }
+    .btn.sec { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .btn.out { background:#fff; color:#0f172a; border:1px solid #cbd5e1; }
+    footer { font-size:12.5px; color:var(--muted); text-align:center; padding-top:12px; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">← 전체 80개 무료 도구</a>
+      <div><a href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-context-token-on-demand-api-cost-calculator.html">en</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/mcp-context-token-on-demand-api-cost-calculator.html">zh-Hans</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-context-token-on-demand-api-cost-calculator.html">ja</a> · <strong>ko</strong> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/mcp-context-token-on-demand-api-cost-calculator.html">de</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/mcp-context-token-on-demand-api-cost-calculator.html">pt-BR</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/mcp-context-token-on-demand-api-cost-calculator.html">pl</a></div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">도구 #80 마일스톤 · 527페이지 · MCP 온디맨드 로딩 토큰 절감기</div>
+      <h1>AI Agent MCP 컨텍스트 토큰 & API 비용 계산기 (온디맨드 vs 전체)</h1>
+      <p>수백~1,930개의 MCP 도구 스키마를 한꺼번에 로드하면 매 턴 입력 토큰이 낭비됩니다. DeepSeek Harness(toolLoading: on-demand)·mcpslim·https://api.everyinfra.com/mcp 기반 온디맨드 로딩과 $0.56/1K 종량제 API 비용을 함께 계산하세요. 184 플랫폼 · 1,913 기능 + 17 AI 검색 · Failed synchronous calls are not charged.</p>
+      <div class="hero-actions">
+        <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">$10 선불 키 즉시 발급 ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/mcp-server?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">공식 Remote MCP 문서 ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/blog/deepseek-harness-mcp-setup-everyinfra-on-demand?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">BL-482: DeepSeek Harness 가이드 ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/pricing?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">공식 USD 요금표 ↗</a>
+        <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">온디맨드 MCP 예산 LLM용 복사</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. 전체 MCP 도구 수, 온디맨드 활성 수, 월 턴 수 및 캐시율 설정</h2>
+      <div class="sel-row">
+        <label for="sel-model" style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">대상 LLM 입력 토큰 단가(공개 API 추정):</label>
+        <select id="sel-model">
+          <option value="sonnet">Claude Sonnet-class (est. $3.00 / 1M input)</option>
+          <option value="opus">Claude Opus-class (est. $15.00 / 1M input)</option>
+          <option value="gpt4o">GPT-4o / Frontier-class (est. $2.50 / 1M input)</option>
+          <option value="deepseek">DeepSeek / Economy-class (est. $0.27 / 1M input)</option>
+        </select>
+      </div>
+      <div class="sliders">
+        <div class="ctrl">
+          <label for="s-full"><span>전체 로딩 시 MCP 도구 수(최대 1,930)</span><strong id="v-full">200</strong></label>
+          <input id="s-full" type="range" min="20" max="1930" step="10" value="200">
+        </div>
+        <div class="ctrl">
+          <label for="s-od"><span>온디맨드 모드 상주 도구 수(권장 3~5)</span><strong id="v-od">4</strong></label>
+          <input id="s-od" type="range" min="2" max="20" step="1" value="4">
+        </div>
+        <div class="ctrl">
+          <label for="s-tok"><span>도구당 평균 JSON 스키마 토큰 수</span><strong id="v-tok">420</strong></label>
+          <input id="s-tok" type="range" min="200" max="900" step="20" value="420">
+        </div>
+        <div class="ctrl">
+          <label for="s-turns"><span>월간 에이전트 턴 수(매 턴 스키마 재전송)</span><strong id="v-turns">10,000</strong></label>
+          <input id="s-turns" type="range" min="500" max="100000" step="500" value="10000">
+        </div>
+        <div class="ctrl">
+          <label for="s-api"><span>월 실제 데이터·AI 검색 API 호출 수(천 건)</span><strong id="v-api">30K</strong></label>
+          <input id="s-api" type="range" min="0" max="500" step="5" value="30">
+        </div>
+        <div class="ctrl">
+          <label for="s-cache"><span>도구 정의 프롬프트 캐시 적중률(%)</span><strong id="v-cache">40%</strong></label>
+          <input id="s-cache" type="range" min="0" max="90" step="5" value="40">
+        </div>
+      </div>
+      <div class="presets">
+        <button class="pbtn" type="button" onclick="applyPreset('sonnet',150,4,420,10000,25,40)">Cursor / Claude Coding Agent (150 tools)</button>
+        <button class="pbtn" type="button" onclick="applyPreset('opus',300,4,450,20000,50,30)">Opus Research Fleet (300 tools)</button>
+        <button class="pbtn" type="button" onclick="applyPreset('deepseek',1930,4,420,25000,60,30)">Full 1,930-Tool Catalog Overflow Test</button>
+        <button class="pbtn" type="button" onclick="applyPreset('gpt4o',80,3,380,40000,80,50)">Production Autonomous Support Agent (80 tools)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 월간 LLM 스키마 토큰 비용 + API 비용 비교 (USD)</h2>
+      <div class="kpis" id="kpi-row"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Architecture</th><th>Schema Tokens / Turn</th><th>Context Window Share</th><th>Monthly Schema Token Cost</th><th>Monthly API Calls Cost</th><th>Total Monthly USD</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="ctas">
+        <a class="btn out" href="https://everyinfra.com/en/ai-search?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">17 AI Search Tools ($0.694/1K) ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/docs?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/blog/http-403-monthly-quota-hard-limit-payg-recovery-2027?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">BL-483: HTTP 403 PAYG Recovery ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/blog/google-custom-search-json-api-403-410-migration-2027?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">BL-480: Google CSE 410 Guide ↗</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">3. 즉시 복사용 온디맨드 MCP 설정 (DeepSeek Harness dsh · Claude/Cursor · mcpslim · Python)</h2>
+        <button id="btn-copy" class="copy-btn" type="button">코드 복사</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="dsh">DeepSeek Harness (dsh)</button>
+        <button class="tab" type="button" data-tab="claude">Claude / Cursor mcp.json</button>
+        <button class="tab" type="button" data-tab="mcpslim">mcpslim Schema Proxy</button>
+        <button class="tab" type="button" data-tab="py">Python On-Demand Router</button>
+      </div>
+      <pre id="code-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. 온디맨드 MCP가 토큰 비용과 도구 오선택을 동시에 줄이는 이유</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Full Upfront Schema Load (/mcp/all)</th><th>On-Demand MCP (/mcp + dsh / mcpslim)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Schema Tokens / Turn</strong></td><td>84,000 – 810,600+ tokens (overflows 128K–200K windows)</td><td><strong>~1,260 – 2,100 tokens</strong> (3–5 core meta-tools)</td></tr>
+            <tr><td><strong>Catalog Reach</strong></td><td>Hard capped by client tool-count limits (often 40–128 tools)</td><td><strong>All 184 platforms (1,913 data capabilities) + 17 AI search tools</strong></td></tr>
+            <tr><td><strong>Tool Selection Accuracy</strong></td><td>Degrades sharply as near-duplicate schemas accumulate</td><td>Agent searches catalog first, then invokes exact verified action</td></tr>
+            <tr><td><strong>API Billing Model</strong></td><td>Often paired with multiple $49–$275/mo subscriptions</td><td><strong>$0/mo prepaid USD from $0.56/1K · Failed synchronous calls are not charged</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="rel-row">
+      <a class="rel" href="https://everyinfra.com/en/blog/deepseek-harness-mcp-setup-everyinfra-on-demand?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer"><strong>Guide (BL-482) · DeepSeek Harness MCP On-Demand</strong>Step-by-step cordis.patch.yml setup for 184 platforms + 17 AI search.</a>
+      <a class="rel" href="https://everyinfra.com/en/blog/cross-border-ecommerce-marketplace-api-pricing-2027-10-platforms?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer"><strong>Guide (BL-486) · 10 Cross-Border E-Commerce APIs</strong>Live USD/1K pricing across Amazon, Shopify, 1688, Taobao, Pinduoduo &amp; Shopee.</a>
+      <a class="rel" href="./deepseek-harness-dsh-mcp-config-generator.html"><strong>#68 · DeepSeek Harness (dsh) MCP Config</strong>Generate cordis.patch.yml with toolLoading: on-demand.</a>
+      <a class="rel" href="./universal-184-platform-mcp-configurator.html"><strong>#70 · Universal 184-Platform MCP</strong>Search all 184 platforms + 17 AI search for dsh/Cursor/Claude/n8n.</a>
+      <a class="rel" href="./ai-agent-api-tco-monthly-quota-403-calculator.html"><strong>#72 · 2027 Agent API TCO &amp; HTTP 403</strong>Audit monthly subscription cutoffs vs $0/mo non-expiring USD.</a>
+      <a class="rel" href="./ai-search-web-reader-17-tools-tco-calculator.html"><strong>#76 · 17 AI Search &amp; Web Reader TCO</strong>Compare 17 AI search tools ($0.694/1K) vs Google CSE 410 &amp; SerpApi.</a>
+      <a class="rel" href="./web-scraping-data-api-10-vendor-tco-calculator.html"><strong>#78 · 10-Vendor Annual Scraping TCO</strong>Compare 12-month active + idle spend across 10 major data APIs.</a>
+      <a class="rel" href="./api-cutoff-2027-reddit-praw-cse-serpapi-twitter-migration-calculator.html"><strong>#79 · 2027-01 API Cutoff Migrator</strong>Emergency drop-in migration for Reddit PRAW Jan 12, CSE 410 &amp; X 410.</a>
+    </div>
+
+    <section class="lim-box">
+      <h3>정직한 적용 범위 및 2가지 중립 한계</h3>
+      <ul>
+        <li><strong>최초 탐색 1회 추가 및 프롬프트 캐시 민감도:</strong> 온디맨드 로딩은 새 기능 첫 호출 시 경량 탐색 1회가 추가되며, 클라이언트 프롬프트 캐시 적중률이 높을수록 토큰 절감 폭이 달라집니다.</li>
+        <li><strong>선불 USD 종량제(월 무료 할당량·전용 SLA 없음):</strong> 최소 $10 선불(월 $0, 무제한 잔액, 동기 호출 실패 시 미과금)로 운영되며 월 무료 할당량이나 맞춤 SLA는 없습니다.</li>
+      </ul>
+    </section>
+
+    <footer>제로 텔레메트리 · EveryInfra LLC 운영 · 184 플랫폼 · 1,913 데이터 기능 + 17 AI 검색 · 최소 $10 선불 USD(월 $0) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+<script>
+const MODELS = [{"id": "sonnet", "name": "Claude Sonnet-class (est. $3.00 / 1M input)", "in_per_1m": 3.0, "cache_mult": 0.1, "ctx": 200000}, {"id": "opus", "name": "Claude Opus-class (est. $15.00 / 1M input)", "in_per_1m": 15.0, "cache_mult": 0.1, "ctx": 200000}, {"id": "gpt4o", "name": "GPT-4o / Frontier-class (est. $2.50 / 1M input)", "in_per_1m": 2.5, "cache_mult": 0.5, "ctx": 128000}, {"id": "deepseek", "name": "DeepSeek / Economy-class (est. $0.27 / 1M input)", "in_per_1m": 0.27, "cache_mult": 0.25, "ctx": 128000}];
+const COPY_TXT = "\ucf54\ub4dc \ubcf5\uc0ac";
+const COPIED_TXT = "\ubcf5\uc0ac\ub428!";
+const LLM_TXT = "\uc628\ub514\ub9e8\ub4dc MCP \uc608\uc0b0 LLM\uc6a9 \ubcf5\uc0ac";
+const LLM_COPIED = "MCP \uc608\uc0b0 \ubcf5\uc0ac \uc644\ub8cc!";
+let curTab = "dsh";
+let lastState = null;
+
+function fmtUsd(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function applyPreset(m, full, od, tok, turns, apiK, cache) {
+  document.getElementById("sel-model").value = m;
+  document.getElementById("s-full").value = full;
+  document.getElementById("s-od").value = od;
+  document.getElementById("s-tok").value = tok;
+  document.getElementById("s-turns").value = turns;
+  document.getElementById("s-api").value = apiK;
+  document.getElementById("s-cache").value = cache;
+  recalc();
+}
+
+function buildSnippets(st) {
+  const dsh = [
+    "# cordis.patch.yml — DeepSeek Harness (dsh) On-Demand MCP Loading",
+    "# Keeps context slim (~" + st.odTok.toLocaleString() + " tokens/turn vs " + st.fullTok.toLocaleString() + " full-load)",
+    "mcpServers:",
+    "  everyinfra:",
+    "    type: http",
+    "    url: https://api.everyinfra.com/mcp",
+    "    headers:",
+    "      Authorization: Bearer ${EVERYINFRA_API_KEY}",
+    "    toolLoading: on-demand"
+  ].join("\n");
+
+  const claude = JSON.stringify({
+    mcpServers: {
+      everyinfra: {
+        url: "https://api.everyinfra.com/mcp",
+        headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
+        notes: "On-demand Remote MCP gateway for 184 platforms (1,913 capabilities) + 17 AI search tools · $0/mo · Failed synchronous calls are not charged"
+      }
+    }
+  }, null, 2);
+
+  const mcpslim = [
+    "# Wrap verbose upstream MCP servers with mcpslim on-demand schema proxy",
+    "# Exposes 3–5 compact discovery/invoke tools instead of flooding " + st.fullTools + " full schemas",
+    "npx -y mcpslim --upstream https://api.everyinfra.com/mcp \\",
+    "  --header \"Authorization: Bearer ${EVERYINFRA_API_KEY}\" \\",
+    "  --mode on-demand"
+  ].join("\n");
+
+  const py = [
+    "import os, requests",
+    "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
+    "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
+    "",
+    "# Step 1: Discover live actions on-demand instead of stuffing 1,913 schemas into the system prompt",
+    "cat = requests.get(\"https://everyinfra.com/api/v1/social/catalog?compact=1\", timeout=20).json()",
+    "print(\"Live capabilities:\", len(cat.get(\"capabilities\", [])))",
+    "",
+    "# Step 2: Execute exact endpoint ($0.56-$0.694/1K core, Failed synchronous calls are not charged)",
+    "res = requests.post(\"https://api.everyinfra.com/api/v1/search/web\",",
+    "    headers=HDR, json={\"q\": \"on-demand MCP tool loading benchmark\", \"num\": 5}, timeout=25).json()",
+    "print(len(res.get(\"results\", [])))"
+  ].join("\n");
+
+  return { dsh, claude, mcpslim, py };
+}
+
+function recalc() {
+  const mId = document.getElementById("sel-model").value;
+  const model = MODELS.find(x => x.id === mId) || MODELS[0];
+  const fullTools = Number(document.getElementById("s-full").value);
+  const odTools = Number(document.getElementById("s-od").value);
+  const tokPerTool = Number(document.getElementById("s-tok").value);
+  const turns = Number(document.getElementById("s-turns").value);
+  const apiK = Number(document.getElementById("s-api").value);
+  const cachePct = Number(document.getElementById("s-cache").value);
+
+  document.getElementById("v-full").textContent = fullTools.toLocaleString();
+  document.getElementById("v-od").textContent = odTools;
+  document.getElementById("v-tok").textContent = tokPerTool;
+  document.getElementById("v-turns").textContent = turns.toLocaleString();
+  document.getElementById("v-api").textContent = apiK + "K";
+  document.getElementById("v-cache").textContent = cachePct + "%";
+
+  const fullTok = fullTools * tokPerTool;
+  const odTok = odTools * tokPerTool;
+  const fullCtxPct = (fullTok / model.ctx) * 100;
+  const odCtxPct = (odTok / model.ctx) * 100;
+
+  const effRatePer1M = model.in_per_1m * ((1 - cachePct / 100) + (cachePct / 100) * model.cache_mult);
+  const fullTokenUsd = ((fullTok * turns) / 1e6) * effRatePer1M;
+  // On-demand adds ~15% discovery token overhead on active turns
+  const odTokenUsd = ((odTok * 1.15 * turns) / 1e6) * effRatePer1M;
+  // Blended EveryInfra core data ($0.56) + AI search ($0.694) -> ~$0.63/1K blended
+  const eiApiUsd = apiK * 0.63;
+  // Legacy multi-vendor subscription stack est. ($99 floor + $3.50/1K)
+  const legApiUsd = apiK > 0 ? Math.max(99, apiK * 3.50) : 99;
+
+  const totalFull = fullTokenUsd + legApiUsd;
+  const totalOd = odTokenUsd + eiApiUsd;
+  const tokSavePct = fullTok > 0 ? ((1 - odTok / fullTok) * 100).toFixed(1) : "0.0";
+  const usdSave = Math.max(0, totalFull - totalOd);
+  const overflow = fullCtxPct >= 60;
+
+  document.getElementById("kpi-row").innerHTML = [
+    `<div class="kpi hi"><div class="kl">On-Demand Total Monthly Cost</div><div class="kv">${fmtUsd(totalOd)}/mo</div><div class="ks">Schema ${fmtUsd(odTokenUsd)} + EveryInfra APIs ${fmtUsd(eiApiUsd)} ($0/mo floor)</div></div>`,
+    `<div class="kpi ${overflow ? "bad" : ""}"><div class="kl">Full Schema Load Context Share</div><div class="kv">${fullCtxPct.toFixed(1)}%</div><div class="ks">${overflow ? "CONTEXT OVERFLOW RISK!" : "Per turn (" + fullTok.toLocaleString() + " tokens)"}</div></div>`,
+    `<div class="kpi hi"><div class="kl">Schema Tokens Saved / Turn</div><div class="kv">${tokSavePct}%</div><div class="ks">${odTok.toLocaleString()} vs ${fullTok.toLocaleString()} tokens/turn</div></div>`,
+    `<div class="kpi hi"><div class="kl">Total Monthly / Annual Savings</div><div class="kv">${fmtUsd(usdSave)}/mo</div><div class="ks">${fmtUsd(usdSave * 12)}/yr saved (Tokens + PAYG APIs)</div></div>`
+  ].join("");
+
+  document.getElementById("cmp-body").innerHTML = [
+    `<tr><td><strong>On-Demand MCP (/mcp + dsh / mcpslim) + EveryInfra PAYG</strong></td><td><strong>${odTok.toLocaleString()}</strong></td><td>${odCtxPct.toFixed(2)}%</td><td>${fmtUsd(odTokenUsd)}</td><td>${fmtUsd(eiApiUsd)}</td><td><strong>${fmtUsd(totalOd)}</strong></td></tr>`,
+    `<tr><td>Full Schema Load (${fullTools} tools) + EveryInfra PAYG</td><td>${fullTok.toLocaleString()}</td><td>${fullCtxPct.toFixed(1)}%</td><td>${fmtUsd(fullTokenUsd)}</td><td>${fmtUsd(eiApiUsd)}</td><td>${fmtUsd(fullTokenUsd + eiApiUsd)}</td></tr>`,
+    `<tr><td>Full Schema Load (${fullTools} tools) + Legacy API Subscriptions (est.)</td><td>${fullTok.toLocaleString()}</td><td>${fullCtxPct.toFixed(1)}%</td><td>${fmtUsd(fullTokenUsd)}</td><td>${fmtUsd(legApiUsd)}</td><td>${fmtUsd(totalFull)}</td></tr>`
+  ].join("");
+
+  lastState = { model, fullTools, odTools, tokPerTool, turns, apiK, cachePct, fullTok, odTok, tokSavePct, totalFull, totalOd, usdSave };
+  renderCode();
+}
+
+function renderCode() {
+  const snips = buildSnippets(lastState);
+  document.getElementById("code-box").textContent = snips[curTab];
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curTab = btn.dataset.tab;
+    renderCode();
+  });
+});
+
+document.getElementById("btn-copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("code-box").textContent);
+  const b = document.getElementById("btn-copy");
+  b.textContent = COPIED_TXT;
+  setTimeout(() => { b.textContent = COPY_TXT; }, 1600);
+});
+
+document.getElementById("btn-llm").addEventListener("click", () => {
+  const st = lastState;
+  const brief = [
+    "EveryInfra On-Demand MCP Context Token & API Budget Brief (2027-01-01 Live Verified)",
+    "- Official Remote MCP Endpoint: https://api.everyinfra.com/mcp (on-demand) for 184 platforms (1,913 capabilities) + 17 AI search tools",
+    `- Modeled Config: ${st.odTools} active on-demand tools (${st.odTok.toLocaleString()} tokens/turn) vs ${st.fullTools} upfront tools (${st.fullTok.toLocaleString()} tokens/turn) -> ${st.tokSavePct}% schema token reduction`,
+    `- Monthly Totals (${st.turns.toLocaleString()} turns, ${st.apiK}K API calls, ${st.cachePct}% cache hit, ${st.model.name}): On-Demand ${fmtUsd(st.totalOd)}/mo vs Legacy Full-Load ${fmtUsd(st.totalFull)}/mo (est. savings ${fmtUsd(st.usdSave)}/mo)`,
+    "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",
+    "- Guide: https://everyinfra.com/en/blog/deepseek-harness-mcp-setup-everyinfra-on-demand?ref=g2-mcp-token-0101",
+    "- Honest Limitations: Adds 1 lightweight discovery hop on first use of a new capability; prompt caching lowers raw token gap; prepaid USD only (no monthly free quota or enterprise SLA)."
+  ].join("\n");
+  navigator.clipboard.writeText(brief);
+  const b = document.getElementById("btn-llm");
+  b.textContent = LLM_COPIED;
+  setTimeout(() => { b.textContent = LLM_TXT; }, 1600);
+});
+
+["sel-model","s-full","s-od","s-tok","s-turns","s-api","s-cache"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener(id === "sel-model" ? "change" : "input", recalc);
+});
+
+recalc();
+</script>
+</body>
+</html>
