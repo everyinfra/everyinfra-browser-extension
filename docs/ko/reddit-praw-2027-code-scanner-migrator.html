@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reddit 2027-01-12 PRAW 코드 스캐너 & 읽기전용 마이그레이션 계산기 · EveryInfra</title>
+  <meta name="description" content="로그인 없는 브라우저 로컬 PRAW 스캐너: Python PRAW 코드를 붙여넣어 2027-01-12 중단 위험 호출을 진단하고 Devvit 샌드박스 한계 비교, 50줄 읽기전용 호환 심, USD 월 비용($0.56–$0.79/1K)을 즉시 생성. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/reddit-praw-2027-code-scanner-migrator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/reddit-praw-2027-code-scanner-migrator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Reddit 2027-01-12 PRAW 코드 스캐너 & 읽기전용 마이그레이션 계산기 · EveryInfra" />
+  <meta property="og:description" content="로그인 없는 브라우저 로컬 PRAW 스캐너: Python PRAW 코드를 붙여넣어 2027-01-12 중단 위험 호출을 진단하고 Devvit 샌드박스 한계 비교, 50줄 읽기전용 호환 심, USD 월 비용($0.56–$0.79/1K)을 즉시 생성. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ko/reddit-praw-2027-code-scanner-migrator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reddit 2027-01-12 PRAW 코드 스캐너 & 읽기전용 마이그레이션 계산기 · EveryInfra" />
+  <meta name="twitter:description" content="로그인 없는 브라우저 로컬 PRAW 스캐너: Python PRAW 코드를 붙여넣어 2027-01-12 중단 위험 호출을 진단하고 Devvit 샌드박스 한계 비교, 50줄 읽기전용 호환 심, USD 월 비용($0.56–$0.79/1K)을 즉시 생성. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reddit 2027-01-12 PRAW 코드 스캐너 & 마이그레이션 계산기", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/reddit-praw-2027-code-scanner-migrator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "로그인 없는 브라우저 로컬 PRAW 스캐너: Python PRAW 코드를 붙여넣어 2027-01-12 중단 위험 호출을 진단하고 Devvit 샌드박스 한계 비교, 50줄 읽기전용 호환 심, USD 월 비용($0.56–$0.79/1K)을 즉시 생성. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색.", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/reddit-api"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens to unapproved Python PRAW scripts on January 12, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Starting 2027-01-12, Reddit revokes public Data API access for unapproved legacy apps and users (with full public Data API shutdown targeted for March 2027), directing bots to the in-platform Devvit sandbox. External Python cron jobs cannot execute inside Devvit, so public read-only ingestion must migrate to a managed REST/MCP API while write/mod bots remain on official Reddit OAuth or Devvit."}}, {"@type": "Question", "name": "Which PRAW methods can migrate 1:1 to EveryInfra synchronous Reddit endpoints?", "acceptedAnswer": {"@type": "Answer", "text": "Public read-only methods map directly: subreddit.hot/new/top/rising -> reddit.subreddit_posts ($0.56/1K), reddit.submission -> reddit.post_detail ($0.56/1K), redditor.submissions -> reddit.user_posts ($0.56/1K), subreddit.search -> reddit.search ($0.79/1K), and submission.comments -> reddit.comments ($0.79/1K). Failed synchronous calls are not charged. Write/mod actions (.submit, .reply, .mod) are not supported."}}]}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#ea580c; --accent2:#1d4ed8; --warnbg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .back { color:var(--accent2); text-decoration:none; font-weight:600; font-size:14px; }
+    .langs a { color:var(--muted); text-decoration:none; font-size:12px; margin-left:8px; padding:3px 7px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+    .langs a.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .hero-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+    .badge { display:inline-block; background:#fff7ed; color:#9a3412; border:1px solid #fed7aa; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+    .llm-btn { padding:7px 13px; border-radius:8px; border:1px solid #fed7aa; background:#fff7ed; color:#9a3412; font-weight:700; font-size:12.5px; cursor:pointer; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; letter-spacing:-0.02em; }
+    .sub { margin:0 0 20px; color:var(--muted); font-size:15px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:12px; }
+    label { display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px; }
+    textarea { width:100%; min-height:185px; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; background:#0f172a; color:#e2e8f0; line-height:1.45; }
+    input[type="number"] { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .preset { padding:5px 11px; border-radius:7px; border:1px solid var(--line); background:#f8fafc; font-size:12px; font-weight:700; cursor:pointer; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .kpi.hi { background:#fff7ed; border-color:#fdba74; }
+    .kpi .k { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .v { font-size:21px; font-weight:800; margin-top:4px; color:var(--ink); }
+    .kpi.hi .v { color:#9a3412; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td { text-align:left; padding:9px; border-bottom:1px solid var(--line); }
+    th { background:#f1f5f9; font-weight:700; color:#334155; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:700; }
+    .pill.ok { background:#dcfce7; color:#166534; }
+    .pill.warn { background:#fef3c7; color:#92400e; }
+    .pill.no { background:#fee2e2; color:#991b1b; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:6px 12px; border:1px solid var(--line); background:#f8fafc; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .copy-btn { padding:6px 13px; border:none; border-radius:7px; background:var(--accent); color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13.5px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.org { background:var(--accent); color:#fff; border-color:var(--accent); }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← 전체 69개 무료 도구</a>
+      <nav class="langs" aria-label="Languages">
+        <a href="https://everyinfra.github.io/everyinfra-browser-extension/reddit-praw-2027-code-scanner-migrator.html" class="">en</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/reddit-praw-2027-code-scanner-migrator.html" class="">zh-Hans</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/reddit-praw-2027-code-scanner-migrator.html" class="">ja</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/reddit-praw-2027-code-scanner-migrator.html" class="cur">ko</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/reddit-praw-2027-code-scanner-migrator.html" class="">de</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/reddit-praw-2027-code-scanner-migrator.html" class="">pt-BR</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/reddit-praw-2027-code-scanner-migrator.html" class="">pl</a>
+      </nav>
+    </div>
+
+    <div class="hero-bar">
+      <span class="badge">도구 #69 · Reddit 2027-01-12 PRAW 종료 D-11 · 로컬 코드 스캐너</span>
+      <button type="button" class="llm-btn" id="copyLlmBtn">LLM용 마이그레이션 계획 복사</button>
+    </div>
+    <h1>Reddit 2027-01-12 PRAW 코드 스캐너 & 마이그레이션 계산기</h1>
+    <p class="sub">Python PRAW 코드를 붙여넣으면(100% 브라우저 로컬·서버 전송 없음) 2027-01-12 미승인 Data API 철회 영향을 진단하고 Devvit 한계 비교, 50줄 읽기전용 호환 심, USD 월 비용($0.56–$0.79/1K)을 즉시 출력합니다. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색. Failed synchronous calls are not charged.</p>
+
+    <section class="card">
+      <h2>1. Python PRAW 코드 붙여넣기 (브라우저 즉시 스캔)</h2>
+      <div class="presets">
+        <button type="button" class="preset" data-sample="readonly">Sample 1: Read-Only Cron Scraper</button>
+        <button type="button" class="preset" data-sample="mixed">Sample 2: Mixed Read + Write/Mod Bot</button>
+        <button type="button" class="preset" data-sample="user">Sample 3: User Comments Audit ($32.40/1K Warning)</button>
+      </div>
+      <label for="prawIn">PRAW 코드 (subreddit.hot/new/top/search, submission.comments, redditor.submissions, 쓰기/Mod 호출 감지):</label>
+      <textarea id="prawIn">import praw
+
+reddit = praw.Reddit(client_id="ID", client_secret="SECRET", user_agent="bot/1.0")
+sub = reddit.subreddit("MachineLearning")
+
+for post in sub.hot(limit=25):
+    print(post.title, post.url)
+
+for hit in sub.search("deepseek harness", sort="new", limit=20):
+    submission = reddit.submission(id=hit.id)
+    for c in submission.comments.list():
+        print(c.body)
+
+for item in reddit.redditor("spez").submissions.new(limit=10):
+    print(item.title)</textarea>
+      <div class="grid2">
+        <div>
+          <label for="pPostK">핵심 게시글/상세 월간 호출 (천 건 / 월 · $0.56/1K)</label>
+          <input id="pPostK" type="number" min="0" max="10000" value="25" />
+        </div>
+        <div>
+          <label for="pSrchK">검색/댓글 월간 호출 (천 건 / 월 · $0.79/1K)</label>
+          <input id="pSrchK" type="number" min="0" max="10000" value="15" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 감지된 PRAW 엔드포인트, 중단 위험 및 월간 USD 추정</h2>
+      <div class="kpis" id="kpiGrid"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Detected PRAW Pattern</th>
+              <th>Status on 2027-01-12</th>
+              <th>EveryInfra Drop-In Action</th>
+              <th>Live Rate (USD)</th>
+            </tr>
+          </thead>
+          <tbody id="scanBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-hdr">
+        <h2 style="margin:0;">3. 50줄 읽기전용 PRAW 호환 심 & 마이그레이션 코드</h2>
+        <button type="button" class="copy-btn" id="copyBtn">코드 복사</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="shim">50-Line Read-Only Python Shim</button>
+        <button type="button" class="tab" data-tab="curl">cURL (Verify)</button>
+        <button type="button" class="tab" data-tab="mcp">Remote MCP (dsh / Cursor / Claude)</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Devvit 샌드박스가 외부 Python PRAW 크론을 대체할 수 없는 이유</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Requirement</th>
+              <th>Reddit Devvit Sandbox</th>
+              <th>EveryInfra Sync REST / MCP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>External Python cron / ML / SQL pipelines</td><td>Not supported (in-platform TypeScript/Web sandbox)</td><td>Native HTTP POST from any Python/Node/CI runner</td></tr>
+            <tr><td>OAuth app review &amp; 2027-01-12 revocation risk</td><td>Requires Reddit app review &amp; Devvit packaging</td><td>Zero Reddit OAuth review · $0/mo · min $10 prepaid</td></tr>
+            <tr><td>Posting, replies, mod-mail &amp; private subreddits</td><td>Supported (use official Devvit / OAuth)</td><td>Not supported (strictly read-only public Reddit)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lim-box">
+      <h3>투명한 범위 및 2가지 중립적 한계</h3>
+      <ul>
+        <li><strong>공개 읽기 전용 수집만 지원(글 작성·답글·DM·Mod·비공개 서브레딧 제외):</strong> 쓰기 및 관리 봇은 공식 Reddit OAuth 또는 Devvit을 유지해야 합니다.</li>
+        <li><strong>고가 특화 2개 엔드포인트 주의:</strong> 24/26 경로는 <strong>$0.56–$0.79/1K</strong>이나 <code>reddit.user_comments</code>(<strong>$32.40/1K</strong>)와 <code>reddit.painpoint</code>(<strong>$72.00/1K</strong>)는 스캐너에서 별도 경고합니다.</li>
+      </ul>
+    </section>
+
+    <div class="ctas">
+      <a class="btn pri" href="https://everyinfra.com/en/reddit-api?ref=g2-praw-audit-0112" target="_blank" rel="noopener">Reddit API (26 동기 엔드포인트) ↗</a>
+      <a class="btn org" href="https://everyinfra.com/en/prepaid?ref=g2-praw-audit-0112" target="_blank" rel="noopener">$10 선불 키 발급 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/reddit-api/subreddit_posts?ref=g2-praw-audit-0112" target="_blank" rel="noopener">subreddit_posts ($0.56/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/reddit-api/search?ref=g2-praw-audit-0112" target="_blank" rel="noopener">reddit.search ($0.79/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/reddit-api/comments?ref=g2-praw-audit-0112" target="_blank" rel="noopener">reddit.comments ($0.79/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/reddit-api/post_detail?ref=g2-praw-audit-0112" target="_blank" rel="noopener">post_detail ($0.56/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/reddit-api/user_posts?ref=g2-praw-audit-0112" target="_blank" rel="noopener">user_posts ($0.56/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-praw-audit-0112" target="_blank" rel="noopener">Full 184-Platform Calculator ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-praw-audit-0112" target="_blank" rel="noopener">Remote MCP Server ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/pricing?ref=g2-praw-audit-0112" target="_blank" rel="noopener">USD Pricing ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-praw-audit-0112" target="_blank" rel="noopener">API Docs ↗</a>
+    </div>
+
+    <footer>텔레메트리 제로 · 브라우저 로컬 스캔 · EveryInfra LLC · 184개 플랫폼 · 1,913개 기능 + 17 AI 검색 · $10 선불 USD($0/월) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+  <script>
+  (() => {
+    const COPY_LBL = "\ucf54\ub4dc \ubcf5\uc0ac";
+    const COPIED_LBL = "\ubcf5\uc0ac\ub428!";
+    const LLM_LBL = "LLM\uc6a9 \ub9c8\uc774\uadf8\ub808\uc774\uc158 \uacc4\ud68d \ubcf5\uc0ac";
+    const LLM_OK = "LLM \uacc4\ud68d \ubcf5\uc0ac\ub428!";
+    let tab = "shim";
+
+    const SAMPLES = {
+      readonly: "import praw\n\nreddit = praw.Reddit(client_id=\"ID\", client_secret=\"SECRET\", user_agent=\"bot/1.0\")\nsub = reddit.subreddit(\"MachineLearning\")\n\nfor post in sub.hot(limit=25):\n    print(post.title, post.url)\n\nfor hit in sub.search(\"deepseek harness\", sort=\"new\", limit=20):\n    submission = reddit.submission(id=hit.id)\n    for c in submission.comments.list():\n        print(c.body)\n\nfor item in reddit.redditor(\"spez\").submissions.new(limit=10):\n    print(item.title)",
+      mixed: [
+        'import praw',
+        'reddit = praw.Reddit(client_id="ID", client_secret="SECRET", user_agent="mod/1.0")',
+        'sub = reddit.subreddit("webscraping")',
+        'for post in sub.new(limit=20):',
+        '    if "help" in post.title.lower():',
+        '        post.reply("Check docs")  # write action -> stays on official OAuth/Devvit',
+        'sub.submit("Weekly Thread", selftext="Hello")',
+        'for hit in sub.search("proxy", limit=15):',
+        '    print(hit.id)'
+      ].join("\n"),
+      user: [
+        'import praw',
+        'reddit = praw.Reddit(client_id="ID", client_secret="SECRET", user_agent="audit/1.0")',
+        'u = reddit.redditor("example_user")',
+        'for s in u.submissions.new(limit=10): print(s.title)',
+        'for c in u.comments.new(limit=50): print(c.body)  # high-tier $32.40/1K check!'
+      ].join("\n")
+    };
+
+    const RULES = [
+      { rx: /\.(?:hot|new|top|rising|controversial)\s*\(/i, label: "subreddit.hot/new/top/rising()", status: "ok", tag: "Migrate (Read-Only)", action: "reddit.subreddit_posts", rate: "$0.56 / 1K", tier: "core" },
+      { rx: /\.search\s*\(/i, label: "subreddit.search()", status: "ok", tag: "Migrate (Read-Only)", action: "reddit.search", rate: "$0.79 / 1K", tier: "srch" },
+      { rx: /(?:submission|post)\.comments|\.comments\.list|replace_more/i, label: "submission.comments", status: "ok", tag: "Migrate (Read-Only)", action: "reddit.comments", rate: "$0.79 / 1K", tier: "srch" },
+      { rx: /\.submission\s*\(/i, label: "reddit.submission()", status: "ok", tag: "Migrate (Read-Only)", action: "reddit.post_detail", rate: "$0.56 / 1K", tier: "core" },
+      { rx: /\.submissions\b/i, label: "redditor.submissions", status: "ok", tag: "Migrate (Read-Only)", action: "reddit.user_posts", rate: "$0.56 / 1K", tier: "core" },
+      { rx: /(?:redditor\([^)]*\)|\bu)\.comments\b/i, label: "redditor.comments", status: "warn", tag: "Price Alert ($32.40/1K)", action: "reddit.user_comments", rate: "$32.40 / 1K (audit loops!)", tier: "high" },
+      { rx: /\.(?:submit|reply|message|upvote|downvote|remove|ban|mod)\b/i, label: "Write / Mod (.submit/.reply/.mod)", status: "no", tag: "Keep on Official OAuth / Devvit", action: "Not replaced (read-only API)", rate: "Use Devvit / OAuth", tier: "write" }
+    ];
+
+    const $ = id => document.getElementById(id);
+    const fmtUsd = n => n < 1 ? "$" + n.toFixed(3) : n < 100 ? "$" + n.toFixed(2) : "$" + Math.round(n).toLocaleString("en-US");
+
+    const SHIM_CODE = [
+      '# 50-line read-only PRAW compatibility shim -> EveryInfra (2027-01-12 cutoff safe)',
+      'import os, requests',
+      '',
+      'class ReadOnlyReddit:',
+      '    BASE = "https://api.everyinfra.com/api/v1/social/reddit"',
+      '',
+      '    def __init__(self, api_key=None):',
+      '        self.key = api_key or os.environ["EVERYINFRA_API_KEY"]',
+      '        self.s = requests.Session()',
+      '        self.s.headers.update({"Authorization": f"Bearer {self.key}"})',
+      '',
+      '    def _call(self, action, payload):',
+      '        r = self.s.post(f"{self.BASE}/{action}", json=payload, timeout=30)',
+      '        r.raise_for_status()  # Failed synchronous calls are not charged',
+      '        return r.json()',
+      '',
+      '    def subreddit_posts(self, subreddit, sort="hot"):',
+      '        return self._call("subreddit_posts", {"subreddit": subreddit, "sort": sort})  # $0.56/1K',
+      '',
+      '    def search(self, keyword, subreddit=None, sort="new"):',
+      '        body = {"keyword": keyword, "sort": sort}',
+      '        if subreddit: body["subreddit"] = subreddit',
+      '        return self._call("search", body)  # $0.79/1K',
+      '',
+      '    def post_detail(self, url):',
+      '        return self._call("post_detail", {"url": url})  # $0.56/1K',
+      '',
+      '    def comments(self, url):',
+      '        return self._call("comments", {"url": url})  # $0.79/1K',
+      '',
+      '    def user_posts(self, username):',
+      '        return self._call("user_posts", {"username": username})  # $0.56/1K',
+      '',
+      'if __name__ == "__main__":',
+      '    client = ReadOnlyReddit()',
+      '    print(client.subreddit_posts("MachineLearning", sort="hot"))',
+      '    # Note: strictly read-only public Reddit; write/mod actions stay on OAuth/Devvit.'
+    ].join("\n");
+
+    const CURL_CODE = [
+      '# Smoke test subreddit_posts ($0.56/1K; failed sync calls are not charged)',
+      'curl -sS -X POST "https://api.everyinfra.com/api/v1/social/reddit/subreddit_posts" \\',
+      '  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\',
+      '  -H "Content-Type: application/json" \\',
+      '  -d \'{"subreddit":"MachineLearning","sort":"hot"}\''
+    ].join("\n");
+
+    const MCP_CODE = [
+      '{',
+      '  "mcpServers": {',
+      '    "everyinfra": {',
+      '      "url": "https://api.everyinfra.com/mcp",',
+      '      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }',
+      '    }',
+      '  }',
+      '}',
+      '// 26 sync Reddit routes (24 at $0.56-$0.79/1K) + 184 platforms behind 1 MCP URL'
+    ].join("\n");
+
+    function update() {
+      const src = $("prawIn").value || "";
+      const postK = Math.max(0, Number($("pPostK").value) || 0);
+      const srchK = Math.max(0, Number($("pSrchK").value) || 0);
+      const matches = RULES.filter(r => r.rx.test(src));
+
+      const okCnt = matches.filter(m => m.status === "ok").length;
+      const warnCnt = matches.filter(m => m.status === "warn").length;
+      const writeCnt = matches.filter(m => m.status === "no").length;
+      const moCost = postK * 0.56 + srchK * 0.79;
+      const daysLeft = Math.max(0, Math.ceil((Date.parse("2027-01-12T00:00:00Z") - Date.now()) / 86400000));
+
+      $("kpiGrid").innerHTML = [
+        '<div class="kpi hi"><div class="k">Est. Monthly USD ($0/mo floor)</div><div class="v">' + fmtUsd(moCost) + '</div></div>',
+        '<div class="kpi"><div class="k">Migratable Read-Only Calls</div><div class="v">' + okCnt + ' detected</div></div>',
+        '<div class="kpi"><div class="k">High-Tier / Write Warnings</div><div class="v">' + warnCnt + ' price · ' + writeCnt + ' write</div></div>',
+        '<div class="kpi"><div class="k">Days to 2027-01-12 Cutoff</div><div class="v">' + daysLeft + 'd</div></div>'
+      ].join("");
+
+      $("scanBody").innerHTML = matches.length
+        ? matches.map(m => '<tr><td><code>' + m.label + '</code></td><td><span class="pill ' + m.status + '">' + m.tag + '</span></td><td><code>' + m.action + '</code></td><td>' + m.rate + '</td></tr>').join("")
+        : '<tr><td colspan="4">Paste a Python PRAW snippet above to inspect impacted calls.</td></tr>';
+
+      if (tab === "shim") $("codeOut").textContent = SHIM_CODE;
+      else if (tab === "curl") $("codeOut").textContent = CURL_CODE;
+      else $("codeOut").textContent = MCP_CODE;
+    }
+
+    document.querySelectorAll(".preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $("prawIn").value = SAMPLES[btn.dataset.sample];
+        update();
+      });
+    });
+    ["prawIn","pPostK","pSrchK"].forEach(id => $(id).addEventListener("input", update));
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tab = btn.dataset.tab;
+        update();
+      });
+    });
+    $("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("codeOut").textContent);
+      $("copyBtn").textContent = COPIED_LBL;
+      setTimeout(() => { $("copyBtn").textContent = COPY_LBL; }, 1400);
+    });
+    $("copyLlmBtn").addEventListener("click", () => {
+      const brief = [
+        "# Reddit 2027-01-12 PRAW Read-Only Migration Plan (EveryInfra)",
+        "- Cutoff: 2027-01-12 unapproved Data API revocation (2027-03 full shutdown); Devvit cannot run external Python cron jobs.",
+        "- Read-Only Pricing: 24/26 sync Reddit routes at $0.56-$0.79/1K ($0/mo; Failed synchronous calls are not charged). High-tier alert: user_comments $32.40/1K, painpoint $72.00/1K.",
+        "- Scope boundary: Public read-only only; keep .submit/.reply/.mod on official Reddit OAuth/Devvit.",
+        "- Docs: https://everyinfra.com/en/reddit-api?ref=g2-praw-audit-0112",
+        "",
+        "## 50-Line Read-Only Python Shim",
+        "```python",
+        SHIM_CODE,
+        "```"
+      ].join("\n");
+      navigator.clipboard.writeText(brief);
+      $("copyLlmBtn").textContent = LLM_OK;
+      setTimeout(() => { $("copyLlmBtn").textContent = LLM_LBL; }, 1500);
+    });
+    update();
+  })();
+  </script>
+</body>
+</html>
