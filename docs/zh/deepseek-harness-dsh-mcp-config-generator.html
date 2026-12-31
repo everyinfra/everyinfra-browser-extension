@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeepSeek Harness (dsh) cordis.patch.yml 与 toolLoading: on-demand MCP 配置生成器 · EveryInfra</title>
+  <meta name="description" content="免费免登录 2027 生成器：10 秒勾选小红书/抖音/B站/亚马逊/X/AI 搜索，一键生成 @deepseek-ai/dsh-mcp-client 生产级 cordis.patch.yml（原生 toolLoading: on-demand 避免上下文 Schema 膨胀）与 dsh v0.4.0 Connectors 配置。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/deepseek-harness-dsh-mcp-config-generator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/deepseek-harness-dsh-mcp-config-generator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DeepSeek Harness (dsh) cordis.patch.yml 与 toolLoading: on-demand MCP 配置生成器 · EveryInfra" />
+  <meta property="og:description" content="免费免登录 2027 生成器：10 秒勾选小红书/抖音/B站/亚马逊/X/AI 搜索，一键生成 @deepseek-ai/dsh-mcp-client 生产级 cordis.patch.yml（原生 toolLoading: on-demand 避免上下文 Schema 膨胀）与 dsh v0.4.0 Connectors 配置。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/zh/deepseek-harness-dsh-mcp-config-generator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeepSeek Harness (dsh) cordis.patch.yml 与 toolLoading: on-demand MCP 配置生成器 · EveryInfra" />
+  <meta name="twitter:description" content="免费免登录 2027 生成器：10 秒勾选小红书/抖音/B站/亚马逊/X/AI 搜索，一键生成 @deepseek-ai/dsh-mcp-client 生产级 cordis.patch.yml（原生 toolLoading: on-demand 避免上下文 Schema 膨胀）与 dsh v0.4.0 Connectors 配置。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "DeepSeek Harness (dsh) cordis.patch.yml 与按需加载 MCP 配置生成器", "url": "https://everyinfra.github.io/everyinfra-browser-extension/zh/deepseek-harness-dsh-mcp-config-generator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "免费免登录 2027 生成器：10 秒勾选小红书/抖音/B站/亚马逊/X/AI 搜索，一键生成 @deepseek-ai/dsh-mcp-client 生产级 cordis.patch.yml（原生 toolLoading: on-demand 避免上下文 Schema 膨胀）与 dsh v0.4.0 Connectors 配置。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/mcp-server"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I connect EveryInfra MCP to DeepSeek Harness (dsh) without bloating context tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Add @deepseek-ai/dsh-mcp-client in cordis.patch.yml with transport: streamable-http, url: https://api.everyinfra.com/mcp, and toolLoading: on-demand, then run dsh --patch cordis.patch.yml (or enable Experimental Plugins -> Connectors in dsh v0.3+/v0.4.0 Desktop). On-demand loading prevents injecting all 1,913 capability schemas into every turn."}}, {"@type": "Question", "name": "How do I verify my EveryInfra API key inside DeepSeek Harness?", "acceptedAnswer": {"@type": "Answer", "text": "Start a new chat and ask DeepSeek Harness to run everyinfra_get_account to check your balance. Checking your balance is free, and it confirms your Bearer token is configured properly since Test connection alone checks unauthenticated tools/list."}}]}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#4f46e5; --accent2:#0f766e; --warnbg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .back { color:var(--accent); text-decoration:none; font-weight:600; font-size:14px; }
+    .langs a { color:var(--muted); text-decoration:none; font-size:12px; margin-left:8px; padding:3px 7px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+    .langs a.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .hero-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px; }
+    .badge { display:inline-block; background:#eef2ff; color:#3730a3; border:1px solid #c7d2fe; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; }
+    .llm-btn { padding:7px 13px; border-radius:8px; border:1px solid #c7d2fe; background:#eef2ff; color:#3730a3; font-weight:700; font-size:12.5px; cursor:pointer; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; letter-spacing:-0.02em; }
+    .sub { margin:0 0 20px; color:var(--muted); font-size:15px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-bottom:14px; }
+    label { display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px; }
+    input[type="number"], input[type="text"], select { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    .checks { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:9px; margin-top:8px; }
+    .chk { display:flex; align-items:flex-start; gap:8px; padding:9px 11px; border:1px solid var(--line); border-radius:9px; background:#f8fafc; font-size:13px; cursor:pointer; }
+    .chk input { margin-top:3px; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .kpi.hi { background:#eef2ff; border-color:#a5b4fc; }
+    .kpi .k { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .v { font-size:21px; font-weight:800; margin-top:4px; color:var(--ink); }
+    .kpi.hi .v { color:#3730a3; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:7px 12px; border:1px solid var(--line); background:#f8fafc; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .copy-btn { padding:6px 13px; border:none; border-radius:7px; background:var(--accent); color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td { text-align:left; padding:9px; border-bottom:1px solid var(--line); }
+    th { background:#f1f5f9; font-weight:700; color:#334155; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13.5px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.ind { background:var(--accent); color:#fff; border-color:var(--accent); }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← 返回全部 68 款免费工具</a>
+      <nav class="langs" aria-label="Languages">
+        <a href="https://everyinfra.github.io/everyinfra-browser-extension/deepseek-harness-dsh-mcp-config-generator.html" class="">en</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/deepseek-harness-dsh-mcp-config-generator.html" class="cur">zh-Hans</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/deepseek-harness-dsh-mcp-config-generator.html" class="">ja</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/deepseek-harness-dsh-mcp-config-generator.html" class="">ko</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/deepseek-harness-dsh-mcp-config-generator.html" class="">de</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/deepseek-harness-dsh-mcp-config-generator.html" class="">pt-BR</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/deepseek-harness-dsh-mcp-config-generator.html" class="">pl</a>
+      </nav>
+    </div>
+
+    <div class="hero-bar">
+      <span class="badge">工具 #68 · DeepSeek Harness (dsh v0.4.0) · toolLoading: on-demand 配置生成器</span>
+      <button type="button" class="llm-btn" id="copyLlmBtn">一键复制喂给 LLM (Copy for LLM)</button>
+    </div>
+    <h1>DeepSeek Harness (dsh) cordis.patch.yml 与按需加载 MCP 配置生成器</h1>
+    <p class="sub">10 秒勾选所需平台（AI 搜索、小红书、抖音、B站、Amazon、X/Twitter、Reddit），一键生成带原生 toolLoading: on-demand 的 cordis.patch.yml（告别 184 平台 / 1,913 能力 + 17 AI 搜索 Schema 撑爆上下文）、dsh 桌面端 Connectors 步骤与美元成本估算。同步调用失败不收费（Failed synchronous calls are not charged）。</p>
+
+    <section class="card">
+      <h2>1. 配置 DeepSeek Harness (dsh) 参数与勾选目标平台</h2>
+      <div class="grid2">
+        <div>
+          <label for="dSrv">MCP serverName（工具命名空间 mcp__<名称>__*）</label>
+          <input id="dSrv" type="text" value="everyinfra" />
+        </div>
+        <div>
+          <label for="dLoad">toolLoading 加载模式（控制上下文 Token 占用）</label>
+          <select id="dLoad">
+            <option value="on-demand" selected>on-demand (Recommended · zero schema bloat)</option>
+            <option value="eager">eager (loads schemas immediately)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dAuth">鉴权方式（Headers / Bearer）</label>
+          <select id="dAuth">
+            <option value="env" selected>Env Var (!!js process.env.EVERYINFRA_API_KEY)</option>
+            <option value="bearer">Literal Bearer Header (Desktop Connectors)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dVolK">每个勾选平台预计月调用量（千次 / 月）</label>
+          <input id="dVolK" type="number" min="0.1" max="5000" step="0.5" value="5" />
+        </div>
+      </div>
+
+      <label>勾选你的 dsh Agent 需要的平台（自动生成提示词与美元月成本）：</label>
+      <div class="checks" id="platChecks">
+        <label class="chk"><input type="checkbox" value="web_search" checked /><span><strong>AI Web Search</strong><br/><code>search/web</code> · $0.694/1K</span></label>
+        <label class="chk"><input type="checkbox" value="deep_search" checked /><span><strong>AI Deep Search</strong><br/><code>search/deep</code> · $1.39/1K</span></label>
+        <label class="chk"><input type="checkbox" value="xhs" checked /><span><strong>Xiaohongshu</strong><br/><code>search/note</code> $5.56/1K · <code>transcript</code> $16.67/1K</span></label>
+        <label class="chk"><input type="checkbox" value="douyin" checked /><span><strong>Douyin</strong><br/><code>transcript</code> · $0.56/1K</span></label>
+        <label class="chk"><input type="checkbox" value="bilibili" checked /><span><strong>Bilibili</strong><br/><code>subtitles</code> $0.79/1K · <code>transcript</code> $24/1K</span></label>
+        <label class="chk"><input type="checkbox" value="amazon" /><span><strong>Amazon</strong><br/><code>amazon.search</code> · $2.24/1K</span></label>
+        <label class="chk"><input type="checkbox" value="twitter" /><span><strong>X / Twitter</strong><br/><code>twitter.search</code> · $0.79/1K</span></label>
+        <label class="chk"><input type="checkbox" value="reddit" /><span><strong>Reddit</strong><br/><code>subreddit_posts</code> · $0.56/1K</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-hdr">
+        <h2 style="margin:0;">2. 实时生成的配置、Connectors 步骤与月度美元估算</h2>
+        <button type="button" class="copy-btn" id="copyBtn">复制当前代码</button>
+      </div>
+      <div class="kpis" id="kpiGrid"></div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="yaml">cordis.patch.yml (CLI)</button>
+        <button type="button" class="tab" data-tab="connectors">dsh v0.4.0 Connectors (GUI)</button>
+        <button type="button" class="tab" data-tab="prompt">Agent Skill Prompt</button>
+        <button type="button" class="tab" data-tab="verify">Verify Key (Free)</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section class="card">
+      <h2>3. DeepSeek Harness (dsh) MCP 常见排障 4 连表</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Symptom</th>
+              <th>Root Cause &amp; Exact Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>401 Unauthorized</code> or balance check fails</td><td>Check <code>!!js</code> quotes &amp; single space after <code>Bearer </code>; verify key with free <code>everyinfra_get_account</code> (Test connection alone checks unauthenticated <code>tools/list</code>).</td></tr>
+            <tr><td>Tools missing in chat</td><td>Start a fresh chat after enabling Connectors, or confirm CLI path <code>dsh --patch cordis.patch.yml</code> (namespace <code>mcp__everyinfra__*</code>).</td></tr>
+            <tr><td>High LLM token usage before turn #1</td><td>Keep <code>toolLoading: on-demand</code> enabled so DeepSeek Harness loads schemas lazily instead of dumping all 1,913 capabilities upfront.</td></tr>
+            <tr><td>Short video URL rejected</td><td>Expand short Douyin URLs to full <code>www.douyin.com/video/&lt;id&gt;</code> and keep <code>xsec_token</code> on Xiaohongshu links. Failed synchronous calls are not charged.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lim-box">
+      <h3>诚实边界与 2 条中立短板披露（接入前必看）</h3>
+      <ul>
+        <li><strong>Connectors 图形页需 <code>dsh v0.3+ / v0.4.0</code>，且“测试连接”绿灯不代表 Key 一定正确：</strong>因免鉴权 <code>tools/list</code> 也会返绿，保存后务必新开对话调用免费查余额工具 <code>everyinfra_get_account</code> 实测验 Key；旧版 <code>dsh</code> 请用命令行 <code>dsh --patch cordis.patch.yml</code>。</li>
+        <li><strong>高价专项端点与 DeepSeek 模型 Token 分别计费：</strong>EveryInfra 按美元按量覆盖 184 平台公开只读数据（其中 <code>xiaohongshu.transcript</code> $0.0167/次、<code>bilibili.transcript</code> $0.024/次等专项端点高于 $0.56/1K 起步价）；DeepSeek 大模型自身 Token 费用由模型方另算。</li>
+      </ul>
+    </section>
+
+    <div class="ctas">
+      <a class="btn pri" href="https://everyinfra.com/en/mcp-server?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">EveryInfra Remote MCP 服务 ↗</a>
+      <a class="btn ind" href="https://everyinfra.com/en/prepaid?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">$10 预付秒拿 API Key ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">主站全目录 184 平台计算器 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">查看 API 与 MCP 文档 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/pricing?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">USD Pricing ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/search/web?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">AI Web Search ($0.694/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/search/deep?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">AI Deep Search ($1.39/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/xiaohongshu-api?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">Xiaohongshu API ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/douyin-api?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">Douyin API ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/bilibili-api?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">Bilibili API ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/amazon-api?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">Amazon API ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/twitter-api?ref=g2-dsh-cfg-0101" target="_blank" rel="noopener">X / Twitter API ↗</a>
+    </div>
+
+    <footer>零遥测 · EveryInfra LLC 运营 · 184 平台 · 1,913 数据能力 + 17 AI 搜索工具 · $10 预付美元按量（$0/月）· 同步调用失败不收费（Failed synchronous calls are not charged）。</footer>
+  </div>
+
+  <script>
+  (() => {
+    const COPY_LBL = "\u590d\u5236\u5f53\u524d\u4ee3\u7801";
+    const COPIED_LBL = "\u5df2\u590d\u5236\uff01";
+    const LLM_LBL = "\u4e00\u952e\u590d\u5236\u5582\u7ed9 LLM (Copy for LLM)";
+    const LLM_OK = "\u5df2\u590d\u5236 LLM \u914d\u7f6e\u5305\uff01";
+    let tab = "yaml";
+
+    const PLATS = {
+      web_search: { name: "AI Web Search", rate: 0.694, call: 'web_search(query="DeepSeek Harness v0.4.0", num=5)' },
+      deep_search: { name: "AI Deep Search", rate: 1.39, call: 'deep_search(query="2027 web data api pricing")' },
+      xhs: { name: "Xiaohongshu", rate: 5.556, call: 'everyinfra_call_api(platform="xiaohongshu", action="search", params={"keyword":"deepseek harness"})' },
+      douyin: { name: "Douyin", rate: 0.556, call: 'everyinfra_call_api(platform="douyin", action="transcript", params={"url":"https://www.douyin.com/video/..."})' },
+      bilibili: { name: "Bilibili", rate: 0.792, call: 'everyinfra_call_api(platform="bilibili", action="subtitles", params={"url":"https://www.bilibili.com/video/BV..."})' },
+      amazon: { name: "Amazon", rate: 2.236, call: 'everyinfra_call_api(platform="amazon", action="search", params={"keyword":"mechanical keyboard"})' },
+      twitter: { name: "X / Twitter", rate: 0.792, call: 'everyinfra_call_api(platform="twitter", action="search", params={"keyword":"deepseek harness"})' },
+      reddit: { name: "Reddit", rate: 0.556, call: 'everyinfra_call_api(platform="reddit", action="subreddit_posts", params={"subreddit":"LocalLLaMA"})' }
+    };
+
+    const $ = id => document.getElementById(id);
+    const fmtUsd = n => n < 1 ? "$" + n.toFixed(3) : n < 100 ? "$" + n.toFixed(2) : "$" + Math.round(n).toLocaleString("en-US");
+    const cleanSrv = s => String(s || "").replace(/[^a-zA-Z0-9_-]/g, "") || "everyinfra";
+
+    function getState() {
+      const srv = cleanSrv($("dSrv").value);
+      const load = $("dLoad").value;
+      const auth = $("dAuth").value;
+      const volK = Math.max(0.1, Number($("dVolK").value) || 5);
+      const sel = Array.from(document.querySelectorAll("#platChecks input:checked")).map(i => i.value);
+      const picked = sel.length ? sel : ["web_search"];
+      const moCost = picked.reduce((acc, k) => acc + volK * PLATS[k].rate, 0);
+      return { srv, load, auth, volK, picked, moCost };
+    }
+
+    function buildYaml(st) {
+      const authLine = st.auth === "env"
+        ? "      Authorization: !!js '`Bearer ${process.env.EVERYINFRA_API_KEY}`'"
+        : "      Authorization: 'Bearer YOUR_EVERYINFRA_API_KEY'";
+      return [
+        "# cordis.patch.yml — DeepSeek Harness (@deepseek-ai/dsh-mcp-client)",
+        "# Run: dsh --patch cordis.patch.yml",
+        "- id: mcp-" + st.srv,
+        "  name: '@deepseek-ai/dsh-mcp-client'",
+        "  config:",
+        "    serverName: " + st.srv,
+        "    transport: streamable-http",
+        "    url: https://api.everyinfra.com/mcp",
+        "    toolLoading: " + st.load,
+        "    headers:",
+        authLine
+      ].join("\n");
+    }
+
+    function buildConnectors(st) {
+      return [
+        "# DeepSeek Harness Desktop (dsh v0.3+ / v0.4.0) — Connectors GUI",
+        "1. Plugins -> Installed -> Experimental plugins -> Enable [Connectors]",
+        "2. Open [Connectors] -> Click [Add MCP server]:",
+        "   - Name:           " + st.srv,
+        "   - Connection:     URL (Streamable HTTP)",
+        "   - URL:            https://api.everyinfra.com/mcp",
+        "   - Authentication: Bearer token (or Header Authorization: Bearer YOUR_KEY)",
+        "3. Save -> Click [Test connection] (confirms ~12 discovered MCP tools)",
+        "4. Open a fresh chat -> run free check: everyinfra_get_account",
+        "   (Test connection checks tools/list only; balance check verifies your key for $0)"
+      ].join("\n");
+    }
+
+    function buildPrompt(st) {
+      const lines = st.picked.map(k => "- " + PLATS[k].name + ": " + PLATS[k].call);
+      return [
+        "Use the MCP server '" + st.srv + "' (namespace mcp__" + st.srv + "__*) for live web & platform data.",
+        "Allowed calls for this workflow (1 call per target URL/query, no blind retry loops):",
+        ...lines,
+        "Rules:",
+        "1. Keep toolLoading: " + st.load + " so schemas stay lean.",
+        "2. On any error, return the exact error message instead of looping retries.",
+        "3. Billing note: EveryInfra charges USD pay-as-you-go ($0/mo); Failed synchronous calls are not charged."
+      ].join("\n");
+    }
+
+    function buildVerify(st) {
+      return [
+        "# Step 1: Zero-cost API key verification inside DeepSeek Harness chat",
+        "Call mcp__" + st.srv + "__everyinfra_get_account and report my USD balance.",
+        "",
+        "# Step 2: Single read-only live smoke test ($0.000694)",
+        'Call EveryInfra web search for "DeepSeek Harness v0.4.0" and return the top 5 URLs with timestamps.',
+        "",
+        "# CLI launch with persistent patch",
+        "export EVERYINFRA_API_KEY='YOUR_KEY'",
+        "dsh --patch cordis.patch.yml"
+      ].join("\n");
+    }
+
+    function update() {
+      const st = getState();
+      const ctxNote = st.load === "on-demand" ? "Lean (~0 idle bloat)" : "Eager (higher tokens)";
+      $("kpiGrid").innerHTML = [
+        '<div class="kpi hi"><div class="k">Estimated Monthly USD ($0/mo base)</div><div class="v">' + fmtUsd(st.moCost) + '</div></div>',
+        '<div class="kpi"><div class="k">Selected Platforms / Total Calls</div><div class="v">' + st.picked.length + ' · ' + (st.picked.length * st.volK).toFixed(1) + 'K/mo</div></div>',
+        '<div class="kpi"><div class="k">Context Schema Mode</div><div class="v" style="font-size:16px;">' + ctxNote + '</div></div>',
+        '<div class="kpi"><div class="k">Catalog Behind 1 MCP URL</div><div class="v" style="font-size:16px;">184 · 1,913 + 17</div></div>'
+      ].join("");
+
+      if (tab === "yaml") $("codeOut").textContent = buildYaml(st);
+      else if (tab === "connectors") $("codeOut").textContent = buildConnectors(st);
+      else if (tab === "prompt") $("codeOut").textContent = buildPrompt(st);
+      else $("codeOut").textContent = buildVerify(st);
+    }
+
+    ["dSrv","dLoad","dAuth","dVolK"].forEach(id => $(id).addEventListener("input", update));
+    document.querySelectorAll("#platChecks input").forEach(el => el.addEventListener("change", update));
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tab = btn.dataset.tab;
+        update();
+      });
+    });
+    $("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("codeOut").textContent);
+      $("copyBtn").textContent = COPIED_LBL;
+      setTimeout(() => { $("copyBtn").textContent = COPY_LBL; }, 1400);
+    });
+    $("copyLlmBtn").addEventListener("click", () => {
+      const st = getState();
+      const brief = [
+        "# EveryInfra MCP Setup for DeepSeek Harness (dsh)",
+        "- Endpoint: https://api.everyinfra.com/mcp (Streamable HTTP, 184 platforms / 1,913 capabilities + 17 AI search tools)",
+        "- Pricing: USD pay-as-you-go ($0/mo, from $0.56/1K; Failed synchronous calls are not charged)",
+        "- Docs: https://everyinfra.com/en/mcp-server?ref=g2-dsh-cfg-0101",
+        "",
+        "## cordis.patch.yml",
+        "```yaml",
+        buildYaml(st),
+        "```",
+        "",
+        "## Desktop Connectors (dsh v0.3+ / v0.4.0)",
+        buildConnectors(st),
+        "",
+        "## Verification",
+        buildVerify(st)
+      ].join("\n");
+      navigator.clipboard.writeText(brief);
+      $("copyLlmBtn").textContent = LLM_OK;
+      setTimeout(() => { $("copyLlmBtn").textContent = LLM_LBL; }, 1500);
+    });
+
+    update();
+  })();
+  </script>
+</body>
+</html>
