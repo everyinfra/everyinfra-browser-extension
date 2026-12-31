@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Search & Web Reader API Cost Calculator (17 Tools vs Google CSE 410 / SerpApi / Tavily / Exa / Firecrawl) · EveryInfra</title>
+  <meta name="description" content="Free zero-login 2027 AI Search & Web Reader API TCO calculator: compare all 17 live EveryInfra AI search tools ($0.694/1K Standard, $1.39/1K Deep Semantic, $2.78/1K Cross-Check, $0/mo) against Google CSE 403/410 sunset, SerpApi, Tavily, Exa & Firecrawl. 184 platforms · 1,913 data capabilities + 17 AI search tools.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/ai-search-web-reader-17-tools-tco-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/ai-search-web-reader-17-tools-tco-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Search & Web Reader API Cost Calculator (17 Tools vs Google CSE 410 / SerpApi / Tavily / Exa / Firecrawl) · EveryInfra">
+  <meta property="og:description" content="Free zero-login 2027 AI Search & Web Reader API TCO calculator: compare all 17 live EveryInfra AI search tools ($0.694/1K Standard, $1.39/1K Deep Semantic, $2.78/1K Cross-Check, $0/mo) against Google CSE 403/410 sunset, SerpApi, Tavily, Exa & Firecrawl. 184 platforms · 1,913 data capabilities + 17 AI search tools.">
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ai-search-web-reader-17-tools-tco-calculator.html">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Search & Web Reader API Cost Calculator (17 Tools TCO)", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ai-search-web-reader-17-tools-tco-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "Free zero-login 2027 AI Search & Web Reader API TCO calculator: compare all 17 live EveryInfra AI search tools ($0.694/1K Standard, $1.39/1K Deep Semantic, $2.78/1K Cross-Check, $0/mo) against Google CSE 403/410 sunset, SerpApi, Tavily, Exa & Firecrawl. 184 platforms · 1,913 data capabilities + 17 AI search tools."}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#0f766e; --brand2:#1d4ed8; --warnbg:#fffbeb; --okbg:#ecfdf5; --badbg:#fef2f2; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:1080px; margin:0 auto; padding:22px 18px 56px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .topbar a { color:var(--brand2); text-decoration:none; font-weight:600; }
+    .hero { background:linear-gradient(135deg,#0f172a,#134e4a); color:#fff; border-radius:16px; padding:26px 24px; margin-bottom:20px; }
+    .badge { display:inline-block; background:rgba(20,184,166,.22); border:1px solid rgba(94,234,212,.45); color:#ccfbf1; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    .hero h1 { margin:0 0 10px; font-size:clamp(22px,3.2vw,31px); line-height:1.22; }
+    .hero p { margin:0 0 16px; color:#cbd5e1; font-size:14.5px; max-width:880px; }
+    .hero-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .ctrl { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+    .ctrl label { display:flex; justify-content:space-between; font-size:13px; font-weight:600; gap:8px; margin-bottom:6px; }
+    .ctrl input[type=range] { width:100%; accent-color:var(--brand); }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .pbtn { border:1px solid #cbd5e1; background:#fff; color:#0f172a; padding:6px 11px; border-radius:8px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .pbtn:hover { border-color:var(--brand); color:var(--brand); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { border:1px solid var(--line); border-radius:12px; padding:14px; background:#f8fafc; }
+    .kpi.hi { background:var(--okbg); border-color:#5eead4; }
+    .kpi.bad { background:var(--badbg); border-color:#fca5a5; }
+    .kpi .kl { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .kv { font-size:24px; font-weight:800; margin:4px 0 2px; }
+    .kpi .ks { font-size:12px; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:#f1f5f9; font-weight:700; font-size:12px; color:#334155; }
+    .tbl-wrap { overflow-x:auto; }
+    .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:700; }
+    .pill.ok { background:#dcfce7; color:#166534; }
+    .pill.dead { background:#fee2e2; color:#991b1b; }
+    .pill.est { background:#fef3c7; color:#92400e; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { border:1px solid var(--line); background:#f8fafc; padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; background:#0f172a; color:#e2e8f0; padding:14px; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap; }
+    .copy-btn { border:1px solid #0f766e; background:#0f766e; color:#fff; padding:7px 13px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .rel-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin-bottom:18px; }
+    .rel { display:block; padding:11px; border:1px solid var(--line); border-radius:10px; background:#fff; text-decoration:none; color:var(--ink); font-size:12.5px; }
+    .rel strong { display:block; color:#1d4ed8; margin-bottom:3px; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 14px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13px; }
+    .btn.pri { background:#14b8a6; color:#042f2e; }
+    .btn.sec { background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); }
+    .btn.out { background:#fff; color:#0f172a; border:1px solid #cbd5e1; }
+    footer { font-size:12.5px; color:var(--muted); text-align:center; padding-top:12px; border-top:1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">← All 76 Free Tools</a>
+      <div><strong>en</strong> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/ai-search-web-reader-17-tools-tco-calculator.html">zh-Hans</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/ai-search-web-reader-17-tools-tco-calculator.html">ja</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/ai-search-web-reader-17-tools-tco-calculator.html">ko</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/ai-search-web-reader-17-tools-tco-calculator.html">de</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/ai-search-web-reader-17-tools-tco-calculator.html">pt-BR</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/ai-search-web-reader-17-tools-tco-calculator.html">pl</a></div>
+    </div>
+
+    <header class="hero">
+      <div class="badge">Tool #76 · 499 Pages · 17 Live AI Search Tools · Google CSE 410 & SerpApi Failover</div>
+      <h1>AI Search & Web Reader API Cost Calculator (17 Tools TCO)</h1>
+      <p>Replace Google Custom Search JSON API (HTTP 403/410 sunset on Jan 1, 2027) and compare all 17 live EveryInfra AI search & web reader tools ($0.694/1K Standard, $1.39/1K Deep Semantic, $2.78/1K Cross-Check) against SerpApi, Tavily, Exa, and Firecrawl. 184 platforms · 1,913 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+      <div class="hero-actions">
+        <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">Instant $10 Prepaid Key ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/ai-search?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">Explore 17 AI Search Tools ↗</a>
+        <a class="btn sec" href="https://everyinfra.com/en/alternatives/google-custom-search?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">Google CSE 410 Migration Guide ↗</a>
+        <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">Copy 17-Tool AI Search Stack for LLM</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Configure Monthly Search, Web Reader, Deep/Verify & Retry Volume</h2>
+      <div class="sliders">
+        <div class="ctrl">
+          <label for="s-search"><span>Standard Search calls / mo (web, news, forum, scholar, shopping, places, media, lens, suggest — thousands)</span><strong id="v-search">50K</strong></label>
+          <input id="s-search" type="range" min="0" max="500" step="5" value="50">
+        </div>
+        <div class="ctrl">
+          <label for="s-read"><span>Web Reader & Crawl calls / mo (read, crawl, map, deep, similar, harvest — thousands)</span><strong id="v-read">30K</strong></label>
+          <input id="s-read" type="range" min="0" max="500" step="5" value="30">
+        </div>
+        <div class="ctrl">
+          <label for="s-deep"><span>Deep Semantic (mode=deep, $1.39/1K) calls / mo (thousands)</span><strong id="v-deep">5K</strong></label>
+          <input id="s-deep" type="range" min="0" max="100" step="1" value="5">
+        </div>
+        <div class="ctrl">
+          <label for="s-xchk"><span>Anti-Hallucination Cross-Check (crosscheck, $2.78/1K) calls / mo (thousands)</span><strong id="v-xchk">2K</strong></label>
+          <input id="s-xchk" type="range" min="0" max="50" step="1" value="2">
+        </div>
+        <div class="ctrl">
+          <label for="s-fail"><span>Upstream HTTP 429 / empty-page retry overhead (%)</span><strong id="v-fail">15%</strong></label>
+          <input id="s-fail" type="range" min="0" max="40" step="1" value="15">
+        </div>
+      </div>
+      <div class="presets">
+        <button class="pbtn" type="button" onclick="applyPreset(20,10,2,1,12)">RAG Startup (33K/mo)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(50,30,5,2,15)">Google CSE Replacement (87K/mo)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(200,120,20,10,20)">Autonomous Agent Fleet (350K/mo)</button>
+        <button class="pbtn" type="button" onclick="applyPreset(10,50,15,5,10)">Deep Research &amp; Fact-Check (80K/mo)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Monthly TCO Comparison: EveryInfra 17 Tools vs Google CSE 410 / SerpApi / Tavily / Exa / Firecrawl (USD)</h2>
+      <div class="kpis" id="kpi-row"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Provider / Stack</th><th>Status &amp; Billing Model</th><th>Effective Monthly USD</th><th>vs EveryInfra</th><th>Coverage Notes</th></tr>
+          </thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+      <div class="ctas">
+        <a class="btn out" href="https://everyinfra.com/en/pricing?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">Official USD Pricing ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/alternatives/serpapi?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">EveryInfra vs SerpApi ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/alternatives/firecrawl?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">EveryInfra vs Firecrawl ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/alternatives/brightdata?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">EveryInfra vs Bright Data ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/mcp-server?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">Remote MCP Server ↗</a>
+        <a class="btn out" href="https://everyinfra.com/en/docs?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer">API Docs ↗</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-head">
+        <h2 style="margin:0;">3. Copy-Ready Drop-In Migration Code (Python · Node.js · n8n · Remote MCP)</h2>
+        <button id="btn-copy" class="copy-btn" type="button">Copy Code</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" type="button" data-tab="py">Python</button>
+        <button class="tab" type="button" data-tab="js">Node.js</button>
+        <button class="tab" type="button" data-tab="n8n">n8n HTTP Node</button>
+        <button class="tab" type="button" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="code-box"></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. All 17 Live AI Search & Web Reader Tools (Verified /api/v1/search/tools Pricing)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>Tool ID</th><th>Category</th><th>Live USD / 1K</th><th>Billing Tier</th><th>Params</th><th>Primary Use Case</th></tr>
+          </thead>
+          <tbody>
+          <tr><td><code>web</code></td><td>Search</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, site, location, after, before, page, num</code></td><td>General web search with site/country/date filters & pagination</td></tr>
+          <tr><td><code>read</code></td><td>Reader</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>url</code></td><td>URL-to-clean-text extraction with automatic multi-tier fallback</td></tr>
+          <tr><td><code>crawl</code></td><td>Reader</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>url, num, instructions</code></td><td>Multi-page site crawl with natural-language page filtering</td></tr>
+          <tr><td><code>map</code></td><td>Reader</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>url, num</code></td><td>Fast site URL discovery without full page body fetch</td></tr>
+          <tr><td><code>deep</code></td><td>Search</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, num, full</code></td><td>Deep search with structured summaries or full text (full=true)</td></tr>
+          <tr><td><code>semantic</code></td><td>Neural</td><td><strong>$0.694/1K</strong></td><td>Standard / Deep $1.39</td><td><code>q, num, mode</code></td><td>Natural-language semantic discovery ($1.39/1K with mode=deep)</td></tr>
+          <tr><td><code>crosscheck</code></td><td>Verify</td><td><strong>$2.778/1K</strong></td><td>4x Multi-Chain</td><td><code>q, num, since, read_top, depth, mechanisms</code></td><td>Parallel 4-mechanism anti-hallucination fact verification (billed by succeeded chains)</td></tr>
+          <tr><td><code>similar</code></td><td>Neural</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>url, num</code></td><td>Find semantically similar pages from any reference URL</td></tr>
+          <tr><td><code>news</code></td><td>Search</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, num</code></td><td>Real-time news article search</td></tr>
+          <tr><td><code>forum</code></td><td>Search</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, num, sites</code></td><td>Human community & forum evidence search</td></tr>
+          <tr><td><code>scholar</code></td><td>Research</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, num, kind</code></td><td>Academic literature & patent search (kind=patents)</td></tr>
+          <tr><td><code>shopping</code></td><td>Commerce</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, num</code></td><td>Product discovery & price comparison</td></tr>
+          <tr><td><code>places</code></td><td>Local</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, location, num</code></td><td>Local business & place search</td></tr>
+          <tr><td><code>media</code></td><td>Visual</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q, kind, num</code></td><td>Keyword image & video search</td></tr>
+          <tr><td><code>lens</code></td><td>Visual</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>url, num</code></td><td>Reverse image lookup from an image URL</td></tr>
+          <tr><td><code>suggest</code></td><td>Search</td><td><strong>$0.694/1K</strong></td><td>Standard</td><td><code>q</code></td><td>Search autocomplete & keyword suggestions</td></tr>
+          <tr><td><code>harvest</code></td><td>Reader</td><td><strong>$0.694/1K</strong></td><td>Standard (Async)</td><td><code>target, fields, num</code></td><td>Structured long-running site extraction when crawl is insufficient</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="rel-row">
+      <a class="rel" href="https://everyinfra.com/en/blog/google-custom-search-json-api-403-410-migration-2027?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer"><strong>Guide (BL-480) · Google CSE 403/410 Migration</strong>Drop-in replacement for the Jan 1, 2027 Google Custom Search sunset.</a>
+      <a class="rel" href="https://everyinfra.com/en/blog/deepseek-harness-mcp-setup-everyinfra-on-demand?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer"><strong>Guide (BL-482) · DeepSeek Harness MCP</strong>Load 17 AI search + 184 platforms on-demand with zero context bloat.</a>
+      <a class="rel" href="https://everyinfra.com/en/blog/http-403-monthly-quota-hard-limit-payg-recovery-2027?ref=g2-aisearch17-0101" target="_blank" rel="noopener noreferrer"><strong>Guide (BL-483) · HTTP 403 Hard-Limit PAYG Recovery</strong>Eliminate mid-month subscription cutoffs with $0/mo non-expiring USD.</a>
+      <a class="rel" href="./deepseek-harness-dsh-mcp-config-generator.html"><strong>#68 · DeepSeek Harness (dsh) MCP Config</strong>Generate cordis.patch.yml with toolLoading: on-demand.</a>
+      <a class="rel" href="./universal-184-platform-mcp-configurator.html"><strong>#70 · Universal 184-Platform MCP</strong>Wire all 17 AI search tools + 184 platforms into dsh/Cursor/Claude/n8n.</a>
+      <a class="rel" href="./ai-agent-api-tco-monthly-quota-403-calculator.html"><strong>#72 · 2027 Agent API TCO &amp; HTTP 403</strong>Audit monthly subscription quota cliffs vs $0/mo PAYG.</a>
+      <a class="rel" href="./serpapi-failover-5-engine-tco-calculator.html"><strong>#74 · SerpApi Failover &amp; 5-Engine TCO</strong>Dual-route Google/Shopping/YouTube/Walmart/Bing failover.</a>
+      <a class="rel" href="./cross-border-ecommerce-10-marketplace-api-calculator.html"><strong>#75 · 10 Cross-Border E-Commerce APIs</strong>Model live USD/1K across 10 marketplaces &amp; 80%+ hybrid SKU refresh.</a>
+    </div>
+
+    <section class="lim-box">
+      <h3>Honest Scope & Neutral Limitations (2 Trade-offs to Know First)</h3>
+      <ul>
+        <li><strong>Public web scope &amp; 2×/4× deep-mode pricing:</strong> <code>read</code>, <code>crawl</code>, and <code>harvest</code> target publicly reachable web pages (no authenticated login-wall scraping, and <code>harvest</code> is an async long-running extractor taking seconds to minutes). Additionally, <code>semantic</code> with <code>mode=deep</code> ($1.39/1K) and <code>crosscheck</code> ($2.78/1K) cost 2× and 4× Standard ($0.694/1K) because they genuinely execute multiple parallel search chains.</li>
+        <li><strong>Prepaid USD balance &amp; no monthly free tier or enterprise SLA:</strong> EveryInfra starts at $10 prepaid USD ($0/mo, balance never expires, failed synchronous calls are not charged), with no recurring free monthly quota, no automatic postpaid net-30 invoicing, and no custom enterprise SLA—set balance alerts and per-key limits before high-volume agent loops.</li>
+      </ul>
+    </section>
+
+    <footer>Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+<script>
+const COPY_TXT = "Copy Code";
+const COPIED_TXT = "Copied!";
+const LLM_TXT = "Copy 17-Tool AI Search Stack for LLM";
+const LLM_COPIED = "LLM Stack Brief Copied!";
+let curTab = "py";
+let lastState = null;
+
+function fmtUsd(v) {
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function applyPreset(s, r, d, x, f) {
+  document.getElementById("s-search").value = s;
+  document.getElementById("s-read").value = r;
+  document.getElementById("s-deep").value = d;
+  document.getElementById("s-xchk").value = x;
+  document.getElementById("s-fail").value = f;
+  recalc();
+}
+
+function buildSnippets(st) {
+  const py = [
+    "import os, requests",
+    "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
+    "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
+    "",
+    "# 1. Standard Web Search ($0.694/1K, $0/mo, failed sync calls not charged)",
+    "r1 = requests.post(\"https://api.everyinfra.com/api/v1/search/web\",",
+    "    headers=HDR, json={\"q\": \"AI agent API pricing 2027\", \"num\": 10}, timeout=25).json()",
+    "",
+    "# 2. Clean URL-to-Text Reader ($0.694/1K, multi-tier fallback)",
+    "r2 = requests.post(\"https://api.everyinfra.com/api/v1/search/read\",",
+    "    headers=HDR, json={\"url\": \"https://everyinfra.com/en/ai-search\"}, timeout=30).json()",
+    "",
+    "# 3. Anti-Hallucination 4-Chain Cross-Check ($2.78/1K, billed by succeeded chains)",
+    "r3 = requests.post(\"https://api.everyinfra.com/api/v1/search/crosscheck\",",
+    "    headers=HDR, json={\"q\": \"Google Custom Search JSON API 2027 status\", \"num\": 5}, timeout=45).json()",
+    "print(len(r1.get(\"results\", [])), len(str(r2)), len(str(r3)))"
+  ].join("\n");
+
+  const js = [
+    "const KEY = process.env.EVERYINFRA_API_KEY;",
+    "const headers = { Authorization: `Bearer ${KEY}`, \"Content-Type\": \"application/json\" };",
+    "",
+    "async function searchAndRead(query, targetUrl) {",
+    "  const [webRes, readRes] = await Promise.all([",
+    "    fetch(\"https://api.everyinfra.com/api/v1/search/web\", {",
+    "      method: \"POST\", headers, body: JSON.stringify({ q: query, num: 10 })",
+    "    }).then(r => r.json()),",
+    "    fetch(\"https://api.everyinfra.com/api/v1/search/read\", {",
+    "      method: \"POST\", headers, body: JSON.stringify({ url: targetUrl })",
+    "    }).then(r => r.json())",
+    "  ]);",
+    "  return { webRes, readRes };",
+    "}",
+    "searchAndRead(\"Google CSE 410 migration\", \"https://everyinfra.com/en/ai-search\").then(console.log);"
+  ].join("\n");
+
+  const n8n = JSON.stringify({
+    name: "EveryInfra 17 AI Search + Web Reader (No Monthly Lock-in)",
+    nodes: [
+      {
+        name: "AI Web Search ($0.694/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/search/web",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"q\": \"AI search API benchmark 2027\", \"num\": 10}"
+        }
+      },
+      {
+        name: "Clean Web Reader ($0.694/1K)",
+        type: "n8n-nodes-base.httpRequest",
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com/api/v1/search/read",
+          sendHeaders: true,
+          headerParameters: { parameters: [{ name: "Authorization", value: "Bearer ={{$env.EVERYINFRA_API_KEY}}" }] },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "{\"url\": \"https://everyinfra.com/en/ai-search\"}"
+        }
+      }
+    ]
+  }, null, 2);
+
+  const mcp = JSON.stringify({
+    mcpServers: {
+      everyinfra: {
+        url: "https://mcp.everyinfra.com/mcp",
+        headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
+        toolLoading: "on-demand",
+        notes: "17 live AI search tools ($0.694/$1.39/$2.78 per 1K) + 184 data platforms (1,913 capabilities), $0/mo, failed sync calls not charged"
+      }
+    }
+  }, null, 2);
+
+  return { py, js, n8n, mcp };
+}
+
+function recalc() {
+  const sK = Number(document.getElementById("s-search").value);
+  const rK = Number(document.getElementById("s-read").value);
+  const dK = Number(document.getElementById("s-deep").value);
+  const xK = Number(document.getElementById("s-xchk").value);
+  const failPct = Number(document.getElementById("s-fail").value);
+  const retryMult = 1 + (failPct / 100);
+
+  document.getElementById("v-search").textContent = sK + "K";
+  document.getElementById("v-read").textContent = rK + "K";
+  document.getElementById("v-deep").textContent = dK + "K";
+  document.getElementById("v-xchk").textContent = xK + "K";
+  document.getElementById("v-fail").textContent = failPct + "%";
+
+  const totalK = sK + rK + dK + xK;
+  // EveryInfra: failed synchronous calls are not charged -> no retry billing tax
+  const eiCost = (sK * 0.694444) + (rK * 0.694444) + (dK * 1.388889) + (xK * 2.777778);
+  // Google CSE (historical $5/1K on search only, HTTP 403/410 sunset 2027-01-01 + 10K/day cap)
+  const gcseCost = (sK + dK + xK) * 5.0 * retryMult;
+  // SerpApi public tiers (~$10/1K blended at scale + $75 floor, search only, retry burn)
+  const serpCost = Math.max(75, (sK + dK + xK) * 10.0 * retryMult);
+  // Tavily public est. ($8/1K basic + $16/1K advanced/deep)
+  const tavilyCost = ((sK + rK) * 8.0 + (dK + xK) * 16.0) * retryMult;
+  // Exa public est. ($5.00/1K search + $1.00/1K text contents)
+  const exaCost = ((sK + dK + xK) * 5.0 + rK * 1.0) * retryMult;
+  // Firecrawl public est. (~$1.20/1K scrape/crawl on reader volume, $16 floor; search requires separate vendor)
+  const firecrawlCost = Math.max(16, rK * 1.2 * retryMult) + (sK + dK + xK) * 5.0 * retryMult;
+
+  const avgLegacy = (serpCost + tavilyCost + exaCost) / 3;
+  const saveUsd = Math.max(0, avgLegacy - eiCost);
+  const savePct = avgLegacy > 0 ? Math.round((saveUsd / avgLegacy) * 100) : 0;
+
+  document.getElementById("kpi-row").innerHTML = [
+    `<div class="kpi hi"><div class="kl">EveryInfra 17 AI Search Tools</div><div class="kv">${fmtUsd(eiCost)}/mo</div><div class="ks">$0/mo floor · 0% retry tax (failed sync calls not charged)</div></div>`,
+    `<div class="kpi"><div class="kl">Blended Legacy Stack (SerpApi/Tavily/Exa est.)</div><div class="kv">${fmtUsd(avgLegacy)}/mo</div><div class="ks">Includes ${failPct}% retry burn on 429/empty responses</div></div>`,
+    `<div class="kpi hi"><div class="kl">Estimated Monthly Savings</div><div class="kv">${fmtUsd(saveUsd)} (${savePct}%)</div><div class="ks">Across ${totalK.toLocaleString()}K total monthly calls</div></div>`,
+    `<div class="kpi bad"><div class="kl">Google CSE JSON API</div><div class="kv">HTTP 403/410</div><div class="ks">Sunset Jan 1, 2027 (was ${fmtUsd(gcseCost)}/mo, 10K/day cap)</div></div>`
+  ].join("");
+
+  const rows = [
+    {
+      name: "<strong>EveryInfra (17 Live AI Search + Reader Tools)</strong>",
+      badge: `<span class="pill ok">LIVE · $0/mo PAYG</span>`,
+      cost: eiCost,
+      diff: "Baseline (1.0x)",
+      note: "All 17 tools in 1 API key + Remote MCP · $0.694/$1.39/$2.78 per 1K · Failed synchronous calls are not charged"
+    },
+    {
+      name: "Google Custom Search JSON API",
+      badge: `<span class="pill dead">SUNSET 2027-01-01 (403/410)</span>`,
+      cost: gcseCost,
+      diff: eiCost > 0 ? (gcseCost / eiCost).toFixed(1) + "x (historical)" : "-",
+      note: "$5/1K + 10K/day hard cap; no clean web reader or cross-check"
+    },
+    {
+      name: "SerpApi (Public Plans)",
+      badge: `<span class="pill est">Subscription $75–$275+/mo</span>`,
+      cost: serpCost,
+      diff: eiCost > 0 ? (serpCost / eiCost).toFixed(1) + "x" : "-",
+      note: "SERP JSON only; excludes web-reader/crawl volume; monthly seat lock-in"
+    },
+    {
+      name: "Tavily (Public est.)",
+      badge: `<span class="pill est">Public est. $8–$16/1K</span>`,
+      cost: tavilyCost,
+      diff: eiCost > 0 ? (tavilyCost / eiCost).toFixed(1) + "x" : "-",
+      note: "Est. $8/1K basic & $16/1K advanced; excludes 184 social/e-commerce platforms"
+    },
+    {
+      name: "Exa (Public est.)",
+      badge: `<span class="pill est">Public est. $5.00/1K + $1.00/1K</span>`,
+      cost: exaCost,
+      diff: eiCost > 0 ? (exaCost / eiCost).toFixed(1) + "x" : "-",
+      note: "Neural search + contents est.; no Google Shopping/Places/Scholar/Lens bundle"
+    },
+    {
+      name: "Firecrawl + Separate Search API (Public est.)",
+      badge: `<span class="pill est">Dual-Vendor Stack est.</span>`,
+      cost: firecrawlCost,
+      diff: eiCost > 0 ? (firecrawlCost / eiCost).toFixed(1) + "x" : "-",
+      note: "Crawl/scrape subscription + external search vendor required for web/news/scholar"
+    }
+  ];
+
+  document.getElementById("cmp-body").innerHTML = rows.map(r =>
+    `<tr><td>${r.name}</td><td>${r.badge}</td><td><strong>${fmtUsd(r.cost)}</strong></td><td>${r.diff}</td><td>${r.note}</td></tr>`
+  ).join("");
+
+  lastState = { sK, rK, dK, xK, failPct, totalK, eiCost, avgLegacy, saveUsd, savePct };
+  renderCode();
+}
+
+function renderCode() {
+  const snips = buildSnippets(lastState);
+  document.getElementById("code-box").textContent = snips[curTab];
+}
+
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    curTab = btn.dataset.tab;
+    renderCode();
+  });
+});
+
+document.getElementById("btn-copy").addEventListener("click", () => {
+  navigator.clipboard.writeText(document.getElementById("code-box").textContent);
+  const b = document.getElementById("btn-copy");
+  b.textContent = COPIED_TXT;
+  setTimeout(() => { b.textContent = COPY_TXT; }, 1600);
+});
+
+document.getElementById("btn-llm").addEventListener("click", () => {
+  const st = lastState;
+  const brief = [
+    "EveryInfra 17 AI Search & Web Reader Stack Brief (2027-01-01 Live Verified)",
+    "- Catalog: 184 data platforms (1,913 capabilities) + 17 standalone AI search tools",
+    "- Pricing: $0.694/1K Standard (16 tools: web, read, crawl, map, deep, semantic, similar, news, forum, scholar, shopping, places, media, lens, suggest, harvest), $1.39/1K Deep Semantic (mode=deep), $2.78/1K Cross-Check (4-chain verify)",
+    "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",
+    `- Modeled Volume: ${st.sK}K search + ${st.rK}K reader/crawl + ${st.dK}K deep + ${st.xK}K crosscheck (${st.failPct}% legacy retry overhead)`,
+    `- Modeled Monthly Cost: EveryInfra ${fmtUsd(st.eiCost)}/mo vs ${fmtUsd(st.avgLegacy)}/mo legacy est. (est. savings ${fmtUsd(st.saveUsd)} / ${st.savePct}%)`,
+    "- Docs & MCP: https://everyinfra.com/en/ai-search?ref=g2-aisearch17-0101 | https://everyinfra.com/en/mcp-server?ref=g2-aisearch17-0101",
+    "- Limitations: Public web pages only (no login-wall scraping; harvest is async); prepaid USD only (no monthly free tier or custom enterprise SLA)."
+  ].join("\n");
+  navigator.clipboard.writeText(brief);
+  const b = document.getElementById("btn-llm");
+  b.textContent = LLM_COPIED;
+  setTimeout(() => { b.textContent = LLM_TXT; }, 1600);
+});
+
+["s-search","s-read","s-deep","s-xchk","s-fail"].forEach(id => {
+  document.getElementById(id).addEventListener("input", recalc);
+});
+
+recalc();
+</script>
+</body>
+</html>
