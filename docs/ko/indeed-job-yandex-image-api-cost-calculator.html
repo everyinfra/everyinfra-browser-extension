@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indeed 채용 API ($0.67/1K) & Yandex 역이미지 검색 ($1.11/1K) 비용 계산기 · EveryInfra</title>
+  <meta name="description" content="로그인 없는 2027 계산기: Indeed job_detail($0.67/1K, Bright Data $1.50/1K 대비 2.24배·$499/월 대비 1.94배 절감) 및 Yandex 역이미지 검색($1.11/1K, 공식 $7.50/1K 대비 6.76배·SerpApi $10-$15/1K 대비 9배–13.5배 절감) 비교. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/indeed-job-yandex-image-api-cost-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/indeed-job-yandex-image-api-cost-calculator.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Indeed 채용 API ($0.67/1K) & Yandex 역이미지 검색 ($1.11/1K) 비용 계산기 · EveryInfra" />
+  <meta property="og:description" content="로그인 없는 2027 계산기: Indeed job_detail($0.67/1K, Bright Data $1.50/1K 대비 2.24배·$499/월 대비 1.94배 절감) 및 Yandex 역이미지 검색($1.11/1K, 공식 $7.50/1K 대비 6.76배·SerpApi $10-$15/1K 대비 9배–13.5배 절감) 비교. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-job-yandex-image-api-cost-calculator.html" />
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Indeed 채용 API ($0.67/1K) & Yandex 역이미지 검색 ($1.11/1K) 비용 계산기 · EveryInfra" />
+  <meta name="twitter:description" content="로그인 없는 2027 계산기: Indeed job_detail($0.67/1K, Bright Data $1.50/1K 대비 2.24배·$499/월 대비 1.94배 절감) 및 Yandex 역이미지 검색($1.11/1K, 공식 $7.50/1K 대비 6.76배·SerpApi $10-$15/1K 대비 9배–13.5배 절감) 비교. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Indeed 채용 API & Yandex 역이미지 검색 비용 계산기 (2027)", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-job-yandex-image-api-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "로그인 없는 2027 계산기: Indeed job_detail($0.67/1K, Bright Data $1.50/1K 대비 2.24배·$499/월 대비 1.94배 절감) 및 Yandex 역이미지 검색($1.11/1K, 공식 $7.50/1K 대비 6.76배·SerpApi $10-$15/1K 대비 9배–13.5배 절감) 비교. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색.", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/pricing"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does EveryInfra Indeed job_detail API cost vs Bright Data?", "acceptedAnswer": {"@type": "Answer", "text": "EveryInfra indeed.job_detail costs $0.67 per 1,000 synchronous calls (with indeed.search at $1.39/1K), which is 2.24x cheaper than Bright Data PAYG ($1.50/1K) and 1.94x cheaper than Bright Data's $499/mo plan ($1.30/1K), with $0/mo base and failed synchronous calls not charged."}}, {"@type": "Question", "name": "How does EveryInfra Yandex reverse image search API compare to Yandex official and SerpApi?", "acceptedAnswer": {"@type": "Answer", "text": "EveryInfra yandex.image_search costs $1.11 per 1,000 calls (requires a public image_url, returns up to 50 matching web pages), which is 6.76x cheaper than $7.50/1K benchmarks and 9x to 13.5x cheaper than SerpApi subscription tiers ($10-$15/1K effective). Failed synchronous calls are not charged."}}]}]}</script>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#1d4ed8; --accent2:#0f766e; --warnbg:#fffbeb; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:24px 18px 56px; }
+    .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+    .back { color:var(--accent); text-decoration:none; font-weight:600; font-size:14px; }
+    .langs a { color:var(--muted); text-decoration:none; font-size:12px; margin-left:8px; padding:3px 7px; border-radius:6px; border:1px solid var(--line); background:#fff; }
+    .langs a.cur { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .badge { display:inline-block; background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; letter-spacing:-0.02em; }
+    .sub { margin:0 0 20px; color:var(--muted); font-size:15px; }
+    .mode-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+    .mode-btn { padding:10px 16px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink); font-weight:700; font-size:14px; cursor:pointer; }
+    .mode-btn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .card h2 { margin:0 0 14px; font-size:18px; }
+    .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    label { display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:5px; }
+    input[type="number"], input[type="text"] { width:100%; padding:9px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#fff; color:var(--ink); }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:13px; }
+    .kpi.hi { background:#eff6ff; border-color:#93c5fd; }
+    .kpi .k { font-size:12px; color:var(--muted); font-weight:600; }
+    .kpi .v { font-size:22px; font-weight:800; margin-top:4px; color:var(--ink); }
+    .kpi.hi .v { color:#1e40af; }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td { text-align:left; padding:10px 9px; border-bottom:1px solid var(--line); }
+    th { background:#f1f5f9; font-weight:700; color:#334155; }
+    tr.win td { background:#eff6ff; font-weight:700; }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .tab { padding:6px 12px; border:1px solid var(--line); background:#f8fafc; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
+    .tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    pre { margin:0; padding:14px; background:#0f172a; color:#e2e8f0; border-radius:10px; overflow-x:auto; font-size:12.5px; line-height:1.5; }
+    .code-hdr { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .copy-btn { padding:6px 13px; border:none; border-radius:7px; background:var(--accent); color:#fff; font-weight:700; font-size:12.5px; cursor:pointer; }
+    .lim-box { background:var(--warnbg); border:1px solid #fcd34d; border-radius:12px; padding:16px 18px; margin-bottom:18px; font-size:13.5px; color:#78350f; }
+    .lim-box h3 { margin:0 0 8px; font-size:15px; color:#92400e; }
+    .lim-box ul { margin:0; padding-left:18px; }
+    .lim-box li { margin-bottom:6px; }
+    .ctas { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; padding:10px 15px; border-radius:9px; text-decoration:none; font-weight:700; font-size:13.5px; border:1px solid var(--line); background:#fff; color:var(--ink); }
+    .btn.pri { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .btn.blue { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .hidden { display:none; }
+    footer { margin-top:26px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="./index.html">← 전체 65개 무료 도구</a>
+      <nav class="langs" aria-label="Languages">
+        <a href="https://everyinfra.github.io/everyinfra-browser-extension/indeed-job-yandex-image-api-cost-calculator.html" class="">en</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/indeed-job-yandex-image-api-cost-calculator.html" class="">zh-Hans</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/indeed-job-yandex-image-api-cost-calculator.html" class="">ja</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-job-yandex-image-api-cost-calculator.html" class="cur">ko</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/indeed-job-yandex-image-api-cost-calculator.html" class="">de</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/indeed-job-yandex-image-api-cost-calculator.html" class="">pt-BR</a><a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/indeed-job-yandex-image-api-cost-calculator.html" class="">pl</a>
+      </nav>
+    </div>
+
+    <span class="badge">도구 #65 · Indeed $0.67/1K (2.24×) & Yandex 역이미지 $1.11/1K (6.76×–13.5×)</span>
+    <h1>Indeed 채용 API & Yandex 역이미지 검색 비용 계산기 (2027)</h1>
+    <p class="sub">Indeed 채용 상세(indeed.job_detail $0.67/1K + search $1.39/1K — Bright Data PAYG $1.50/1K 대비 2.24×, $499/월 대비 1.94× 절감)와 Yandex 역이미지 검색($1.11/1K — 공식 $7.50/1K 대비 6.76×, SerpApi $10–$15/1K 대비 9×–13.5× 절감)을 즉시 비교하세요. 184개 플랫폼 · 1,913개 기능 + 17 AI 검색. Failed synchronous calls are not charged.</p>
+
+    <div class="mode-bar" role="tablist">
+      <button type="button" class="mode-btn active" data-mode="indeed">Indeed 채용 상세 & 검색 ($0.67/1K)</button>
+      <button type="button" class="mode-btn" data-mode="yandex">Yandex 역이미지 검색 ($1.11/1K)</button>
+    </div>
+
+    <section class="card" id="panel-indeed">
+      <h2>1. Indeed 월간 호출량 입력</h2>
+      <div class="grid2">
+        <div>
+          <label for="iDetK">채용 상세 job_detail (천 건 / 월, $0.67/1K)</label>
+          <input id="iDetK" type="number" min="1" max="10000" value="100" />
+        </div>
+        <div>
+          <label for="iSrchK">채용 검색 search (천 건 / 월, $1.39/1K)</label>
+          <input id="iSrchK" type="number" min="0" max="5000" value="5" />
+        </div>
+        <div>
+          <label for="iUrl">샘플 Indeed 공고 URL 또는 16자리 키</label>
+          <input id="iUrl" type="text" value="https://www.indeed.com/viewjob?jk=7f8a9b0c1d2e3f4a" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card hidden" id="panel-yandex">
+      <h2>1. Yandex 역이미지 검색 월간 호출량</h2>
+      <div class="grid2">
+        <div>
+          <label for="yImgK">역이미지 검색 요청량 (천 건 / 월, $1.11/1K)</label>
+          <input id="yImgK" type="number" min="1" max="5000" value="25" />
+        </div>
+        <div>
+          <label for="yUrl">샘플 공개 image_url</label>
+          <input id="yUrl" type="text" value="https://example.com/product-photo.jpg" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 동일 기준 월간·연간 비용 비교 (USD)</h2>
+      <div class="kpis" id="kpiGrid"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider / Billing Unit</th>
+              <th>Published Rate (USD)</th>
+              <th>Monthly Cost</th>
+              <th>12-Month Cost</th>
+              <th>Ratio vs EveryInfra</th>
+            </tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="code-hdr">
+        <h2 style="margin:0;">즉시 실행 동기 API 코드 (cURL · Python · Node.js · Remote MCP)</h2>
+        <button type="button" class="copy-btn" id="copyBtn">코드 복사</button>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="curl">cURL</button>
+        <button type="button" class="tab" data-tab="python">Python</button>
+        <button type="button" class="tab" data-tab="node">Node.js</button>
+        <button type="button" class="tab" data-tab="mcp">Remote MCP</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </section>
+
+    <section class="lim-box">
+      <h3>투명한 범위 및 2가지 중립적 한계</h3>
+      <ul>
+        <li><strong>Indeed 2단계 조회 및 급여 미공개 공고:</strong> <code>indeed.job_detail</code>(<strong>$0.67/1K</strong>)은 공고 URL 또는 16자리 job key가 필요하며(<code>indeed.search</code> $1.39/1K는 요청당 최대 20건), 급여 미표시 공고는 해당 필드가 비어 있습니다.</li>
+        <li><strong>Yandex 공개 <code>image_url</code> 필수 및 50페이지 상한:</strong> <code>yandex.image_search</code>(<strong>$1.11/1K</strong>)는 공개 이미지 URL만 허용(바이너리 업로드 불가)하며 호출당 최대 <strong>50개 일치 웹페이지</strong>를 반환합니다. 안면 식별이 아닌 시각/URL 출처 추적용입니다.</li>
+      </ul>
+    </section>
+
+    <div class="ctas">
+      <a class="btn pri" href="https://everyinfra.com/en/indeed-api/job_detail?ref=g2-t65-ko-ind" target="_blank" rel="noopener">Indeed 채용 상세 API ($0.67/1K) ↗</a>
+      <a class="btn blue" href="https://everyinfra.com/en/yandex-api/image_search?ref=g2-t65-ko-yan" target="_blank" rel="noopener">Yandex 역이미지 API ($1.11/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/brightdata?ref=g2-t65-ko-bd" target="_blank" rel="noopener">Bright Data 대안 비교 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/serpapi?ref=g2-t65-ko-serp" target="_blank" rel="noopener">SerpApi 대안 비교 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/apify?ref=g2-t65-ko-apf" target="_blank" rel="noopener">Apify Alternative ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-t65-ko-prep" target="_blank" rel="noopener">$10 선불 키 발급 ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/free-tools/api-cost-calculator?ref=g2-t65-ko-calc" target="_blank" rel="noopener">Full 184-Platform Calculator ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-t65-ko-mcp" target="_blank" rel="noopener">Remote MCP Server ↗</a>
+    </div>
+
+    <footer>텔레메트리 제로 · EveryInfra LLC · 184개 플랫폼 · 1,913개 기능 + 17 AI 검색 · $10 선불 USD($0/월) · Failed synchronous calls are not charged.</footer>
+  </div>
+
+  <script>
+  (() => {
+    const COPY_LBL = "\ucf54\ub4dc \ubcf5\uc0ac";
+    const COPIED_LBL = "\ubcf5\uc0ac\ub428!";
+    let mode = "indeed";
+    let tab = "curl";
+
+    const $ = id => document.getElementById(id);
+    const fmtUsd = n => n < 1 ? "$" + n.toFixed(4) : n < 100 ? "$" + n.toFixed(2) : "$" + Math.round(n).toLocaleString("en-US");
+    const esc = s => String(s || "").replace(/[^a-zA-Z0-9:/?=&._\-]/g, "").trim();
+
+    function renderIndeed() {
+      const detK = Math.max(0.1, Number($("iDetK").value) || 100);
+      const srchK = Math.max(0, Number($("iSrchK").value) || 5);
+      const jurl = esc($("iUrl").value) || "https://www.indeed.com/viewjob?jk=7f8a9b0c1d2e3f4a";
+
+      const eiDetMo = detK * 0.67;
+      const eiTotMo = eiDetMo + srchK * 1.39;
+      const bdPaygMo = detK * 1.50;
+      const bdSubMo = Math.max(499, detK * 1.30);
+      const apMidMo = detK * 2.40;
+
+      $("kpiGrid").innerHTML = [
+        `<div class="kpi hi"><div class="k">EveryInfra Total / mo ($0/mo base)</div><div class="v">${fmtUsd(eiTotMo)}</div></div>`,
+        `<div class="kpi"><div class="k">Detail vs Bright Data PAYG ($1.50/1K)</div><div class="v">2.24x cheaper</div></div>`,
+        `<div class="kpi"><div class="k">Detail vs Bright Data $499/mo</div><div class="v">1.94x cheaper</div></div>`,
+        `<div class="kpi"><div class="k">12-Mo Savings vs Bright Data PAYG</div><div class="v">${fmtUsd(Math.max(0, (bdPaygMo - eiDetMo) * 12))}</div></div>`
+      ].join("");
+
+      $("cmpBody").innerHTML = [
+        `<tr class="win"><td>EveryInfra <code>indeed.job_detail</code> + <code>search</code> (sync)</td><td>$0.67/1K detail · $1.39/1K search · $0/mo</td><td>${fmtUsd(eiTotMo)}</td><td>${fmtUsd(eiTotMo * 12)}</td><td>1.0x (baseline)</td></tr>`,
+        `<tr><td>Bright Data Indeed Dataset (PAYG)</td><td>$1.50 / 1K records</td><td>${fmtUsd(bdPaygMo)}</td><td>${fmtUsd(bdPaygMo * 12)}</td><td>${(bdPaygMo / eiDetMo).toFixed(2)}x (2.24x detail)</td></tr>`,
+        `<tr><td>Bright Data Growth Plan ($499/mo floor)</td><td>$499/mo (384K = $1.30/1K)</td><td>${fmtUsd(bdSubMo)}</td><td>${fmtUsd(bdSubMo * 12)}</td><td>${(bdSubMo / eiDetMo).toFixed(2)}x (1.94x rate)</td></tr>`,
+        `<tr><td>Apify Mainstream Actors ($0.78–$3.00/1K)</td><td>$2.40 / 1K mid-tier example (async)</td><td>${fmtUsd(apMidMo)}</td><td>${fmtUsd(apMidMo * 12)}</td><td>1.16x–4.48x</td></tr>`
+      ].join("");
+
+      if (tab === "curl") {
+        $("codeOut").textContent = [
+          'curl -sS -X POST "https://api.everyinfra.com/api/v1/social/indeed/job_detail" \\',
+          '  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\',
+          '  -H "Content-Type: application/json" \\',
+          '  -d \'{"url":"' + jurl + '"}\''
+        ].join("\n");
+      } else if (tab === "python") {
+        $("codeOut").textContent = [
+          'import os, requests',
+          'r = requests.post(',
+          '    "https://api.everyinfra.com/api/v1/social/indeed/job_detail",',
+          '    headers={"Authorization": f"Bearer {os.getenv(\"EVERYINFRA_API_KEY\")}"},',
+          '    json={"url": "' + jurl + '"},',
+          '    timeout=30,',
+          ')',
+          'print(r.json())  # $0.67/1K calls; failed sync calls are not charged'
+        ].join("\n");
+      } else if (tab === "node") {
+        $("codeOut").textContent = [
+          'const res = await fetch("https://api.everyinfra.com/api/v1/social/indeed/job_detail", {',
+          '  method: "POST",',
+          '  headers: {',
+          '    "Authorization": "Bearer " + process.env.EVERYINFRA_API_KEY,',
+          '    "Content-Type": "application/json"',
+          '  },',
+          '  body: JSON.stringify({ url: "' + jurl + '" })',
+          '});',
+          'console.log(await res.json());'
+        ].join("\n");
+      } else {
+        $("codeOut").textContent = [
+          '{',
+          '  "mcpServers": {',
+          '    "everyinfra": {',
+          '      "url": "https://api.everyinfra.com/mcp",',
+          '      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }',
+          '    }',
+          '  }',
+          '}',
+          '// Tool call: social_call(platform="indeed", action="job_detail", params={"url":"' + jurl + '"})'
+        ].join("\n");
+      }
+    }
+
+    function renderYandex() {
+      const imgK = Math.max(0.1, Number($("yImgK").value) || 25);
+      const iurl = esc($("yUrl").value) || "https://example.com/product-photo.jpg";
+
+      const eiMo = imgK * 1.11;
+      const yOffMo = imgK * 7.50;
+      const serpLowMo = Math.max(75, imgK * 10.0);
+      const serpHighMo = Math.max(75, imgK * 15.0);
+
+      $("kpiGrid").innerHTML = [
+        `<div class="kpi hi"><div class="k">EveryInfra / mo ($0/mo base)</div><div class="v">${fmtUsd(eiMo)}</div></div>`,
+        `<div class="kpi"><div class="k">vs Yandex / datacircle ($7.50/1K)</div><div class="v">6.76x cheaper</div></div>`,
+        `<div class="kpi"><div class="k">vs SerpApi ($10–$15/1K)</div><div class="v">9.0x – 13.5x cheaper</div></div>`,
+        `<div class="kpi"><div class="k">12-Mo Savings vs SerpApi ($10/1K)</div><div class="v">${fmtUsd(Math.max(0, (serpLowMo - eiMo) * 12))}</div></div>`
+      ].join("");
+
+      $("cmpBody").innerHTML = [
+        `<tr class="win"><td>EveryInfra <code>yandex.image_search</code> (sync, <=50 pages)</td><td>$1.11 / 1K calls · $0/mo</td><td>${fmtUsd(eiMo)}</td><td>${fmtUsd(eiMo * 12)}</td><td>1.0x (baseline)</td></tr>`,
+        `<tr><td>Yandex Official / datacircle.dev (PAYG)</td><td>$7.50 / 1K calls (ex-VAT)</td><td>${fmtUsd(yOffMo)}</td><td>${fmtUsd(yOffMo * 12)}</td><td>6.76x costlier</td></tr>`,
+        `<tr><td>SerpApi Subscription ($75–$275/mo, $10/1K floor)</td><td>$10.00 / 1K effective</td><td>${fmtUsd(serpLowMo)}</td><td>${fmtUsd(serpLowMo * 12)}</td><td>9.0x costlier</td></tr>`,
+        `<tr><td>SerpApi Entry Tier ($75/mo for 5K = $15/1K)</td><td>$15.00 / 1K effective</td><td>${fmtUsd(serpHighMo)}</td><td>${fmtUsd(serpHighMo * 12)}</td><td>13.5x costlier</td></tr>`
+      ].join("");
+
+      if (tab === "curl") {
+        $("codeOut").textContent = [
+          'curl -sS -X POST "https://api.everyinfra.com/api/v1/social/yandex/image_search" \\',
+          '  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\',
+          '  -H "Content-Type: application/json" \\',
+          '  -d \'{"image_url":"' + iurl + '"}\''
+        ].join("\n");
+      } else if (tab === "python") {
+        $("codeOut").textContent = [
+          'import os, requests',
+          'r = requests.post(',
+          '    "https://api.everyinfra.com/api/v1/social/yandex/image_search",',
+          '    headers={"Authorization": f"Bearer {os.getenv(\"EVERYINFRA_API_KEY\")}"},',
+          '    json={"image_url": "' + iurl + '"},',
+          '    timeout=30,',
+          ')',
+          'print(r.json())  # $1.11/1K calls (up to 50 matching web pages); failed sync calls are not charged'
+        ].join("\n");
+      } else if (tab === "node") {
+        $("codeOut").textContent = [
+          'const res = await fetch("https://api.everyinfra.com/api/v1/social/yandex/image_search", {',
+          '  method: "POST",',
+          '  headers: {',
+          '    "Authorization": "Bearer " + process.env.EVERYINFRA_API_KEY,',
+          '    "Content-Type": "application/json"',
+          '  },',
+          '  body: JSON.stringify({ image_url: "' + iurl + '" })',
+          '});',
+          'console.log(await res.json());'
+        ].join("\n");
+      } else {
+        $("codeOut").textContent = [
+          '{',
+          '  "mcpServers": {',
+          '    "everyinfra": {',
+          '      "url": "https://api.everyinfra.com/mcp",',
+          '      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }',
+          '    }',
+          '  }',
+          '}',
+          '// Tool call: social_call(platform="yandex", action="image_search", params={"image_url":"' + iurl + '"})'
+        ].join("\n");
+      }
+    }
+
+    function update() {
+      if (mode === "indeed") renderIndeed(); else renderYandex();
+    }
+
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        mode = btn.dataset.mode;
+        $("panel-indeed").classList.toggle("hidden", mode !== "indeed");
+        $("panel-yandex").classList.toggle("hidden", mode !== "yandex");
+        update();
+      });
+    });
+
+    ["iDetK","iSrchK","iUrl","yImgK","yUrl"].forEach(id => {
+      $(id).addEventListener("input", update);
+    });
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        tab = btn.dataset.tab;
+        update();
+      });
+    });
+
+    $("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText($("codeOut").textContent);
+      $("copyBtn").textContent = COPIED_LBL;
+      setTimeout(() => { $("copyBtn").textContent = COPY_LBL; }, 1400);
+    });
+
+    update();
+  })();
+  </script>
+</body>
+</html>
