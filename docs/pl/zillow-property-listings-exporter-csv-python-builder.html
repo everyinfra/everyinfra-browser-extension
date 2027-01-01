@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eksporter Nieruchomości Zillow CSV i Python ($1,39/1K) · EveryInfra</title>
+<meta name="description" content="Free browser-only Zillow property listings &amp; zip-code comps JSON-to-CSV/JSONL cleaner (min/median/max $/sqft valuation analyzer) plus Python/Node/cURL/MCP builder backed by live EveryInfra zillow.zip_search ($1.39/1K) &amp; zillow.agent_detail ($0.56/1K sync). $0/mo.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/zillow-property-listings-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/zillow-property-listings-exporter-csv-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eksporter Nieruchomości Zillow CSV i Python ($1,39/1K) · EveryInfra">
+<meta property="og:description" content="Free browser-only Zillow property listings &amp; zip-code comps JSON-to-CSV/JSONL cleaner (min/median/max $/sqft valuation analyzer) plus Python/Node/cURL/MCP builder backed by live EveryInfra zillow.zip_search ($1.39/1K) &amp; zillow.agent_detail ($0.56/1K sync). $0/mo.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← Wszystkie 127 Narzędzi</a>
+    <div class="langs"><a class="" href="../zillow-property-listings-exporter-csv-python-builder.html">EN</a>
+<a class="" href="../zh/zillow-property-listings-exporter-csv-python-builder.html">中文</a>
+<a class="" href="../ja/zillow-property-listings-exporter-csv-python-builder.html">日本語</a>
+<a class="" href="../ko/zillow-property-listings-exporter-csv-python-builder.html">한국어</a>
+<a class="" href="../de/zillow-property-listings-exporter-csv-python-builder.html">DE</a>
+<a class="" href="../pt-br/zillow-property-listings-exporter-csv-python-builder.html">PT-BR</a>
+<a class="active" href="../pl/zillow-property-listings-exporter-csv-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #127 · 856 Pages · Zillow Property Listings Exporter CSV &amp; Python Builder</span>
+    <h1>Eksporter Nieruchomości Zillow CSV + Python</h1>
+    <p class="sub">Analyze Zillow zip-code property listings and sold comps locally (compute $/sqft across every home, calculate Min / Median / Max $/sqft bands, filter max budget &amp; bedrooms, and download Excel UTF-8 BOM CSV or JSONL), plus generate copy-ready Python / Node.js / cURL / Remote MCP code backed by live zillow.zip_search, zillow.property_detail, zillow.agents ($1.39/1K sync) &amp; zillow.agent_detail ($0.56/1K sync). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/zillow-api/zip_search?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Zillow Zip Search ($1.39/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/zillow-api/property_detail?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Property Detail ($1.39/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>1. Browser-Local Zillow Listings JSON → $/sqft Comp Valuation CSV</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="maxPIn">Max Price Cap (USD)</label><input id="maxPIn" type="number" min="0" value="900000"></div>
+      <div><label class="fld" for="minBIn">Minimum Bedrooms</label><input id="minBIn" type="number" min="0" value="3"></div>
+    </div>
+    <label class="fld" for="jsonIn">Paste Zillow Listings JSON (100% local in browser — zero upload)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="cta-row" style="margin-top:10px;align-items:center">
+      <button class="btn primary" id="dlCsvBtn" type="button">Download Excel CSV (UTF-8 BOM)</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download JSONL</button>
+      <span id="cleanStatus" class="status-ok"></span>
+    </div>
+    <pre id="csvOut" style="margin-top:12px"></pre>
+  </section>
+  <section class="card">
+    <h2>2. Copy-Ready Zillow API Code Builder ($0.56–$1.39/1K Sync)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div>
+        <label class="fld" for="capSel">Zillow Endpoint (All 6 Sync)</label>
+        <select id="capSel">
+          <option value="zip_search">zillow.zip_search ($1.39/1K · zip + sold/rent/fsbo)</option>
+          <option value="search">zillow.search ($1.39/1K · city/keyword)</option>
+          <option value="property_detail">zillow.property_detail ($1.39/1K · home url)</option>
+          <option value="agents">zillow.agents ($1.39/1K · brokerage/city)</option>
+          <option value="agent_detail">zillow.agent_detail ($0.56/1K · agent url)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="targetIn">ZIP Code / City / Property URL</label><input id="targetIn" type="text" value="78704"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0/mo)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cZips">Target US ZIP Codes</label><input id="cZips" type="number" min="1" value="120"></div>
+      <div><label class="fld" for="cPg">Pages / ZIP / Month ($1.39/1K)</label><input id="cPg" type="number" min="1" value="8"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Monthly API Calls</div><div class="v" id="kpiCalls">960 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$1.33</div></div>
+    </div>
+  </section>
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>6 live synchronous Zillow endpoints:</strong> <code>zillow.agent_detail</code> is <strong>$0.56/1K</strong>; <code>zip_search</code> (supports <code>sold</code>, <code>for_rent</code>, <code>for_sale_by_owner</code>, <code>days_on_zillow</code>), <code>search</code>, <code>property_detail</code>, <code>profile</code>, and <code>agents</code> are <strong>$1.39/1K</strong>.</li>
+      <li><strong>FSBO &amp; Sold Comps:</strong> Toggle <code>for_sale_by_owner: true</code> or <code>sold: true</code> in <code>zillow.zip_search</code> to separate off-market investor leads from closed sales comps.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>. Test anonymous $0.05 sandbox calls on <a href="https://everyinfra.com/en/docs?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Docs</a>.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/zillow-api?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Zillow API</a> ·
+    <a href="https://everyinfra.com/en/zillow-api/zip_search?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Zip Search</a> ·
+    <a href="https://everyinfra.com/en/zillow-api/property_detail?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Property Detail</a> ·
+    <a href="https://everyinfra.com/en/zillow-api/agents?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Agents</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-zil-csv" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const ZL127_SAMPLE = JSON.stringify([
+  { zpid:"29384711", address:"412 Oak Ridge Dr, Austin, TX 78704", price_usd:645000, beds:3, baths:2.5, sqft:1980, status:"FOR_SALE", url:"https://www.zillow.com/homedetails/demo1" },
+  { zpid:"29384722", address:"809 Barton Creek Way, Austin, TX 78704", price_usd:720000, beds:4, baths:3, sqft:2400, status:"FOR_SALE", url:"https://www.zillow.com/homedetails/demo2" },
+  { zpid:"29384733", address:"118 South Congress Unit 4B, Austin, TX 78704", price_usd:510000, beds:2, baths:2, sqft:1250, status:"FOR_SALE", url:"https://www.zillow.com/homedetails/demo3" },
+  { zpid:"29384744", address:"2200 Luxury Crest, Austin, TX 78704", price_usd:1650000, beds:5, baths:4.5, sqft:3900, status:"FOR_SALE", url:"https://www.zillow.com/homedetails/demo4" }
+], null, 2);
+
+function zl127Analyze(rawText, maxPrice, minBeds) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], medPpsf: 0, csv: "", jsonl: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.listings) ? parsed.listings : (Array.isArray(parsed.properties) ? parsed.properties : (Array.isArray(parsed.data) ? parsed.data : [parsed])));
+  const mp = Number(maxPrice) || 999999999;
+  const mb = Number(minBeds) || 0;
+  const rows = [];
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const price = Number(String(r.price_usd ?? r.price ?? 0).replace(/[^0-9.]/g, "")) || 0;
+    const beds = Number(r.beds ?? r.bedrooms ?? 0) || 0;
+    const sqft = Number(r.sqft ?? r.living_area ?? 0) || 0;
+    if (price > mp || beds < mb) continue;
+    const ppsf = sqft > 0 ? price / sqft : 0;
+    rows.push({
+      zpid: String(r.zpid || r.id || ""),
+      address: String(r.address || ""),
+      price_usd: price,
+      beds: beds,
+      baths: Number(r.baths ?? r.bathrooms ?? 0) || 0,
+      sqft: sqft,
+      usd_per_sqft: ppsf.toFixed(2),
+      status: String(r.status || ""),
+      url: String(r.url || "")
+    });
+  }
+  const ps = rows.map(x => Number(x.usd_per_sqft)).filter(x => x > 0).sort((a, b) => a - b);
+  const mid = Math.floor(ps.length / 2);
+  const medPpsf = ps.length ? (ps.length % 2 ? ps[mid] : (ps[mid - 1] + ps[mid]) / 2) : 0;
+  const cols = ["zpid","address","price_usd","beds","baths","sqft","usd_per_sqft","status","url"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  return { ok: true, rows, medPpsf, csv, jsonl };
+}
+
+function zl127BuildCode(cap, target, tab) {
+  const val = (target || "78704").trim();
+  let payload = { zip: val, for_sale_by_agent: true };
+  let priceTag = "$1.39/1K";
+  if (cap === "search") payload = { keyword: val, sort: "newest" };
+  else if (cap === "property_detail") payload = { url: val.startsWith("http") ? val : "https://www.zillow.com/homedetails/demo1" };
+  else if (cap === "agents") payload = { keyword: val, min_rating: 4.5 };
+  else if (cap === "agent_detail") { payload = { url: val.startsWith("http") ? val : "https://www.zillow.com/profile/demo-agent" }; priceTag = "$0.56/1K"; }
+  const path = `/api/v1/social/zillow/${cap}`;
+  const pStr = JSON.stringify(payload);
+  if (tab === "python") {
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# zillow.${cap} (${priceTag} sync) · Failed synchronous calls are not charged\nres = requests.post("https://api.everyinfra.com${path}", headers=headers, json=${pStr}, timeout=30)\nres.raise_for_status()\ndata = res.json()\nitems = data.get("listings") or data.get("properties") or data.get("data") or ([data] if isinstance(data, dict) else [])\nwith open("zillow_${cap}.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["zpid", "address", "price", "beds", "baths", "sqft", "url"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    for row in items:\n        if isinstance(row, dict): w.writerow(row)\nprint("Saved Zillow rows:", len(items))`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": { "everyinfra": { "url": "https://api.everyinfra.com/mcp", "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" } } }\n}\n// Tool call: social_call(platform="zillow", capability="${cap}", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let tab = "python", last = null;
+  function render127() {
+    const cap = document.getElementById("capSel").value;
+    document.getElementById("codeOut").textContent = zl127BuildCode(cap, document.getElementById("targetIn").value, tab);
+    const calls = Math.max(0, Number(document.getElementById("cZips").value) || 0) * Math.max(1, Number(document.getElementById("cPg").value) || 1);
+    const rate = cap === "agent_detail" ? 0.5556 : 1.3889;
+    document.getElementById("kpiCalls").textContent = calls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + ((calls / 1000) * rate).toFixed(2);
+  }
+  function runAud127() {
+    const out = zl127Analyze(document.getElementById("jsonIn").value, document.getElementById("maxPIn").value, document.getElementById("minBIn").value);
+    last = out;
+    const st = document.getElementById("cleanStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: ${out.rows.length} property listing(s) matched · Median $${out.medPpsf.toFixed(2)}/sqft`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["capSel","targetIn","cZips","cPg"].forEach(id => { document.getElementById(id).addEventListener("input", render127); document.getElementById(id).addEventListener("change", render127); });
+    ["jsonIn","maxPIn","minBIn"].forEach(id => document.getElementById(id).addEventListener("input", runAud127));
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); render127(); }));
+    document.getElementById("copyBtn").addEventListener("click", () => { navigator.clipboard.writeText(document.getElementById("codeOut").textContent); document.getElementById("copyBtn").textContent = "Copied!"; setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.csv], { type: "text/csv;charset=utf-8;" })); a.download = "zillow-property-comps.csv"; a.click(); } });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.jsonl], { type: "application/x-ndjson;charset=utf-8;" })); a.download = "zillow-property-comps.jsonl"; a.click(); } });
+    document.getElementById("jsonIn").value = ZL127_SAMPLE;
+    render127(); runAud127();
+  });
+}
+</script>
+</body>
+</html>

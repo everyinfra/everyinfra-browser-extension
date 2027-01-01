@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lazada Produkt- &amp; Preis-Exporter CSV &amp; Python-Builder ($0,56/1K) · EveryInfra</title>
+<meta name="description" content="Free browser-only Lazada SEA product catalog &amp; discount JSON-to-CSV/JSONL cleaner (SG/MY/TH/VN/PH/ID price &amp; discount % tracker) plus Python/Node/cURL/MCP builder backed by live EveryInfra lazada.product_detail ($0.56/1K sync) &amp; lazada.search ($5.60/1K sync). $0/mo.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/de/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/lazada-product-price-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/lazada-product-price-exporter-csv-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lazada Produkt- &amp; Preis-Exporter CSV &amp; Python-Builder ($0,56/1K) · EveryInfra">
+<meta property="og:description" content="Free browser-only Lazada SEA product catalog &amp; discount JSON-to-CSV/JSONL cleaner (SG/MY/TH/VN/PH/ID price &amp; discount % tracker) plus Python/Node/cURL/MCP builder backed by live EveryInfra lazada.product_detail ($0.56/1K sync) &amp; lazada.search ($5.60/1K sync). $0/mo.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← Alle 127 kostenlosen Tools</a>
+    <div class="langs"><a class="" href="../lazada-product-price-exporter-csv-python-builder.html">EN</a>
+<a class="" href="../zh/lazada-product-price-exporter-csv-python-builder.html">中文</a>
+<a class="" href="../ja/lazada-product-price-exporter-csv-python-builder.html">日本語</a>
+<a class="" href="../ko/lazada-product-price-exporter-csv-python-builder.html">한국어</a>
+<a class="active" href="../de/lazada-product-price-exporter-csv-python-builder.html">DE</a>
+<a class="" href="../pt-br/lazada-product-price-exporter-csv-python-builder.html">PT-BR</a>
+<a class="" href="../pl/lazada-product-price-exporter-csv-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #124 · 856 Pages · Lazada Product &amp; Price Exporter CSV &amp; Python Builder</span>
+    <h1>Lazada Produkt- &amp; Preis-Exporter CSV</h1>
+    <p class="sub">Clean Lazada Southeast Asia SKU listings locally (compute live discount %, filter minimum discount or rating across MY/SG/TH/VN/PH/ID storefronts, and download Excel UTF-8 BOM CSV or JSONL), plus generate copy-ready Python / Node.js / cURL / Remote MCP code backed by live lazada.product_detail ($0.56/1K sync) &amp; lazada.search ($5.60/1K sync). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/lazada-api/product_detail?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Lazada Product Detail ($0.56/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/lazada-api/search?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Lazada Search API ($5.60/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>1. Browser-Local Lazada SKU JSON → Discount &amp; Price CSV</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="minDiscIn">Minimum Discount % Filter</label><input id="minDiscIn" type="number" min="0" max="99" value="15"></div>
+      <div><label class="fld" for="minRatIn">Minimum Product Rating</label><input id="minRatIn" type="number" step="0.1" min="0" max="5" value="4.5"></div>
+    </div>
+    <label class="fld" for="jsonIn">Paste Lazada Product JSON (100% local in browser — zero upload)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="cta-row" style="margin-top:10px;align-items:center">
+      <button class="btn primary" id="dlCsvBtn" type="button">Download Excel CSV (UTF-8 BOM)</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download JSONL</button>
+      <span id="cleanStatus" class="status-ok"></span>
+    </div>
+    <pre id="csvOut" style="margin-top:12px"></pre>
+  </section>
+  <section class="card">
+    <h2>2. Copy-Ready Lazada API Code Builder ($0.56/1K Detail · $5.60/1K Search)</h2>
+    <div class="grid3" style="margin-bottom:12px">
+      <div>
+        <label class="fld" for="capSel">Lazada Endpoint (Sync)</label>
+        <select id="capSel">
+          <option value="product_detail">lazada.product_detail ($0.56/1K · product_id)</option>
+          <option value="search">lazada.search ($5.60/1K · keyword)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="targetIn">Product ID / Search Keyword</label><input id="targetIn" type="text" value="31284901"></div>
+      <div>
+        <label class="fld" for="ccSel">SEA Country</label>
+        <select id="ccSel">
+          <option value="MY" selected>MY (Malaysia)</option>
+          <option value="SG">SG (Singapore)</option>
+          <option value="TH">TH (Thailand)</option>
+          <option value="VN">VN (Vietnam)</option>
+          <option value="PH">PH (Philippines)</option>
+          <option value="ID">ID (Indonesia)</option>
+        </select>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0/mo)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cSkus">Tracked Competitor SKUs</label><input id="cSkus" type="number" min="1" value="500"></div>
+      <div><label class="fld" for="cRuns">Price Checks / Month</label><input id="cRuns" type="number" min="1" value="30"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Monthly API Calls</div><div class="v" id="kpiCalls">15,000 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$8.33</div></div>
+    </div>
+  </section>
+  <section class="lim">
+    <h2>Honest Scope &amp; 10× Cost Optimization Tip</h2>
+    <ul>
+      <li><strong>Use <code>lazada.product_detail</code> ($0.56/1K) for daily price tracking:</strong> <code>lazada.search</code> costs <strong>$5.60/1K</strong>; discover target <code>product_id</code> lists once via search, then run daily repricing via <code>product_detail</code> to cut spend by 10×.</li>
+      <li><strong>2 live synchronous capabilities:</strong> Both endpoints return clean JSON without Lazada Open Platform seller review delays.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>. Test anonymous $0.05 sandbox calls on <a href="https://everyinfra.com/en/docs?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Docs</a>.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/lazada-api?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Lazada API</a> ·
+    <a href="https://everyinfra.com/en/lazada-api/product_detail?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Product Detail</a> ·
+    <a href="https://everyinfra.com/en/lazada-api/search?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Search</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-laz-csv" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const LZ124_SAMPLE = JSON.stringify([
+  { product_id:"31284901", title:"Baseus 65W GaN Fast Charger 3-Port", country:"MY", list_price:149.00, sale_price:89.00, rating:4.9, sold_count:4200, url:"https://www.lazada.com.my/products/demo1" },
+  { product_id:"31284922", title:"UGREEN USB-C Hub 7-in-1 HDMI", country:"MY", list_price:129.00, sale_price:99.00, rating:4.8, sold_count:1850, url:"https://www.lazada.com.my/products/demo2" },
+  { product_id:"31284955", title:"Generic Braided Cable 1m", country:"MY", list_price:12.00, sale_price:11.50, rating:4.1, sold_count:90, url:"https://www.lazada.com.my/products/demo3" }
+], null, 2);
+
+function lz124Clean(rawText, minDiscPct, minRating) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], avgDisc: 0, csv: "", jsonl: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.products) ? parsed.products : (Array.isArray(parsed.data) ? parsed.data : [parsed]));
+  const md = Number(minDiscPct) || 0;
+  const mr = Number(minRating) || 0;
+  const rows = [];
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const listP = Number(String(r.list_price ?? r.original_price ?? r.price ?? 0).replace(/[^0-9.]/g, "")) || 0;
+    const saleP = Number(String(r.sale_price ?? r.price ?? listP).replace(/[^0-9.]/g, "")) || 0;
+    const disc = listP > 0 ? Math.max(0, ((listP - saleP) / listP) * 100) : 0;
+    const rating = Number(r.rating ?? 0) || 0;
+    if (disc < md || rating < mr) continue;
+    rows.push({
+      product_id: String(r.product_id || r.id || ""),
+      country: String(r.country || "MY"),
+      title: String(r.title || r.name || ""),
+      list_price: listP.toFixed(2),
+      sale_price: saleP.toFixed(2),
+      discount_pct: disc.toFixed(1),
+      rating: rating,
+      sold_count: Number(r.sold_count ?? 0) || 0,
+      url: String(r.url || "")
+    });
+  }
+  const avgDisc = rows.length ? rows.reduce((s, x) => s + Number(x.discount_pct), 0) / rows.length : 0;
+  const cols = ["product_id","country","title","list_price","sale_price","discount_pct","rating","sold_count","url"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  return { ok: true, rows, avgDisc, csv, jsonl };
+}
+
+function lz124BuildCode(cap, target, country, tab) {
+  const val = (target || "31284901").trim();
+  const cc = (country || "MY").trim();
+  const payload = cap === "product_detail" ? { product_id: val, country: cc } : { keyword: val, country: cc, sort: "popularity" };
+  const priceTag = cap === "product_detail" ? "$0.56/1K" : "$5.60/1K";
+  const path = `/api/v1/social/lazada/${cap}`;
+  const pStr = JSON.stringify(payload);
+  if (tab === "python") {
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# lazada.${cap} (${priceTag} sync) · Failed synchronous calls are not charged\nres = requests.post("https://api.everyinfra.com${path}", headers=headers, json=${pStr}, timeout=30)\nres.raise_for_status()\ndata = res.json()\nitems = data.get("products") or data.get("data") or ([data] if isinstance(data, dict) else [])\nwith open("lazada_${cap}.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["product_id", "title", "sale_price", "rating", "sold_count", "url"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    for row in items:\n        if isinstance(row, dict): w.writerow(row)\nprint("Saved Lazada rows:", len(items))`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": { "everyinfra": { "url": "https://api.everyinfra.com/mcp", "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" } } }\n}\n// Tool call: social_call(platform="lazada", capability="${cap}", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let tab = "python", last = null;
+  function render124() {
+    const cap = document.getElementById("capSel").value;
+    document.getElementById("codeOut").textContent = lz124BuildCode(cap, document.getElementById("targetIn").value, document.getElementById("ccSel").value, tab);
+    const calls = Math.max(0, Number(document.getElementById("cSkus").value) || 0) * Math.max(1, Number(document.getElementById("cRuns").value) || 1);
+    const rate = cap === "product_detail" ? 0.5556 : 5.60;
+    document.getElementById("kpiCalls").textContent = calls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + ((calls / 1000) * rate).toFixed(2);
+  }
+  function runAud124() {
+    const out = lz124Clean(document.getElementById("jsonIn").value, document.getElementById("minDiscIn").value, document.getElementById("minRatIn").value);
+    last = out;
+    const st = document.getElementById("cleanStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: ${out.rows.length} SKU(s) exported · Avg Discount: ${out.avgDisc.toFixed(1)}%`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["capSel","targetIn","ccSel","cSkus","cRuns"].forEach(id => { document.getElementById(id).addEventListener("input", render124); document.getElementById(id).addEventListener("change", render124); });
+    ["jsonIn","minDiscIn","minRatIn"].forEach(id => document.getElementById(id).addEventListener("input", runAud124));
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); render124(); }));
+    document.getElementById("copyBtn").addEventListener("click", () => { navigator.clipboard.writeText(document.getElementById("codeOut").textContent); document.getElementById("copyBtn").textContent = "Copied!"; setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.csv], { type: "text/csv;charset=utf-8;" })); a.download = "lazada-products.csv"; a.click(); } });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.jsonl], { type: "application/x-ndjson;charset=utf-8;" })); a.download = "lazada-products.jsonl"; a.click(); } });
+    document.getElementById("jsonIn").value = LZ124_SAMPLE;
+    render124(); runAud124();
+  });
+}
+</script>
+</body>
+</html>
