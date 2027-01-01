@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>RapidAPI 다중 구독 통합 → EveryInfra 단일 키 마이그레이터 · EveryInfra</title>
-  <meta name="description" content="분산된 *.rapidapi-host.example 월 구독과 초과 과금 위험을 156개 플랫폼 단일 API 키($0.56/1K~, 월 $0, 키별 USD 하드 캡)로 즉시 통합 전환하세요." />
+  <meta name="description" content="분산된 RapidAPI host 월 구독과 초과 과금 위험을 156개 플랫폼 단일 API 키($0.56/1K~, 월 $0, 키별 USD 하드 캡)로 즉시 통합 전환하세요." />
   <meta property="og:title" content="RapidAPI 다중 구독 통합 → EveryInfra 단일 키 마이그레이터 · EveryInfra" />
-  <meta property="og:description" content="분산된 *.rapidapi-host.example 월 구독과 초과 과금 위험을 156개 플랫폼 단일 API 키($0.56/1K~, 월 $0, 키별 USD 하드 캡)로 즉시 통합 전환하세요." />
+  <meta property="og:description" content="분산된 RapidAPI host 월 구독과 초과 과금 위험을 156개 플랫폼 단일 API 키($0.56/1K~, 월 $0, 키별 USD 하드 캡)로 즉시 통합 전환하세요." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/rapidapi-to-everyinfra-migrator.html" />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/21/066b55ad70c5cb1412f9a126ac106d415.jpg" />
@@ -79,7 +79,7 @@
     <div class="alert-bar">
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span class="alert-pill mono">ZERO SOFT-LIMIT OVERAGES</span>
-        <span style="font-size:13px;font-weight:800;">Consolidate fragmented <code>*.rapidapi-host.example</code> subscriptions into 1 key · Pay-as-you-go USD + hard per-key spend caps ($0.56/1K, $0/mo)</span>
+        <span style="font-size:13px;font-weight:800;">Consolidate fragmented <code>RapidAPI host</code> subscriptions into 1 key · Pay-as-you-go USD + hard per-key spend caps ($0.56/1K, $0/mo)</span>
       </div>
       <span class="mono" style="font-size:11.5px;font-weight:800;color:#991b1b;">100% browser-side</span>
     </div>
@@ -96,7 +96,7 @@
 
     <div class="grid">
       <div class="card">
-        <label for="rawInput">1. Paste RapidAPI cURL / URL / Snippet (<code>*.rapidapi-host.example</code>)</label>
+        <label for="rawInput">1. Paste RapidAPI cURL / URL / Snippet (<code>RapidAPI host</code>)</label>
         <textarea id="rawInput" spellcheck="false"></textarea>
         <div id="matchBox" class="match-box"></div>
 
@@ -175,10 +175,10 @@
 
   <script>
     const SAMPLES = {
-      tiktok: `curl --request GET \\\n  --url 'https://tiktok-scraper7.rapidapi-host.example/user/info?unique_id=openai' \\\n  --header 'x-rapidapi-host: tiktok-scraper7.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
-      linkedin: `curl --request GET \\\n  --url 'https://fresh-linkedin-profile-data.rapidapi-host.example/get-linkedin-profile?linkedin_url=https://www.linkedin.com/in/satyanadella/' \\\n  --header 'x-rapidapi-host: fresh-linkedin-profile-data.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
-      youtube: `curl --request GET \\\n  --url 'https://youtube-transcriptor.rapidapi-host.example/transcript?video_id=dQw4w9WgXcQ' \\\n  --header 'x-rapidapi-host: youtube-transcriptor.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
-      amazon: `curl --request GET \\\n  --url 'https://real-time-amazon-data.rapidapi-host.example/product-details?asin=B0BSHF7WHW&country=US' \\\n  --header 'x-rapidapi-host: real-time-amazon-data.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`
+      tiktok: `curl --request GET \\\n  --url 'https://tiktok-api.rapidapi-host.example/user/info?unique_id=openai' \\\n  --header 'x-rapidapi-host: tiktok-api.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
+      linkedin: `curl --request GET \\\n  --url 'https://linkedin-api.rapidapi-host.example/get-linkedin-profile?linkedin_url=https://www.linkedin.com/in/satyanadella/' \\\n  --header 'x-rapidapi-host: linkedin-api.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
+      youtube: `curl --request GET \\\n  --url 'https://youtube-api.rapidapi-host.example/transcript?video_id=dQw4w9WgXcQ' \\\n  --header 'x-rapidapi-host: youtube-api.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`,
+      amazon: `curl --request GET \\\n  --url 'https://amazon-api.rapidapi-host.example/product-details?asin=B0BSHF7WHW&country=US' \\\n  --header 'x-rapidapi-host: amazon-api.rapidapi-host.example' \\\n  --header 'x-rapidapi-key: YOUR_RAPIDAPI_KEY'`
     };
 
     let activeTab = "curl";
@@ -244,7 +244,7 @@
       if (tab === "node") {
         return `const res = await fetch("https://api.everyinfra.com/api/v1/social", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${jsonStr}),\n});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconsole.log(await res.json());`;
       }
-      return `// Stateless Remote MCP (1 endpoint replaces all *.rapidapi-host.example hosts)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
+      return `// Stateless Remote MCP (1 endpoint replaces all RapidAPI host hosts)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
     }
 
     function rollingDiscount(gross) {
