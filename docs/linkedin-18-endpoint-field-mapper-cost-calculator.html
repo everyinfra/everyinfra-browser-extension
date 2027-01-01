@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkedIn 18-Endpoint Field Mapper, JSON Schema Validator &amp; Cost Calculator · EveryInfra</title>
+<meta name="description" content="Free browser-only LinkedIn Data API toolkit covering all 18 live EveryInfra linkedin.* endpoints (17 sync + 1 async comments, $0.56-$12.00/1K, $0/mo): validate JSON payloads, export CRM CSV, compare two-stage enrichment costs, and generate cURL/Python/Node/MCP code. 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/linkedin-18-endpoint-field-mapper-cost-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LinkedIn 18-Endpoint Field Mapper, JSON Schema Validator &amp; Cost Calculator · EveryInfra">
+<meta property="og:description" content="Free browser-only LinkedIn Data API toolkit covering all 18 live EveryInfra linkedin.* endpoints (17 sync + 1 async comments, $0.56-$12.00/1K, $0/mo): validate JSON payloads, export CRM CSV, compare two-stage enrichment costs, and generate cURL/Python/Node/MCP code. 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5;--blue:#1d4ed8;--bluebg:#eff6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill.sync{background:var(--soft);color:var(--accent)}
+.pill.async{background:var(--warnbg);color:var(--warn)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+tr.sel{background:var(--soft)}
+tr.clickable{cursor:pointer}
+tr.clickable:hover{background:#f3f7f5}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← All 92 Free Tools</a>
+    <div class="langs"><a class="active" href="linkedin-18-endpoint-field-mapper-cost-calculator.html">EN</a>
+<a class="" href="zh/linkedin-18-endpoint-field-mapper-cost-calculator.html">中文</a>
+<a class="" href="ja/linkedin-18-endpoint-field-mapper-cost-calculator.html">日本語</a>
+<a class="" href="ko/linkedin-18-endpoint-field-mapper-cost-calculator.html">한국어</a>
+<a class="" href="de/linkedin-18-endpoint-field-mapper-cost-calculator.html">DE</a>
+<a class="" href="pt-br/linkedin-18-endpoint-field-mapper-cost-calculator.html">PT-BR</a>
+<a class="" href="pl/linkedin-18-endpoint-field-mapper-cost-calculator.html">PL</a></div>
+  </div>
+
+  <section class="hero">
+    <span class="badge">Tool #92 · 611 Pages · LinkedIn 18-Endpoint Mapper, Schema Validator &amp; Two-Stage Cost Calculator</span>
+    <h1>LinkedIn 18-Endpoint Field Mapper, JSON Schema Validator &amp; Cost Calculator</h1>
+    <p class="sub">Inspect all 18 live LinkedIn endpoints (17 synchronous + 1 async comments, $0.56–$12.00/1K USD), model two-stage discovery-plus-enrichment budgets (up to 15–21× cheaper than broad keyword search), validate raw JSON records into flat CRM CSV in your browser, and copy cURL/Python/Node/Remote MCP snippets. 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/linkedin-api?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Explore LinkedIn Data API ($0.56/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/alternatives/proxycurl?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Proxycurl Migration Guide</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Live LinkedIn 18-Endpoint Explorer (Click Any Row to Generate Code)</h2>
+    <div class="tabs">
+      <button class="tab active" data-cat="all" type="button">All 18</button>
+      <button class="tab" data-cat="leads" type="button">B2B Leads &amp; Enrich (6)</button>
+      <button class="tab" data-cat="jobs" type="button">Jobs &amp; Hiring (2)</button>
+      <button class="tab" data-cat="ads" type="button">Ad Library (2)</button>
+      <button class="tab" data-cat="content" type="button">Posts &amp; Engagement (8)</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Capability ID</th><th>Mode</th><th>Price (USD)</th><th>Required Param</th><th>Best Use Case</th></tr></thead>
+        <tbody id="epRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Two-Stage B2B Enrichment Cost Calculator (Pay-As-You-Go USD)</h2>
+    <div class="grid2" style="margin-bottom:14px">
+      <div>
+        <label class="fld" for="volInput">Monthly Stage-1 Discovery Calls</label>
+        <input id="volInput" type="number" min="100" step="500" value="25000">
+      </div>
+      <div>
+        <label class="fld" for="pctInput">Qualified Leads Sent to Stage-2 Enrich (%)</label>
+        <input id="pctInput" type="number" min="0" max="100" step="5" value="20">
+      </div>
+      <div>
+        <label class="fld" for="s1Select">Stage-1 Discovery Endpoint</label>
+        <select id="s1Select">
+          <option value="profile_search" selected>linkedin.profile_search ($0.56/1K)</option>
+          <option value="company_profile">linkedin.company_profile ($0.56/1K)</option>
+          <option value="jobs">linkedin.jobs ($0.56/1K)</option>
+          <option value="ads">linkedin.ads ($0.94/1K)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fld" for="s2Select">Stage-2 Deep Enrichment Endpoint</label>
+        <select id="s2Select">
+          <option value="person_profile" selected>linkedin.person_profile ($0.78/1K)</option>
+          <option value="employees">linkedin.employees ($0.79/1K)</option>
+          <option value="job_detail">linkedin.job_detail ($1.19/1K)</option>
+          <option value="company_posts">linkedin.company_posts ($2.32/1K)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><div class="k">Two-Stage EveryInfra Cost / mo</div><div class="v" id="kpiTwoStage">$17.90</div></div>
+      <div class="kpi"><div class="k">Broad Keyword Search Alone ($12/1K)</div><div class="v" id="kpiBroad">$300.00</div></div>
+      <div class="kpi"><div class="k">Two-Stage Savings vs Broad Search</div><div class="v" id="kpiSave">94.0% saved</div></div>
+    </div>
+    <p class="sub" id="kpiDetail" style="margin-top:10px;margin-bottom:0"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Copy-Ready Code Generator (cURL / Python / Node.js / Remote MCP)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div>
+        <label class="fld" for="epSelect">Selected LinkedIn Endpoint</label>
+        <select id="epSelect"></select>
+      </div>
+      <div>
+        <label class="fld" for="paramInput">Required Parameter Value</label>
+        <input id="paramInput" type="text" value="VP Engineering SaaS">
+      </div>
+    </div>
+    <p class="sub" id="epMeta" style="margin-bottom:10px;font-weight:600;color:var(--accent)"></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyCodeBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>4. Local JSON Schema Validator &amp; Flat CRM CSV Exporter (100% Browser-Only)</h2>
+    <div class="tabs">
+      <button class="btn" data-preset="person" type="button">Load Person Profile Sample</button>
+      <button class="btn" data-preset="company" type="button">Load Company Profile Sample</button>
+      <button class="btn" data-preset="job" type="button">Load Job Listing Sample</button>
+      <button class="btn" data-preset="ad" type="button">Load Ad Library Sample</button>
+    </div>
+    <label class="fld" for="jsonInput">Paste LinkedIn JSON Response (Never Leaves Your Browser)</label>
+    <textarea id="jsonInput"></textarea>
+    <div class="cta-row" style="margin-top:10px;margin-bottom:10px">
+      <button class="btn primary" id="validateBtn" type="button">Validate &amp; Flatten to CSV</button>
+      <button class="btn secondary" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button>
+    </div>
+    <p id="valStatus" class="status-ok" style="margin:6px 0 10px"></p>
+    <pre id="csvPreview" style="max-height:220px"></pre>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>Public data only:</strong> Covers publicly accessible LinkedIn profiles, company pages, job postings, ads, and posts—does not read private InMails, locked personal emails, or logged-in messages.</li>
+      <li><strong>17 synchronous + 1 asynchronous endpoint:</strong> <code>linkedin.comments</code> ($0.56/1K) runs asynchronously and returns a <code>task_id</code> for zero-cost status polling; the other 17 endpoints return synchronously.</li>
+      <li><strong>Transparent billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; however, valid HTTP 200 responses with empty result sets are billed normally.</li>
+      <li><strong>Avoid overpaying on broad search:</strong> <code>linkedin.search</code> is $12.00/1K—switch to <code>profile_search</code> ($0.56/1K), <code>jobs</code> ($0.56/1K), or <code>company_profile</code> ($0.56/1K) whenever you know the entity type.</li>
+      <li><strong>Zero-login test option:</strong> Try live API calls with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">EveryInfra Docs</a> before topping up.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/linkedin-api?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">LinkedIn API</a> ·
+    <a href="https://everyinfra.com/en/linkedin-api/person_profile?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Person Profile</a> ·
+    <a href="https://everyinfra.com/en/linkedin-api/company_profile?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Company Profile</a> ·
+    <a href="https://everyinfra.com/en/linkedin-api/jobs?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Jobs</a> ·
+    <a href="https://everyinfra.com/en/linkedin-api/ads?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Ads</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+</div>
+<script>
+const LI18_ENDPOINTS = [
+  { id:"profile_search", cat:"leads", async:false, rate:0.56, req:"keyword", sample:"VP Engineering SaaS", opt:"current_company, location, seniority, page_token", doc:"/en/linkedin-api/profile_search", note:"Best low-cost Stage-1 lead discovery ($0.56/1K)" },
+  { id:"company_profile", cat:"leads", async:false, rate:0.56, req:"company", sample:"stripe", opt:"identifier, name", doc:"/en/linkedin-api/company_profile", note:"Firmographics, headcount, HQ & website ($0.56/1K)" },
+  { id:"person_profile", cat:"leads", async:false, rate:0.78, req:"username", sample:"satyanadella", opt:"full_profile, location, name", doc:"/en/linkedin-api/person_profile", note:"Full work history, skills & education ($0.78/1K)" },
+  { id:"employees", cat:"leads", async:false, rate:0.79, req:"company", sample:"openai", opt:"location, page_token", doc:"/en/linkedin-api/employees", note:"Company roster & decision-maker list ($0.79/1K)" },
+  { id:"followers", cat:"leads", async:false, rate:0.56, req:"username", sample:"satyanadella", opt:"channel", doc:"/en/linkedin-api", note:"Audience follower count & signals ($0.56/1K)" },
+  { id:"company_search", cat:"leads", async:false, rate:4.00, req:"keyword", sample:"AI infrastructure", opt:"", doc:"/en/linkedin-api", note:"Company directory search ($4.00/1K)" },
+  { id:"jobs", cat:"jobs", async:false, rate:0.56, req:"keyword", sample:"Staff Data Engineer", opt:"location, page_token", doc:"/en/linkedin-api/jobs", note:"Hiring-intent job search ($0.56/1K)" },
+  { id:"job_detail", cat:"jobs", async:false, rate:1.19, req:"url", sample:"https://www.linkedin.com/jobs/view/3900000000", opt:"", doc:"/en/linkedin-api/job_detail", note:"Full JD, seniority & salary bands ($1.19/1K)" },
+  { id:"ads", cat:"ads", async:false, rate:0.94, req:"advertiser", sample:"HubSpot", opt:"countries, date_range, end_date, keyword", doc:"/en/linkedin-api/ads", note:"Ad Library creatives & targeting intel ($0.94/1K)" },
+  { id:"ad_detail", cat:"ads", async:false, rate:0.96, req:"url", sample:"https://www.linkedin.com/ad-library/detail/123456789", opt:"", doc:"/en/linkedin-api/ad_detail", note:"Single ad creative metadata & impressions ($0.96/1K)" },
+  { id:"post_detail", cat:"content", async:false, rate:0.79, req:"url", sample:"https://www.linkedin.com/posts/example_post-activity-123", opt:"", doc:"/en/linkedin-api", note:"Single post body, media & counters ($0.79/1K)" },
+  { id:"post_reactions", cat:"content", async:false, rate:0.79, req:"url", sample:"https://www.linkedin.com/posts/example_post-activity-123", opt:"page_token, reaction_type", doc:"/en/linkedin-api", note:"Engaged reactor list for warm outbound ($0.79/1K)" },
+  { id:"transcript", cat:"content", async:false, rate:0.56, req:"url", sample:"https://www.linkedin.com/posts/example_video-activity-123", opt:"extract, preset", doc:"/en/linkedin-api", note:"LinkedIn video captions / transcript ($0.56/1K)" },
+  { id:"comments", cat:"content", async:true, rate:0.56, req:"url", sample:"https://www.linkedin.com/posts/example_post-activity-123", opt:"num_comments, num_likes, sort", doc:"/en/linkedin-api", note:"ASYNC task + free status polling ($0.56/1K)" },
+  { id:"comment_replies", cat:"content", async:false, rate:1.60, req:"url", sample:"https://www.linkedin.com/posts/example_post-activity-123", opt:"limit", doc:"/en/linkedin-api", note:"Nested comment thread replies ($1.60/1K)" },
+  { id:"company_posts", cat:"content", async:false, rate:2.32, req:"company", sample:"stripe", opt:"include_reactions, page_token", doc:"/en/linkedin-api/company_posts", note:"Official company feed & launches ($2.32/1K)" },
+  { id:"person_posts", cat:"content", async:false, rate:4.00, req:"username", sample:"satyanadella", opt:"page_token", doc:"/en/linkedin-api/person_posts", note:"Executive thought-leadership feed ($4.00/1K)" },
+  { id:"search", cat:"content", async:false, rate:12.00, req:"keyword", sample:"B2B data pipeline", opt:"date_range, page_token, sort", doc:"/en/linkedin-api/search", note:"Broad cross-content search ($12.00/1K — prefer profile_search when possible)" }
+];
+
+const LI18_PRESETS = {
+  person: JSON.stringify([
+    { username:"alex-chen-data", full_name:"Alex Chen", headline:"VP of Data Engineering at Acme Cloud", location:"San Francisco, CA", company:"Acme Cloud", company_domain:"acmecloud.io", followers:4120, linkedin_url:"https://www.linkedin.com/in/alex-chen-data" },
+    { username:"maya-patel-revops", full_name:"Maya Patel", headline:"Head of RevOps at Northstar SaaS", location:"New York, NY", company:"Northstar SaaS", company_domain:"northstarsaas.com", followers:2890, linkedin_url:"https://www.linkedin.com/in/maya-patel-revops" }
+  ], null, 2),
+  company: JSON.stringify([
+    { company:"stripe", name:"Stripe", industry:"Financial Services", employee_count:8500, hq:"South San Francisco, CA", website:"https://stripe.com", followers:1420000, linkedin_url:"https://www.linkedin.com/company/stripe" }
+  ], null, 2),
+  job: JSON.stringify([
+    { job_id:"390112233", title:"Staff Data Engineer", company:"Acme Cloud", location:"Remote (US)", seniority:"Mid-Senior level", posted_at:"2027-01-01", job_url:"https://www.linkedin.com/jobs/view/390112233" }
+  ], null, 2),
+  ad: JSON.stringify([
+    { ad_id:"ad_992104", advertiser:"HubSpot", format:"SINGLE_IMAGE", countries:"US,GB,DE", cta:"Learn More", landing_url:"https://www.hubspot.com/crm", ad_url:"https://www.linkedin.com/ad-library/detail/992104" }
+  ], null, 2)
+};
+
+function li18CalcBudget(stage1Vol, enrichPct, stage1Id, stage2Id) {
+  const e1 = LI18_ENDPOINTS.find(x => x.id === stage1Id) || LI18_ENDPOINTS[0];
+  const e2 = LI18_ENDPOINTS.find(x => x.id === stage2Id) || LI18_ENDPOINTS[2];
+  const v1 = Math.max(0, Number(stage1Vol) || 0);
+  const pct = Math.min(100, Math.max(0, Number(enrichPct) || 0));
+  const v2 = Math.round(v1 * (pct / 100));
+  const twoStageUsd = (v1 / 1000) * e1.rate + (v2 / 1000) * e2.rate;
+  const broadSearchUsd = (v1 / 1000) * 12.00;
+  const savingsPct = broadSearchUsd > 0 ? Math.max(0, ((broadSearchUsd - twoStageUsd) / broadSearchUsd) * 100) : 0;
+  return { e1, e2, v1, v2, twoStageUsd, broadSearchUsd, savingsPct };
+}
+
+function li18BuildCode(ep, paramVal, tab) {
+  const val = (paramVal || ep.sample || "example").trim();
+  const bodyObj = {};
+  if (ep.req) bodyObj[ep.req] = val;
+  const bodyStr = JSON.stringify(bodyObj);
+  const path = `/api/v1/social/linkedin/${ep.id}`;
+  if (tab === "curl") {
+    const base = `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${bodyStr}'`;
+    if (ep.async) {
+      return base + `\n\n# comments is async: poll returned task_id at zero extra charge\ncurl -sS "https://api.everyinfra.com/api/v1/tasks/$TASK_ID" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY"`;
+    }
+    return base;
+  }
+  if (tab === "python") {
+    if (ep.async) {
+      return `import os, time, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\nres = requests.post(\n    "https://api.everyinfra.com${path}",\n    headers=headers,\n    json=${bodyStr},\n    timeout=30,\n)\nres.raise_for_status()\ntask_id = res.json()["task_id"]\n# Poll async task status (polling itself is not billed)\nwhile True:\n    poll = requests.get(f"https://api.everyinfra.com/api/v1/tasks/{task_id}", headers=headers, timeout=30).json()\n    if poll.get("status") in ("succeeded", "failed"):\n        print(poll)\n        break\n    time.sleep(2)`;
+    }
+    return `import os, requests\n\nres = requests.post(\n    "https://api.everyinfra.com${path}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${bodyStr},\n    timeout=30,\n)\nres.raise_for_status()\nprint(res.json())`;
+  }
+  if (tab === "node") {
+    if (ep.async) {
+      return `const headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nconst start = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers,\n  body: JSON.stringify(${bodyStr}),\n}).then(r => r.json());\n// comments is async: poll /api/v1/tasks/<task_id> until status === "succeeded"\nconsole.log("task_id:", start.task_id);`;
+    }
+    return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: {\n    Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${bodyStr}),\n});\nconsole.log(await res.json());`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": {\n        "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY"\n      }\n    }\n  }\n}\n// Tool call: social_call(platform="linkedin", capability="${ep.id}", params=${bodyStr})`;
+}
+
+function li18ValidateAndFlatten(rawText) {
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (e) {
+    return { ok: false, error: "Invalid JSON: " + e.message, rows: [], cols: [], missing: [] };
+  }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.data) ? parsed.data : (Array.isArray(parsed.items) ? parsed.items : [parsed]));
+  if (!arr.length) return { ok: false, error: "JSON array is empty (0 records).", rows: [], cols: [], missing: [] };
+  const flatRows = arr.map(obj => {
+    const out = {};
+    if (obj && typeof obj === "object") {
+      for (const [k, v] of Object.entries(obj)) {
+        if (v !== null && typeof v === "object" && !Array.isArray(v)) {
+          for (const [sk, sv] of Object.entries(v)) out[`${k}_${sk}`] = sv == null ? "" : String(sv);
+        } else if (Array.isArray(v)) {
+          out[k] = v.join(" | ");
+        } else {
+          out[k] = v == null ? "" : String(v);
+        }
+      }
+    }
+    return out;
+  });
+  const colSet = new Set();
+  flatRows.forEach(r => Object.keys(r).forEach(k => colSet.add(k)));
+  const cols = Array.from(colSet);
+  const urlCol = cols.find(c => /url$/i.test(c));
+  const idCol = cols.find(c => /(username|company|job_id|ad_id|full_name|name|title)/i.test(c));
+  const missing = [];
+  if (!urlCol) missing.push("source URL column (e.g. linkedin_url / job_url / ad_url)");
+  if (!idCol) missing.push("primary entity identifier (username / company / title)");
+  const esc = v => {
+    const s = String(v == null ? "" : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const csv = "\uFEFF" + [cols.map(esc).join(","), ...flatRows.map(r => cols.map(c => esc(r[c] || "")).join(","))].join("\r\n");
+  return { ok: true, rows: flatRows, cols, missing, csv };
+}
+
+if (typeof document !== "undefined") {
+  let activeCat = "all";
+  let activeEp = LI18_ENDPOINTS[0];
+  let activeTab = "curl";
+  let lastCsv = "";
+
+  function renderTable() {
+    const tbody = document.getElementById("epRows");
+    const list = activeCat === "all" ? LI18_ENDPOINTS : LI18_ENDPOINTS.filter(e => e.cat === activeCat);
+    tbody.innerHTML = list.map(e => {
+      const cls = (e.id === activeEp.id ? "sel " : "") + "clickable";
+      const badge = e.async ? '<span class="pill async">ASYNC</span>' : '<span class="pill sync">SYNC</span>';
+      return `<tr class="${cls}" data-id="${e.id}"><td><code>linkedin.${e.id}</code></td><td>${badge}</td><td><strong>$${e.rate.toFixed(2)}</strong>/1K</td><td><code>${e.req || "optional"}</code></td><td>${e.note}</td></tr>`;
+    }).join("");
+    tbody.querySelectorAll("tr").forEach(tr => {
+      tr.addEventListener("click", () => {
+        const found = LI18_ENDPOINTS.find(x => x.id === tr.dataset.id);
+        if (found) {
+          activeEp = found;
+          document.getElementById("epSelect").value = found.id;
+          document.getElementById("paramInput").value = found.sample;
+          renderAll();
+        }
+      });
+    });
+  }
+
+  function renderAll() {
+    renderTable();
+    const val = document.getElementById("paramInput").value;
+    document.getElementById("codeOut").textContent = li18BuildCode(activeEp, val, activeTab);
+    document.getElementById("epMeta").textContent = `POST https://api.everyinfra.com/api/v1/social/linkedin/${activeEp.id} · ${activeEp.async ? "ASYNC (free polling)" : "SYNC (failed calls not charged)"} · $${activeEp.rate.toFixed(2)}/1K USD`;
+    const b = li18CalcBudget(
+      document.getElementById("volInput").value,
+      document.getElementById("pctInput").value,
+      document.getElementById("s1Select").value,
+      document.getElementById("s2Select").value
+    );
+    document.getElementById("kpiTwoStage").textContent = "$" + b.twoStageUsd.toFixed(2);
+    document.getElementById("kpiBroad").textContent = "$" + b.broadSearchUsd.toFixed(2);
+    document.getElementById("kpiSave").textContent = b.savingsPct.toFixed(1) + "% saved";
+    document.getElementById("kpiDetail").textContent = `Stage 1 (${b.v1.toLocaleString()} × $${b.e1.rate.toFixed(2)}/1K) + Stage 2 (${b.v2.toLocaleString()} × $${b.e2.rate.toFixed(2)}/1K)`;
+  }
+
+  function runValidate() {
+    const out = li18ValidateAndFlatten(document.getElementById("jsonInput").value);
+    const st = document.getElementById("valStatus");
+    const pre = document.getElementById("csvPreview");
+    if (!out.ok) {
+      st.className = "status-warn";
+      st.textContent = "FAIL: " + out.error;
+      pre.textContent = "";
+      lastCsv = "";
+      return;
+    }
+    lastCsv = out.csv;
+    st.className = out.missing.length ? "status-warn" : "status-ok";
+    st.textContent = `OK: ${out.rows.length} record(s), ${out.cols.length} flat CRM columns` + (out.missing.length ? ` · Warnings: missing ${out.missing.join("; ")}` : " · CRM-ready UTF-8 BOM CSV");
+    pre.textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const epSel = document.getElementById("epSelect");
+    LI18_ENDPOINTS.forEach(e => {
+      const opt = document.createElement("option");
+      opt.value = e.id;
+      opt.textContent = `linkedin.${e.id} ($${e.rate.toFixed(2)}/1K · ${e.async ? "async" : "sync"})`;
+      epSel.appendChild(opt);
+    });
+    document.getElementById("paramInput").value = activeEp.sample;
+    epSel.addEventListener("change", () => {
+      activeEp = LI18_ENDPOINTS.find(x => x.id === epSel.value) || LI18_ENDPOINTS[0];
+      document.getElementById("paramInput").value = activeEp.sample;
+      renderAll();
+    });
+    ["paramInput","volInput","pctInput","s1Select","s2Select"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderAll);
+      document.getElementById(id).addEventListener("change", renderAll);
+    });
+    document.querySelectorAll("[data-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("active", b === btn));
+        renderTable();
+      });
+    });
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        renderAll();
+      });
+    });
+    document.getElementById("copyCodeBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyCodeBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyCodeBtn").textContent = "Copy Code", 1400);
+    });
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("jsonInput").value = LI18_PRESETS[btn.dataset.preset];
+        runValidate();
+      });
+    });
+    document.getElementById("validateBtn").addEventListener("click", runValidate);
+    document.getElementById("dlCsvBtn").addEventListener("click", () => {
+      if (!lastCsv) runValidate();
+      if (!lastCsv) return;
+      const blob = new Blob([lastCsv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "linkedin-everyinfra-crm-export.csv";
+      a.click();
+    });
+    document.getElementById("jsonInput").value = LI18_PRESETS.person;
+    renderAll();
+    runValidate();
+  });
+}
+</script>
+</body>
+</html>
