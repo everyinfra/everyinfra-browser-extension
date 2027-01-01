@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twitter / X Replies Scraper Python-Builder (Ohne X-Dev-Key &amp; Cookie) · EveryInfra</title>
+<meta name="description" content="Free browser-only Twitter/X tweet ID parser, replies JSON-to-CSV/JSONL cleaner, and Python pagination builder using live EveryInfra twitter.comments ($0.56/1K sync) &amp; twitter.user_replies ($0.81/1K sync). Zero X Developer Portal $200/mo fee, zero cookie ban risk, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/de/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/twitter-replies-scraper-python-no-api-key-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/twitter-replies-scraper-python-no-api-key-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Twitter / X Replies Scraper Python-Builder (Ohne X-Dev-Key &amp; Cookie) · EveryInfra">
+<meta property="og:description" content="Free browser-only Twitter/X tweet ID parser, replies JSON-to-CSV/JSONL cleaner, and Python pagination builder using live EveryInfra twitter.comments ($0.56/1K sync) &amp; twitter.user_replies ($0.81/1K sync). Zero X Developer Portal $200/mo fee, zero cookie ban risk, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:135px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← Alle 95 kostenlosen Tools</a>
+    <div class="langs"><a class="" href="../twitter-replies-scraper-python-no-api-key-builder.html">EN</a>
+<a class="" href="../zh/twitter-replies-scraper-python-no-api-key-builder.html">中文</a>
+<a class="" href="../ja/twitter-replies-scraper-python-no-api-key-builder.html">日本語</a>
+<a class="" href="../ko/twitter-replies-scraper-python-no-api-key-builder.html">한국어</a>
+<a class="active" href="../de/twitter-replies-scraper-python-no-api-key-builder.html">DE</a>
+<a class="" href="../pt-br/twitter-replies-scraper-python-no-api-key-builder.html">PT-BR</a>
+<a class="" href="../pl/twitter-replies-scraper-python-no-api-key-builder.html">PL</a></div>
+  </div>
+  <section class="hero">
+    <span class="badge">Tool #94 · 632 Pages · Twitter / X Replies Scraper Python Builder (No X Dev Key)</span>
+    <h1>Twitter / X Replies Scraper Python-Builder</h1>
+    <p class="sub">Extract Tweet IDs from any X/Twitter URL, clean &amp; export replies JSON to UTF-8 BOM CSV or JSONL locally in your browser, and generate zero-cookie Python / Node.js / cURL / Remote MCP pagination code using live twitter.comments ($0.56/1K) &amp; twitter.user_replies ($0.81/1K)—replacing brittle cookie scrapers and discontinued TwitterAPI.io routes. 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/twitter-api/comments?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Twitter Replies API ($0.56/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/alternatives/twitterapi-io?ref=g2-r155-tw-replies" target="_blank" rel="noopener">TwitterAPI.io Migration Guide</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Zero-Cookie Twitter / X Replies Script Builder (Python / Node.js / cURL / MCP)</h2>
+    <div class="grid3" style="margin-bottom:10px">
+      <div>
+        <label class="fld" for="modeSel">Endpoint Mode</label>
+        <select id="modeSel">
+          <option value="comments" selected>Tweet Replies — twitter.comments ($0.56/1K sync)</option>
+          <option value="user_replies">User Replies Timeline — twitter.user_replies ($0.81/1K sync)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fld" for="targetIn">Tweet URL / ID or @username</label>
+        <input id="targetIn" type="text" value="https://x.com/openai/status/1874123456789012345">
+      </div>
+      <div>
+        <label class="fld" for="pagesIn">Max Cursor Pages</label>
+        <input id="pagesIn" type="number" min="1" max="200" value="10">
+      </div>
+    </div>
+    <p id="parsedInfo" class="status-ok" style="margin:4px 0 10px"></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python (JSONL)</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Local Replies JSON Cleaner &amp; CSV / JSONL Exporter (100% Browser-Only)</h2>
+    <label class="fld" for="jsonIn">Paste Replies JSON Payload (Never Leaves Your Browser)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="grid2" style="margin-top:10px">
+      <div><label class="fld" for="minLikes">Min Likes</label><input id="minLikes" type="number" min="0" value="1"></div>
+      <div><label class="fld" for="minChars">Min Characters</label><input id="minChars" type="number" min="0" value="5"></div>
+    </div>
+    <label class="chk"><input id="onlyVer" type="checkbox"> Verified accounts only</label>
+    <label class="chk"><input id="dedupeU" type="checkbox" checked> Deduplicate by @username</label>
+    <div class="cta-row" style="margin-top:12px;margin-bottom:8px">
+      <button class="btn primary" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download LLM-Ready JSONL</button>
+    </div>
+    <p id="cleanStatus" class="status-ok" style="margin:6px 0 8px"></p>
+    <pre id="previewOut" style="max-height:200px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Pay-As-You-Go Cost Calculator vs X Official Basic Plan ($200/mo)</h2>
+    <div class="grid2" style="margin-bottom:14px">
+      <div><label class="fld" for="cTweetPages">Monthly Tweet Reply Pages (<code>twitter.comments</code> $0.56/1K)</label><input id="cTweetPages" type="number" min="0" value="5000"></div>
+      <div><label class="fld" for="cUserPages">Monthly User Reply Pages (<code>twitter.user_replies</code> $0.81/1K)</label><input id="cUserPages" type="number" min="0" value="1000"></div>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><div class="k">Total Monthly Calls</div><div class="v" id="kpiCalls">6,000 calls</div></div>
+      <div class="kpi"><div class="k">EveryInfra Pay-As-You-Go USD</div><div class="v" id="kpiUsd">$3.61</div></div>
+      <div class="kpi"><div class="k">Monthly Savings vs $200/mo Plan</div><div class="v" id="kpiSave">$196.39/mo</div></div>
+    </div>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>No X Developer App or login cookie needed:</strong> You do not risk burning personal X accounts or paying $200/mo X Basic fees—however, production calls authenticate with your EveryInfra API key (or test free with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Docs</a>).</li>
+      <li><strong>Public threads only:</strong> Covers public X/Twitter posts &amp; replies across 40 live synchronous endpoints—does not access protected accounts, DMs, or private bookmarks.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; valid HTTP 200 responses with 0 replies are billed normally.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/twitter-api?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Twitter API</a> ·
+    <a href="https://everyinfra.com/en/twitter-api/comments?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Tweet Replies</a> ·
+    <a href="https://everyinfra.com/en/twitter-api/user_replies?ref=g2-r155-tw-replies" target="_blank" rel="noopener">User Replies</a> ·
+    <a href="https://everyinfra.com/en/twitter-api/post?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Post Detail</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-tw-replies" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+</div>
+<script>
+const TW94_SAMPLE = JSON.stringify([
+  { id:"1874123456789012401", username:"dev_sara", text:"Switched our sentiment worker after TwitterAPI.io went down—latency dropped under 1.2s.", likes:42, replies:5, created_at:"2027-01-01T11:05:00Z", is_blue_verified:true, in_reply_to:"1874123456789012345" },
+  { id:"1874123456789012402", username:"ml_kenji", text:"Does cursor pagination work for threads with 5,000+ replies?", likes:19, replies:2, created_at:"2027-01-01T11:08:30Z", is_blue_verified:false, in_reply_to:"1874123456789012345" },
+  { id:"1874123456789012403", username:"spam_bot_x", text:"gm", likes:0, replies:0, created_at:"2027-01-01T11:09:10Z", is_blue_verified:false, in_reply_to:"1874123456789012345" },
+  { id:"1874123456789012404", username:"dev_sara", text:"Follow-up: also works cleanly via Remote MCP inside Cursor.", likes:27, replies:1, created_at:"2027-01-01T11:12:45Z", is_blue_verified:true, in_reply_to:"1874123456789012345" }
+], null, 2);
+
+function tw94ParseTarget(raw) {
+  const s = String(raw || "").trim();
+  const m = s.match(/status\/(\d{6,25})/);
+  if (m) return { tweetId: m[1], username: (s.match(/(?:x\.com|twitter\.com)\/([A-Za-z0-9_]{1,20})\/status/) || ["",""])[1] };
+  if (/^\d{6,25}$/.test(s)) return { tweetId: s, username: "" };
+  return { tweetId: "1874123456789012345", username: s.replace(/^@/, "") || "openai" };
+}
+
+function tw94CleanReplies(rawText, opts) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], totalIn: 0, dropped: 0, csv: "", jsonl: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.replies) ? parsed.replies : (Array.isArray(parsed.data) ? parsed.data : (Array.isArray(parsed.items) ? parsed.items : [parsed])));
+  const minLikes = Math.max(0, Number(opts.minLikes) || 0);
+  const minChars = Math.max(0, Number(opts.minChars) || 0);
+  const onlyVer = !!opts.onlyVerified;
+  const dedupe = !!opts.dedupe;
+  const seen = new Set();
+  const rows = [];
+  let dropped = 0;
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const username = String(r.username || (r.author && r.author.username) || "").trim();
+    const text = String(r.text || r.full_text || "").trim();
+    const likes = Number(r.likes ?? r.favorite_count ?? r.like_count ?? 0) || 0;
+    const ver = Boolean(r.is_blue_verified || r.verified || (r.author && r.author.verified));
+    if (likes < minLikes || text.length < minChars || (onlyVer && !ver)) { dropped++; continue; }
+    const k = username.toLowerCase();
+    if (dedupe && k && seen.has(k)) { dropped++; continue; }
+    if (k) seen.add(k);
+    rows.push({
+      id: String(r.id || r.tweet_id || ""),
+      username,
+      text,
+      likes,
+      replies: Number(r.replies ?? r.reply_count ?? 0) || 0,
+      created_at: String(r.created_at || ""),
+      is_blue_verified: ver,
+      in_reply_to: String(r.in_reply_to || r.in_reply_to_status_id || "")
+    });
+  }
+  const cols = ["id","username","text","likes","replies","created_at","is_blue_verified","in_reply_to"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  return { ok: true, rows, totalIn: arr.length, dropped, csv, jsonl };
+}
+
+function tw94CalcCost(tweetReplyPages, userReplyPages) {
+  const tp = Math.max(0, Number(tweetReplyPages) || 0);
+  const up = Math.max(0, Number(userReplyPages) || 0);
+  const usd = (tp / 1000) * 0.56 + (up / 1000) * 0.81;
+  const xBasic = 200.0;
+  const saveUsd = Math.max(0, xBasic - usd);
+  return { totalCalls: tp + up, usd, xBasic, saveUsd };
+}
+
+function tw94BuildCode(mode, inputVal, maxPages, tab) {
+  const t = tw94ParseTarget(inputVal);
+  const pages = Math.max(1, Math.min(200, Number(maxPages) || 10));
+  const isUser = mode === "user_replies";
+  const cap = isUser ? "user_replies" : "comments";
+  const rate = isUser ? "$0.81/1K" : "$0.56/1K";
+  const initPayload = isUser ? { username: t.username || "openai" } : { id: t.tweetId };
+  const pStr = JSON.stringify(initPayload);
+  if (tab === "python") {
+    return `import json, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\nrows = []\npage_token = None\nfor _ in range(${pages}):\n    payload = ${pStr}\n    if page_token:\n        payload["page_token"] = page_token\n    # twitter.${cap}: ${rate} sync · Failed synchronous calls are not charged\n    res = requests.post(\n        "https://api.everyinfra.com/api/v1/social/twitter/${cap}",\n        headers=headers,\n        json=payload,\n        timeout=30,\n    )\n    res.raise_for_status()\n    data = res.json()\n    batch = data.get("data", {}).get("replies") or data.get("data", {}).get("tweets") or data.get("items") or []\n    rows.extend(batch)\n    page_token = data.get("next_page_token") or data.get("data", {}).get("next_page_token")\n    if not page_token:\n        break\n\nwith open("twitter_replies.jsonl", "w", encoding="utf-8") as f:\n    for r in rows:\n        f.write(json.dumps(r, ensure_ascii=False) + "\\n")\nprint(f"Saved {len(rows)} replies to twitter_replies.jsonl")`;
+  }
+  if (tab === "node") {
+    return `import fs from "node:fs";\n\nconst headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nlet pageToken = null;\nconst rows = [];\nfor (let i = 0; i < ${pages}; i++) {\n  const body = pageToken ? { ...${pStr}, page_token: pageToken } : ${pStr};\n  const res = await fetch("https://api.everyinfra.com/api/v1/social/twitter/${cap}", {\n    method: "POST", headers, body: JSON.stringify(body),\n  }).then(r => r.json());\n  rows.push(...(res?.data?.replies || res?.data?.tweets || res?.items || []));\n  pageToken = res?.next_page_token || res?.data?.next_page_token || null;\n  if (!pageToken) break;\n}\nfs.writeFileSync("twitter_replies.json", JSON.stringify(rows, null, 2));\nconsole.log("Saved", rows.length, "replies");`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com/api/v1/social/twitter/${cap}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: social_call(platform="twitter", capability="${cap}", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python";
+  let lastClean = null;
+  function render94() {
+    const mode = document.getElementById("modeSel").value;
+    const raw = document.getElementById("targetIn").value;
+    const pages = document.getElementById("pagesIn").value;
+    const parsed = tw94ParseTarget(raw);
+    document.getElementById("parsedInfo").textContent = mode === "comments" ? `Parsed Tweet ID: ${parsed.tweetId}` : `Parsed Username: @${parsed.username || "openai"}`;
+    document.getElementById("codeOut").textContent = tw94BuildCode(mode, raw, pages, activeTab);
+    const c = tw94CalcCost(document.getElementById("cTweetPages").value, document.getElementById("cUserPages").value);
+    document.getElementById("kpiCalls").textContent = c.totalCalls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + c.usd.toFixed(2);
+    document.getElementById("kpiSave").textContent = "$" + c.saveUsd.toFixed(2) + "/mo";
+  }
+  function runClean94() {
+    const out = tw94CleanReplies(document.getElementById("jsonIn").value, {
+      minLikes: document.getElementById("minLikes").value,
+      minChars: document.getElementById("minChars").value,
+      onlyVerified: document.getElementById("onlyVer").checked,
+      dedupe: document.getElementById("dedupeU").checked
+    });
+    lastClean = out;
+    const st = document.getElementById("cleanStatus");
+    const pre = document.getElementById("previewOut");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; pre.textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: Kept ${out.rows.length}/${out.totalIn} replies (filtered/deduped ${out.dropped}) · CSV & JSONL ready`;
+    pre.textContent = out.jsonl;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["modeSel","targetIn","pagesIn","cTweetPages","cUserPages"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render94);
+      document.getElementById(id).addEventListener("change", render94);
+    });
+    ["minLikes","minChars","onlyVer","dedupeU"].forEach(id => {
+      document.getElementById(id).addEventListener("input", runClean94);
+      document.getElementById(id).addEventListener("change", runClean94);
+    });
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        render94();
+      });
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => {
+      if (!lastClean || !lastClean.ok) runClean94();
+      if (!lastClean || !lastClean.ok) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lastClean.csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "twitter-replies.csv"; a.click();
+    });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => {
+      if (!lastClean || !lastClean.ok) runClean94();
+      if (!lastClean || !lastClean.ok) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lastClean.jsonl], { type: "application/x-ndjson;charset=utf-8;" }));
+      a.download = "twitter-replies.jsonl"; a.click();
+    });
+    document.getElementById("jsonIn").value = TW94_SAMPLE;
+    render94();
+    runClean94();
+  });
+}
+</script>
+</body>
+</html>

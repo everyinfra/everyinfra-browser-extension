@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube 评论导出 JSON / JSONL 与 Python 脚本生成器（免 GCP 配额）· EveryInfra</title>
+<meta name="description" content="免费免登录浏览器本地 YouTube 评论 JSON/JSONL/CSV 转换清洗器、提问筛选与 Python 分页导出脚本生成器，直连现网 youtube.comments（$0.56/1K 同步）与 comment_replies（$0.79/1K 同步），免配置 Google Cloud OAuth，无月租。184 平台 · 1,914 能力 + 17 AI 搜索。">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/youtube-comments-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/youtube-comments-exporter-json-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube 评论导出 JSON / JSONL 与 Python 脚本生成器（免 GCP 配额）· EveryInfra">
+<meta property="og:description" content="免费免登录浏览器本地 YouTube 评论 JSON/JSONL/CSV 转换清洗器、提问筛选与 Python 分页导出脚本生成器，直连现网 youtube.comments（$0.56/1K 同步）与 comment_replies（$0.79/1K 同步），免配置 Google Cloud OAuth，无月租。184 平台 · 1,914 能力 + 17 AI 搜索。">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:135px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← 返回全部 95 款免费工具</a>
+    <div class="langs"><a class="" href="../youtube-comments-exporter-json-python-builder.html">EN</a>
+<a class="active" href="../zh/youtube-comments-exporter-json-python-builder.html">中文</a>
+<a class="" href="../ja/youtube-comments-exporter-json-python-builder.html">日本語</a>
+<a class="" href="../ko/youtube-comments-exporter-json-python-builder.html">한국어</a>
+<a class="" href="../de/youtube-comments-exporter-json-python-builder.html">DE</a>
+<a class="" href="../pt-br/youtube-comments-exporter-json-python-builder.html">PT-BR</a>
+<a class="" href="../pl/youtube-comments-exporter-json-python-builder.html">PL</a></div>
+  </div>
+  <section class="hero">
+    <span class="badge">工具 #95 · 632 页矩阵 · YouTube 评论导出 JSON 与 Python 脚本生成器</span>
+    <h1>YouTube 评论导出 JSON / JSONL 与 Python 分页脚本生成器</h1>
+    <p class="sub">浏览器本地筛选并导出 YouTube 评论为结构化 JSON、大模型训练 JSONL 或 Excel UTF-8 BOM CSV（支持仅看提问/高赞排序），并一键生成免 Google Cloud 配额限制的 Python / Node.js / cURL / Remote MCP 分页脚本（youtube.comments $0.56/1K、comment_replies $0.79/1K）。184 平台 · 1,914 能力 + 17 AI 搜索 · $0/月 · 同步调用失败不收费。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/free-tools/youtube-comments?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Try Live YouTube Comments Tool</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/youtube-api/comments?ref=g2-r155-yt-comments" target="_blank" rel="noopener">YouTube Comments API ($0.56/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Local YouTube Comments JSON / JSONL / CSV Cleaner (100% Browser-Only)</h2>
+    <label class="fld" for="jsonIn">Paste YouTube Comments JSON Array (Processed Locally in Browser)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="grid3" style="margin-top:10px">
+      <div><label class="fld" for="minLikes">Min Likes</label><input id="minLikes" type="number" min="0" value="1"></div>
+      <div><label class="fld" for="minChars">Min Characters</label><input id="minChars" type="number" min="0" value="5"></div>
+      <div>
+        <label class="fld" for="cleanSort">Sort Output</label>
+        <select id="cleanSort"><option value="likes" selected>Highest Likes First</option><option value="newest">Newest First</option></select>
+      </div>
+    </div>
+    <label class="chk"><input id="onlyQ" type="checkbox"> Extract audience questions only (contains <code>?</code>)</label>
+    <div class="cta-row" style="margin-top:12px;margin-bottom:8px">
+      <button class="btn primary" id="dlJsonBtn" type="button">Download Structured JSON</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download LLM-Ready JSONL</button>
+      <button class="btn" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button>
+    </div>
+    <p id="cleanStatus" class="status-ok" style="margin:6px 0 8px"></p>
+    <pre id="previewOut" style="max-height:220px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Python / Node.js / cURL / MCP Pagination Exporter Builder</h2>
+    <div class="grid3" style="margin-bottom:10px">
+      <div><label class="fld" for="vidUrl">YouTube Video or Shorts URL</label><input id="vidUrl" type="text" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ"></div>
+      <div>
+        <label class="fld" for="sortSel">Comment Sort</label>
+        <select id="sortSel"><option value="top" selected>Top Comments</option><option value="newest">Newest First</option></select>
+      </div>
+      <div><label class="fld" for="maxPages">Max Cursor Pages</label><input id="maxPages" type="number" min="1" max="200" value="10"></div>
+    </div>
+    <label class="chk"><input id="incRep" type="checkbox"> Include nested replies via <code>youtube.comment_replies</code> ($0.79/1K sync)</label>
+    <label class="chk"><input id="incTr" type="checkbox"> Bundle video transcript via <code>youtube.video_transcript</code> ($1.25/1K sync)</label>
+    <div class="tabs" style="margin-top:12px">
+      <button class="tab active" data-tab="python" type="button">Python (JSON)</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Transparent Pay-As-You-Go USD Cost Calculator ($0/mo)</h2>
+    <div class="grid3" style="margin-bottom:12px">
+      <div><label class="fld" for="cVideos">Videos to Export</label><input id="cVideos" type="number" min="1" value="100"></div>
+      <div><label class="fld" for="cPages">Comment Pages / Video ($0.56/1K)</label><input id="cPages" type="number" min="1" value="20"></div>
+      <div><label class="fld" for="cReplies">Reply Calls / Video ($0.79/1K)</label><input id="cReplies" type="number" min="0" value="5"></div>
+    </div>
+    <label class="chk" style="margin-bottom:12px"><input id="cTr" type="checkbox" checked> Include <code>youtube.video_transcript</code> ($1.25/1K) per video</label>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Total API Calls</div><div class="v" id="kpiCalls">2,600 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$1.64</div></div>
+    </div>
+    <p class="sub" id="kpiDetail" style="margin-top:10px;margin-bottom:0"></p>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>When official YouTube Data API v3 is enough:</strong> If you already maintain a Google Cloud project and only fetch a handful of videos under YouTube's 10,000 daily quota units, Google's official API is free. EveryInfra removes GCP OAuth, quota review, and multi-platform maintenance at $0.56/1K across 184 platforms.</li>
+      <li><strong>Public videos only:</strong> Works on public YouTube videos &amp; Shorts with comments enabled—does not access private or members-only videos.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; valid HTTP 200 responses with 0 comments are billed normally. Try live calls first with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-r155-yt-comments" target="_blank" rel="noopener">EveryInfra Docs</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/youtube-api?ref=g2-r155-yt-comments" target="_blank" rel="noopener">YouTube API</a> ·
+    <a href="https://everyinfra.com/en/youtube-api/comments?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Comments</a> ·
+    <a href="https://everyinfra.com/en/youtube-api/comment_replies?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Comment Replies</a> ·
+    <a href="https://everyinfra.com/en/youtube-api/video_transcript?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Video Transcript</a> ·
+    <a href="https://everyinfra.com/en/free-tools/youtube-comments?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Live Comments Tool</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-yt-comments" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+</div>
+<script>
+const YT95_SAMPLE = JSON.stringify([
+  { comment_id:"Ugz_001", author:"@data_builder", text:"Can you share the latency benchmark when exporting 50,000 comments from a livestream?", likes:128, reply_count:6, published_at:"2027-01-01T08:15:00Z", is_hearted:true },
+  { comment_id:"Ugz_002", author:"@saas_founder", text:"Switching away from Google Cloud OAuth saved us hours of quota approval delays.", likes:84, reply_count:2, published_at:"2027-01-01T08:42:10Z", is_hearted:false },
+  { comment_id:"Ugz_003", author:"@first_comment", text:"first!", likes:0, reply_count:0, published_at:"2027-01-01T08:45:00Z", is_hearted:false },
+  { comment_id:"Ugz_004", author:"@product_ops", text:"Does the JSON output preserve nested reply timestamps and author channel IDs?", likes:53, reply_count:3, published_at:"2027-01-01T09:10:20Z", is_hearted:false }
+], null, 2);
+
+function yt95Clean(rawText, opts) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], totalIn: 0, dropped: 0, json: "", jsonl: "", csv: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.comments) ? parsed.comments : (Array.isArray(parsed.data) ? parsed.data : (Array.isArray(parsed.items) ? parsed.items : [parsed])));
+  const minLikes = Math.max(0, Number(opts.minLikes) || 0);
+  const minChars = Math.max(0, Number(opts.minChars) || 0);
+  const onlyQ = !!opts.onlyQuestions;
+  const sortBy = opts.sortBy || "likes";
+  const rows = [];
+  let dropped = 0;
+  for (const c of arr) {
+    if (!c || typeof c !== "object") continue;
+    const text = String(c.text || c.content || "").trim();
+    const likes = Number(c.likes ?? c.like_count ?? 0) || 0;
+    if (likes < minLikes || text.length < minChars || (onlyQ && !/[?？]/.test(text))) { dropped++; continue; }
+    rows.push({
+      comment_id: String(c.comment_id || c.id || ""),
+      author: String(c.author || c.author_name || ""),
+      text,
+      likes,
+      reply_count: Number(c.reply_count ?? 0) || 0,
+      published_at: String(c.published_at || c.created_at || ""),
+      is_hearted: Boolean(c.is_hearted)
+    });
+  }
+  if (sortBy === "likes") rows.sort((a, b) => b.likes - a.likes);
+  else if (sortBy === "newest") rows.sort((a, b) => b.published_at.localeCompare(a.published_at));
+  const json = JSON.stringify({ count: rows.length, comments: rows }, null, 2);
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  const cols = ["comment_id","author","text","likes","reply_count","published_at","is_hearted"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  return { ok: true, rows, totalIn: arr.length, dropped, json, jsonl, csv };
+}
+
+function yt95CalcCost(videos, pagesPerVideo, replyThreadsPerVideo, includeTranscript) {
+  const v = Math.max(0, Number(videos) || 0);
+  const pg = Math.max(0, Number(pagesPerVideo) || 0);
+  const rp = Math.max(0, Number(replyThreadsPerVideo) || 0);
+  const cCalls = v * pg;
+  const rCalls = v * rp;
+  const tCalls = includeTranscript ? v : 0;
+  const usd = (cCalls / 1000) * 0.56 + (rCalls / 1000) * 0.79 + (tCalls / 1000) * 1.25;
+  return { cCalls, rCalls, tCalls, totalCalls: cCalls + rCalls + tCalls, usd };
+}
+
+function yt95BuildCode(videoUrl, sortOrder, maxPages, incReplies, incTranscript, tab) {
+  const url = (videoUrl || "https://www.youtube.com/watch?v=dQw4w9WgXcQ").trim();
+  const pages = Math.max(1, Math.min(200, Number(maxPages) || 10));
+  if (tab === "python") {
+    const repBlk = incReplies
+      ? `\n        # Optional: fetch nested replies ($0.79/1K sync)\n        if int(c.get("reply_count") or 0) > 0 and c.get("id"):\n            rep = requests.post(\n                "https://api.everyinfra.com/api/v1/social/youtube/comment_replies",\n                headers=headers,\n                json={"url": VIDEO_URL, "comment_id": str(c["id"])},\n                timeout=30,\n            ).json()\n            c["replies"] = rep.get("data", {}).get("replies") or []`
+      : "";
+    const trBlk = incTranscript
+      ? `\n# Optional: fetch spoken transcript ($1.25/1K sync) alongside comments\ntr = requests.post(\n    "https://api.everyinfra.com/api/v1/social/youtube/video_transcript",\n    headers=headers,\n    json={"url": VIDEO_URL},\n    timeout=30,\n).json()\nout["transcript"] = tr.get("data")`
+      : "";
+    return `import json, os, requests\n\nVIDEO_URL = "${url}"\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n\ncomments = []\npage_token = None\nfor _ in range(${pages}):\n    payload = {"url": VIDEO_URL, "sort": "${sortOrder}"}\n    if page_token:\n        payload["page_token"] = page_token\n    # youtube.comments: $0.56/1K sync · Failed synchronous calls are not charged\n    res = requests.post(\n        "https://api.everyinfra.com/api/v1/social/youtube/comments",\n        headers=headers,\n        json=payload,\n        timeout=30,\n    )\n    res.raise_for_status()\n    data = res.json()\n    batch = data.get("data", {}).get("comments") or data.get("items") or []\n    for c in batch:${repBlk}\n        comments.append(c)\n    page_token = data.get("next_page_token") or data.get("data", {}).get("next_page_token")\n    if not page_token:\n        break\n\nout = {"video_url": VIDEO_URL, "count": len(comments), "comments": comments}${trBlk}\nwith open("youtube_comments.json", "w", encoding="utf-8") as f:\n    json.dump(out, f, ensure_ascii=False, indent=2)\nprint(f"Exported {len(comments)} comments to youtube_comments.json")`;
+  }
+  if (tab === "node") {
+    return `import fs from "node:fs";\n\nconst VIDEO_URL = "${url}";\nconst headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nlet pageToken = null;\nconst comments = [];\nfor (let i = 0; i < ${pages}; i++) {\n  const body = pageToken ? { url: VIDEO_URL, sort: "${sortOrder}", page_token: pageToken } : { url: VIDEO_URL, sort: "${sortOrder}" };\n  const res = await fetch("https://api.everyinfra.com/api/v1/social/youtube/comments", {\n    method: "POST", headers, body: JSON.stringify(body),\n  }).then(r => r.json());\n  comments.push(...(res?.data?.comments || res?.items || []));\n  pageToken = res?.next_page_token || res?.data?.next_page_token || null;\n  if (!pageToken) break;\n}\nfs.writeFileSync("youtube_comments.json", JSON.stringify({ video_url: VIDEO_URL, count: comments.length, comments }, null, 2));`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com/api/v1/social/youtube/comments" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"url":"${url}","sort":"${sortOrder}"}'`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: social_call(platform="youtube", capability="comments", params={"url": "${url}", "sort": "${sortOrder}"})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python";
+  let lastYt = null;
+  function render95() {
+    document.getElementById("codeOut").textContent = yt95BuildCode(
+      document.getElementById("vidUrl").value,
+      document.getElementById("sortSel").value,
+      document.getElementById("maxPages").value,
+      document.getElementById("incRep").checked,
+      document.getElementById("incTr").checked,
+      activeTab
+    );
+    const c = yt95CalcCost(
+      document.getElementById("cVideos").value,
+      document.getElementById("cPages").value,
+      document.getElementById("cReplies").value,
+      document.getElementById("cTr").checked
+    );
+    document.getElementById("kpiCalls").textContent = c.totalCalls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + c.usd.toFixed(2);
+    document.getElementById("kpiDetail").textContent = `comments: ${c.cCalls.toLocaleString()} × $0.56/1K + comment_replies: ${c.rCalls.toLocaleString()} × $0.79/1K + transcripts: ${c.tCalls.toLocaleString()} × $1.25/1K`;
+  }
+  function runClean95() {
+    const out = yt95Clean(document.getElementById("jsonIn").value, {
+      minLikes: document.getElementById("minLikes").value,
+      minChars: document.getElementById("minChars").value,
+      onlyQuestions: document.getElementById("onlyQ").checked,
+      sortBy: document.getElementById("cleanSort").value
+    });
+    lastYt = out;
+    const st = document.getElementById("cleanStatus");
+    const pre = document.getElementById("previewOut");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; pre.textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: Kept ${out.rows.length}/${out.totalIn} comments (filtered ${out.dropped}) · JSON / JSONL / CSV ready`;
+    pre.textContent = out.json;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["vidUrl","sortSel","maxPages","incRep","incTr","cVideos","cPages","cReplies","cTr"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render95);
+      document.getElementById(id).addEventListener("change", render95);
+    });
+    ["minLikes","minChars","onlyQ","cleanSort"].forEach(id => {
+      document.getElementById(id).addEventListener("input", runClean95);
+      document.getElementById(id).addEventListener("change", runClean95);
+    });
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        render95();
+      });
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    const dl = (txt, mime, name) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: mime }));
+      a.download = name; a.click();
+    };
+    document.getElementById("dlJsonBtn").addEventListener("click", () => { if (!lastYt || !lastYt.ok) runClean95(); if (lastYt && lastYt.ok) dl(lastYt.json, "application/json", "youtube-comments.json"); });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => { if (!lastYt || !lastYt.ok) runClean95(); if (lastYt && lastYt.ok) dl(lastYt.jsonl, "application/x-ndjson", "youtube-comments.jsonl"); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (!lastYt || !lastYt.ok) runClean95(); if (lastYt && lastYt.ok) dl(lastYt.csv, "text/csv;charset=utf-8;", "youtube-comments.csv"); });
+    document.getElementById("jsonIn").value = YT95_SAMPLE;
+    render95();
+    runClean95();
+  });
+}
+</script>
+</body>
+</html>
