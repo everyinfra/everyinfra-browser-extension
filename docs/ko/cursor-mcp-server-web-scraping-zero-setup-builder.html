@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cursor MCP 서버 웹 스크래핑 제로 셋업 생성기 · EveryInfra</title><meta name="description" content="Free zero-setup Cursor MCP server generator for web scraping & live data APIs: generate a valid .cursor/mcp.json pointing to https://api.everyinfra.com/mcp (on-demand progressive discovery across 184 platforms, 1,914 capabilities + 17 AI search tools, no Docker/Playwright/local Node server needed, $0/mo).">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/cursor-mcp-server-web-scraping-zero-setup-builder.html">
+  <meta property="og:title" content="Cursor MCP 서버 웹 스크래핑 제로 셋업 생성기 · EveryInfra"><meta property="og:description" content="Free zero-setup Cursor MCP server generator for web scraping & live data APIs: generate a valid .cursor/mcp.json pointing to https://api.everyinfra.com/mcp (on-demand progressive discovery across 184 platforms, 1,914 capabilities + 17 AI search tools, no Docker/Playwright/local Node server needed, $0/mo)."><meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cursor MCP 웹 스크래핑 제로 셋업 생성기", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/cursor-mcp-server-web-scraping-zero-setup-builder.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:125px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#faf9f6;cursor:pointer}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="topbar"><a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/index.html">← 전체 90개 무료 도구</a><div class="langs"><a href="https://everyinfra.github.io/everyinfra-browser-extension/cursor-mcp-server-web-scraping-zero-setup-builder.html">EN</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/cursor-mcp-server-web-scraping-zero-setup-builder.html">中文</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/cursor-mcp-server-web-scraping-zero-setup-builder.html">日本語</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/cursor-mcp-server-web-scraping-zero-setup-builder.html" class="active">한국어</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/cursor-mcp-server-web-scraping-zero-setup-builder.html">DE</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/cursor-mcp-server-web-scraping-zero-setup-builder.html">PT-BR</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/cursor-mcp-server-web-scraping-zero-setup-builder.html">PL</a></div></div>
+  <header class="hero">
+    <span class="badge">Tool #90 Milestone · 597 Pages · Cursor MCP Server Zero-Setup Generator</span><h1>Cursor MCP 웹 스크래핑 제로 셋업 생성기</h1><p class="sub">Connect Cursor IDE to live web scraping, structured social/e-commerce APIs, and 17 AI search tools in 30 seconds—zero local Docker, zero Playwright install, zero stdio daemon. Generate a valid .cursor/mcp.json + .cursor/rules file pointing to EveryInfra's hosted on-demand Remote MCP endpoint (https://api.everyinfra.com/mcp). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">Hosted Remote MCP Docs ↗</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/prepaid?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">Instant $10 Prepaid Key ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/firecrawl?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">Compare vs Firecrawl ↗</a>
+    </div>
+  </header>
+  <section class="card">
+    <h2>1. Configure Hosted Cursor MCP Connection (Zero Local Server)</h2>
+    <div class="grid3">
+      <div><label class="fld" for="mode90">Remote MCP Discovery Mode</label>
+        <select id="mode90">
+          <option value="ondemand" selected>On-Demand Tool Search (/mcp — Recommended)</option>
+          <option value="all">Full Catalog (/mcp/all — Legacy Comparison)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="keyMode90">API Key Injection</label>
+        <select id="keyMode90">
+          <option value="env" selected>Environment Variable (${env:EVERYINFRA_API_KEY})</option>
+          <option value="literal">Placeholder / Custom Key String</option>
+        </select>
+      </div>
+      <div><label class="fld" for="apiKey90">Optional Key Placeholder (never uploaded)</label><input type="text" id="apiKey90" placeholder="ei_live_..."></div>
+    </div>
+    <div class="checks" style="margin-top:12px"><label class="chk"><input type="checkbox" name="pack90" value="web_read" checked> Web Reader & Crawl ($0.694/1K)</label><label class="chk"><input type="checkbox" name="pack90" value="ecommerce" checked> E-Commerce SKUs (Amazon/Shopify/TikTok Shop)</label><label class="chk"><input type="checkbox" name="pack90" value="social" checked> Social & Transcripts (YouTube/TikTok/Reddit)</label><label class="chk"><input type="checkbox" name="pack90" value="geo" checked> SEO / GEO & AI Search (17 Tools)</label></div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="kpi"><div class="k">Remote MCP Endpoint</div><div class="v" id="kUrl90">—</div></div>
+      <div class="kpi"><div class="k">Context Token Load</div><div class="v" id="kTokens90">—</div></div>
+      <div class="kpi"><div class="k">Local Runtime Needed</div><div class="v" id="kSetup90">0 Local Daemons</div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>2. Save to <code>.cursor/mcp.json</code> (Project or Global <code>~/.cursor/mcp.json</code>)</h2>
+    <div class="cta-row" style="margin-bottom:10px">
+      <button type="button" class="btn primary" id="btnDlMcp90">Download mcp.json</button>
+      <button type="button" class="btn secondary" id="btnCpMcp90">Copy mcp.json</button>
+    </div>
+    <pre><code id="mcpOut90"></code></pre>
+  </section>
+  <section class="card">
+    <h2>3. Optional <code>.cursor/rules/everyinfra-data.mdc</code> Agent Guardrail</h2>
+    <div class="cta-row" style="margin-bottom:10px"><button type="button" class="btn secondary" id="btnCpRule90">Copy Cursor Rule</button></div>
+    <pre><code id="ruleOut90"></code></pre>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">Related: <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-context-token-on-demand-api-cost-calculator.html">Tool #80 Reduce MCP Server Token Usage Calculator</a> · <a href="https://everyinfra.com/en/docs?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">API Docs</a></p>
+  </section>
+  <section class="lim"><h2>Honest Scope &amp; 2 Neutral Limitations</h2><ul>
+    <li><strong>Public web &amp; structured endpoints only (no local browser state):</strong> Hosted Remote MCP cannot read localhost apps, internal VPNs, or your logged-in personal browser cookies; use it for public web pages, search, and the 184 supported platforms.</li>
+    <li><strong>Prepaid key required for live tool execution:</strong> Generating <code>.cursor/mcp.json</code> is free, while executing live MCP tool calls bills against a prepaid USD balance starting at $10 ($0/mo). Failed synchronous calls are not charged; valid HTTP 200 empty results are billed normally.</li>
+  </ul></section>
+  <footer class="foot">Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,914 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged. · <a href="https://everyinfra.com/en/pricing?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">Pricing</a> · <a href="https://everyinfra.com/en/ai-search?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">17 AI Search Tools</a></footer>
+</div><script>
+function buildCursorMcp90(cfg) {
+  const url = cfg.mode === "all" ? "https://api.everyinfra.com/mcp/all" : "https://api.everyinfra.com/mcp";
+  const authVal = cfg.keyMode === "literal" && cfg.apiKey ? ("Bearer " + cfg.apiKey) : "Bearer ${env:EVERYINFRA_API_KEY}";
+  return {
+    mcpServers: {
+      everyinfra: {
+        url: url,
+        headers: {
+          Authorization: authVal
+        }
+      }
+    }
+  };
+}
+function buildCursorRule90(packs) {
+  const lines = [
+    "---",
+    "description: Use EveryInfra Remote MCP for live web reading, search, and structured platform data instead of brittle local scrapers.",
+    "alwaysApply: false",
+    "---",
+    "# EveryInfra Remote MCP Data Policy",
+    "- Prefer `https://api.everyinfra.com/mcp` (on-demand progressive tool search) to keep context token overhead low.",
+    "- Failed synchronous calls are not charged; check endpoint USD/1K pricing before running batch loops.",
+    "- Enabled workflow focus: " + (packs.length ? packs.join(", ") : "general web search & reading") + "."
+  ];
+  return lines.join("\n");
+}
+function render90() {
+  const mode = document.getElementById("mode90").value;
+  const keyMode = document.getElementById("keyMode90").value;
+  const apiKey = (document.getElementById("apiKey90").value || "").trim();
+  const packs = Array.from(document.querySelectorAll('input[name="pack90"]:checked')).map(b => b.value);
+
+  const cfgObj = buildCursorMcp90({ mode, keyMode, apiKey });
+  const mcpJson = JSON.stringify(cfgObj, null, 2);
+  const ruleTxt = buildCursorRule90(packs);
+
+  document.getElementById("kUrl90").textContent = mode === "all" ? "/mcp/all (Full)" : "/mcp (On-Demand)";
+  document.getElementById("kTokens90").textContent = mode === "all" ? "~150K+ tokens (avoid)" : "~3–5 tools/turn";
+  document.getElementById("kSetup90").textContent = "0 Local Daemons";
+
+  document.getElementById("mcpOut90").textContent = mcpJson;
+  document.getElementById("ruleOut90").textContent = ruleTxt;
+  window.__mcp90 = mcpJson;
+  window.__rule90 = ruleTxt;
+}
+if (typeof document !== "undefined") {
+  ["mode90","keyMode90","apiKey90"].forEach(id => {
+    document.getElementById(id).addEventListener("input", render90);
+    document.getElementById(id).addEventListener("change", render90);
+  });
+  document.querySelectorAll('input[name="pack90"]').forEach(b => b.addEventListener("change", render90));
+  render90();
+  document.getElementById("btnDlMcp90").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([window.__mcp90 || "{}"], { type: "application/json;charset=utf-8;" }));
+    a.download = "mcp.json"; a.click();
+  });
+  document.getElementById("btnCpMcp90").addEventListener("click", () => navigator.clipboard.writeText(window.__mcp90 || ""));
+  document.getElementById("btnCpRule90").addEventListener("click", () => navigator.clipboard.writeText(window.__rule90 || ""));
+}
+</script></body></html>

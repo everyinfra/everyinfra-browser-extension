@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TikTok Shop Produkt-Scraper & Python CSV Generator · EveryInfra</title><meta name="description" content="Free zero-login TikTok Shop Product Scraper & Python CSV generator: convert TikTok Shop product JSON to Excel UTF-8 BOM CSV locally and generate zero-403 Python scripts across 9 live tiktok.shop_* endpoints ($0.56–$0.81/1K, $0/mo, failed synchronous calls are not charged). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/de/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/tiktok-shop-product-scraper-python-csv-builder.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/tiktok-shop-product-scraper-python-csv-builder.html">
+  <meta property="og:title" content="TikTok Shop Produkt-Scraper & Python CSV Generator · EveryInfra"><meta property="og:description" content="Free zero-login TikTok Shop Product Scraper & Python CSV generator: convert TikTok Shop product JSON to Excel UTF-8 BOM CSV locally and generate zero-403 Python scripts across 9 live tiktok.shop_* endpoints ($0.56–$0.81/1K, $0/mo, failed synchronous calls are not charged). 184 platforms · 1,914 capabilities + 17 AI search tools."><meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TikTok Shop Produkt-Scraper & Python CSV Generator", "url": "https://everyinfra.github.io/everyinfra-browser-extension/de/tiktok-shop-product-scraper-python-csv-builder.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:125px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#faf9f6;cursor:pointer}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="topbar"><a href="https://everyinfra.github.io/everyinfra-browser-extension/de/index.html">← Alle 90 kostenlosen Tools</a><div class="langs"><a href="https://everyinfra.github.io/everyinfra-browser-extension/tiktok-shop-product-scraper-python-csv-builder.html">EN</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/tiktok-shop-product-scraper-python-csv-builder.html">中文</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/tiktok-shop-product-scraper-python-csv-builder.html">日本語</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/tiktok-shop-product-scraper-python-csv-builder.html">한국어</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/tiktok-shop-product-scraper-python-csv-builder.html" class="active">DE</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/tiktok-shop-product-scraper-python-csv-builder.html">PT-BR</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/tiktok-shop-product-scraper-python-csv-builder.html">PL</a></div></div>
+  <header class="hero">
+    <span class="badge">Tool #88 · 597 Pages · TikTok Shop Product Scraper & Python CSV Builder</span><h1>TikTok Shop Produkt-Scraper & Python CSV Generator</h1><p class="sub">Export TikTok Shop SKU catalogs, seller stores, hot products, and buyer reviews to Excel-ready UTF-8 CSV directly in your browser, and generate zero-403 Python scripts backed by 9 live synchronous tiktok.shop_* endpoints ($0.56–$0.81/1K). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/tiktok-api?ref=g2-r155-ttshop-py" target="_blank" rel="noopener">TikTok &amp; Shop API ($0.56–$0.81/1K) ↗</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/prepaid?ref=g2-r155-ttshop-py" target="_blank" rel="noopener">Instant $10 Prepaid Key ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-r155-ttshop-py" target="_blank" rel="noopener">API Docs ↗</a>
+    </div>
+  </header>
+  <section class="card">
+    <h2>1. Local TikTok Shop JSON → Excel UTF-8 BOM CSV / Sheets TSV Exporter</h2>
+    <label class="fld" for="jsonIn88">Paste TikTok Shop JSON response (0 bytes uploaded):</label>
+    <textarea id="jsonIn88"></textarea>
+    <div class="cta-row">
+      <button type="button" class="btn primary" id="btnCsv88">Download UTF-8 CSV</button>
+      <button type="button" class="btn secondary" id="btnTsv88">Copy TSV (Google Sheets)</button>
+    </div>
+    <p id="stat88" style="font-size:13px;color:var(--muted);margin:10px 0 6px"></p>
+    <div style="overflow-x:auto"><table id="tbl88"></table></div>
+  </section>
+  <section class="card">
+    <h2>2. Configure Zero-403 Python TikTok Shop Exporter &amp; Live USD Cost</h2>
+    <div class="grid3">
+      <div><label class="fld" for="act88">Live TikTok Shop Endpoint</label>
+        <select id="act88">
+          <option value="shop_search" selected>tiktok.shop_search ($0.56/1K)</option>
+          <option value="shop_product_detail">tiktok.shop_product_detail ($0.79/1K)</option>
+          <option value="shop_product_reviews">tiktok.shop_product_reviews ($0.76/1K)</option>
+          <option value="shop_products">tiktok.shop_products ($0.81/1K)</option>
+          <option value="shop_hot_products">tiktok.shop_hot_products ($0.81/1K)</option>
+          <option value="shop_creator">tiktok.shop_creator ($0.56/1K)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="val88">Keyword / Product ID / Shop ID / Username</label><input type="text" id="val88" value="wireless label printer"></div>
+      <div><label class="fld" for="calls88">Monthly API Calls</label><input type="number" id="calls88" value="5000" min="1"></div>
+    </div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="kpi"><div class="k">Live Endpoint Rate</div><div class="v" id="kRate88">—</div></div>
+      <div class="kpi"><div class="k">Estimated Monthly USD</div><div class="v" id="kUsd88">—</div></div>
+      <div class="kpi"><div class="k">Monthly Subscription</div><div class="v" id="kMonthly88">$0 / mo</div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>3. Copy-Ready Code (Python CSV · Node.js · cURL · Remote MCP)</h2>
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="python">Python (utf-8-sig CSV)</button>
+      <button type="button" class="tab" data-tab="node">Node.js</button>
+      <button type="button" class="tab" data-tab="curl">cURL</button>
+      <button type="button" class="tab" data-tab="mcp">Remote MCP</button>
+      <button type="button" class="btn" id="btnCopy88" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre><code id="codeOut88"></code></pre>
+  </section>
+  <section class="card">
+    <h2>4. All 9 Live Verified tiktok.shop_* Sync Endpoints (184 Platforms · 1,914 Capabilities)</h2>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>Endpoint</th><th>Required Param</th><th>Live USD / 1K</th><th>Mode</th></tr></thead>
+      <tbody>
+        <tr><td><code>tiktok.shop_search</code></td><td><code>keyword</code></td><td><strong>$0.56</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_creator</code></td><td><code>username</code></td><td><strong>$0.56</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_categories</code></td><td><em>none</em></td><td><strong>$0.56</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_resolve_store</code></td><td><code>url</code></td><td><strong>$0.56</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_product_reviews</code></td><td><code>product_id</code></td><td><strong>$0.76</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_product_detail</code></td><td><code>product_id</code></td><td><strong>$0.79</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_hot_products</code></td><td><em>none</em></td><td><strong>$0.81</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_category_products</code></td><td><code>category_id</code></td><td><strong>$0.81</strong></td><td>sync</td></tr>
+        <tr><td><code>tiktok.shop_products</code></td><td><code>shop_id</code></td><td><strong>$0.81</strong></td><td>sync</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="lim"><h2>Honest Scope &amp; 2 Neutral Limitations</h2><ul>
+    <li><strong>Public storefront &amp; affiliate data under <code>tiktok</code> namespace:</strong> All 9 endpoints live under <code>platform="tiktok"</code> (not a separate seller-center OAuth API), returning publicly reachable product, store, creator, and review records only—no private seller order books or buyer PII.</li>
+    <li><strong>Exact billing boundary:</strong> Failed synchronous calls are not charged, while valid HTTP 200 responses that legitimately return empty lists (e.g., an out-of-stock or zero-review SKU) are billed normally. Prepaid USD starts at $10 ($0/mo).</li>
+  </ul></section>
+  <footer class="foot">Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,914 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged. · <a href="https://everyinfra.com/en/pricing?ref=g2-r155-ttshop-py" target="_blank" rel="noopener">Pricing</a> · <a href="https://everyinfra.com/en/mcp-server?ref=g2-r155-ttshop-py" target="_blank" rel="noopener">Remote MCP</a></footer>
+</div><script>
+const SAMPLE_TT88 = {
+  platform: "tiktok",
+  action: "shop_search",
+  data: [
+    { product_id: "172940182931", title: "Portable Mini Thermal Label Printer (Bluetooth, 4x6)", price_usd: 29.99, sold_count: 14200, rating: 4.8, shop_name: "PrintFlow Direct", product_url: "https://shop.tiktok.com/view/product/172940182931" },
+    { product_id: "172940889210", title: "Cordless LED Desk Lamp \"Studio Pro\" Touch Dimmer", price_usd: 18.50, sold_count: 8650, rating: 4.7, shop_name: "LumaHome Official", product_url: "https://shop.tiktok.com/view/product/172940889210" },
+    { product_id: "172941552099", title: "Silicone Travel Cable Organizer Pouch (2-Pack)", price_usd: 9.90, sold_count: 22400, rating: 4.9, shop_name: "TidyGear Co", product_url: "https://shop.tiktok.com/view/product/172941552099" }
+  ]
+};
+const TT_RATES88 = {
+  shop_search: { rate: 0.56, req: "keyword", sample: "wireless label printer" },
+  shop_product_detail: { rate: 0.79, req: "product_id", sample: "172940182931" },
+  shop_product_reviews: { rate: 0.76, req: "product_id", sample: "172940182931" },
+  shop_products: { rate: 0.81, req: "shop_id", sample: "7495123456789" },
+  shop_hot_products: { rate: 0.81, req: "", sample: "" },
+  shop_creator: { rate: 0.56, req: "username", sample: "techdeals_daily" }
+};
+const COLS88 = ["product_id","title","price_usd","sold_count","rating","shop_name","product_url"];
+let tab88 = "python";
+
+function parseTT88(raw) {
+  let obj;
+  try { obj = JSON.parse(raw); } catch (e) { return { error: "Invalid JSON: " + e.message, rows: [] }; }
+  const arr = Array.isArray(obj) ? obj : Array.isArray(obj.data) ? obj.data : Array.isArray(obj.products) ? obj.products : Array.isArray(obj.results) ? obj.results : [];
+  return {
+    error: "",
+    rows: arr.map(r => ({
+      product_id: r.product_id || r.id || "",
+      title: r.title || r.name || "",
+      price_usd: r.price_usd ?? r.price ?? "",
+      sold_count: r.sold_count ?? r.sales ?? "",
+      rating: r.rating ?? r.score ?? "",
+      shop_name: r.shop_name || r.seller_name || "",
+      product_url: r.product_url || r.url || ""
+    }))
+  };
+}
+function escCsv88(v) {
+  const s = String(v ?? "");
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function buildCsv88(rows, sep) {
+  const head = COLS88.join(sep);
+  const body = rows.map(r => COLS88.map(c => sep === "," ? escCsv88(r[c]) : String(r[c] ?? "").replace(/[\t\r\n]+/g, " ")).join(sep));
+  return [head, ...body].join("\r\n");
+}
+function renderPreview88() {
+  const p = parseTT88(document.getElementById("jsonIn88").value.trim() || "[]");
+  const st = document.getElementById("stat88");
+  const tbl = document.getElementById("tbl88");
+  if (p.error) { st.textContent = p.error; tbl.innerHTML = ""; return; }
+  st.textContent = "Parsed " + p.rows.length + " TikTok Shop SKU rows ready for Excel UTF-8 BOM CSV / TSV export.";
+  tbl.innerHTML = "<thead><tr>" + COLS88.map(c => "<th>" + c + "</th>").join("") + "</tr></thead><tbody>" +
+    p.rows.slice(0, 8).map(r => "<tr>" + COLS88.map(c => "<td>" + String(r[c] ?? "").replace(/</g, "&lt;").slice(0, 90) + "</td>").join("") + "</tr>").join("") + "</tbody>";
+}
+function renderCode88() {
+  const act = document.getElementById("act88").value;
+  const meta = TT_RATES88[act] || TT_RATES88.shop_search;
+  const val = (document.getElementById("val88").value || meta.sample || "wireless label printer").trim();
+  const calls = Math.max(1, Number(document.getElementById("calls88").value || 5000));
+  const usd = (calls / 1000) * meta.rate;
+  document.getElementById("kRate88").textContent = "$" + meta.rate.toFixed(2) + " / 1K";
+  document.getElementById("kUsd88").textContent = "$" + usd.toFixed(2);
+  document.getElementById("kMonthly88").textContent = "$0 / mo";
+
+  const payload = meta.req ? { [meta.req]: val } : {};
+  const py = [
+    "import csv, os, requests",
+    "",
+    "API_KEY = os.environ['EVERYINFRA_API_KEY']  # Min $10 prepaid USD, $0/mo, failed sync calls not charged",
+    "URL = 'https://api.everyinfra.com/api/v1/social/tiktok/" + act + "'",
+    "PAYLOAD = " + JSON.stringify(payload),
+    "",
+    "resp = requests.post(URL, json=PAYLOAD, headers={'Authorization': f'Bearer {API_KEY}'}, timeout=30)",
+    "resp.raise_for_status()",
+    "items = resp.json().get('data') or []",
+    "fields = ['product_id', 'title', 'price_usd', 'sold_count', 'rating', 'shop_name', 'product_url']",
+    "with open('tiktok_shop_products.csv', 'w', newline='', encoding='utf-8-sig') as f:",
+    "    w = csv.DictWriter(f, fieldnames=fields, extrasaction='ignore')",
+    "    w.writeheader()",
+    "    w.writerows(items)",
+    "print(f'Saved {len(items)} TikTok Shop rows to tiktok_shop_products.csv')"
+  ].join("\n");
+  const node = [
+    "const r = await fetch('https://api.everyinfra.com/api/v1/social/tiktok/" + act + "', {",
+    "  method: 'POST',",
+    "  headers: { Authorization: `Bearer ${process.env.EVERYINFRA_API_KEY}`, 'Content-Type': 'application/json' },",
+    "  body: JSON.stringify(" + JSON.stringify(payload) + ")",
+    "});",
+    "const { data = [] } = await r.json();",
+    "console.log('Fetched TikTok Shop items:', data.length);"
+  ].join("\n");
+  const curl = "curl -sS -X POST https://api.everyinfra.com/api/v1/social/tiktok/" + act + " \\\n  -H \"Authorization: Bearer $EVERYINFRA_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '" + JSON.stringify(payload) + "' | jq .";
+  const mcp = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } }, tool_call: "tiktok." + act, params: payload }, null, 2);
+  const out = { python: py, node, curl, mcp }[tab88] || py;
+  document.getElementById("codeOut88").textContent = out;
+  window.__code88 = out;
+}
+if (typeof document !== "undefined") {
+  document.getElementById("jsonIn88").value = JSON.stringify(SAMPLE_TT88, null, 2);
+  renderPreview88();
+  renderCode88();
+  document.getElementById("jsonIn88").addEventListener("input", renderPreview88);
+  ["act88","val88","calls88"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderCode88);
+    document.getElementById(id).addEventListener("change", renderCode88);
+  });
+  document.querySelectorAll(".tab[data-tab]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".tab[data-tab]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active"); tab88 = b.dataset.tab; renderCode88();
+  }));
+  document.getElementById("btnCsv88").addEventListener("click", () => {
+    const p = parseTT88(document.getElementById("jsonIn88").value.trim() || "[]");
+    if (p.error || !p.rows.length) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\uFEFF" + buildCsv88(p.rows, ",")], { type: "text/csv;charset=utf-8;" }));
+    a.download = "tiktok_shop_products.csv"; a.click();
+  });
+  document.getElementById("btnTsv88").addEventListener("click", () => {
+    const p = parseTT88(document.getElementById("jsonIn88").value.trim() || "[]");
+    if (!p.error && p.rows.length) navigator.clipboard.writeText(buildCsv88(p.rows, "\t"));
+  });
+  document.getElementById("btnCopy88").addEventListener("click", () => navigator.clipboard.writeText(window.__code88 || ""));
+}
+</script></body></html>

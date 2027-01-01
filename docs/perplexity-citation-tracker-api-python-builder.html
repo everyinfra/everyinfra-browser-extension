@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Perplexity Citation Tracker API & Python Starter Builder ($1.25/1K Prompts) · EveryInfra</title><meta name="description" content="Free zero-login Perplexity Citation Tracker API starter & Python script builder: track brand mentions, source URLs, and competitor share-of-voice via live perplexity.answer & ai_answers.answer ($1.25/1K async prompts, free job polling, $0/mo). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/perplexity-citation-tracker-api-python-builder.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/perplexity-citation-tracker-api-python-builder.html">
+  <meta property="og:title" content="Perplexity Citation Tracker API & Python Starter Builder ($1.25/1K Prompts) · EveryInfra"><meta property="og:description" content="Free zero-login Perplexity Citation Tracker API starter & Python script builder: track brand mentions, source URLs, and competitor share-of-voice via live perplexity.answer & ai_answers.answer ($1.25/1K async prompts, free job polling, $0/mo). 184 platforms · 1,914 capabilities + 17 AI search tools."><meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Perplexity Citation Tracker API & Python Starter Builder", "url": "https://everyinfra.github.io/everyinfra-browser-extension/perplexity-citation-tracker-api-python-builder.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:125px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#faf9f6;cursor:pointer}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="topbar"><a href="https://everyinfra.github.io/everyinfra-browser-extension/index.html">← All 90 Free Tools</a><div class="langs"><a href="https://everyinfra.github.io/everyinfra-browser-extension/perplexity-citation-tracker-api-python-builder.html" class="active">EN</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/perplexity-citation-tracker-api-python-builder.html">中文</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/perplexity-citation-tracker-api-python-builder.html">日本語</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/perplexity-citation-tracker-api-python-builder.html">한국어</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/perplexity-citation-tracker-api-python-builder.html">DE</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/perplexity-citation-tracker-api-python-builder.html">PT-BR</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/perplexity-citation-tracker-api-python-builder.html">PL</a></div></div>
+  <header class="hero">
+    <span class="badge">Tool #89 · 597 Pages · Perplexity Citation Tracker API & Python Starter</span><h1>Perplexity Citation Tracker API & Python Starter Builder</h1><p class="sub">Generate a ready-to-run Python Perplexity citation tracker calling EveryInfra's live perplexity.answer & ai_answers.answer endpoints ($1.25/1K prompts across Perplexity, ChatGPT, Google AI Mode & AI Overview, async submit + free polling), plus score citation JSON directly in your browser. 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-r155-perp-cit" target="_blank" rel="noopener">Run Live AI Visibility Checker ↗</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/perplexity-api?ref=g2-r155-perp-cit" target="_blank" rel="noopener">Perplexity &amp; AI Answers API ($1.25/1K) ↗</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-perp-cit" target="_blank" rel="noopener">Instant $10 Prepaid Key ↗</a>
+    </div>
+  </header>
+  <section class="card">
+    <h2>1. Configure Perplexity / Multi-Engine Citation Tracker &amp; Monthly Budget</h2>
+    <div class="grid2">
+      <div><label class="fld" for="dom89">Your Target Domain</label><input type="text" id="dom89" value="everyinfra.com"></div>
+      <div><label class="fld" for="comp89">Competitor Domains (comma-separated)</label><input type="text" id="comp89" value="brightdata.com, firecrawl.dev, serpapi.com"></div>
+      <div><label class="fld" for="mode89">Live AI Answers Endpoint ($1.25/1K async)</label>
+        <select id="mode89">
+          <option value="perplexity" selected>perplexity.answer ($1.25/1K · Perplexity only)</option>
+          <option value="multi">ai_answers.answer ($1.25/1K · Perplexity + ChatGPT + AI Mode + AI Overview)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="runs89">Runs per Month (30 = daily, 4 = weekly)</label><input type="number" id="runs89" value="30" min="1"></div>
+    </div>
+    <div style="margin-top:12px"><label class="fld" for="prompts89">Tracked Prompts (1 per line)</label><textarea id="prompts89">best pay as you go web data api for ai agents
+google custom search json api replacement 2027
+tiktok shop product api python no monthly fee</textarea></div>
+    <div class="grid3" style="margin-top:14px">
+      <div class="kpi"><div class="k">Monthly Engine-Prompts</div><div class="v" id="kPrompts89">—</div></div>
+      <div class="kpi"><div class="k">EveryInfra USD Cost ($0/mo)</div><div class="v" id="kUsd89">—</div></div>
+      <div class="kpi"><div class="k">Job Status Polling</div><div class="v" id="kPoll89">$0 (Free Poll)</div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>2. Copy-Ready Python Perplexity Citation Tracker (Async Submit + Free Poll + CSV)</h2>
+    <div class="cta-row" style="margin-bottom:10px"><button type="button" class="btn primary" id="btnCopy89">Copy Python Script</button></div>
+    <pre><code id="codeOut89"></code></pre>
+  </section>
+  <section class="card">
+    <h2>3. Browser Citation JSON Scorer (Local Share-of-Voice Check)</h2>
+    <label class="fld" for="citJson89">Paste citation array JSON to calculate citation rate &amp; #1 rank share:</label>
+    <textarea id="citJson89"></textarea>
+    <p id="scoreOut89" style="font-size:14px;font-weight:600;color:var(--accent);margin-top:10px"></p>
+  </section>
+  <section class="lim"><h2>Honest Scope &amp; 2 Neutral Limitations</h2><ul>
+    <li><strong>Async job lifecycle (not sub-second sync):</strong> <code>perplexity.answer</code>, <code>ai_answers.answer</code>, <code>chatgpt.answer</code>, <code>google_ai_mode.answer</code>, and <code>google_ai_overview.answer</code> ($1.25/1K) run as asynchronous jobs—submit once and poll <code>GET /api/v1/jobs/{job_id}</code> for free. For synchronous sub-second search, use EveryInfra's 17 AI Search endpoints ($0.694/1K standard, where failed synchronous calls are not charged).</li>
+    <li><strong>Dynamic generative variance:</strong> AI answer citations fluctuate by prompt phrasing, locale, and timestamp; track weekly rolling averages rather than single-shot snapshots. Valid HTTP 200 responses with zero brand citations are billed normally.</li>
+  </ul></section>
+  <footer class="foot">Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,914 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged. · <a href="https://everyinfra.com/en/ai-search?ref=g2-r155-perp-cit" target="_blank" rel="noopener">17 AI Search Tools</a> · <a href="https://everyinfra.com/en/pricing?ref=g2-r155-perp-cit" target="_blank" rel="noopener">Pricing</a></footer>
+</div><script>
+const SAMPLE_CIT89 = [
+  { prompt: "best pay as you go web data api for ai agents", engine: "perplexity", citations: ["https://everyinfra.com/en/ai-search", "https://firecrawl.dev/pricing", "https://github.com/everyinfra/everyinfra-browser-extension"] },
+  { prompt: "google custom search json api replacement 2027", engine: "perplexity", citations: ["https://everyinfra.com/en/alternatives/google-custom-search", "https://serpapi.com/pricing"] },
+  { prompt: "tiktok shop product api python no monthly fee", engine: "perplexity", citations: ["https://brightdata.com/products/web-scraper", "https://everyinfra.com/en/tiktok-api"] }
+];
+function scoreCitations89(rows, domain, comps) {
+  const dom = domain.toLowerCase();
+  const cs = comps.map(c => c.toLowerCase()).filter(Boolean);
+  let cited = 0, top1 = 0;
+  const compCounts = {};
+  for (const r of rows) {
+    const urls = (r.citations || r.sources || []).map(x => String(typeof x === "string" ? x : (x.url || "")).toLowerCase());
+    const idx = urls.findIndex(u => dom && u.includes(dom));
+    if (idx !== -1) { cited++; if (idx === 0) top1++; }
+    for (const c of cs) {
+      if (urls.some(u => u.includes(c))) compCounts[c] = (compCounts[c] || 0) + 1;
+    }
+  }
+  return { total: rows.length, cited, top1, rate: rows.length ? (100 * cited / rows.length) : 0, compCounts };
+}
+function render89() {
+  const domain = (document.getElementById("dom89").value || "everyinfra.com").trim();
+  const comps = (document.getElementById("comp89").value || "brightdata.com, firecrawl.dev, serpapi.com").split(",").map(s => s.trim()).filter(Boolean);
+  const prompts = (document.getElementById("prompts89").value || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const mode = document.getElementById("mode89").value;
+  const runs = Math.max(1, Number(document.getElementById("runs89").value || 30));
+  const engines = mode === "multi" ? 4 : 1;
+  const monthlyPrompts = Math.max(1, prompts.length) * runs * engines;
+  const monthlyUsd = (monthlyPrompts / 1000) * 1.25;
+
+  document.getElementById("kPrompts89").textContent = monthlyPrompts.toLocaleString();
+  document.getElementById("kUsd89").textContent = "$" + monthlyUsd.toFixed(2) + "/mo";
+  document.getElementById("kPoll89").textContent = "$0 (Free Poll)";
+
+  const ep = mode === "multi" ? "/api/v1/social/ai_answers/answer" : "/api/v1/social/perplexity/answer";
+  const bodyObj = mode === "multi"
+    ? { prompts: prompts.slice(0, 5), engines: ["perplexity", "chatgpt", "google_ai_mode", "google_ai_overview"] }
+    : { prompts: prompts.slice(0, 5) };
+
+  const py = [
+    "import csv, os, time, requests",
+    "",
+    "API_KEY = os.environ['EVERYINFRA_API_KEY']  # $1.25/1K async prompts, $0/mo, polling is free",
+    "HEADERS = {'Authorization': f'Bearer {API_KEY}', 'Content-Type': 'application/json'}",
+    "DOMAIN = " + JSON.stringify(domain.toLowerCase()),
+    "PAYLOAD = " + JSON.stringify(bodyObj, null, 2),
+    "",
+    "# Step 1: Submit async job",
+    "submit = requests.post('https://api.everyinfra.com" + ep + "', json=PAYLOAD, headers=HEADERS, timeout=30)",
+    "submit.raise_for_status()",
+    "job_id = submit.json()['job_id']",
+    "",
+    "# Step 2: Poll GET /api/v1/jobs/{job_id} (polling calls are free)",
+    "while True:",
+    "    poll = requests.get(f'https://api.everyinfra.com/api/v1/jobs/{job_id}', headers=HEADERS, timeout=30)",
+    "    poll.raise_for_status()",
+    "    state = poll.json()",
+    "    if state.get('status') in ('completed', 'succeeded', 'failed'):",
+    "        break",
+    "    time.sleep(3)",
+    "",
+    "# Step 3: Score citations and export CSV",
+    "rows = []",
+    "for item in (state.get('result') or state.get('data') or []):",
+    "    cits = [str(c.get('url') if isinstance(c, dict) else c) for c in (item.get('citations') or item.get('sources') or [])]",
+    "    rank = next((i + 1 for i, u in enumerate(cits) if DOMAIN in u.lower()), None)",
+    "    rows.append({'prompt': item.get('prompt',''), 'cited': rank is not None, 'first_rank': rank or '', 'citation_count': len(cits), 'urls': ' | '.join(cits)})",
+    "with open('perplexity_citations.csv', 'w', newline='', encoding='utf-8-sig') as f:",
+    "    w = csv.DictWriter(f, fieldnames=['prompt','cited','first_rank','citation_count','urls'])",
+    "    w.writeheader(); w.writerows(rows)",
+    "print(f'Tracked {len(rows)} prompts -> perplexity_citations.csv')"
+  ].join("\n");
+  document.getElementById("codeOut89").textContent = py;
+  window.__code89 = py;
+
+  try {
+    const parsed = JSON.parse(document.getElementById("citJson89").value || "[]");
+    const sc = scoreCitations89(Array.isArray(parsed) ? parsed : [], domain, comps);
+    document.getElementById("scoreOut89").textContent =
+      "Scored " + sc.total + " prompts: " + domain + " cited in " + sc.cited + "/" + sc.total +
+      " (" + sc.rate.toFixed(1) + "%, #1 rank in " + sc.top1 + ") · Competitor hits: " + JSON.stringify(sc.compCounts);
+  } catch (e) {
+    document.getElementById("scoreOut89").textContent = "Invalid citation JSON: " + e.message;
+  }
+}
+if (typeof document !== "undefined") {
+  document.getElementById("citJson89").value = JSON.stringify(SAMPLE_CIT89, null, 2);
+  ["dom89","comp89","prompts89","mode89","runs89","citJson89"].forEach(id => {
+    document.getElementById(id).addEventListener("input", render89);
+    document.getElementById(id).addEventListener("change", render89);
+  });
+  render89();
+  document.getElementById("btnCopy89").addEventListener("click", () => navigator.clipboard.writeText(window.__code89 || ""));
+}
+</script></body></html>
