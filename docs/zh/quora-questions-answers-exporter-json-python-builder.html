@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quora 问答与高赞回答导出 JSON/CSV 和 Python 生成器（$1.39/1K）· EveryInfra</title>
+<meta name="description" content="免费免登录浏览器本地 Quora 提问与回答 JSON 清洗导出 CSV/JSONL（按最低赞同数与阅读量过滤高质 RAG/GEO 语料），一键生成直连现网 quora 全 6 端（$1.39/1K 同步）的 Python/Node/cURL/MCP 脚本。无月租，184 平台。">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/quora-questions-answers-exporter-json-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/quora-questions-answers-exporter-json-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quora 问答与高赞回答导出 JSON/CSV 和 Python 生成器（$1.39/1K）· EveryInfra">
+<meta property="og:description" content="免费免登录浏览器本地 Quora 提问与回答 JSON 清洗导出 CSV/JSONL（按最低赞同数与阅读量过滤高质 RAG/GEO 语料），一键生成直连现网 quora 全 6 端（$1.39/1K 同步）的 Python/Node/cURL/MCP 脚本。无月租，184 平台。">
+<meta property="og:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og/og-free-tool-quora-questions-answers-exporter-json-python-builder.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="暖白纸面上的梅红顶边双栏问答工具卡，左侧排布炭黑与梅红衬线标题及双摘要卡片，右侧展示问答话题与作者信息接口清单框">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og/og-free-tool-quora-questions-answers-exporter-json-python-builder.webp">
+<meta name="twitter:image:alt" content="暖白纸面上的梅红顶边双栏问答工具卡，左侧排布炭黑与梅红衬线标题及双摘要卡片，右侧展示问答话题与作者信息接口清单框">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← 返回全部 133 款免费工具</a>
+    <div class="langs"><a class="" href="../quora-questions-answers-exporter-json-python-builder.html">EN</a>
+<a class="active" href="../zh/quora-questions-answers-exporter-json-python-builder.html">中文</a>
+<a class="" href="../ja/quora-questions-answers-exporter-json-python-builder.html">日本語</a>
+<a class="" href="../ko/quora-questions-answers-exporter-json-python-builder.html">한국어</a>
+<a class="" href="../de/quora-questions-answers-exporter-json-python-builder.html">DE</a>
+<a class="" href="../pt-br/quora-questions-answers-exporter-json-python-builder.html">PT-BR</a>
+<a class="" href="../pl/quora-questions-answers-exporter-json-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">工具 #129 · 898 页矩阵 · Quora 问答导出 JSON/CSV 生成器</span>
+    <h1>Quora 问题与高赞回答导出 JSON/CSV 和 Python 生成器</h1>
+    <p class="sub">浏览器本地清洗 Quora 问答 JSON（按最低赞同数与阅读量筛选高信噪比回答，导出 RAG 训练 JSONL 或 Excel UTF-8 BOM CSV），一键生成直连现网 quora.questions、answers、search、posts、topics、profiles（全 6 端 $1.39/1K 同步）的 Python / Node.js / cURL / MCP 脚本。184 平台 · 1,914 能力 + 17 AI 搜索 · $0/月 · 同步调用失败不收费。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/quora-api/answers?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Quora Answers API ($1.39/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/quora-api/questions?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Quora Questions API ($1.39/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>1. Browser-Local Quora Q&amp;A JSON → RAG / GEO JSONL &amp; CSV Cleaner</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="minUpIn">Minimum Upvotes Filter</label><input id="minUpIn" type="number" min="0" value="10"></div>
+      <div><label class="fld" for="minVwIn">Minimum Views Filter</label><input id="minVwIn" type="number" min="0" value="500"></div>
+    </div>
+    <label class="fld" for="jsonIn">Paste Quora Q&amp;A JSON (100% local in browser — zero upload)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="cta-row" style="margin-top:10px;align-items:center">
+      <button class="btn primary" id="dlCsvBtn" type="button">Download Excel CSV (UTF-8 BOM)</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download RAG JSONL</button>
+      <span id="cleanStatus" class="status-ok"></span>
+    </div>
+    <pre id="csvOut" style="margin-top:12px"></pre>
+  </section>
+  <section class="card">
+    <h2>2. Copy-Ready Quora API Code Builder (All 6 Endpoints $1.39/1K Sync)</h2>
+    <div class="grid3" style="margin-bottom:12px">
+      <div>
+        <label class="fld" for="capSel">Quora Endpoint ($1.39/1K Sync)</label>
+        <select id="capSel">
+          <option value="answers">quora.answers ($1.39/1K)</option>
+          <option value="questions">quora.questions ($1.39/1K)</option>
+          <option value="search">quora.search ($1.39/1K)</option>
+          <option value="topics">quora.topics ($1.39/1K)</option>
+          <option value="posts">quora.posts ($1.39/1K)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="kwIn">Topic / Keyword</label><input id="kwIn" type="text" value="web scraping api"></div>
+      <div>
+        <label class="fld" for="drSel">Date Range</label>
+        <select id="drSel">
+          <option value="month">month</option>
+          <option value="year" selected>year</option>
+          <option value="all">all</option>
+        </select>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0/mo)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cTop">Keywords / Topics Monitored</label><input id="cTop" type="number" min="1" value="100"></div>
+      <div><label class="fld" for="cPg">Pages / Topic / Month ($1.39/1K)</label><input id="cPg" type="number" min="1" value="10"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Monthly API Calls</div><div class="v" id="kpiCalls">1,000 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$1.39</div></div>
+    </div>
+  </section>
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>Flat $1.39/1K synchronous pricing across all 6 endpoints:</strong> <code>search</code>, <code>questions</code>, <code>answers</code>, <code>posts</code>, <code>profiles</code>, and <code>topics</code> all support <code>date_range</code> and <code>page_token</code> without login walls.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>. Test anonymous $0.05 sandbox calls on <a href="https://everyinfra.com/en/docs?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Docs</a>.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/quora-api?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Quora API</a> ·
+    <a href="https://everyinfra.com/en/quora-api/questions?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Questions</a> ·
+    <a href="https://everyinfra.com/en/quora-api/answers?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Answers</a> ·
+    <a href="https://everyinfra.com/en/quora-api/topics?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Topics</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-quora-qa" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const QR129_SAMPLE = JSON.stringify([
+  { id:"q_1", question:"What is the best alternative to SerpApi for pay-as-you-go search?", author:"Elena M.", upvotes:142, views:18400, answer:"Switch to a $0/mo pay-as-you-go data API where failed calls are not charged.", url:"https://www.quora.com/demo1" },
+  { id:"q_2", question:"How do teams scrape structured social data without maintaining proxies?", author:"Devon R.", upvotes:88, views:9200, answer:"Use synchronous REST endpoints or Remote MCP tools instead of rotating residential proxies.", url:"https://www.quora.com/demo2" },
+  { id:"q_3", question:"Is web scraping legal in 2027?", author:"Anon", upvotes:2, views:45, answer:"Depends on jurisdiction and public access.", url:"https://www.quora.com/demo3" }
+], null, 2);
+
+function qr129Clean(rawText, minUpvotes, minViews) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], totalUpvotes: 0, csv: "", jsonl: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.answers) ? parsed.answers : (Array.isArray(parsed.questions) ? parsed.questions : (Array.isArray(parsed.data) ? parsed.data : [parsed])));
+  const mu = Number(minUpvotes) || 0;
+  const mv = Number(minViews) || 0;
+  const rows = [];
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const up = Number(r.upvotes ?? r.upvote_count ?? 0) || 0;
+    const vw = Number(r.views ?? r.view_count ?? 0) || 0;
+    if (up < mu || vw < mv) continue;
+    rows.push({
+      id: String(r.id || ""),
+      question: String(r.question || r.title || ""),
+      author: String(r.author || ""),
+      upvotes: up,
+      views: vw,
+      answer: String(r.answer || r.text || ""),
+      url: String(r.url || "")
+    });
+  }
+  const totalUpvotes = rows.reduce((s, x) => s + x.upvotes, 0);
+  const cols = ["id","question","author","upvotes","views","answer","url"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  return { ok: true, rows, totalUpvotes, csv, jsonl };
+}
+
+function qr129BuildCode(cap, kw, dateRange, tab) {
+  const payload = { keyword: (kw || "web scraping api").trim(), date_range: dateRange || "year" };
+  const path = `/api/v1/social/quora/${cap}`;
+  const pStr = JSON.stringify(payload);
+  if (tab === "python") {
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# quora.${cap} ($1.39/1K sync) · Failed synchronous calls are not charged\nres = requests.post("https://api.everyinfra.com${path}", headers=headers, json=${pStr}, timeout=30)\nres.raise_for_status()\ndata = res.json()\nitems = data.get("answers") or data.get("questions") or data.get("data") or []\nwith open("quora_${cap}.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["id", "question", "author", "upvotes", "views", "answer", "url"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    for row in items:\n        if isinstance(row, dict): w.writerow(row)\nprint("Saved Quora rows:", len(items))`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": { "everyinfra": { "url": "https://api.everyinfra.com/mcp", "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" } } }\n}\n// Tool call: social_call(platform="quora", capability="${cap}", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let tab = "python", last = null;
+  function render129() {
+    document.getElementById("codeOut").textContent = qr129BuildCode(document.getElementById("capSel").value, document.getElementById("kwIn").value, document.getElementById("drSel").value, tab);
+    const calls = Math.max(0, Number(document.getElementById("cTop").value) || 0) * Math.max(1, Number(document.getElementById("cPg").value) || 1);
+    document.getElementById("kpiCalls").textContent = calls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + ((calls / 1000) * 1.3889).toFixed(2);
+  }
+  function runAud129() {
+    const out = qr129Clean(document.getElementById("jsonIn").value, document.getElementById("minUpIn").value, document.getElementById("minVwIn").value);
+    last = out;
+    const st = document.getElementById("cleanStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: ${out.rows.length} Q&A row(s) kept · Combined Upvotes: ${out.totalUpvotes.toLocaleString()}`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["capSel","kwIn","drSel","cTop","cPg"].forEach(id => { document.getElementById(id).addEventListener("input", render129); document.getElementById(id).addEventListener("change", render129); });
+    ["jsonIn","minUpIn","minVwIn"].forEach(id => document.getElementById(id).addEventListener("input", runAud129));
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); render129(); }));
+    document.getElementById("copyBtn").addEventListener("click", () => { navigator.clipboard.writeText(document.getElementById("codeOut").textContent); document.getElementById("copyBtn").textContent = "Copied!"; setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.csv], { type: "text/csv;charset=utf-8;" })); a.download = "quora-qa-export.csv"; a.click(); } });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.jsonl], { type: "application/x-ndjson;charset=utf-8;" })); a.download = "quora-qa-export.jsonl"; a.click(); } });
+    document.getElementById("jsonIn").value = QR129_SAMPLE;
+    render129(); runAud129();
+  });
+}
+</script>
+</body>
+</html>
