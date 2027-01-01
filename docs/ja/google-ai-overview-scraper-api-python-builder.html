@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google AI Overview・AI Mode スクレイパー API Python 生成ツール（$1.25/1K）· EveryInfra</title>
+<meta name="description" content="Free browser-only Google AI Overview &amp; AI Mode citation auditor and Python async polling script builder using live EveryInfra google_ai_overview.answer &amp; google_ai_mode.answer ($1.25/1K vs $15/1K = 12x cheaper, $0/mo). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-ai-overview-scraper-api-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-ai-overview-scraper-api-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google AI Overview・AI Mode スクレイパー API Python 生成ツール（$1.25/1K）· EveryInfra">
+<meta property="og:description" content="Free browser-only Google AI Overview &amp; AI Mode citation auditor and Python async polling script builder using live EveryInfra google_ai_overview.answer &amp; google_ai_mode.answer ($1.25/1K vs $15/1K = 12x cheaper, $0/mo). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← 全 97 ツール一覧</a>
+    <div class="langs"><a class="" href="../google-ai-overview-scraper-api-python-builder.html">EN</a>
+<a class="" href="../zh/google-ai-overview-scraper-api-python-builder.html">中文</a>
+<a class="active" href="../ja/google-ai-overview-scraper-api-python-builder.html">日本語</a>
+<a class="" href="../ko/google-ai-overview-scraper-api-python-builder.html">한국어</a>
+<a class="" href="../de/google-ai-overview-scraper-api-python-builder.html">DE</a>
+<a class="" href="../pt-br/google-ai-overview-scraper-api-python-builder.html">PT-BR</a>
+<a class="" href="../pl/google-ai-overview-scraper-api-python-builder.html">PL</a></div>
+  </div>
+  <section class="hero">
+    <span class="badge">Tool #96 · 646 Pages · Google AI Overview &amp; AI Mode Scraper API Builder ($1.25/1K)</span>
+    <h1>Google AI Overview &amp; AI Mode API Python ビルダー</h1>
+    <p class="sub">Generate copy-ready async Python, Node.js, cURL, or Remote MCP scripts for live google_ai_overview.answer &amp; google_ai_mode.answer ($1.25/1K USD — 12× cheaper than $15/1K SERP APIs, with zero-cost task polling), and audit AI Overview trigger rate &amp; cited domain Share-of-Voice locally in your browser. 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/google-ai-overview-api?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Google AI Overview API ($1.25/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/google-ai-mode-api?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Google AI Mode API ($1.25/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Free AI Visibility Checker</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Async Python / Node.js / cURL / MCP Scraper Builder ($1.25/1K)</h2>
+    <div class="grid3" style="margin-bottom:10px">
+      <div>
+        <label class="fld" for="engSel">Target Endpoint</label>
+        <select id="engSel">
+          <option value="google_ai_overview" selected>google_ai_overview.answer ($1.25/1K async)</option>
+          <option value="google_ai_mode">google_ai_mode.answer ($1.25/1K async)</option>
+          <option value="ai_answers">ai_answers.answer Multi-Engine ($1.25/1K async)</option>
+        </select>
+      </div>
+      <div>
+        <label class="fld" for="countrySel">Country</label>
+        <select id="countrySel"><option value="US" selected>US</option><option value="GB">GB</option><option value="DE">DE</option><option value="JP">JP</option><option value="BR">BR</option><option value="PL">PL</option></select>
+      </div>
+      <div>
+        <label class="fld" for="langSel">Language</label>
+        <select id="langSel"><option value="en" selected>en</option><option value="de">de</option><option value="ja">ja</option><option value="pt">pt</option><option value="pl">pl</option><option value="zh">zh</option></select>
+      </div>
+    </div>
+    <label class="fld" for="promptsIn">Target Queries / Prompts (One per Line)</label>
+    <textarea id="promptsIn" style="min-height:86px">best serpapi alternative pay as you go
+how to export instagram comments to csv python
+google custom search json api sunset 2027</textarea>
+    <div class="tabs" style="margin-top:12px">
+      <button class="tab active" data-tab="python" type="button">Python (Async + CSV)</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Local AI Overview Citation &amp; Domain Share-of-Voice Auditor (Browser-Only)</h2>
+    <div class="grid2" style="margin-bottom:10px">
+      <div><label class="fld" for="domIn">Your Brand Domain to Track</label><input id="domIn" type="text" value="everyinfra.com"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn primary" id="dlCsvBtn" type="button">Download UTF-8 BOM Audit CSV</button></div>
+    </div>
+    <label class="fld" for="jsonIn">Paste AI Overview JSON Output (Processed 100% Locally)</label>
+    <textarea id="jsonIn"></textarea>
+    <p id="auditStatus" class="status-ok" style="margin:8px 0"></p>
+    <pre id="csvOut" style="max-height:200px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Transparent Pay-As-You-Go USD Cost Calculator (12× Cheaper Than $15/1K SERP APIs)</h2>
+    <div class="grid3" style="margin-bottom:14px">
+      <div><label class="fld" for="cPrompts">Tracked Keywords</label><input id="cPrompts" type="number" min="1" value="500"></div>
+      <div><label class="fld" for="cRuns">Checks per Month</label><input id="cRuns" type="number" min="1" value="4"></div>
+      <div><label class="fld" for="cEng">AI Engines (1=AIO, 2=AIO+AI Mode)</label><input id="cEng" type="number" min="1" max="5" value="1"></div>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><div class="k">Monthly Prompt Runs</div><div class="v" id="kpiCalls">2,000 prompts</div></div>
+      <div class="kpi"><div class="k">EveryInfra ($1.25/1K · $0/mo)</div><div class="v" id="kpiEi">$2.50</div></div>
+      <div class="kpi"><div class="k">Legacy $15/1K SERP API</div><div class="v" id="kpiLeg">$30.00 (12×)</div></div>
+    </div>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>Asynchronous execution:</strong> <code>google_ai_overview.answer</code>, <code>google_ai_mode.answer</code>, and <code>ai_answers.answer</code> ($1.25/1K) run asynchronously—submit a batch, get <code>task_id</code>, and poll <code>/api/v1/tasks/&lt;task_id&gt;</code> at zero extra charge.</li>
+      <li><strong>Not every query triggers an AI Overview:</strong> Google decides dynamically whether to show an AI Overview. Valid HTTP 200 responses where no AI Overview was triggered are billed normally.</li>
+      <li><strong>Synchronous vs asynchronous billing:</strong> On synchronous endpoints (e.g. Web Search at $0.694/1K), <strong>Failed synchronous calls are not charged</strong>. Test live calls first using the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-r155-gaio-py" target="_blank" rel="noopener">EveryInfra Docs</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/google-ai-overview-api?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Google AI Overview API</a> ·
+    <a href="https://everyinfra.com/en/google-ai-mode-api?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Google AI Mode API</a> ·
+    <a href="https://everyinfra.com/en/ai-answers-api?ref=g2-r155-gaio-py" target="_blank" rel="noopener">AI Answers API</a> ·
+    <a href="https://everyinfra.com/en/ai-search?ref=g2-r155-gaio-py" target="_blank" rel="noopener">AI Search</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-gaio-py" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+</div>
+<script>
+const GAIO96_SAMPLE = JSON.stringify([
+  { prompt:"best serpapi alternative pay as you go", has_ai_overview:true, answer_snippet:"Developers replacing subscription SERP APIs often compare EveryInfra ($0.694/1K) and similar pay-as-you-go gateways.", citations:["https://everyinfra.com/en/alternatives/serpapi","https://docs.python.org/3/","https://github.com/everyinfra"] },
+  { prompt:"how to export instagram comments to csv python", has_ai_overview:true, answer_snippet:"You can call structured social APIs without Selenium cookies to export paginated comments into UTF-8 CSV.", citations:["https://everyinfra.com/en/instagram-api/comments","https://stackoverflow.com/questions/example"] },
+  { prompt:"google custom search json api sunset 2027", has_ai_overview:true, answer_snippet:"Google Custom Search JSON API stops serving new users on Jan 1, 2027; alternatives include structured search endpoints.", citations:["https://developers.google.com/custom-search","https://everyinfra.com/en/alternatives/google-custom-search"] },
+  { prompt:"curl post json header example", has_ai_overview:false, answer_snippet:"", citations:[] }
+], null, 2);
+
+function gaio96Audit(rawText, targetDomain) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, total: 0, triggered: 0, targetCited: 0, topDomains: [], csv: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.results) ? parsed.results : (Array.isArray(parsed.data) ? parsed.data : [parsed]));
+  const dom = String(targetDomain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  let triggered = 0, targetCited = 0;
+  const domCounts = {};
+  const rows = [];
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const prompt = String(r.prompt || r.query || "").trim();
+    const cits = Array.isArray(r.citations) ? r.citations : (Array.isArray(r.sources) ? r.sources : []);
+    const hasAio = Boolean(r.has_ai_overview ?? (String(r.answer_snippet || r.answer || "").length > 0 || cits.length > 0));
+    if (hasAio) triggered++;
+    let rank = 0;
+    cits.forEach((u, idx) => {
+      const urlStr = typeof u === "string" ? u : String(u.url || "");
+      const m = urlStr.toLowerCase().match(/https?:\/\/(?:www\.)?([^\/:?#]+)/);
+      const host = m ? m[1] : "";
+      if (host) domCounts[host] = (domCounts[host] || 0) + 1;
+      if (dom && host && (host === dom || host.endsWith("." + dom)) && rank === 0) rank = idx + 1;
+    });
+    if (rank > 0) targetCited++;
+    rows.push({ prompt, has_ai_overview: hasAio, citation_count: cits.length, target_cited: rank > 0, target_rank: rank || "", top_source: cits[0] ? (typeof cits[0] === "string" ? cits[0] : (cits[0].url || "")) : "" });
+  }
+  const topDomains = Object.entries(domCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const cols = ["prompt","has_ai_overview","citation_count","target_cited","target_rank","top_source"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  return { ok: true, total: rows.length, triggered, targetCited, topDomains, rows, csv };
+}
+
+function gaio96CalcCost(prompts, runsPerMo, engines) {
+  const calls = Math.max(0, Number(prompts) || 0) * Math.max(1, Number(runsPerMo) || 1) * Math.max(1, Number(engines) || 1);
+  const eiUsd = (calls / 1000) * 1.25;
+  const legacyUsd = (calls / 1000) * 15.00;
+  return { calls, eiUsd, legacyUsd, ratio: eiUsd > 0 ? legacyUsd / eiUsd : 12 };
+}
+
+function gaio96BuildCode(engineId, promptsText, country, lang, tab) {
+  const prompts = promptsText.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const plist = prompts.length ? prompts : ["best serpapi alternative pay as you go"];
+  const payload = engineId === "ai_answers"
+    ? { prompts: plist, engines: ["google_ai_overview", "google_ai_mode"], country, language: lang }
+    : (engineId === "google_ai_mode" ? { prompts: plist, country } : { prompts: plist, country, language: lang });
+  const path = `/api/v1/social/${engineId}/answer`;
+  const pStr = JSON.stringify(payload, null, 2);
+  if (tab === "python") {
+    return `import csv, os, time, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\npayload = ${pStr}\n\n# ${engineId}.answer: $1.25/1K async (task status polling is not billed)\nstart = requests.post("https://api.everyinfra.com${path}", headers=headers, json=payload, timeout=30)\nstart.raise_for_status()\ntask_id = start.json()["task_id"]\n\nwhile True:\n    poll = requests.get(f"https://api.everyinfra.com/api/v1/tasks/{task_id}", headers=headers, timeout=30).json()\n    if poll.get("status") in ("succeeded", "failed"):\n        break\n    time.sleep(3)\n\nitems = poll.get("result") or poll.get("data") or []\nwith open("google_ai_overview_citations.csv", "w", newline="", encoding="utf-8-sig") as f:\n    w = csv.writer(f)\n    w.writerow(["prompt", "citations_json"])\n    for row in (items if isinstance(items, list) else [items]):\n        w.writerow([row.get("prompt", ""), row.get("citations", [])])\nprint("Done:", poll.get("status"), "rows:", len(items))`;
+  }
+  if (tab === "node") {
+    return `const headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nconst start = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST", headers, body: JSON.stringify(${JSON.stringify(payload)}),\n}).then(r => r.json());\n// Poll /api/v1/tasks/<task_id> at zero extra charge until status === "succeeded"\nconsole.log("task_id:", start.task_id);`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(payload)}'\n\n# Poll returned task_id (polling itself is free)\ncurl -sS "https://api.everyinfra.com/api/v1/tasks/$TASK_ID" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY"`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: social_call(platform="${engineId}", capability="answer", params=${JSON.stringify(payload)})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python";
+  let lastAudit = null;
+  function render96() {
+    document.getElementById("codeOut").textContent = gaio96BuildCode(
+      document.getElementById("engSel").value,
+      document.getElementById("promptsIn").value,
+      document.getElementById("countrySel").value,
+      document.getElementById("langSel").value,
+      activeTab
+    );
+    const c = gaio96CalcCost(document.getElementById("cPrompts").value, document.getElementById("cRuns").value, document.getElementById("cEng").value);
+    document.getElementById("kpiCalls").textContent = c.calls.toLocaleString() + " prompts";
+    document.getElementById("kpiEi").textContent = "$" + c.eiUsd.toFixed(2);
+    document.getElementById("kpiLeg").textContent = "$" + c.legacyUsd.toFixed(2) + " (12×)";
+  }
+  function runAudit96() {
+    const out = gaio96Audit(document.getElementById("jsonIn").value, document.getElementById("domIn").value);
+    lastAudit = out;
+    const st = document.getElementById("auditStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    const trigPct = out.total ? ((out.triggered / out.total) * 100).toFixed(1) : "0.0";
+    const citPct = out.triggered ? ((out.targetCited / out.triggered) * 100).toFixed(1) : "0.0";
+    st.className = "status-ok";
+    st.textContent = `OK: AI Overview triggered on ${out.triggered}/${out.total} prompts (${trigPct}%) · Your domain cited in ${out.targetCited}/${out.triggered} (${citPct}%) · Top domains: ${out.topDomains.map(x => x[0] + "(" + x[1] + ")").join(", ")}`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["engSel","promptsIn","countrySel","langSel","cPrompts","cRuns","cEng"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render96);
+      document.getElementById(id).addEventListener("change", render96);
+    });
+    ["jsonIn","domIn"].forEach(id => document.getElementById(id).addEventListener("input", runAudit96));
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+      render96();
+    }));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => {
+      if (!lastAudit || !lastAudit.ok) runAudit96();
+      if (!lastAudit || !lastAudit.ok) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([lastAudit.csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = "google-ai-overview-audit.csv"; a.click();
+    });
+    document.getElementById("jsonIn").value = GAIO96_SAMPLE;
+    render96();
+    runAudit96();
+  });
+}
+</script>
+</body>
+</html>
