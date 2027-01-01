@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Ads 투명성 센터 수집 Python 빌더 &amp; CSV ($0.68/1K) · EveryInfra</title>
+<meta name="description" content="Free browser-only Google Ads Transparency Center creative JSON-to-CSV exporter, format breakdown (TEXT/IMAGE/VIDEO), and two-step Python script builder using live EveryInfra google_ads_transparency.ads ($0.68/1K sync) &amp; advertiser_search ($0.88/1K sync). $0/mo, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-ads-transparency-center-scraper-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-ads-transparency-center-scraper-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Ads 투명성 센터 수집 Python 빌더 &amp; CSV ($0.68/1K) · EveryInfra">
+<meta property="og:description" content="Free browser-only Google Ads Transparency Center creative JSON-to-CSV exporter, format breakdown (TEXT/IMAGE/VIDEO), and two-step Python script builder using live EveryInfra google_ads_transparency.ads ($0.68/1K sync) &amp; advertiser_search ($0.88/1K sync). $0/mo, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← 전체 107개 무료 도구</a>
+    <div class="langs"><a class="" href="../google-ads-transparency-center-scraper-python-builder.html">EN</a>
+<a class="" href="../zh/google-ads-transparency-center-scraper-python-builder.html">中文</a>
+<a class="" href="../ja/google-ads-transparency-center-scraper-python-builder.html">日本語</a>
+<a class="active" href="../ko/google-ads-transparency-center-scraper-python-builder.html">한국어</a>
+<a class="" href="../de/google-ads-transparency-center-scraper-python-builder.html">DE</a>
+<a class="" href="../pt-br/google-ads-transparency-center-scraper-python-builder.html">PT-BR</a>
+<a class="" href="../pl/google-ads-transparency-center-scraper-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #106 · 716 Pages · Google Ads Transparency Center Scraper Python &amp; CSV Builder ($0.68/1K)</span>
+    <h1>Google Ads 투명성 센터 Python &amp; CSV 빌더</h1>
+    <p class="sub">Audit competitor Google Ads creatives (TEXT, IMAGE, VIDEO) locally into Excel UTF-8 BOM CSV and generate two-step Python / Node.js / cURL / Remote MCP scripts chaining live google_ads_transparency.advertiser_search ($0.88/1K) → google_ads_transparency.ads ($0.68/1K sync). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/google-ads-transparency-api/ads?ref=g2-r155-gads-py" target="_blank" rel="noopener">Google Ads Transparency API ($0.68/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/google-ads-transparency-api?ref=g2-r155-gads-py" target="_blank" rel="noopener">All 9 Ad Transparency Endpoints</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-gads-py" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-gads-py" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>1. Local Ad Creatives JSON → Format Breakdown &amp; CSV Exporter</h2>
+    <label class="fld" for="jsonIn">Paste Google Ads Transparency JSON Array</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="grid2" style="margin-top:10px">
+      <div><label class="fld" for="fltFmt">Filter Creative Format</label><select id="fltFmt"><option value="ALL" selected>All Formats</option><option value="TEXT">TEXT only</option><option value="IMAGE">IMAGE only</option><option value="VIDEO">VIDEO only</option></select></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn primary" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button></div>
+    </div>
+    <p id="cleanStatus" class="status-ok" style="margin:8px 0"></p>
+    <pre id="csvOut" style="max-height:190px"></pre>
+  </section>
+  <section class="card">
+    <h2>2. Python / Node.js / cURL / MCP Ad Creative Scraper Builder ($0.68/1K)</h2>
+    <div class="grid3" style="margin-bottom:10px">
+      <div><label class="fld" for="advIn">Advertiser Domain or Name</label><input id="advIn" type="text" value="hubspot.com"></div>
+      <div><label class="fld" for="cSel">Target Country</label><select id="cSel"><option value="US" selected>US</option><option value="GB">GB</option><option value="DE">DE</option><option value="JP">JP</option><option value="BR">BR</option></select></div>
+      <div><label class="fld" for="fSel">Ad Format Filter</label><select id="fSel"><option value="ALL" selected>All</option><option value="TEXT">TEXT</option><option value="IMAGE">IMAGE</option><option value="VIDEO">VIDEO</option></select></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python (CSV)</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0/mo)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cAds">Advertiser Creative Feed Calls (<code>ads</code> $0.68/1K)</label><input id="cAds" type="number" min="0" value="3000"></div>
+      <div><label class="fld" for="cDet">Deep Creative Detail Calls (<code>ad_detail</code> $1.60/1K)</label><input id="cDet" type="number" min="0" value="500"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Total Monthly Calls</div><div class="v" id="kpiCalls">3,500 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$2.84</div></div>
+    </div>
+  </section>
+  <section class="lim">
+    <h2>Honest Scope &amp; Pricing Boundaries</h2>
+    <ul>
+      <li><strong>Public Transparency Center data only:</strong> Returns publicly disclosed ad creatives, formats, regions, and active dates—does not expose private Google Ads CPC bids, conversion rates, or exact spend outside EU/political disclosures.</li>
+      <li><strong>Specialized archive pricing:</strong> Core <code>ads</code> ($0.68/1K) and <code>advertiser_search</code> ($0.88/1K) are low-cost, while <code>political_ads</code> ($7.33/1K) and <code>removed_ads</code> ($79.19/1K) carry higher unit rates.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; valid HTTP 200 empty results are billed normally. Test live calls with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-r155-gads-py" target="_blank" rel="noopener">Docs</a>.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/google-ads-transparency-api?ref=g2-r155-gads-py" target="_blank" rel="noopener">Google Ads Transparency API</a> ·
+    <a href="https://everyinfra.com/en/google-ads-transparency-api/ads?ref=g2-r155-gads-py" target="_blank" rel="noopener">Ads Feed</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-gads-py" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const GADS106_SAMPLE = JSON.stringify([
+  { ad_id:"CR1001", advertiser:"HubSpot, Inc.", format:"TEXT", region:"US", start_date:"2026-12-01", last_shown:"2027-01-01", landing_url:"https://www.hubspot.com/products/crm", creative_url:"https://adstransparency.google.com/advertiser/AR001/creative/CR1001" },
+  { ad_id:"CR1002", advertiser:"HubSpot, Inc.", format:"VIDEO", region:"US", start_date:"2026-12-10", last_shown:"2027-01-01", landing_url:"https://www.hubspot.com/ai", creative_url:"https://adstransparency.google.com/advertiser/AR001/creative/CR1002" },
+  { ad_id:"CR1003", advertiser:"HubSpot, Inc.", format:"IMAGE", region:"DE", start_date:"2026-12-15", last_shown:"2027-01-01", landing_url:"https://www.hubspot.de/crm", creative_url:"https://adstransparency.google.com/advertiser/AR001/creative/CR1003" }
+], null, 2);
+
+function gads106Clean(rawText, fmtFilter) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], counts: {}, csv: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.ads) ? parsed.ads : (Array.isArray(parsed.data) ? parsed.data : [parsed]));
+  const counts = { TEXT: 0, IMAGE: 0, VIDEO: 0, OTHER: 0 };
+  const rows = [];
+  for (const a of arr) {
+    if (!a || typeof a !== "object") continue;
+    const fmt = String(a.format || "OTHER").toUpperCase();
+    if (counts[fmt] != null) counts[fmt]++; else counts.OTHER++;
+    if (fmtFilter && fmtFilter !== "ALL" && fmt !== fmtFilter) continue;
+    rows.push({
+      ad_id: String(a.ad_id || a.id || ""),
+      advertiser: String(a.advertiser || a.advertiser_name || ""),
+      format: fmt,
+      region: String(a.region || a.country || ""),
+      start_date: String(a.start_date || ""),
+      last_shown: String(a.last_shown || a.end_date || ""),
+      landing_url: String(a.landing_url || ""),
+      creative_url: String(a.creative_url || a.url || "")
+    });
+  }
+  const cols = ["ad_id","advertiser","format","region","start_date","last_shown","landing_url","creative_url"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  return { ok: true, rows, totalIn: arr.length, counts, csv };
+}
+
+function gads106BuildCode(advertiser, country, fmt, tab) {
+  const adv = (advertiser || "hubspot.com").trim();
+  const payload = { advertiser: adv, country };
+  if (fmt && fmt !== "ALL") payload.format = fmt;
+  const pStr = JSON.stringify(payload);
+  if (tab === "python") {
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# Step 1 (optional): resolve advertiser via advertiser_search ($0.88/1K sync)\n# Step 2: fetch active creatives via google_ads_transparency.ads ($0.68/1K sync)\nres = requests.post(\n    "https://api.everyinfra.com/api/v1/social/google_ads_transparency/ads",\n    headers=headers,\n    json=${pStr},\n    timeout=30,\n)\nres.raise_for_status()\nads = res.json().get("data", {}).get("ads") or res.json().get("items") or []\nwith open("google_ads_creatives.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["ad_id", "advertiser", "format", "region", "start_date", "last_shown", "creative_url"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    w.writerows(ads)\nprint(f"Exported {len(ads)} Google Ads creatives")`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com/api/v1/social/google_ads_transparency/ads", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com/api/v1/social/google_ads_transparency/ads" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": { "everyinfra": { "url": "https://api.everyinfra.com/mcp", "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" } } }\n}\n// Tool call: social_call(platform="google_ads_transparency", capability="ads", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let tab = "python", last = null;
+  function render106() {
+    document.getElementById("codeOut").textContent = gads106BuildCode(document.getElementById("advIn").value, document.getElementById("cSel").value, document.getElementById("fSel").value, tab);
+    const adCalls = Math.max(0, Number(document.getElementById("cAds").value) || 0);
+    const detCalls = Math.max(0, Number(document.getElementById("cDet").value) || 0);
+    document.getElementById("kpiCalls").textContent = (adCalls + detCalls).toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + ((adCalls / 1000) * 0.6806 + (detCalls / 1000) * 1.5972).toFixed(2);
+  }
+  function runClean106() {
+    const out = gads106Clean(document.getElementById("jsonIn").value, document.getElementById("fltFmt").value);
+    last = out;
+    const st = document.getElementById("cleanStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: Kept ${out.rows.length}/${out.totalIn} ads · Mix: TEXT=${out.counts.TEXT}, IMAGE=${out.counts.IMAGE}, VIDEO=${out.counts.VIDEO} · UTF-8 BOM CSV ready`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["advIn","cSel","fSel","cAds","cDet"].forEach(id => { document.getElementById(id).addEventListener("input", render106); document.getElementById(id).addEventListener("change", render106); });
+    ["jsonIn","fltFmt"].forEach(id => { document.getElementById(id).addEventListener("input", runClean106); document.getElementById(id).addEventListener("change", runClean106); });
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); render106(); }));
+    document.getElementById("copyBtn").addEventListener("click", () => { navigator.clipboard.writeText(document.getElementById("codeOut").textContent); document.getElementById("copyBtn").textContent = "Copied!"; setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.csv], { type: "text/csv;charset=utf-8;" })); a.download = "google-ads-transparency.csv"; a.click(); } });
+    document.getElementById("jsonIn").value = GADS106_SAMPLE;
+    render106(); runClean106();
+  });
+}
+</script>
+</body>
+</html>
