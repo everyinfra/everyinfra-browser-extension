@@ -85,7 +85,7 @@
 
     <header class="hero">
       <div class="badge">도구 #80 마일스톤 · 527페이지 · MCP 온디맨드 로딩 토큰 절감기</div>
-      <h1>AI Agent MCP 컨텍스트 토큰 & API 비용 계산기 (온디맨드 vs 전체)</h1>
+      <h1>AI Agent MCP 컨텍스트 토큰 & API 비용 계산기 (온디맨드 vs 전체) · Tool Search</h1>
       <p>수백~1,930개의 MCP 도구 스키마를 한꺼번에 로드하면 매 턴 입력 토큰이 낭비됩니다. DeepSeek Harness(toolLoading: on-demand)·mcpslim·https://api.everyinfra.com/mcp 기반 온디맨드 로딩과 $0.56/1K 종량제 API 비용을 함께 계산하세요. 184 플랫폼 · 1,913 기능 + 17 AI 검색 · Failed synchronous calls are not charged.</p>
       <div class="hero-actions">
         <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">$10 선불 키 즉시 발급 ↗</a>
@@ -94,6 +94,7 @@
         <a class="btn sec" href="https://everyinfra.com/en/pricing?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">공식 USD 요금표 ↗</a>
         <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">온디맨드 MCP 예산 LLM용 복사</button>
       </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px"><strong>Tip — How to reduce MCP server token usage with tool search:</strong> Connect via <code>https://api.everyinfra.com/mcp</code> (on-demand progressive tool search, ~3–5 active schemas per turn) instead of loading all 1,930 tool definitions at startup.</p>
     </header>
 
     <section class="card">

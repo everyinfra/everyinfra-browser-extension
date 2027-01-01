@@ -85,7 +85,7 @@
 
     <header class="hero">
       <div class="badge">ツール #80 マイルストーン · 527ページ · MCPオンデマンド読込コスト試算</div>
-      <h1>AI Agent MCP コンテキストトークン & APIコスト計算機</h1>
+      <h1>AI Agent MCP コンテキストトークン & APIコスト計算機 · Tool Search</h1>
       <p>数百〜1,930個のMCPスキーマを一括読込すると毎ターン大量の入力トークンを消費します。DeepSeek HarnessのtoolLoading: on-demand・mcpslim・https://api.everyinfra.com/mcpによる95〜99%削減効果と$0.56/1Kからの従量API費用を同時試算。184プラットフォーム・1,913機能+17 AI検索。Failed synchronous calls are not charged。</p>
       <div class="hero-actions">
         <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">$10プリペイドキー取得 ↗</a>
@@ -94,6 +94,7 @@
         <a class="btn sec" href="https://everyinfra.com/en/pricing?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">公式USD料金表 ↗</a>
         <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">オンデマンドMCP構成をLLM用にコピー</button>
       </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px"><strong>Tip — How to reduce MCP server token usage with tool search:</strong> Connect via <code>https://api.everyinfra.com/mcp</code> (on-demand progressive tool search, ~3–5 active schemas per turn) instead of loading all 1,930 tool definitions at startup.</p>
     </header>
 
     <section class="card">

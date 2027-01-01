@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Google Maps 리뷰 CSV 추출기 & Python 스크립트 생성기 · EveryInfra</title>
+  <meta name="description" content="Free zero-login Google Maps Reviews CSV Exporter & Python script generator: convert Google Maps review JSON to Excel-ready UTF-8 BOM CSV locally in your browser or generate a zero-403 Python pagination script ($1.39/1K calls, ~20 reviews/call = $0.069/1K reviews). 184 platforms · 1,913 capabilities + 17 AI search tools.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-maps-reviews-csv-exporter-python-builder.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-csv-exporter-python-builder.html">
+  <meta property="og:title" content="Google Maps 리뷰 CSV 추출기 & Python 스크립트 생성기 · EveryInfra">
+  <meta property="og:description" content="Free zero-login Google Maps Reviews CSV Exporter & Python script generator: convert Google Maps review JSON to Excel-ready UTF-8 BOM CSV locally in your browser or generate a zero-403 Python pagination script ($1.39/1K calls, ~20 reviews/call = $0.069/1K reviews). 184 platforms · 1,913 capabilities + 17 AI search tools.">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Google Maps 리뷰 CSV 추출기 & Python 스크립트 생성기", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-csv-exporter-python-builder.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--accent2:#1d4ed8;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#faf9f6;cursor:pointer}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/index.html">← 전체 87개 무료 도구</a>
+      <div class="langs">
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-csv-exporter-python-builder.html">EN</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-csv-exporter-python-builder.html">中文</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-maps-reviews-csv-exporter-python-builder.html">日本語</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-csv-exporter-python-builder.html" class="active">한국어</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-maps-reviews-csv-exporter-python-builder.html">DE</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-maps-reviews-csv-exporter-python-builder.html">PT-BR</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-csv-exporter-python-builder.html">PL</a>
+      </div>
+    </div>
+
+    <header class="hero">
+      <span class="badge">Tool #86 · 576 Pages · Google Maps Reviews CSV Exporter & Python Builder</span>
+      <h1>Google Maps 리뷰 CSV 추출기 & Python 스크립트 생성기</h1>
+      <p class="sub">Export Google Maps reviews to Excel-ready CSV (UTF-8 BOM) or Google Sheets TSV directly in your browser, and generate a clean zero-Selenium Python CSV exporter script backed by EveryInfra's live google_maps_reviews.reviews endpoint ($1.39/1K calls, 20 reviews/call = ~$0.069/1K reviews). 184 platforms · 1,913 capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://everyinfra.com/en/google-maps-reviews-api?ref=g2-r155-gmaps-csv" target="_blank" rel="noopener">Google Maps Reviews API ($1.39/1K) ↗</a>
+        <a class="btn secondary" href="https://everyinfra.com/en/prepaid?ref=g2-r155-gmaps-csv" target="_blank" rel="noopener">Instant $10 Prepaid Key ↗</a>
+        <a class="btn" href="https://everyinfra.com/en/alternatives/outscraper?ref=g2-r155-gmaps-csv" target="_blank" rel="noopener">Compare vs Outscraper ↗</a>
+        <button type="button" class="btn" id="btnLlm86">Copy Setup for LLM</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Browser JSON → CSV / TSV Exporter (100% Local, Zero Upload)</h2>
+      <label class="fld" for="jsonIn86">Paste Google Maps Reviews JSON array or EveryInfra API response:</label>
+      <textarea id="jsonIn86"></textarea>
+      <div class="checks"><label class="chk"><input type="checkbox" name="col86" value="author" checked> author</label><label class="chk"><input type="checkbox" name="col86" value="rating" checked> rating</label><label class="chk"><input type="checkbox" name="col86" value="posted_ago" checked> posted_ago</label><label class="chk"><input type="checkbox" name="col86" value="review_text" checked> review_text</label><label class="chk"><input type="checkbox" name="col86" value="owner_reply" checked> owner_reply</label><label class="chk"><input type="checkbox" name="col86" value="likes" checked> likes</label><label class="chk"><input type="checkbox" name="col86" value="images" checked> images</label><label class="chk"><input type="checkbox" name="col86" value="review_url" checked> review_url</label></div>
+      <div class="cta-row">
+        <button type="button" class="btn primary" id="btnDlCsv86">Download UTF-8 CSV</button>
+        <button type="button" class="btn secondary" id="btnCpTsv86">Copy TSV (Sheets)</button>
+        <button type="button" class="btn" id="btnSample86">Load Sample JSON</button>
+      </div>
+      <p id="parseStat86" style="font-size:13px;color:var(--muted);margin:12px 0 8px"></p>
+      <div style="overflow-x:auto"><table id="previewTbl86"></table></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Configure Zero-403 Python CSV Exporter Script & Live USD Cost</h2>
+      <div class="grid2">
+        <div>
+          <label class="fld" for="placeUrl86">Target Google Maps Place URL</label>
+          <input type="url" id="placeUrl86" value="https://www.google.com/maps/place/Blue+Bottle+Coffee/">
+        </div>
+        <div>
+          <label class="fld" for="pages86">Pages per place (20 reviews/call)</label>
+          <input type="number" id="pages86" value="10" min="1" max="500">
+        </div>
+        <div>
+          <label class="fld" for="places86">Number of places in batch</label>
+          <input type="number" id="places86" value="25" min="1" max="10000">
+        </div>
+        <div>
+          <label class="fld" for="minStars86">Minimum star rating filter</label>
+          <select id="minStars86"><option value="1" selected>All ratings (1–5★)</option><option value="4">Positive (4–5★)</option><option value="1">Low ratings only (adjust in script)</option></select>
+        </div>
+      </div>
+      <div class="grid3" style="margin-top:16px">
+        <div class="kpi"><div class="k">Total API Calls</div><div class="v" id="kCalls86">—</div></div>
+        <div class="kpi"><div class="k">Estimated Reviews Exported</div><div class="v" id="kRevs86">—</div></div>
+        <div class="kpi"><div class="k">EveryInfra USD Cost ($0/mo)</div><div class="v" id="kUsd86">—</div><div class="k" id="kUnit86"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Copy-Ready Export Code (Python CSV · Node.js · cURL · Remote MCP)</h2>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="python">Python (CSV utf-8-sig)</button>
+        <button type="button" class="tab" data-tab="node">Node.js (CSV)</button>
+        <button type="button" class="tab" data-tab="curl">cURL</button>
+        <button type="button" class="tab" data-tab="mcp">Remote MCP</button>
+        <button type="button" class="btn" id="btnCopy86" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+      </div>
+      <pre><code id="codeOut86"></code></pre>
+    </section>
+
+    <section class="card">
+      <h2>4. Live Verified google_maps_reviews Endpoint Matrix (7 Endpoints)</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Endpoint</th><th>Required Param</th><th>Rows / Call</th><th>Live USD / 1K Calls</th><th>Mode</th></tr></thead>
+          <tbody>
+            <tr><td><code>google_maps_reviews.reviews</code></td><td><code>url</code></td><td>20 reviews</td><td><strong>$1.39</strong> (~$0.069/1K reviews)</td><td>sync</td></tr>
+            <tr><td><code>google_maps_reviews.search</code></td><td><code>keyword</code></td><td>15 places</td><td><strong>$1.39</strong></td><td>sync</td></tr>
+            <tr><td><code>google_maps_reviews.profile</code></td><td><code>url</code></td><td>1 place</td><td><strong>$1.39</strong></td><td>sync</td></tr>
+            <tr><td><code>google_maps_reviews.contributor_reviews</code></td><td><code>contributor</code></td><td>20 reviews</td><td><strong>$1.39</strong></td><td>sync</td></tr>
+            <tr><td><code>google_maps_reviews.business_posts</code></td><td><code>url</code></td><td>10 posts</td><td><strong>$0.56</strong></td><td>sync</td></tr>
+            <tr><td><code>google_maps_reviews.search_suggest</code></td><td><code>keyword</code></td><td>~5 items</td><td><strong>$0.56</strong></td><td>sync</td></tr>
+            <tr><td><code>google_maps_reviews.business_listings</code></td><td><code>category</code></td><td>20 places</td><td><strong>$15.36</strong> (high-tier directory query)</td><td>sync</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:10px">Related tools: <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-aso-tco-calculator.html">Tool #61 Maps &amp; ASO TCO Calculator</a> · <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/local-reviews-reputation-api-cost-calculator.html">Tool #82 5-Platform Reviews API Calculator</a> · <a href="https://everyinfra.com/en/docs?ref=g2-r155-gmaps-csv" target="_blank" rel="noopener">API Docs</a></p>
+    </section>
+
+    <section class="lim">
+      <h2>Honest Scope & 2 Neutral Limitations</h2>
+      <ul>
+        <li><strong>Public Google Maps reviews only &amp; exact billing boundary:</strong> Covers publicly visible reviews, ratings, owner replies, and business profiles—no private user emails or phone contacts. <strong>Billing clarity:</strong> Failed synchronous calls are not charged, while valid HTTP 200 responses that legitimately return empty results (e.g., a business with 0 reviews) are billed normally.</li>
+        <li><strong>Watch endpoint tier differences &amp; prepaid minimum:</strong> Core <code>reviews</code> / <code>search</code> / <code>profile</code> sit at <strong>$1.39/1K calls</strong> (<code>search_suggest</code> &amp; <code>business_posts</code> at <strong>$0.56/1K</strong>), whereas <code>business_listings</code> costs <strong>$15.36/1K</strong>. Prepaid USD balance starts at $10 ($0/mo) with no recurring free monthly tier.</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged (valid HTTP 200 empty results billed normally).
+      · <a href="https://everyinfra.com/en/pricing?ref=g2-r155-gmaps-csv" target="_blank" rel="noopener">Pricing</a>
+      · <a href="https://everyinfra.com/en/mcp-server?ref=g2-r155-gmaps-csv" target="_blank" rel="noopener">Remote MCP</a>
+    </footer>
+  </div>
+  <script>
+const SAMPLE_GMR = {
+  platform: "google_maps_reviews",
+  action: "reviews",
+  next_page_token: "CAESY0NBRVFBUnBFUTJwRlNVRlNTWEJEWjI5QlVEZGZURVZRWlE9PQ==",
+  data: [
+    {
+      author: "Elena M.",
+      rating: 5,
+      posted_ago: "2 weeks ago",
+      review_text: "Fast espresso bar, clean Wi-Fi, and quiet corners for laptop work. \"House latte\" is standout.",
+      owner_reply: "Thank you Elena! Glad you enjoyed the house latte.",
+      likes: 7,
+      images: ["https://lh5.googleusercontent.com/p/example-photo-1"],
+      review_url: "https://www.google.com/maps/reviews/example-1"
+    },
+    {
+      author: "Kenji T.",
+      rating: 3,
+      posted_ago: "1 month ago",
+      review_text: "Great pastries, but weekend queue takes 15+ minutes.",
+      owner_reply: "",
+      likes: 2,
+      images: [],
+      review_url: "https://www.google.com/maps/reviews/example-2"
+    },
+    {
+      author: "Sofia R.",
+      rating: 4,
+      posted_ago: "3 months ago",
+      review_text: "Solid neighborhood spot, fair prices, outdoor seating.",
+      owner_reply: "Thanks for visiting Sofia!",
+      likes: 4,
+      images: [],
+      review_url: "https://www.google.com/maps/reviews/example-3"
+    }
+  ]
+};
+
+const ALL_COLS = ["author","rating","posted_ago","review_text","owner_reply","likes","images","review_url"];
+let activeTab86 = "python";
+
+function extractReviews(raw) {
+  let obj;
+  try { obj = JSON.parse(raw); } catch (e) { return { error: "Invalid JSON: " + e.message, rows: [] }; }
+  let arr = Array.isArray(obj) ? obj
+    : Array.isArray(obj.data) ? obj.data
+    : Array.isArray(obj.reviews) ? obj.reviews
+    : Array.isArray(obj.results) ? obj.results
+    : (obj.data && Array.isArray(obj.data.reviews)) ? obj.data.reviews : [];
+  const rows = arr.map(r => ({
+    author: r.author || r.author_name || r.reviewer_name || "",
+    rating: r.rating ?? r.stars ?? "",
+    posted_ago: r.posted_ago || r.published_at || r.date || "",
+    review_text: r.review_text || r.text || r.snippet || "",
+    owner_reply: r.owner_reply || r.response_from_owner_text || "",
+    likes: r.likes ?? r.review_likes ?? 0,
+    images: Array.isArray(r.images) ? r.images.join(" | ") : (Array.isArray(r.image_urls) ? r.image_urls.join(" | ") : (r.images || "")),
+    review_url: r.review_url || r.link || ""
+  }));
+  return { error: "", rows };
+}
+
+function csvCell(v) {
+  const s = String(v ?? "");
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function buildCsv(rows, cols, sep) {
+  const head = cols.map(c => sep === "," ? csvCell(c) : c).join(sep);
+  const body = rows.map(r => cols.map(c => {
+    const val = String(r[c] ?? "");
+    return sep === "," ? csvCell(val) : val.replace(/[\t\r\n]+/g, " ");
+  }).join(sep));
+  return [head, ...body].join("\r\n");
+}
+
+function selectedCols() {
+  const boxes = document.querySelectorAll('input[name="col86"]:checked');
+  return boxes.length ? Array.from(boxes).map(b => b.value) : ALL_COLS.slice();
+}
+
+function renderPreview86() {
+  const raw = document.getElementById("jsonIn86").value.trim();
+  const status = document.getElementById("parseStat86");
+  const tbl = document.getElementById("previewTbl86");
+  const cols = selectedCols();
+  const parsed = extractReviews(raw || "[]");
+  if (parsed.error) {
+    status.textContent = parsed.error;
+    tbl.innerHTML = "";
+    return;
+  }
+  status.textContent = "Parsed " + parsed.rows.length + " review rows · " + cols.length + " columns ready for UTF-8 BOM CSV / TSV export.";
+  const thead = "<tr>" + cols.map(c => "<th>" + c + "</th>").join("") + "</tr>";
+  const tbody = parsed.rows.slice(0, 8).map(r => "<tr>" + cols.map(c => "<td>" + String(r[c] ?? "").replace(/</g, "&lt;").slice(0, 140) + "</td>").join("") + "</tr>").join("");
+  tbl.innerHTML = "<thead>" + thead + "</thead><tbody>" + tbody + "</tbody>";
+}
+
+function buildCode86() {
+  const placeUrl = (document.getElementById("placeUrl86").value || "https://www.google.com/maps/place/Blue+Bottle+Coffee/").trim();
+  const pages = Math.max(1, Math.min(500, Number(document.getElementById("pages86").value || 10)));
+  const places = Math.max(1, Math.min(10000, Number(document.getElementById("places86").value || 10)));
+  const minStars = Number(document.getElementById("minStars86").value || 1);
+  const totalCalls = pages * places;
+  const estReviews = totalCalls * 20;
+  const eiUsd = totalCalls * 0.001389;
+  const per1kRev = estReviews > 0 ? (eiUsd / estReviews) * 1000 : 0;
+
+  document.getElementById("kCalls86").textContent = totalCalls.toLocaleString();
+  document.getElementById("kRevs86").textContent = estReviews.toLocaleString();
+  document.getElementById("kUsd86").textContent = "$" + eiUsd.toFixed(2);
+  document.getElementById("kUnit86").textContent = "$" + per1kRev.toFixed(3) + " / 1K reviews";
+
+  const pyCode = [
+    "import csv, os, requests",
+    "",
+    "API_KEY = os.environ['EVERYINFRA_API_KEY']  # $1.39/1K calls (~20 reviews/call), failed sync calls not charged",
+    "ENDPOINT = 'https://api.everyinfra.com/api/v1/social/google_maps_reviews/reviews'",
+    "PLACE_URL = " + JSON.stringify(placeUrl),
+    "MAX_PAGES = " + pages,
+    "MIN_RATING = " + minStars,
+    "",
+    "headers = {'Authorization': f'Bearer {API_KEY}', 'Content-Type': 'application/json'}",
+    "rows, token = [], None",
+    "for page in range(MAX_PAGES):",
+    "    payload = {'url': PLACE_URL}",
+    "    if token:",
+    "        payload['page_token'] = token",
+    "    resp = requests.post(ENDPOINT, json=payload, headers=headers, timeout=30)",
+    "    resp.raise_for_status()",
+    "    body = resp.json()",
+    "    batch = body.get('data') or body.get('reviews') or []",
+    "    for item in batch:",
+    "        if (item.get('rating') or 0) >= MIN_RATING:",
+    "            rows.append({",
+    "                'author': item.get('author', ''),",
+    "                'rating': item.get('rating', ''),",
+    "                'posted_ago': item.get('posted_ago', ''),",
+    "                'review_text': item.get('review_text') or item.get('text', ''),",
+    "                'owner_reply': item.get('owner_reply', ''),",
+    "                'likes': item.get('likes', 0),",
+    "                'review_url': item.get('review_url', ''),",
+    "            })",
+    "    token = body.get('next_page_token')",
+    "    if not token:",
+    "        break",
+    "",
+    "# UTF-8 with BOM (utf-8-sig) opens cleanly in Excel with CJK/accent characters intact",
+    "with open('google_maps_reviews.csv', 'w', newline='', encoding='utf-8-sig') as f:",
+    "    writer = csv.DictWriter(f, fieldnames=['author','rating','posted_ago','review_text','owner_reply','likes','review_url'])",
+    "    writer.writeheader()",
+    "    writer.writerows(rows)",
+    "print(f'Exported {len(rows)} reviews to google_maps_reviews.csv')"
+  ].join("\n");
+
+  const nodeCode = [
+    "import fs from 'node:fs';",
+    "const API_KEY = process.env.EVERYINFRA_API_KEY;",
+    "const PLACE_URL = " + JSON.stringify(placeUrl) + ";",
+    "const MAX_PAGES = " + pages + ";",
+    "const MIN_RATING = " + minStars + ";",
+    "const rows = []; let token = null;",
+    "for (let i = 0; i < MAX_PAGES; i++) {",
+    "  const payload = token ? { url: PLACE_URL, page_token: token } : { url: PLACE_URL };",
+    "  const r = await fetch('https://api.everyinfra.com/api/v1/social/google_maps_reviews/reviews', {",
+    "    method: 'POST',",
+    "    headers: { Authorization: `Bearer ${API_KEY}`, 'Content-Type': 'application/json' },",
+    "    body: JSON.stringify(payload)",
+    "  });",
+    "  if (!r.ok) throw new Error(`HTTP ${r.status}`);",
+    "  const body = await r.json();",
+    "  for (const x of (body.data || body.reviews || [])) {",
+    "    if ((x.rating || 0) >= MIN_RATING) rows.push(x);",
+    "  }",
+    "  token = body.next_page_token; if (!token) break;",
+    "}",
+    "const esc = v => /[\",\\r\\n]/.test(String(v??'')) ? '\"'+String(v??'').replace(/\"/g,'\"\"')+'\"' : String(v??'');",
+    "const cols = ['author','rating','posted_ago','review_text','owner_reply','likes','review_url'];",
+    "const csv = '\\uFEFF' + [cols.join(','), ...rows.map(r => cols.map(c => esc(r[c])).join(','))].join('\\r\\n');",
+    "fs.writeFileSync('google_maps_reviews.csv', csv, 'utf8');",
+    "console.log('Exported', rows.length, 'reviews');"
+  ].join("\n");
+
+  const curlCode = [
+    "curl -sS -X POST https://api.everyinfra.com/api/v1/social/google_maps_reviews/reviews \\",
+    "  -H \"Authorization: Bearer $EVERYINFRA_API_KEY\" \\",
+    "  -H \"Content-Type: application/json\" \\",
+    "  -d '{\"url\": " + JSON.stringify(placeUrl) + "}' | jq ."
+  ].join("\n");
+
+  const mcpCode = JSON.stringify({
+    mcpServers: {
+      everyinfra: {
+        url: "https://api.everyinfra.com/mcp",
+        headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" }
+      }
+    },
+    example_prompt: "Call google_maps_reviews.reviews for " + placeUrl + " up to " + pages + " pages (min rating " + minStars + ") and export results as UTF-8 CSV."
+  }, null, 2);
+
+  const map = { python: pyCode, node: nodeCode, curl: curlCode, mcp: mcpCode };
+  document.getElementById("codeOut86").textContent = map[activeTab86] || pyCode;
+  window.__code86 = map[activeTab86] || pyCode;
+}
+
+if (typeof document !== "undefined") {
+  document.getElementById("jsonIn86").value = JSON.stringify(SAMPLE_GMR, null, 2);
+  renderPreview86();
+  buildCode86();
+  document.getElementById("jsonIn86").addEventListener("input", renderPreview86);
+  document.querySelectorAll('input[name="col86"]').forEach(b => b.addEventListener("change", renderPreview86));
+  ["placeUrl86","pages86","places86","minStars86"].forEach(id => document.getElementById(id).addEventListener("input", buildCode86));
+  document.querySelectorAll(".tab[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab[data-tab]").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    activeTab86 = btn.dataset.tab;
+    buildCode86();
+  }));
+  document.getElementById("btnSample86").addEventListener("click", () => {
+    document.getElementById("jsonIn86").value = JSON.stringify(SAMPLE_GMR, null, 2);
+    renderPreview86();
+  });
+  document.getElementById("btnDlCsv86").addEventListener("click", () => {
+    const parsed = extractReviews(document.getElementById("jsonIn86").value.trim() || "[]");
+    if (parsed.error || !parsed.rows.length) return;
+    const csv = "\uFEFF" + buildCsv(parsed.rows, selectedCols(), ",");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "google_maps_reviews.csv";
+    a.click();
+  });
+  document.getElementById("btnCpTsv86").addEventListener("click", () => {
+    const parsed = extractReviews(document.getElementById("jsonIn86").value.trim() || "[]");
+    if (parsed.error || !parsed.rows.length) return;
+    navigator.clipboard.writeText(buildCsv(parsed.rows, selectedCols(), "\t"));
+  });
+  document.getElementById("btnCopy86").addEventListener("click", () => {
+    navigator.clipboard.writeText(window.__code86 || "");
+  });
+  document.getElementById("btnLlm86").addEventListener("click", () => {
+    const txt = "EveryInfra Google Maps Reviews CSV Export Stack: Endpoint POST https://api.everyinfra.com/api/v1/social/google_maps_reviews/reviews ($1.39/1K calls, 20 reviews/call = ~$0.069/1K reviews; Failed synchronous calls are not charged). Docs: https://everyinfra.com/en/google-maps-reviews-api?ref=g2-r155-gmaps-csv";
+    navigator.clipboard.writeText(txt);
+  });
+}
+</script>
+</body>
+</html>

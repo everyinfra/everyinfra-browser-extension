@@ -85,7 +85,7 @@
 
     <header class="hero">
       <div class="badge">工具 #80 整数里程碑 · 527 页 · MCP 按需加载 vs 全量 Schema 省钱算价器</div>
-      <h1>AI Agent MCP 上下文 Token 与 API 成本计算器（按需 vs 全量）</h1>
+      <h1>AI Agent MCP 上下文 Token 与 API 成本计算器（按需 vs 全量） · Tool Search</h1>
       <p>把几百甚至全部 1,930 个 MCP 工具 Schema 一次性塞进上下文，每一轮 Agent 对话都在重复扣输入 Token 费并挤爆窗口！一键量化「按需工具加载（DeepSeek Harness `toolLoading: on-demand`、`mcpslim` 与 `https://api.everyinfra.com/mcp`）」省下的 95%–99% Schema Token，并叠加 EveryInfra 低至 $0.56/1K 的纯美元按量调用账单。184 平台 · 1,913 能力 + 17 AI 搜索 · 同步调用失败不收费（Failed synchronous calls are not charged）。</p>
       <div class="hero-actions">
         <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">$10 预付秒拿 Key ↗</a>
@@ -94,6 +94,7 @@
         <a class="btn sec" href="https://everyinfra.com/en/pricing?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">官方美元价目表 ↗</a>
         <button id="btn-llm" class="btn sec" type="button" style="cursor:pointer;">一键复制按需 MCP 预算给 LLM</button>
       </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:8px"><strong>Tip — How to reduce MCP server token usage with tool search:</strong> Connect via <code>https://api.everyinfra.com/mcp</code> (on-demand progressive tool search, ~3–5 active schemas per turn) instead of loading all 1,930 tool definitions at startup.</p>
     </header>
 
     <section class="card">

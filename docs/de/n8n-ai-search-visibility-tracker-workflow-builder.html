@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>n8n AI Search Visibility Tracker Workflow JSON Generator · EveryInfra</title>
+  <meta name="description" content="Free zero-login n8n AI Search Visibility Tracker workflow generator: enter your brand, competitors, prompts & schedule to download an import-ready n8n .json workflow powered by EveryInfra's 17 AI Search APIs ($0.694/1K standard, $1.39/1K deep, $2.78/1K crosscheck, $0/mo). 184 platforms · 1,913 capabilities + 17 AI search tools.">
+  <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/de/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/n8n-ai-search-visibility-tracker-workflow-builder.html">
+  <meta property="og:title" content="n8n AI Search Visibility Tracker Workflow JSON Generator · EveryInfra">
+  <meta property="og:description" content="Free zero-login n8n AI Search Visibility Tracker workflow generator: enter your brand, competitors, prompts & schedule to download an import-ready n8n .json workflow powered by EveryInfra's 17 AI Search APIs ($0.694/1K standard, $1.39/1K deep, $2.78/1K crosscheck, $0/mo). 184 platforms · 1,913 capabilities + 17 AI search tools.">
+  <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "n8n AI Search Visibility Tracker Workflow JSON Generator", "url": "https://everyinfra.github.io/everyinfra-browser-extension/de/n8n-ai-search-visibility-tracker-workflow-builder.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--accent2:#1d4ed8;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chk{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#faf9f6;cursor:pointer}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/index.html">← Alle 87 kostenlosen Tools</a>
+      <div class="langs">
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/n8n-ai-search-visibility-tracker-workflow-builder.html">EN</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/zh/n8n-ai-search-visibility-tracker-workflow-builder.html">中文</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ja/n8n-ai-search-visibility-tracker-workflow-builder.html">日本語</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/ko/n8n-ai-search-visibility-tracker-workflow-builder.html">한국어</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/de/n8n-ai-search-visibility-tracker-workflow-builder.html" class="active">DE</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/n8n-ai-search-visibility-tracker-workflow-builder.html">PT-BR</a>
+      <a href="https://everyinfra.github.io/everyinfra-browser-extension/pl/n8n-ai-search-visibility-tracker-workflow-builder.html">PL</a>
+      </div>
+    </div>
+
+    <header class="hero">
+      <span class="badge">Tool #87 · 576 Pages · n8n AI Search Visibility Tracker JSON Builder</span>
+      <h1>n8n AI Search Visibility Tracker Workflow JSON Generator</h1>
+      <p class="sub">Build and download a ready-to-import n8n .json workflow that tracks brand mentions, competitor share-of-voice, and source citations on a schedule using EveryInfra's 17 AI Search Tools ($0.694/1K standard web/news/forum, $1.39/1K deep, $2.78/1K 4-engine crosscheck)—replacing $99–$399/mo visibility SaaS seats. 184 platforms · 1,913 capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">Run Live AI Visibility Checker ↗</a>
+        <a class="btn secondary" href="https://everyinfra.com/en/ai-search?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">17 AI Search Tools ($0.694/1K) ↗</a>
+        <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">Instant $10 Prepaid Key ↗</a>
+        <button type="button" class="btn" id="btnLlm87">Copy n8n Architecture for LLM</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>1. Configure Brand, Competitors, Prompts, Search Tier & Alert Sink</h2>
+      <div class="grid2">
+        <div>
+          <label class="fld" for="brand87">Your Brand Name</label>
+          <input type="text" id="brand87" value="EveryInfra">
+        </div>
+        <div>
+          <label class="fld" for="domain87">Your Domain</label>
+          <input type="text" id="domain87" value="everyinfra.com">
+        </div>
+        <div>
+          <label class="fld" for="comp87">Competitors (comma-separated)</label>
+          <input type="text" id="comp87" value="Bright Data, Firecrawl, SerpApi">
+        </div>
+        <div>
+          <label class="fld" for="freq87">Schedule Frequency</label>
+          <select id="freq87">
+            <option value="daily" selected>Daily (09:00 UTC · 30×/mo)</option>
+            <option value="weekly">Weekly (Monday · 4.3×/mo)</option>
+            <option value="hourly">Hourly (720×/mo)</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld" for="mode87">EveryInfra AI Search Endpoint</label>
+          <select id="mode87">
+            <option value="web" selected>web — Standard AI Search ($0.694/1K)</option>
+            <option value="deep">deep — Deep Research Search ($1.39/1K)</option>
+            <option value="crosscheck">crosscheck — 4-Chain Verification ($2.78/1K)</option>
+          </select>
+        </div>
+        <div>
+          <label class="fld" for="sink87">Alert / Storage Sink Node</label>
+          <select id="sink87">
+            <option value="sheets" selected>Google Sheets Append Row</option>
+            <option value="slack">Slack Channel Alert</option>
+            <option value="webhook">Custom JSON Webhook</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label class="fld" for="prompts87">Tracked AI Search Prompts (1 per line)</label>
+        <textarea id="prompts87">best web data api for ai agents 2027
+google custom search json api alternative
+cheapest serp api pay as you go
+remote mcp server for social media data
+n8n ai search visibility tracker api</textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Monthly API Cost vs Legacy AI Visibility SaaS ($99–$399/mo)</h2>
+      <div class="grid3">
+        <div class="kpi"><div class="k">Monthly API Calls</div><div class="v" id="kCalls87">—</div></div>
+        <div class="kpi"><div class="k">EveryInfra Pay-as-You-Go ($0/mo)</div><div class="v" id="kUsd87">—</div></div>
+        <div class="kpi"><div class="k">Est. Savings vs $99–$399/mo Trackers</div><div class="v" id="kSave87">—</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:12px">
+        Direct endpoints: <a href="https://everyinfra.com/en/search/web?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">/search/web ($0.694/1K)</a> ·
+        <a href="https://everyinfra.com/en/search/deep?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">/search/deep ($1.39/1K)</a> ·
+        <a href="https://everyinfra.com/en/search/crosscheck?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">/search/crosscheck ($2.78/1K)</a> ·
+        <a href="https://everyinfra.com/en/free-tools/llms-txt-generator?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">Free llms.txt Generator</a>
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>3. Import-Ready n8n Workflow JSON (Download .json or Paste Directly into n8n Canvas)</h2>
+      <div class="cta-row" style="margin-bottom:12px">
+        <button type="button" class="btn primary" id="btnDlJson87">Download n8n Workflow .json</button>
+        <button type="button" class="btn secondary" id="btnCopy87">Copy Workflow JSON</button>
+      </div>
+      <pre><code id="jsonOut87"></code></pre>
+    </section>
+
+    <section class="lim">
+      <h2>Honest Scope & 2 Neutral Limitations</h2>
+      <ul>
+        <li><strong>Tracks live web &amp; AI-search citations via API, not logged-in consumer chat UIs:</strong> The workflow queries EveryInfra's live AI Search endpoints (<code>web</code>, <code>deep</code>, <code>crosscheck</code>) and scores domain/brand presence across returned citations. It does not automate private authenticated ChatGPT/Claude web app sessions. <strong>Billing clarity:</strong> Failed synchronous calls are not charged; valid HTTP 200 responses with empty matches are billed normally.</li>
+        <li><strong>Choose standard vs crosscheck deliberately:</strong> Standard search endpoints (<code>web</code>, <code>news</code>, <code>forum</code>, <code>scholar</code>) cost <strong>$0.694/1K</strong>, whereas 4-chain <code>crosscheck</code> costs <strong>$2.78/1K</strong> (4×). Start with standard <code>web</code> for daily prompt lists and reserve <code>crosscheck</code> for top buying-intent queries. Min $10 prepaid USD ($0/mo).</li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged (valid HTTP 200 empty results billed normally).
+      · <a href="https://everyinfra.com/en/pricing?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">Pricing</a>
+      · <a href="https://everyinfra.com/en/mcp-server?ref=g2-r155-n8n-vis" target="_blank" rel="noopener">Remote MCP</a>
+    </footer>
+  </div>
+  <script>
+const MODE_META87 = {
+  web: { path: "/api/v1/search/web", rate: 0.694, label: "Standard Web Search ($0.694/1K)" },
+  deep: { path: "/api/v1/search/deep", rate: 1.39, label: "Deep Research Search ($1.39/1K)" },
+  crosscheck: { path: "/api/v1/search/crosscheck", rate: 2.78, label: "4-Chain Crosscheck ($2.78/1K)" }
+};
+
+function buildWorkflowObj87(cfg) {
+  const mode = MODE_META87[cfg.mode] || MODE_META87.web;
+  const cronExpr = cfg.freq === "hourly" ? "0 * * * *" : cfg.freq === "weekly" ? "0 9 * * 1" : "0 9 * * *";
+  const prompts = cfg.prompts.filter(Boolean);
+  const comps = cfg.competitors.filter(Boolean);
+
+  const sinkNode = cfg.sink === "slack" ? {
+    id: "6", name: "Send Slack Summary", type: "n8n-nodes-base.slack", typeVersion: 2.2, position: [1220, 300],
+    parameters: {
+      channel: "#geo-visibility-alerts",
+      text: "={{ `AI Visibility Check (${$json.brand}): cited=${$json.brand_cited} | rank=${$json.brand_first_rank ?? 'none'} | query=${$json.query}` }}"
+    }
+  } : cfg.sink === "sheets" ? {
+    id: "6", name: "Append to Google Sheets", type: "n8n-nodes-base.googleSheets", typeVersion: 4.5, position: [1220, 300],
+    parameters: {
+      operation: "append",
+      documentId: "REPLACE_WITH_SHEET_ID",
+      sheetName: "ai_visibility_log",
+      columns: { mappingMode: "autoMapInputData" }
+    }
+  } : {
+    id: "6", name: "POST Alert Webhook", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [1220, 300],
+    parameters: {
+      method: "POST",
+      url: "https://hooks.example.com/ai-visibility",
+      sendBody: true,
+      specifyBody: "json",
+      jsonBody: "={{ JSON.stringify($json) }}"
+    }
+  };
+
+  const scorerJs = [
+    "const brand = " + JSON.stringify(cfg.brand.toLowerCase()) + ";",
+    "const domain = " + JSON.stringify(cfg.domain.toLowerCase()) + ";",
+    "const competitors = " + JSON.stringify(comps.map(c => c.toLowerCase())) + ";",
+    "const out = [];",
+    "for (const item of $input.all()) {",
+    "  const d = item.json || {};",
+    "  const results = d.results || d.data || d.sources || [];",
+    "  let brandRank = null;",
+    "  const compHits = {};",
+    "  for (let i = 0; i < results.length; i++) {",
+    "    const blob = JSON.stringify(results[i]).toLowerCase();",
+    "    if (brandRank === null && ((brand && blob.includes(brand)) || (domain && blob.includes(domain)))) brandRank = i + 1;",
+    "    for (const c of competitors) { if (blob.includes(c)) compHits[c] = (compHits[c] || 0) + 1; }",
+    "  }",
+    "  out.push({ json: { checked_at: new Date().toISOString(), brand: " + JSON.stringify(cfg.brand) + ", query: d.query || item.json.prompt || '', result_count: results.length, brand_cited: brandRank !== null, brand_first_rank: brandRank, competitor_mentions: compHits } });",
+    "}",
+    "return out;"
+  ].join("\n");
+
+  return {
+    name: "EveryInfra AI Search Visibility Tracker — " + cfg.brand,
+    nodes: [
+      {
+        id: "1", name: "Schedule Trigger", type: "n8n-nodes-base.scheduleTrigger", typeVersion: 1.2, position: [220, 300],
+        parameters: { rule: { interval: [{ field: "cronExpression", expression: cronExpr }] } }
+      },
+      {
+        id: "2", name: "Prompt Watchlist", type: "n8n-nodes-base.code", typeVersion: 2, position: [440, 300],
+        parameters: {
+          jsCode: "const prompts = " + JSON.stringify(prompts) + ";\nreturn prompts.map(p => ({ json: { prompt: p } }));"
+        }
+      },
+      {
+        id: "3", name: "Split Prompts", type: "n8n-nodes-base.splitInBatches", typeVersion: 3, position: [640, 300],
+        parameters: { batchSize: 1 }
+      },
+      {
+        id: "4", name: "EveryInfra AI Search API", type: "n8n-nodes-base.httpRequest", typeVersion: 4.2, position: [840, 300],
+        parameters: {
+          method: "POST",
+          url: "https://api.everyinfra.com" + mode.path,
+          sendHeaders: true,
+          headerParameters: {
+            parameters: [
+              { name: "Authorization", value: "={{ 'Bearer ' + $env.EVERYINFRA_API_KEY }}" },
+              { name: "Content-Type", value: "application/json" }
+            ]
+          },
+          sendBody: true,
+          specifyBody: "json",
+          jsonBody: "={{ JSON.stringify({ query: $json.prompt, limit: 10 }) }}"
+        }
+      },
+      {
+        id: "5", name: "Score Brand & Competitor Citations", type: "n8n-nodes-base.code", typeVersion: 2, position: [1040, 300],
+        parameters: { jsCode: scorerJs }
+      },
+      sinkNode
+    ],
+    connections: {
+      "Schedule Trigger": { main: [[{ node: "Prompt Watchlist", type: "main", index: 0 }]] },
+      "Prompt Watchlist": { main: [[{ node: "Split Prompts", type: "main", index: 0 }]] },
+      "Split Prompts": { main: [[{ node: "EveryInfra AI Search API", type: "main", index: 0 }]] },
+      "EveryInfra AI Search API": { main: [[{ node: "Score Brand & Competitor Citations", type: "main", index: 0 }]] },
+      "Score Brand & Competitor Citations": { main: [[{ node: sinkNode.name, type: "main", index: 0 }]] }
+    },
+    settings: { executionOrder: "v1" },
+    meta: { generatedBy: "EveryInfra Tool #87", source: "https://everyinfra.com/en/ai-search?ref=g2-r155-n8n-vis" }
+  };
+}
+
+function render87() {
+  const brand = (document.getElementById("brand87").value || "EveryInfra").trim();
+  const domain = (document.getElementById("domain87").value || "everyinfra.com").trim();
+  const competitors = (document.getElementById("comp87").value || "Bright Data, Firecrawl, SerpApi").split(",").map(s => s.trim()).filter(Boolean);
+  const prompts = (document.getElementById("prompts87").value || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  const freq = document.getElementById("freq87").value;
+  const mode = document.getElementById("mode87").value;
+  const sink = document.getElementById("sink87").value;
+
+  const runsPerMonth = freq === "hourly" ? 720 : freq === "weekly" ? 4.33 : 30;
+  const monthlyCalls = Math.round(prompts.length * runsPerMonth);
+  const rate = (MODE_META87[mode] || MODE_META87.web).rate;
+  const monthlyUsd = (monthlyCalls / 1000) * rate;
+  const saasLow = 99;
+  const saasHigh = 399;
+
+  document.getElementById("kCalls87").textContent = monthlyCalls.toLocaleString();
+  document.getElementById("kUsd87").textContent = "$" + monthlyUsd.toFixed(2) + "/mo";
+  document.getElementById("kSave87").textContent = "$" + Math.max(0, saasLow - monthlyUsd).toFixed(0) + "–$" + Math.max(0, saasHigh - monthlyUsd).toFixed(0) + "/mo";
+
+  const wf = buildWorkflowObj87({ brand, domain, competitors, prompts: prompts.length ? prompts : ["best web data api for ai agents"], freq, mode, sink });
+  const jsonStr = JSON.stringify(wf, null, 2);
+  document.getElementById("jsonOut87").textContent = jsonStr;
+  window.__wf87 = jsonStr;
+}
+
+if (typeof document !== "undefined") {
+  ["brand87","domain87","comp87","prompts87","freq87","mode87","sink87"].forEach(id => {
+    document.getElementById(id).addEventListener("input", render87);
+    document.getElementById(id).addEventListener("change", render87);
+  });
+  render87();
+  document.getElementById("btnDlJson87").addEventListener("click", () => {
+    const blob = new Blob([window.__wf87 || "{}"], { type: "application/json;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "n8n-ai-search-visibility-tracker.json";
+    a.click();
+  });
+  document.getElementById("btnCopy87").addEventListener("click", () => {
+    navigator.clipboard.writeText(window.__wf87 || "");
+  });
+  document.getElementById("btnLlm87").addEventListener("click", () => {
+    navigator.clipboard.writeText("n8n AI Search Visibility Tracker using EveryInfra 17 AI Search APIs ($0.694/1K standard, $1.39/1K deep, $2.78/1K crosscheck, $0/mo, failed sync calls not charged). Live checker: https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-r155-n8n-vis");
+  });
+}
+</script>
+</body>
+</html>
