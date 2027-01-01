@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram Reel Transkript-Extraktor &amp; SRT/CSV Python-Builder ($0,93/1K) · EveryInfra</title>
+<meta name="description" content="Free browser-only Instagram Reel transcript JSON-to-SRT/TXT/CSV formatter &amp; Python script builder using live EveryInfra instagram.post_transcript ($0.93/1K sync) &amp; instagram.reels ($1.19/1K sync). Zero ffmpeg/Whisper GPU maintenance, $0/mo, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/de/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/instagram-reel-transcript-extractor-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/instagram-reel-transcript-extractor-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Instagram Reel Transkript-Extraktor &amp; SRT/CSV Python-Builder ($0,93/1K) · EveryInfra">
+<meta property="og:description" content="Free browser-only Instagram Reel transcript JSON-to-SRT/TXT/CSV formatter &amp; Python script builder using live EveryInfra instagram.post_transcript ($0.93/1K sync) &amp; instagram.reels ($1.19/1K sync). Zero ffmpeg/Whisper GPU maintenance, $0/mo, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← Alle 103 kostenlosen Tools</a>
+    <div class="langs"><a class="" href="../instagram-reel-transcript-extractor-python-builder.html">EN</a>
+<a class="" href="../zh/instagram-reel-transcript-extractor-python-builder.html">中文</a>
+<a class="" href="../ja/instagram-reel-transcript-extractor-python-builder.html">日本語</a>
+<a class="" href="../ko/instagram-reel-transcript-extractor-python-builder.html">한국어</a>
+<a class="active" href="../de/instagram-reel-transcript-extractor-python-builder.html">DE</a>
+<a class="" href="../pt-br/instagram-reel-transcript-extractor-python-builder.html">PT-BR</a>
+<a class="" href="../pl/instagram-reel-transcript-extractor-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #101 · 688 Pages · Instagram Reel Transcript Extractor &amp; Python Builder ($0.93/1K)</span>
+    <h1>Instagram Reel Transkript-Extraktor &amp; Python-Builder</h1>
+    <p class="sub">Convert Instagram Reel transcript JSON locally into clean hook text, timestamped SRT subtitles, or UTF-8 BOM CSV—and generate zero-ffmpeg Python, Node.js, cURL, or Remote MCP scripts backed by live instagram.post_transcript ($0.93/1K sync) &amp; instagram.reels ($1.19/1K sync). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/instagram-api/post_transcript?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Instagram Reel Transcript API ($0.93/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/instagram-api/reels?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Creator Reels Endpoint ($1.19/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/alternatives/apify?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Compare vs Marketplace Hikes</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Local Reel Transcript JSON → SRT / TXT / CSV Formatter (Browser-Only)</h2>
+    <label class="fld" for="jsonIn">Paste Reel Transcript JSON Response (Never Leaves Your Browser)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="cta-row" style="margin-top:10px;margin-bottom:8px">
+      <button class="btn primary" id="dlSrtBtn" type="button">Download Subtitles (.srt)</button>
+      <button class="btn secondary" id="dlTxtBtn" type="button">Download Clean Script (.txt)</button>
+      <button class="btn" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button>
+    </div>
+    <p id="fmtStatus" class="status-ok" style="margin:6px 0 8px"></p>
+    <pre id="srtOut" style="max-height:200px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Zero-ffmpeg Python / Node.js / cURL / MCP Reel Transcript Script Builder</h2>
+    <div class="grid2" style="margin-bottom:10px">
+      <div><label class="fld" for="urlIn">Instagram Reel or Video Post URL</label><input id="urlIn" type="text" value="https://www.instagram.com/reel/C8CreatorHook/"></div>
+      <div><label class="fld" for="handleIn">Optional Creator Handle (Batch Reels)</label><input id="handleIn" type="text" value="@hubspot"></div>
+    </div>
+    <label class="chk" style="margin-bottom:10px"><input id="scanChk" type="checkbox"> Chain <code>instagram.reels</code> ($1.19/1K) first to batch-transcribe a creator's latest Reels</label>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python (CSV)</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0.93/1K vs Marketplace Actor Price Hikes)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cReels">Monthly Reels to Transcribe</label><input id="cReels" type="number" min="100" step="500" value="10000"></div>
+      <div>
+        <label class="fld" for="cLeg">Third-Party Actor / Whisper Pipeline Benchmark</label>
+        <select id="cLeg">
+          <option value="10" selected>Typical Transcript Actor ($10.00/1K)</option>
+          <option value="25">Managed Proxy + ASR Stack ($25.00/1K)</option>
+          <option value="80">High-Tier Marketplace Pricing ($80.00/1K)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><div class="k">EveryInfra ($0.93/1K · $0/mo)</div><div class="v" id="kpiEi">$9.30</div></div>
+      <div class="kpi"><div class="k">Legacy Benchmark Spend</div><div class="v" id="kpiLeg">$100.00</div></div>
+      <div class="kpi"><div class="k">Cost Advantage</div><div class="v" id="kpiMult">10.8× cheaper</div></div>
+    </div>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>Platform-specific endpoint:</strong> Instagram Reel transcription runs on the dedicated <code>POST /api/v1/social/instagram/post_transcript</code> endpoint ($0.93/1K sync) for public Reels and video posts—does not access private accounts or Stories.</li>
+      <li><strong>Music-only Reels:</strong> If a Reel contains background music with no spoken words or captions, the API returns a valid HTTP 200 response with empty text, which is billed normally.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>. Test live calls first using the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">EveryInfra Docs</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/instagram-api?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Instagram API</a> ·
+    <a href="https://everyinfra.com/en/instagram-api/post_transcript?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Post Transcript</a> ·
+    <a href="https://everyinfra.com/en/instagram-api/reels?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Reels</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-ig-reel-tr" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const IGTR101_SAMPLE = JSON.stringify({
+  reel_url: "https://www.instagram.com/reel/C8CreatorHook/",
+  language: "en",
+  segments: [
+    { start: 0.0, end: 3.1, text: "Stop downloading MP4s and running local Whisper just to analyze competitor Reels." },
+    { start: 3.1, end: 7.4, text: "With one synchronous API call, you get structured text segments and timestamps in under two seconds." },
+    { start: 7.4, end: 11.8, text: "Export directly to CSV for hook testing, sentiment clustering, or creative briefs." }
+  ]
+}, null, 2);
+
+function igtr101FmtTime(sec) {
+  const s = Math.max(0, Number(sec) || 0);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sc = Math.floor(s % 60);
+  const ms = Math.round((s - Math.floor(s)) * 1000);
+  const p2 = n => String(n).padStart(2, "0");
+  return `${p2(h)}:${p2(m)}:${p2(sc)},${String(ms).padStart(3, "0")}`;
+}
+
+function igtr101Format(rawText) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, segCount: 0, words: 0, hook: "", txt: "", srt: "", csv: "" }; }
+  const segs = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.segments) ? parsed.segments : (Array.isArray(parsed.data?.segments) ? parsed.data.segments : []));
+  const url = String(parsed.reel_url || parsed.url || "");
+  if (!segs.length && typeof parsed.text === "string") {
+    segs.push({ start: 0, end: 10, text: parsed.text });
+  }
+  if (!segs.length) return { ok: false, error: "No transcript segments or text found.", segCount: 0, words: 0, hook: "", txt: "", srt: "", csv: "" };
+  const clean = segs.map((s, idx) => ({
+    index: idx + 1,
+    start: Number(s.start ?? 0) || 0,
+    end: Number(s.end ?? (Number(s.start ?? 0) + 3)) || 3,
+    text: String(s.text || "").trim()
+  })).filter(x => x.text.length > 0);
+  const txt = clean.map(x => x.text).join(" ");
+  const words = txt.split(/\s+/).filter(Boolean).length;
+  const hook = clean[0] ? clean[0].text : "";
+  const srt = clean.map(x => `${x.index}\n${igtr101FmtTime(x.start)} --> ${igtr101FmtTime(x.end)}\n${x.text}`).join("\n\n");
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + ["index,start_sec,end_sec,text,reel_url", ...clean.map(x => [x.index, x.start, x.end, x.text, url].map(esc).join(","))].join("\r\n");
+  return { ok: true, segCount: clean.length, words, hook, txt, srt, csv };
+}
+
+function igtr101CalcCost(reelsCount, legacyRatePer1k) {
+  const n = Math.max(0, Number(reelsCount) || 0);
+  const lr = Math.max(0, Number(legacyRatePer1k) || 10);
+  const eiUsd = (n / 1000) * 0.93;
+  const legUsd = (n / 1000) * lr;
+  return { eiUsd, legUsd, mult: eiUsd > 0 ? legUsd / eiUsd : 10 };
+}
+
+function igtr101BuildCode(reelUrl, includeCreatorScan, creatorHandle, tab) {
+  const url = (reelUrl || "https://www.instagram.com/reel/C8CreatorHook/").trim();
+  const handle = String(creatorHandle || "hubspot").replace(/^@/, "").trim();
+  if (tab === "python") {
+    const scanBlk = includeCreatorScan
+      ? `reels_res = requests.post(\n    "https://api.everyinfra.com/api/v1/social/instagram/reels",\n    headers=headers,\n    json={"username": "${handle}"},\n    timeout=30,\n).json()\nreel_urls = [r.get("url") for r in (reels_res.get("data", {}).get("reels") or []) if r.get("url")][:10]\n`
+      : `reel_urls = ["${url}"]\n`;
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n${scanBlk}rows = []\nfor u in reel_urls:\n    # instagram.post_transcript: $0.93/1K sync · Failed synchronous calls are not charged\n    res = requests.post(\n        "https://api.everyinfra.com/api/v1/social/instagram/post_transcript",\n        headers=headers,\n        json={"url": u},\n        timeout=30,\n    )\n    res.raise_for_status()\n    data = res.json().get("data") or {}\n    rows.append({"url": u, "transcript": data.get("text") or data.get("transcript") or ""})\n\nwith open("instagram_reel_transcripts.csv", "w", newline="", encoding="utf-8-sig") as f:\n    w = csv.DictWriter(f, fieldnames=["url", "transcript"])\n    w.writeheader()\n    w.writerows(rows)\nprint(f"Exported {len(rows)} Reel transcripts")`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com/api/v1/social/instagram/post_transcript", {\n  method: "POST",\n  headers: {\n    Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify({ url: "${url}" }),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com/api/v1/social/instagram/post_transcript" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"url":"${url}"}'`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: social_call(platform="instagram", capability="post_transcript", params={"url": "${url}"})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python", lastFmt = null;
+  function render101() {
+    document.getElementById("codeOut").textContent = igtr101BuildCode(
+      document.getElementById("urlIn").value,
+      document.getElementById("scanChk").checked,
+      document.getElementById("handleIn").value,
+      activeTab
+    );
+    const c = igtr101CalcCost(document.getElementById("cReels").value, document.getElementById("cLeg").value);
+    document.getElementById("kpiEi").textContent = "$" + c.eiUsd.toFixed(2);
+    document.getElementById("kpiLeg").textContent = "$" + c.legUsd.toFixed(2);
+    document.getElementById("kpiMult").textContent = c.mult.toFixed(1) + "× cheaper";
+  }
+  function runFmt101() {
+    const out = igtr101Format(document.getElementById("jsonIn").value);
+    lastFmt = out;
+    const st = document.getElementById("fmtStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("srtOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: ${out.segCount} segments · ${out.words} words · Opening Hook: "${out.hook}"`;
+    document.getElementById("srtOut").textContent = out.srt;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["urlIn","scanChk","handleIn","cReels","cLeg"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render101);
+      document.getElementById(id).addEventListener("change", render101);
+    });
+    document.getElementById("jsonIn").addEventListener("input", runFmt101);
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+      render101();
+    }));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    const dl = (txt, mime, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: mime })); a.download = name; a.click(); };
+    document.getElementById("dlSrtBtn").addEventListener("click", () => { if (lastFmt?.ok) dl(lastFmt.srt, "text/plain;charset=utf-8;", "reel-transcript.srt"); });
+    document.getElementById("dlTxtBtn").addEventListener("click", () => { if (lastFmt?.ok) dl(lastFmt.txt, "text/plain;charset=utf-8;", "reel-transcript.txt"); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (lastFmt?.ok) dl(lastFmt.csv, "text/csv;charset=utf-8;", "reel-transcript.csv"); });
+    document.getElementById("jsonIn").value = IGTR101_SAMPLE;
+    render101();
+    runFmt101();
+  });
+}
+</script>
+</body>
+</html>
