@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eBay 历史成交价（Sold Comps）导出 CSV 与 Python 生成器（$1.39/1K）· EveryInfra</title>
+<meta name="description" content="免费免登录浏览器本地 eBay 已成交商品 JSON 清洗导出 CSV/JSONL（含运费计算最低/中位/均值/最高真实成交价），一键生成直连现网 ebay.sold（$1.39/1K 同步）与 ebay.product_detail（$0.96/1K）的 Python/Node/cURL/MCP 脚本。无月租，184 平台。">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/ebay-sold-prices-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/ebay-sold-prices-exporter-csv-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="eBay 历史成交价（Sold Comps）导出 CSV 与 Python 生成器（$1.39/1K）· EveryInfra">
+<meta property="og:description" content="免费免登录浏览器本地 eBay 已成交商品 JSON 清洗导出 CSV/JSONL（含运费计算最低/中位/均值/最高真实成交价），一键生成直连现网 ebay.sold（$1.39/1K 同步）与 ebay.product_detail（$0.96/1K）的 Python/Node/cURL/MCP 脚本。无月租，184 平台。">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← 返回全部 121 款免费工具</a>
+    <div class="langs"><a class="" href="../ebay-sold-prices-exporter-csv-python-builder.html">EN</a>
+<a class="active" href="../zh/ebay-sold-prices-exporter-csv-python-builder.html">中文</a>
+<a class="" href="../ja/ebay-sold-prices-exporter-csv-python-builder.html">日本語</a>
+<a class="" href="../ko/ebay-sold-prices-exporter-csv-python-builder.html">한국어</a>
+<a class="" href="../de/ebay-sold-prices-exporter-csv-python-builder.html">DE</a>
+<a class="" href="../pt-br/ebay-sold-prices-exporter-csv-python-builder.html">PT-BR</a>
+<a class="" href="../pl/ebay-sold-prices-exporter-csv-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">工具 #119 · 814 页矩阵 · eBay 已成交价格导出 CSV 与估价生成器</span>
+    <h1>eBay 历史成交价导出 CSV 和 Python 生成器</h1>
+    <p class="sub">浏览器本地清洗 eBay 已成交商品（Sold Listings）JSON（按成色与最低成交价筛选、含运费实时算最低/中位/均值/最高真实成交估价并导出 Excel UTF-8 BOM CSV / JSONL），一键生成直连现网 ebay.sold（$1.39/1K 同步）、ebay.product_detail（$0.96/1K）与 ebay.seller_sold（$2.39/1K）的 Python / Node.js / cURL / MCP 脚本。184 平台 · 1,914 能力 + 17 AI 搜索 · $0/月 · 同步调用失败不收费。</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/ebay-api/sold?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">eBay Sold Prices API ($1.39/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/ebay-api/product_detail?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Item Detail API ($0.96/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>1. Browser-Local eBay Sold Comps JSON → Realized Valuation CSV</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="minPIn">Min Landed Price Filter (USD · strips accessories/boxes)</label><input id="minPIn" type="number" min="0" value="100"></div>
+      <div><label class="fld" for="condIn">Condition Filter (optional, e.g. Graded / New)</label><input id="condIn" type="text" placeholder="e.g. Graded"></div>
+    </div>
+    <label class="fld" for="jsonIn">Paste eBay Sold Listings JSON (100% local in browser — zero upload)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="cta-row" style="margin-top:10px;align-items:center">
+      <button class="btn primary" id="dlCsvBtn" type="button">Download Excel CSV (UTF-8 BOM)</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download JSONL</button>
+      <span id="cleanStatus" class="status-ok"></span>
+    </div>
+    <pre id="csvOut" style="margin-top:12px"></pre>
+  </section>
+  <section class="card">
+    <h2>2. Copy-Ready eBay Sold API Code Builder ($0.96–$2.39/1K Sync)</h2>
+    <div class="grid3" style="margin-bottom:12px">
+      <div>
+        <label class="fld" for="capSel">eBay Endpoint (All 10 Sync)</label>
+        <select id="capSel">
+          <option value="sold">ebay.sold ($1.39/1K · keyword comps)</option>
+          <option value="search">ebay.search ($1.39/1K · sold_only=true)</option>
+          <option value="product_detail">ebay.product_detail ($0.96/1K · item url)</option>
+          <option value="seller_sold">ebay.seller_sold ($2.39/1K · competitor store)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="targetIn">Keyword / Seller / Item URL</label><input id="targetIn" type="text" value="PSA 10 Charizard"></div>
+      <div>
+        <label class="fld" for="daysSel">Lookback Window (ebay.sold)</label>
+        <select id="daysSel">
+          <option value="7">7 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="90">90 days</option>
+        </select>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0/mo)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cSkus">Tracked Collectibles / SKUs</label><input id="cSkus" type="number" min="1" value="400"></div>
+      <div><label class="fld" for="cPg">Comp Pages / SKU / Month</label><input id="cPg" type="number" min="1" value="5"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Monthly API Calls</div><div class="v" id="kpiCalls">2,000 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$2.78</div></div>
+    </div>
+  </section>
+  <section class="lim">
+    <h2>Honest Scope &amp; Pricing Boundaries</h2>
+    <ul>
+      <li><strong>10 live synchronous eBay endpoints:</strong> <code>ebay.sold</code>, <code>search</code> (supports <code>sold_only</code>), <code>store</code>, and <code>reviews</code> are <strong>$1.39/1K</strong>; <code>product_detail</code> is <strong>$0.96/1K</strong>; <code>seller_profile</code> &amp; <code>seller_feedback</code> are <strong>$0.67/1K</strong>; <code>seller_sold</code> is <strong>$2.39/1K</strong>.</li>
+      <li><strong>Outlier hygiene:</strong> Always filter a sensible <code>min_price</code> (both in API params and locally above) so empty boxes or accessories don't skew your median comp valuation.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>. Test anonymous $0.05 sandbox calls on <a href="https://everyinfra.com/en/docs?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Docs</a>.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/ebay-api?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">eBay API</a> ·
+    <a href="https://everyinfra.com/en/ebay-api/sold?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Sold Prices</a> ·
+    <a href="https://everyinfra.com/en/ebay-api/seller_sold?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Seller Sold</a> ·
+    <a href="https://everyinfra.com/en/ebay-api/product_detail?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Product Detail</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-ebay-sold" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const EB119_SAMPLE = JSON.stringify([
+  { item_id:"eb_1", title:"PSA 10 Charizard Base Set Holo", condition:"Graded", sold_price:485.00, shipping:12.00, sold_date:"2026-12-28", url:"https://www.ebay.com/itm/demo1" },
+  { item_id:"eb_2", title:"PSA 10 Charizard Base Set Holo", condition:"Graded", sold_price:510.00, shipping:0.00, sold_date:"2026-12-27", url:"https://www.ebay.com/itm/demo2" },
+  { item_id:"eb_3", title:"PSA 10 Charizard Base Set Holo", condition:"Graded", sold_price:470.00, shipping:15.00, sold_date:"2026-12-26", url:"https://www.ebay.com/itm/demo3" },
+  { item_id:"eb_4", title:"Charizard Empty Sleeve Box Only", condition:"Used", sold_price:19.99, shipping:5.00, sold_date:"2026-12-25", url:"https://www.ebay.com/itm/demo4" }
+], null, 2);
+
+function eb119Clean(rawText, minPrice, condFilter) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], minP: 0, medP: 0, meanP: 0, maxP: 0, csv: "", jsonl: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : (Array.isArray(parsed.sold) ? parsed.sold : (Array.isArray(parsed.data) ? parsed.data : [parsed])));
+  const mp = Number(minPrice) || 0;
+  const cf = (condFilter || "").trim().toLowerCase();
+  const rows = [];
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const price = Number(String(r.sold_price ?? r.price ?? 0).replace(/[^0-9.]/g, "")) || 0;
+    const ship = Number(String(r.shipping ?? 0).replace(/[^0-9.]/g, "")) || 0;
+    const landed = price + ship;
+    const cond = String(r.condition || "");
+    if (landed < mp) continue;
+    if (cf && !cond.toLowerCase().includes(cf)) continue;
+    rows.push({
+      item_id: String(r.item_id || r.id || ""),
+      title: String(r.title || ""),
+      condition: cond,
+      sold_price_usd: price.toFixed(2),
+      shipping_usd: ship.toFixed(2),
+      landed_usd: landed.toFixed(2),
+      sold_date: String(r.sold_date || ""),
+      url: String(r.url || "")
+    });
+  }
+  const vals = rows.map(x => Number(x.landed_usd)).filter(x => x > 0).sort((a, b) => a - b);
+  const minP = vals[0] || 0;
+  const maxP = vals[vals.length - 1] || 0;
+  const meanP = vals.length ? vals.reduce((s, x) => s + x, 0) / vals.length : 0;
+  const mid = Math.floor(vals.length / 2);
+  const medP = vals.length ? (vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2) : 0;
+  const cols = ["item_id","title","condition","sold_price_usd","shipping_usd","landed_usd","sold_date","url"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  return { ok: true, rows, minP, medP, meanP, maxP, csv, jsonl };
+}
+
+function eb119BuildCode(cap, target, days, tab) {
+  const val = (target || "PSA 10 Charizard").trim();
+  let payload = { keyword: val, days: Number(days) || 30, sort: "endDateNewest" };
+  let priceTag = "$1.39/1K";
+  if (cap === "search") payload = { keyword: val, sold_only: true };
+  else if (cap === "seller_sold") { payload = { seller: val, period: "30d" }; priceTag = "$2.39/1K"; }
+  else if (cap === "product_detail") { payload = { url: val.startsWith("http") ? val : "https://www.ebay.com/itm/123456789" }; priceTag = "$0.96/1K"; }
+  const path = `/api/v1/social/ebay/${cap}`;
+  const pStr = JSON.stringify(payload);
+  if (tab === "python") {
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# ebay.${cap} (${priceTag} sync) · Failed synchronous calls are not charged\nres = requests.post("https://api.everyinfra.com${path}", headers=headers, json=${pStr}, timeout=30)\nres.raise_for_status()\ndata = res.json()\nitems = data.get("items") or data.get("sold") or data.get("data") or []\nwith open("ebay_${cap}.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["item_id", "title", "condition", "sold_price", "shipping", "sold_date", "url"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    for row in items:\n        if isinstance(row, dict): w.writerow(row)\nprint("Saved eBay sold comps:", len(items))`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": { "everyinfra": { "url": "https://api.everyinfra.com/mcp", "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" } } }\n}\n// Tool call: social_call(platform="ebay", capability="${cap}", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let tab = "python", last = null;
+  function render119() {
+    const cap = document.getElementById("capSel").value;
+    document.getElementById("codeOut").textContent = eb119BuildCode(cap, document.getElementById("targetIn").value, document.getElementById("daysSel").value, tab);
+    const calls = Math.max(0, Number(document.getElementById("cSkus").value) || 0) * Math.max(1, Number(document.getElementById("cPg").value) || 1);
+    const rates = { sold: 1.3889, search: 1.3889, product_detail: 0.9583, seller_sold: 2.3889 };
+    document.getElementById("kpiCalls").textContent = calls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + ((calls / 1000) * (rates[cap] || 1.3889)).toFixed(2);
+  }
+  function runAud119() {
+    const out = eb119Clean(document.getElementById("jsonIn").value, document.getElementById("minPIn").value, document.getElementById("condIn").value);
+    last = out;
+    const st = document.getElementById("cleanStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: ${out.rows.length} sold comp(s) · Landed Min $${out.minP.toFixed(2)} · Median $${out.medP.toFixed(2)} · Mean $${out.meanP.toFixed(2)} · Max $${out.maxP.toFixed(2)}`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["capSel","targetIn","daysSel","cSkus","cPg"].forEach(id => { document.getElementById(id).addEventListener("input", render119); document.getElementById(id).addEventListener("change", render119); });
+    ["jsonIn","minPIn","condIn"].forEach(id => document.getElementById(id).addEventListener("input", runAud119));
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); render119(); }));
+    document.getElementById("copyBtn").addEventListener("click", () => { navigator.clipboard.writeText(document.getElementById("codeOut").textContent); document.getElementById("copyBtn").textContent = "Copied!"; setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.csv], { type: "text/csv;charset=utf-8;" })); a.download = "ebay-sold-comps.csv"; a.click(); } });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.jsonl], { type: "application/x-ndjson;charset=utf-8;" })); a.download = "ebay-sold-comps.jsonl"; a.click(); } });
+    document.getElementById("jsonIn").value = EB119_SAMPLE;
+    render119(); runAud119();
+  });
+}
+</script>
+</body>
+</html>

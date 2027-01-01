@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bluesky Posts Exporter CSV/JSON &amp; Python Builder ($0.67/1K) · EveryInfra</title>
+<meta name="description" content="Free browser-only Bluesky ATProto posts &amp; thread JSON-to-CSV/JSONL cleaner (filter min likes, exclude replies &amp; dedupe @handle) plus Python/Node/cURL/MCP builder backed by live EveryInfra bluesky.search ($0.67/1K) &amp; bluesky.user_posts ($1.39/1K sync). $0/mo.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/bluesky-posts-exporter-csv-json-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/bluesky-posts-exporter-csv-json-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bluesky Posts Exporter CSV/JSON &amp; Python Builder ($0.67/1K) · EveryInfra">
+<meta property="og:description" content="Free browser-only Bluesky ATProto posts &amp; thread JSON-to-CSV/JSONL cleaner (filter min likes, exclude replies &amp; dedupe @handle) plus Python/Node/cURL/MCP builder backed by live EveryInfra bluesky.search ($0.67/1K) &amp; bluesky.user_posts ($1.39/1K sync). $0/mo.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← All 121 Free Tools</a>
+    <div class="langs"><a class="active" href="bluesky-posts-exporter-csv-json-python-builder.html">EN</a>
+<a class="" href="zh/bluesky-posts-exporter-csv-json-python-builder.html">中文</a>
+<a class="" href="ja/bluesky-posts-exporter-csv-json-python-builder.html">日本語</a>
+<a class="" href="ko/bluesky-posts-exporter-csv-json-python-builder.html">한국어</a>
+<a class="" href="de/bluesky-posts-exporter-csv-json-python-builder.html">DE</a>
+<a class="" href="pt-br/bluesky-posts-exporter-csv-json-python-builder.html">PT-BR</a>
+<a class="" href="pl/bluesky-posts-exporter-csv-json-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #121 · 814 Pages · Bluesky Posts Exporter CSV/JSON &amp; Python Builder</span>
+    <h1>Bluesky Posts Exporter CSV/JSON &amp; Python Builder</h1>
+    <p class="sub">Clean Bluesky ATProto feeds and threads locally (filter viral posts by minimum likes, strip reply noise, deduplicate @handles, and export Excel UTF-8 BOM CSV or JSONL), plus generate copy-ready Python / Node.js / cURL / Remote MCP scripts backed by live bluesky.search ($0.67/1K sync), bluesky.user_posts ($1.39/1K sync), &amp; bluesky.post_thread ($1.50/1K sync). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/bluesky-api/search?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Bluesky Search API ($0.67/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/bluesky-api/user_posts?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">User Posts API ($1.39/1K)</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+  <section class="card">
+    <h2>1. Browser-Local Bluesky ATProto JSON → CSV / JSONL Feed Cleaner</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="minLikeIn">Minimum Likes Filter</label><input id="minLikeIn" type="number" min="0" value="20"></div>
+      <div><label class="fld">Thread Noise Filter</label><label class="chk"><input id="noRepChk" type="checkbox" checked> Exclude reply-only posts</label></div>
+    </div>
+    <label class="fld" for="jsonIn">Paste Bluesky Feed / Thread JSON (100% local in browser — zero upload)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="cta-row" style="margin-top:10px;align-items:center">
+      <button class="btn primary" id="dlCsvBtn" type="button">Download Excel CSV (UTF-8 BOM)</button>
+      <button class="btn secondary" id="dlJsonlBtn" type="button">Download JSONL</button>
+      <span id="cleanStatus" class="status-ok"></span>
+    </div>
+    <pre id="csvOut" style="margin-top:12px"></pre>
+  </section>
+  <section class="card">
+    <h2>2. Copy-Ready Bluesky API Code Builder ($0.67–$1.50/1K Sync)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div>
+        <label class="fld" for="capSel">Bluesky Endpoint (All 10 Sync)</label>
+        <select id="capSel">
+          <option value="search">bluesky.search ($0.67/1K · keyword + sort)</option>
+          <option value="user_posts">bluesky.user_posts ($1.39/1K · @handle)</option>
+          <option value="post_thread">bluesky.post_thread ($1.50/1K · post url)</option>
+          <option value="followers">bluesky.followers ($1.39/1K · @handle)</option>
+        </select>
+      </div>
+      <div><label class="fld" for="targetIn">Keyword / Handle / Post URL</label><input id="targetIn" type="text" value="atproto"></div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+  <section class="card">
+    <h2>3. Transparent USD Cost Calculator ($0/mo)</h2>
+    <div class="grid2" style="margin-bottom:12px">
+      <div><label class="fld" for="cQ">Tracked Keywords / Accounts</label><input id="cQ" type="number" min="1" value="100"></div>
+      <div><label class="fld" for="cRuns">Polls / Month</label><input id="cRuns" type="number" min="1" value="30"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Monthly API Calls</div><div class="v" id="kpiCalls">3,000 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$2.00</div></div>
+    </div>
+  </section>
+  <section class="lim">
+    <h2>Honest Scope &amp; Rate-Limit-Free Execution</h2>
+    <ul>
+      <li><strong>10 live synchronous Bluesky endpoints:</strong> <code>search</code>, <code>likers</code>, <code>reposters</code>, and <code>quotes</code> are <strong>$0.67/1K</strong> (2.1× cheaper for brand/keyword monitoring); <code>user_posts</code>, <code>profile</code>, <code>followers</code>, <code>following</code>, and <code>search_people</code> are <strong>$1.39/1K</strong>; <code>post_thread</code> is <strong>$1.50/1K</strong>.</li>
+      <li><strong>No ATProto session tokens or 429 retries:</strong> Fetch structured JSON via one Bearer key without maintaining Bluesky app passwords or PDS token refresh loops.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>. Test anonymous $0.05 sandbox calls on <a href="https://everyinfra.com/en/docs?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Docs</a>.</li>
+    </ul>
+  </section>
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/bluesky-api?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Bluesky API</a> ·
+    <a href="https://everyinfra.com/en/bluesky-api/search?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Search</a> ·
+    <a href="https://everyinfra.com/en/bluesky-api/user_posts?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">User Posts</a> ·
+    <a href="https://everyinfra.com/en/bluesky-api/post_thread?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Post Thread</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-bsky-csv" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const BSK121_SAMPLE = JSON.stringify([
+  { uri:"at://did:plc:1/app.bsky.feed.post/1", handle:"jay.bsky.team", text:"ATProto firehose throughput crossed a new milestone today.", like_count:2840, repost_count:412, reply_count:96, is_reply:false, created_at:"2026-12-28T17:00:00Z" },
+  { uri:"at://did:plc:2/app.bsky.feed.post/2", handle:"ml_researcher.bsky.social", text:"Sharing our open-source Bluesky sentiment dataset built with Python.", like_count:530, repost_count:128, reply_count:34, is_reply:false, created_at:"2026-12-29T09:15:00Z" },
+  { uri:"at://did:plc:2/app.bsky.feed.post/3", handle:"ml_researcher.bsky.social", text:"Thanks! Link is in the thread above.", like_count:42, repost_count:1, reply_count:2, is_reply:true, created_at:"2026-12-29T09:20:00Z" },
+  { uri:"at://did:plc:3/app.bsky.feed.post/4", handle:"new_dev.bsky.social", text:"Hello Bluesky", like_count:3, repost_count:0, reply_count:0, is_reply:false, created_at:"2026-12-29T10:00:00Z" }
+], null, 2);
+
+function bsk121Clean(rawText, minLikes, excludeReplies) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], totalLikes: 0, csv: "", jsonl: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.posts) ? parsed.posts : (Array.isArray(parsed.feed) ? parsed.feed : (Array.isArray(parsed.data) ? parsed.data : [parsed])));
+  const ml = Number(minLikes) || 0;
+  const rows = [];
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const likes = Number(r.like_count ?? r.likes ?? 0) || 0;
+    const isRep = Boolean(r.is_reply ?? r.reply_to ?? false);
+    if (likes < ml) continue;
+    if (excludeReplies && isRep) continue;
+    rows.push({
+      uri: String(r.uri || r.id || ""),
+      handle: String(r.handle || r.username || r.author || "").replace(/^@/, ""),
+      text: String(r.text || ""),
+      like_count: likes,
+      repost_count: Number(r.repost_count ?? r.reposts ?? 0) || 0,
+      reply_count: Number(r.reply_count ?? r.replies ?? 0) || 0,
+      is_reply: isRep,
+      created_at: String(r.created_at || "")
+    });
+  }
+  const totalLikes = rows.reduce((s, x) => s + x.like_count, 0);
+  const cols = ["uri","handle","text","like_count","repost_count","reply_count","is_reply","created_at"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  const jsonl = rows.map(r => JSON.stringify(r)).join("\n");
+  return { ok: true, rows, totalLikes, csv, jsonl };
+}
+
+function bsk121BuildCode(cap, target, tab) {
+  const val = (target || "atproto").trim().replace(/^@/, "");
+  let payload = { keyword: val, sort: "latest", limit: 25 };
+  let priceTag = "$0.67/1K";
+  if (cap === "user_posts") { payload = { username: val.includes(".") ? val : "jay.bsky.team" }; priceTag = "$1.39/1K"; }
+  else if (cap === "followers") { payload = { username: val.includes(".") ? val : "jay.bsky.team" }; priceTag = "$1.39/1K"; }
+  else if (cap === "post_thread") { payload = { url: val.startsWith("http") ? val : "https://bsky.app/profile/jay.bsky.team/post/demo", limit: 50 }; priceTag = "$1.50/1K"; }
+  const path = `/api/v1/social/bluesky/${cap}`;
+  const pStr = JSON.stringify(payload);
+  if (tab === "python") {
+    return `import csv, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# bluesky.${cap} (${priceTag} sync) · Failed synchronous calls are not charged\nres = requests.post("https://api.everyinfra.com${path}", headers=headers, json=${pStr}, timeout=30)\nres.raise_for_status()\ndata = res.json()\nitems = data.get("posts") or data.get("data") or ([data] if isinstance(data, dict) else [])\nwith open("bluesky_${cap}.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["uri", "handle", "text", "like_count", "repost_count", "reply_count", "created_at"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    for row in items:\n        if isinstance(row, dict): w.writerow(row)\nprint("Saved Bluesky rows:", len(items))`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: { Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`, "Content-Type": "application/json" },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": { "everyinfra": { "url": "https://api.everyinfra.com/mcp", "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" } } }\n}\n// Tool call: social_call(platform="bluesky", capability="${cap}", params=${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let tab = "python", last = null;
+  function render121() {
+    const cap = document.getElementById("capSel").value;
+    document.getElementById("codeOut").textContent = bsk121BuildCode(cap, document.getElementById("targetIn").value, tab);
+    const calls = Math.max(0, Number(document.getElementById("cQ").value) || 0) * Math.max(1, Number(document.getElementById("cRuns").value) || 1);
+    const rates = { search: 0.6667, user_posts: 1.3889, followers: 1.3889, post_thread: 1.50 };
+    document.getElementById("kpiCalls").textContent = calls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + ((calls / 1000) * (rates[cap] || 0.6667)).toFixed(2);
+  }
+  function runAud121() {
+    const out = bsk121Clean(document.getElementById("jsonIn").value, document.getElementById("minLikeIn").value, document.getElementById("noRepChk").checked);
+    last = out;
+    const st = document.getElementById("cleanStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("csvOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: ${out.rows.length} post(s) exported · Combined Likes: ${out.totalLikes.toLocaleString()}`;
+    document.getElementById("csvOut").textContent = out.csv.replace(/^\uFEFF/, "");
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["capSel","targetIn","cQ","cRuns"].forEach(id => { document.getElementById(id).addEventListener("input", render121); document.getElementById(id).addEventListener("change", render121); });
+    ["jsonIn","minLikeIn","noRepChk"].forEach(id => { document.getElementById(id).addEventListener("input", runAud121); document.getElementById(id).addEventListener("change", runAud121); });
+    document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("active", x === b)); render121(); }));
+    document.getElementById("copyBtn").addEventListener("click", () => { navigator.clipboard.writeText(document.getElementById("codeOut").textContent); document.getElementById("copyBtn").textContent = "Copied!"; setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.csv], { type: "text/csv;charset=utf-8;" })); a.download = "bluesky-posts.csv"; a.click(); } });
+    document.getElementById("dlJsonlBtn").addEventListener("click", () => { if (last?.ok) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([last.jsonl], { type: "application/x-ndjson;charset=utf-8;" })); a.download = "bluesky-posts.jsonl"; a.click(); } });
+    document.getElementById("jsonIn").value = BSK121_SAMPLE;
+    render121(); runAud121();
+  });
+}
+</script>
+</body>
+</html>
