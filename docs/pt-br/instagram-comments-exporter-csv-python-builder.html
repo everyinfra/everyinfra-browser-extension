@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exportador de Comentários Instagram CSV e Gerador Python (Sem Selenium) · EveryInfra</title>
+<meta name="description" content="Free browser-only Instagram comments JSON-to-CSV cleaner, giveaway deduplicator, and Python pagination script builder using live EveryInfra instagram.comments ($0.79/1K sync) &amp; comment_replies ($0.88/1K sync). Zero Selenium, zero Instagram cookie ban risk, $0/mo, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/instagram-comments-exporter-csv-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/instagram-comments-exporter-csv-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Exportador de Comentários Instagram CSV e Gerador Python (Sem Selenium) · EveryInfra">
+<meta property="og:description" content="Free browser-only Instagram comments JSON-to-CSV cleaner, giveaway deduplicator, and Python pagination script builder using live EveryInfra instagram.comments ($0.79/1K sync) &amp; comment_replies ($0.88/1K sync). Zero Selenium, zero Instagram cookie ban risk, $0/mo, 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:135px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.winner{background:var(--soft);border:1px solid #c6e4da;border-radius:10px;padding:10px 14px;font-weight:700;color:var(--accent);margin-top:10px;display:none}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← Todas as 93 Ferramentas</a>
+    <div class="langs"><a class="" href="../instagram-comments-exporter-csv-python-builder.html">EN</a>
+<a class="" href="../zh/instagram-comments-exporter-csv-python-builder.html">中文</a>
+<a class="" href="../ja/instagram-comments-exporter-csv-python-builder.html">日本語</a>
+<a class="" href="../ko/instagram-comments-exporter-csv-python-builder.html">한국어</a>
+<a class="" href="../de/instagram-comments-exporter-csv-python-builder.html">DE</a>
+<a class="active" href="../pt-br/instagram-comments-exporter-csv-python-builder.html">PT-BR</a>
+<a class="" href="../pl/instagram-comments-exporter-csv-python-builder.html">PL</a></div>
+  </div>
+
+  <section class="hero">
+    <span class="badge">Tool #93 · 618 Pages · Instagram Comments Exporter CSV &amp; Python Builder</span>
+    <h1>Exportador de Comentários Instagram CSV e Gerador Python</h1>
+    <p class="sub">Export Instagram post &amp; Reel comments to Excel-ready UTF-8 BOM CSV locally in your browser—with username deduplication, spam filtering, and giveaway winner picking—plus generate zero-cookie Python, Node.js, cURL, or Remote MCP scripts backed by live instagram.comments ($0.79/1K) &amp; instagram.comment_replies ($0.88/1K). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/instagram-api/comments?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Instagram Comments API ($0.79/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/instagram-api?ref=g2-r155-ig-comments" target="_blank" rel="noopener">All 40 Instagram Endpoints</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Local Instagram Comments JSON → Clean UTF-8 BOM CSV Exporter (Browser-Only)</h2>
+    <div class="tabs">
+      <button class="btn" data-preset="giveaway" type="button">Load Giveaway Entries Sample</button>
+      <button class="btn" data-preset="brand" type="button">Load Brand Listening Sample</button>
+    </div>
+    <label class="fld" for="jsonIn">Paste Instagram Comments JSON Array (Processed 100% Locally in Browser)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="grid3" style="margin-top:12px">
+      <div>
+        <label class="fld" for="minChars">Min Comment Length (Chars)</label>
+        <input id="minChars" type="number" min="0" value="5">
+      </div>
+      <div>
+        <label class="fld" for="minMentions">Min @Mentions Required</label>
+        <input id="minMentions" type="number" min="0" value="0">
+      </div>
+      <div>
+        <label class="fld" for="kwFilter">Must Contain Keyword (Optional)</label>
+        <input id="kwFilter" type="text" placeholder="e.g. launch or @">
+      </div>
+    </div>
+    <label class="chk"><input id="dedupeUser" type="checkbox" checked> Deduplicate by @username (1 entry per user for giveaways / clean counts)</label>
+    <div class="cta-row" style="margin-top:12px;margin-bottom:10px">
+      <button class="btn primary" id="cleanBtn" type="button">Clean &amp; Preview CSV</button>
+      <button class="btn secondary" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button>
+      <button class="btn" id="pickWinnerBtn" type="button">Pick Random Giveaway Winner</button>
+    </div>
+    <p id="cleanStatus" class="status-ok" style="margin:6px 0 8px"></p>
+    <div id="winnerBox" class="winner"></div>
+    <pre id="csvOut" style="max-height:220px;margin-top:10px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Zero-Cookie Python / Node.js / cURL / MCP Pagination Script Builder</h2>
+    <div class="grid2" style="margin-bottom:10px">
+      <div>
+        <label class="fld" for="postUrl">Instagram Post or Reel URL</label>
+        <input id="postUrl" type="text" value="https://www.instagram.com/p/C8LaunchDemo/">
+      </div>
+      <div>
+        <label class="fld" for="maxPages">Max Pagination Cursor Pages</label>
+        <input id="maxPages" type="number" min="1" max="200" value="10">
+      </div>
+    </div>
+    <label class="chk"><input id="incReplies" type="checkbox"> Include nested reply threads via <code>instagram.comment_replies</code> ($0.88/1K sync)</label>
+    <label class="chk"><input id="dedupePy" type="checkbox" checked> Deduplicate by <code>@username</code> before writing UTF-8 BOM CSV</label>
+    <div class="tabs" style="margin-top:12px">
+      <button class="tab active" data-tab="python" type="button">Python (CSV)</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Transparent Pay-As-You-Go USD Cost Calculator ($0/mo)</h2>
+    <div class="grid3" style="margin-bottom:14px">
+      <div>
+        <label class="fld" for="calcPosts">Public Posts / Reels to Export</label>
+        <input id="calcPosts" type="number" min="1" value="50">
+      </div>
+      <div>
+        <label class="fld" for="calcPages">Comment Pages per Post</label>
+        <input id="calcPages" type="number" min="1" value="20">
+      </div>
+      <div>
+        <label class="fld" for="calcReplies">Nested Reply Calls per Post</label>
+        <input id="calcReplies" type="number" min="0" value="5">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Total API Calls</div><div class="v" id="kpiCalls">1,250 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$1.01</div></div>
+    </div>
+    <p class="sub" id="kpiBreak" style="margin-top:10px;margin-bottom:0"></p>
+    <div style="overflow-x:auto;margin-top:14px">
+      <table>
+        <thead><tr><th>Live Instagram Endpoint</th><th>Mode</th><th>Price (USD)</th><th>Required Params</th><th>Typical Role</th></tr></thead>
+        <tbody>
+          <tr><td><code>instagram.comments</code></td><td>SYNC</td><td><strong>$0.79</strong>/1K</td><td><code>url</code></td><td>Paginated post/Reel comments (optional <code>page_token</code>)</td></tr>
+          <tr><td><code>instagram.comment_replies</code></td><td>SYNC</td><td><strong>$0.88</strong>/1K</td><td><code>url, comment_id</code></td><td>Nested replies under a parent comment</td></tr>
+          <tr><td><code>instagram.post</code></td><td>SYNC</td><td><strong>$0.56</strong>/1K</td><td><code>urls</code></td><td>Post metadata, caption &amp; like/comment counters</td></tr>
+          <tr><td><code>instagram.reels</code></td><td>SYNC</td><td><strong>$1.19</strong>/1K</td><td><code>username</code></td><td>Discover creator Reel URLs before exporting comments</td></tr>
+          <tr><td><code>instagram.user_posts</code></td><td>ASYNC</td><td><strong>$0.56</strong>/1K</td><td><code>username</code></td><td>Async post listing (poll task status at zero extra charge)</td></tr>
+          <tr><td><code>instagram.post_transcript</code></td><td>SYNC</td><td><strong>$0.93</strong>/1K</td><td><code>url</code></td><td>Extract spoken Reel/video transcript alongside comments</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Billing Boundaries</h2>
+    <ul>
+      <li><strong>Public posts &amp; Reels only:</strong> Works on public Instagram profiles/posts without needing your Instagram login cookie or Selenium browser—does not access private accounts, DMs, or hidden story replies.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; however, valid HTTP 200 responses with 0 comments are billed normally.</li>
+      <li><strong>Sync vs Async distinction:</strong> <code>comments</code> ($0.79/1K) and <code>comment_replies</code> ($0.88/1K) are synchronous; <code>user_posts</code> ($0.56/1K) runs asynchronously via <code>task_id</code> polling.</li>
+      <li><strong>Avoid unnecessary translation spend:</strong> <code>instagram.comment_translations</code> is $6.39/1K—export comments at $0.79/1K first and translate only the filtered subset you actually need.</li>
+      <li><strong>Zero-login test option:</strong> Run live test requests with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-r155-ig-comments" target="_blank" rel="noopener">EveryInfra Docs</a> before topping up.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/instagram-api?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Instagram API</a> ·
+    <a href="https://everyinfra.com/en/instagram-api/comments?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Comments</a> ·
+    <a href="https://everyinfra.com/en/instagram-api/comment_replies?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Comment Replies</a> ·
+    <a href="https://everyinfra.com/en/instagram-api/reels?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Reels</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-r155-ig-comments" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+</div>
+<script>
+const IG_PRESETS = {
+  giveaway: JSON.stringify([
+    { comment_id:"17991001", username:"studio.kaito", text:"Count me in! Tagging @mira.designs @dev.ravi for the launch giveaway", likes_count:14, reply_count:2, created_at:"2027-01-01T09:12:00Z", is_verified:false, post_url:"https://www.instagram.com/p/C8LaunchDemo/" },
+    { comment_id:"17991002", username:"mira.designs", text:"Love the matte finish! @studio.kaito thanks for tagging", likes_count:9, reply_count:1, created_at:"2027-01-01T09:15:22Z", is_verified:true, post_url:"https://www.instagram.com/p/C8LaunchDemo/" },
+    { comment_id:"17991003", username:"studio.kaito", text:"Double entry just in case @alex.ops", likes_count:2, reply_count:0, created_at:"2027-01-01T09:18:45Z", is_verified:false, post_url:"https://www.instagram.com/p/C8LaunchDemo/" },
+    { comment_id:"17991004", username:"bot_promo_99", text:"DM", likes_count:0, reply_count:0, created_at:"2027-01-01T09:20:01Z", is_verified:false, post_url:"https://www.instagram.com/p/C8LaunchDemo/" },
+    { comment_id:"17991005", username:"elena.growth", text:"Best workflow upgrade this quarter @sam.analytics", likes_count:21, reply_count:3, created_at:"2027-01-01T09:24:11Z", is_verified:false, post_url:"https://www.instagram.com/p/C8LaunchDemo/" }
+  ], null, 2),
+  brand: JSON.stringify([
+    { comment_id:"18002011", username:"nina_skincare", text:"Does the fragrance-free version ship to Germany and Poland?", likes_count:38, reply_count:4, created_at:"2027-01-01T10:02:00Z", is_verified:false, post_url:"https://www.instagram.com/reel/C8BrandReel/" },
+    { comment_id:"18002012", username:"carlos_fit", text:"Restock the 200ml bottle please! Sold out twice this month.", likes_count:52, reply_count:6, created_at:"2027-01-01T10:11:30Z", is_verified:false, post_url:"https://www.instagram.com/reel/C8BrandReel/" },
+    { comment_id:"18002013", username:"hana_tokyo", text:"Ordered yesterday, super fast checkout experience.", likes_count:17, reply_count:1, created_at:"2027-01-01T10:25:19Z", is_verified:true, post_url:"https://www.instagram.com/reel/C8BrandReel/" }
+  ], null, 2)
+};
+
+function igCleanAndExport(rawText, opts) {
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (e) {
+    return { ok: false, error: "Invalid JSON: " + e.message, rows: [], totalIn: 0, droppedDup: 0, droppedFilter: 0, csv: "" };
+  }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.comments) ? parsed.comments : (Array.isArray(parsed.data) ? parsed.data : (Array.isArray(parsed.items) ? parsed.items : [parsed])));
+  const minChars = Math.max(0, Number(opts.minChars) || 0);
+  const minMentions = Math.max(0, Number(opts.minMentions) || 0);
+  const kw = (opts.keyword || "").trim().toLowerCase();
+  const dedupe = !!opts.dedupe;
+  const seen = new Set();
+  const kept = [];
+  let droppedDup = 0;
+  let droppedFilter = 0;
+
+  for (const item of arr) {
+    if (!item || typeof item !== "object") continue;
+    const username = String(item.username || (item.user && item.user.username) || item.owner_username || "").trim();
+    const text = String(item.text || item.comment_text || item.content || "").trim();
+    const mentions = (text.match(/@[A-Za-z0-9._]+/g) || []).length;
+    if (text.length < minChars || mentions < minMentions || (kw && !text.toLowerCase().includes(kw))) {
+      droppedFilter++;
+      continue;
+    }
+    const key = username.toLowerCase();
+    if (dedupe && key && seen.has(key)) {
+      droppedDup++;
+      continue;
+    }
+    if (key) seen.add(key);
+    kept.push({
+      comment_id: String(item.comment_id || item.id || item.pk || ""),
+      username,
+      comment_text: text,
+      mentions_count: mentions,
+      likes_count: Number(item.likes_count ?? item.comment_like_count ?? item.likes ?? 0) || 0,
+      reply_count: Number(item.reply_count ?? item.child_comment_count ?? 0) || 0,
+      created_at: String(item.created_at || item.created_at_utc || item.timestamp || ""),
+      is_verified: Boolean(item.is_verified || (item.user && item.user.is_verified)),
+      post_url: String(item.post_url || item.url || "")
+    });
+  }
+
+  const cols = ["comment_id","username","comment_text","mentions_count","likes_count","reply_count","created_at","is_verified","post_url"];
+  const esc = v => {
+    const s = String(v == null ? "" : v);
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const csv = "\uFEFF" + [cols.join(","), ...kept.map(r => cols.map(c => esc(r[c])).join(","))].join("\r\n");
+  return { ok: true, rows: kept, totalIn: arr.length, droppedDup, droppedFilter, csv };
+}
+
+function igCalcCost(posts, pagesPerPost, replyCallsPerPost) {
+  const p = Math.max(0, Number(posts) || 0);
+  const pg = Math.max(0, Number(pagesPerPost) || 0);
+  const rp = Math.max(0, Number(replyCallsPerPost) || 0);
+  const commentCalls = p * pg;
+  const replyCalls = p * rp;
+  const commentUsd = (commentCalls / 1000) * 0.79;
+  const replyUsd = (replyCalls / 1000) * 0.88;
+  const totalUsd = commentUsd + replyUsd;
+  return { commentCalls, replyCalls, totalCalls: commentCalls + replyCalls, commentUsd, replyUsd, totalUsd };
+}
+
+function igBuildCode(postUrl, maxPages, includeReplies, dedupePy, tab) {
+  const url = (postUrl || "https://www.instagram.com/p/C8LaunchDemo/").trim();
+  const pages = Math.max(1, Math.min(200, Number(maxPages) || 5));
+  if (tab === "python") {
+    const replyBlock = includeReplies
+      ? `\n        # Optional: fetch nested replies ($0.88/1K sync) when reply_count > 0\n        if int(c.get("reply_count") or 0) > 0 and c.get("id"):\n            rep = requests.post(\n                "https://api.everyinfra.com/api/v1/social/instagram/comment_replies",\n                headers=headers,\n                json={"url": POST_URL, "comment_id": str(c["id"])},\n                timeout=30,\n            ).json()\n            rows.extend(rep.get("data", {}).get("replies", []))`
+      : "";
+    const dedupeBlock = dedupePy
+      ? `\n    seen = set()\n    clean = []\n    for r in rows:\n        u = str(r.get("username") or "").lower()\n        if u and u in seen:\n            continue\n        seen.add(u)\n        clean.append(r)\n    rows = clean`
+      : "";
+    return `import csv, os, requests\n\nPOST_URL = "${url}"\nMAX_PAGES = ${pages}\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n\nrows = []\npage_token = None\nfor _ in range(MAX_PAGES):\n    payload = {"url": POST_URL}\n    if page_token:\n        payload["page_token"] = page_token\n    # instagram.comments: $0.79/1K sync · Failed synchronous calls are not charged\n    res = requests.post(\n        "https://api.everyinfra.com/api/v1/social/instagram/comments",\n        headers=headers,\n        json=payload,\n        timeout=30,\n    )\n    res.raise_for_status()\n    data = res.json()\n    batch = data.get("data", {}).get("comments") or data.get("items") or []\n    for c in batch:\n        rows.append(c)${replyBlock}\n    page_token = data.get("next_page_token") or data.get("data", {}).get("next_page_token")\n    if not page_token:\n        break${dedupeBlock}\n\n# Export Excel-safe UTF-8 BOM CSV\nwith open("instagram_comments.csv", "w", newline="", encoding="utf-8-sig") as f:\n    fields = ["id", "username", "text", "likes_count", "reply_count", "created_at"]\n    w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")\n    w.writeheader()\n    w.writerows(rows)\nprint(f"Exported {len(rows)} comments to instagram_comments.csv")`;
+  }
+  if (tab === "node") {
+    return `import fs from "node:fs";\n\nconst POST_URL = "${url}";\nconst headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nlet pageToken = null;\nconst rows = [];\nfor (let i = 0; i < ${pages}; i++) {\n  const body = pageToken ? { url: POST_URL, page_token: pageToken } : { url: POST_URL };\n  const res = await fetch("https://api.everyinfra.com/api/v1/social/instagram/comments", {\n    method: "POST", headers, body: JSON.stringify(body),\n  }).then(r => r.json());\n  const batch = res?.data?.comments || res?.items || [];\n  rows.push(...batch);\n  pageToken = res?.next_page_token || res?.data?.next_page_token || null;\n  if (!pageToken) break;\n}\nfs.writeFileSync("instagram_comments.json", JSON.stringify(rows, null, 2));\nconsole.log("Saved", rows.length, "comments");`;
+  }
+  if (tab === "curl") {
+    const rep = includeReplies
+      ? `\n\n# Optional nested replies ($0.88/1K sync)\ncurl -sS -X POST "https://api.everyinfra.com/api/v1/social/instagram/comment_replies" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"url":"${url}","comment_id":"REPLACE_COMMENT_ID"}'`
+      : "";
+    return `curl -sS -X POST "https://api.everyinfra.com/api/v1/social/instagram/comments" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"url":"${url}"}'${rep}`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": {\n        "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY"\n      }\n    }\n  }\n}\n// Tool call: social_call(platform="instagram", capability="comments", params={"url": "${url}"})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python";
+  let lastOut = null;
+
+  function renderCodeAndCost() {
+    const url = document.getElementById("postUrl").value;
+    const pages = document.getElementById("maxPages").value;
+    const incRep = document.getElementById("incReplies").checked;
+    const dedPy = document.getElementById("dedupePy").checked;
+    document.getElementById("codeOut").textContent = igBuildCode(url, pages, incRep, dedPy, activeTab);
+
+    const c = igCalcCost(
+      document.getElementById("calcPosts").value,
+      document.getElementById("calcPages").value,
+      document.getElementById("calcReplies").value
+    );
+    document.getElementById("kpiCalls").textContent = c.totalCalls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + c.totalUsd.toFixed(2);
+    document.getElementById("kpiBreak").textContent = `comments: ${c.commentCalls.toLocaleString()} × $0.79/1K ($${c.commentUsd.toFixed(2)}) + comment_replies: ${c.replyCalls.toLocaleString()} × $0.88/1K ($${c.replyUsd.toFixed(2)})`;
+  }
+
+  function runCleaner() {
+    const res = igCleanAndExport(document.getElementById("jsonIn").value, {
+      minChars: document.getElementById("minChars").value,
+      minMentions: document.getElementById("minMentions").value,
+      keyword: document.getElementById("kwFilter").value,
+      dedupe: document.getElementById("dedupeUser").checked
+    });
+    lastOut = res;
+    const st = document.getElementById("cleanStatus");
+    const pre = document.getElementById("csvOut");
+    document.getElementById("winnerBox").style.display = "none";
+    if (!res.ok) {
+      st.className = "status-warn";
+      st.textContent = "FAIL: " + res.error;
+      pre.textContent = "";
+      return;
+    }
+    st.className = "status-ok";
+    st.textContent = `OK: Kept ${res.rows.length}/${res.totalIn} comments (removed ${res.droppedDup} duplicate user(s), ${res.droppedFilter} filtered) · UTF-8 BOM CSV ready`;
+    pre.textContent = res.csv.replace(/^\uFEFF/, "");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    ["postUrl","maxPages","incReplies","dedupePy","calcPosts","calcPages","calcReplies"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderCodeAndCost);
+      document.getElementById(id).addEventListener("change", renderCodeAndCost);
+    });
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        renderCodeAndCost();
+      });
+    });
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    document.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("jsonIn").value = IG_PRESETS[btn.dataset.preset];
+        runCleaner();
+      });
+    });
+    ["minChars","minMentions","kwFilter","dedupeUser"].forEach(id => {
+      document.getElementById(id).addEventListener("input", runCleaner);
+      document.getElementById(id).addEventListener("change", runCleaner);
+    });
+    document.getElementById("cleanBtn").addEventListener("click", runCleaner);
+    document.getElementById("dlCsvBtn").addEventListener("click", () => {
+      if (!lastOut || !lastOut.ok) runCleaner();
+      if (!lastOut || !lastOut.ok) return;
+      const blob = new Blob([lastOut.csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "instagram-comments-clean.csv";
+      a.click();
+    });
+    document.getElementById("pickWinnerBtn").addEventListener("click", () => {
+      if (!lastOut || !lastOut.ok || !lastOut.rows.length) return;
+      const w = lastOut.rows[Math.floor(Math.random() * lastOut.rows.length)];
+      const box = document.getElementById("winnerBox");
+      box.textContent = `Random Winner (${lastOut.rows.length} eligible): @${w.username} — "${w.comment_text}"`;
+      box.style.display = "block";
+    });
+    document.getElementById("jsonIn").value = IG_PRESETS.giveaway;
+    renderCodeAndCost();
+    runCleaner();
+  });
+}
+</script>
+</body>
+</html>
