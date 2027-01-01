@@ -261,7 +261,7 @@ function buildSnippets(st) {
   }, null, 2);
 
   const mcpslim = [
-    "# Wrap verbose upstream MCP servers with mcpslim on-demand schema proxy",
+    "# Wrap verbose remote MCP servers with mcpslim on-demand schema proxy",
     "# Exposes 3–5 compact discovery/invoke tools instead of flooding " + st.fullTools + " full schemas",
     "npx -y mcpslim --upstream https://api.everyinfra.com/mcp \\",
     "  --header \"Authorization: Bearer ${EVERYINFRA_API_KEY}\" \\",

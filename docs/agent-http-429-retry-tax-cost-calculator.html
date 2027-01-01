@@ -162,7 +162,7 @@
       <h3>Honest Scope & Neutral Limitations (2 Trade-offs to Know First)</h3>
       <ul>
         <li><strong>Endpoint pricing varies above $0.56/1K:</strong> While core social/search routes sit at <strong>$0.56–$1.39/1K</strong>, specialized endpoints carry higher list rates (e.g., <code>shopify.collections</code> $64.79/1K, <code>reddit.user_comments</code> $32.40/1K, <code>reddit.painpoint</code> $72.00/1K)—audit <code>/api/v1/social/catalog?compact=1</code> before unthrottled agent loops.</li>
-        <li><strong>Zero-charge failed calls still carry latency:</strong> <code>Failed synchronous calls are not charged</code> protects your USD bill on failed synchronous HTTP calls, but upstream rate-limits still add retry latency (keep client-side backoff and circuit breakers). Authenticated private sites outside the 184 public platforms are out of scope.</li>
+        <li><strong>Zero-charge failed calls still carry latency:</strong> <code>Failed synchronous calls are not charged</code> protects your USD bill on failed synchronous HTTP calls, but target-site rate-limits still add retry latency (keep client-side backoff and circuit breakers). Authenticated private sites outside the 184 public platforms are out of scope.</li>
       </ul>
     </section>
 
