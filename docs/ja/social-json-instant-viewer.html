@@ -247,7 +247,7 @@
 
     <footer class="foot mono">
       <span>Zero telemetry · Zero cookies · UTF-8 BOM CSV for clean Excel CJK/Cyrillic/Vietnamese</span>
-      <span>EveryInfra · api.everyinfra.com/mcp/all</span>
+      <span>EveryInfra · api.everyinfra.com/mcp</span>
     </footer>
     <!-- G2-CTA-AMPLIFY-1227 --><div style="margin-top:14px;background:#ecfdf5;border:2px solid #111827;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div style="font-size:12.5px;font-weight:700;color:#111827;"><strong>184 Platforms · 1,913 Capabilities + 17 AI Search</strong> · From $0.56/1K USD · $0/mo · <strong>Failed synchronous calls are not charged</strong> · Holiday single top-up bonus +$15–+$1,750 (through 2027-01-03).</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><a href="https://everyinfra.com/app?ref=g2-ft-viewer-1227&amp;ui_locales=en" target="_blank" rel="noopener" style="background:#111827;color:#fff;text-decoration:none;font-weight:800;font-size:12px;padding:7px 12px;border-radius:8px;">Open Console ($10 Prepaid) →</a><a href="https://everyinfra.com/en/prepaid?ref=g2-ft-viewer-1227" target="_blank" rel="noopener" style="background:#fff;color:#111827;border:1.8px solid #111827;text-decoration:none;font-weight:800;font-size:12px;padding:6px 11px;border-radius:8px;">Prepaid Key ($10+) →</a><a href="https://everyinfra.com/en/market?ref=g2-ft-viewer-1227" target="_blank" rel="noopener" style="background:#fff;color:#111827;border:1.8px solid #111827;text-decoration:none;font-weight:800;font-size:12px;padding:6px 11px;border-radius:8px;">184 Platforms Marketplace →</a><a href="https://everyinfra.com/en/pricing?ref=g2-ft-viewer-1227" target="_blank" rel="noopener" style="background:#fff;color:#111827;border:1.8px solid #111827;text-decoration:none;font-weight:800;font-size:12px;padding:6px 11px;border-radius:8px;">USD Pricing →</a></div></div>
     <!-- G2-TRUST-START --><footer style="margin-top:16px;padding-top:12px;border-top:1.5px solid #e5e7eb;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700;color:#4b5563;"><div>米国登記法人 <strong>EveryInfra LLC</strong> が運営 · 184 プラットフォーム · 1,913 プラットフォーム API · 11 カテゴリ · 17 AI検索ツール · $0.56/1,000回〜（USD従量）</div><div><a style="color:#111827;" href="https://everyinfra.com/en/built?ref=g2-ft-viewer-ja" target="_blank" rel="noopener">Built</a> · <a style="color:#111827;" href="https://everyinfra.com/en/trust?ref=g2-ft-viewer-ja" target="_blank" rel="noopener">トラスト</a> · <a style="color:#111827;" href="https://everyinfra.com/en/legal/dpa?ref=g2-ft-viewer-ja" target="_blank" rel="noopener">DPA</a> · <a style="color:#111827;" href="https://everyinfra.com/en/privacy?ref=g2-ft-viewer-ja" target="_blank" rel="noopener">プライバシー</a></div></footer><!-- G2-TRUST-END -->
@@ -505,7 +505,7 @@
         `resp = httpx.post("${API_BASE}/api/v1/social", headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}, json=${pretty}, timeout=60)`,
         `print(resp.json())`,
         "",
-        "# 3. Remote MCP (https://api.everyinfra.com/mcp/all)",
+        "# 3. Remote MCP (https://api.everyinfra.com/mcp)",
         `Fetch structured data via EveryInfra platform="${meta.platform}" action="${meta.action}" params=${body}.`
       ].join("\n");
     }

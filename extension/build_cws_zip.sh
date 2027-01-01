@@ -91,7 +91,7 @@ for (const [url, plat, act, reqKey] of cases) {
   assert.strictEqual(first.action, act, `Expected ${act} for ${url}, got ${first.action}`);
   assert(reqKey in first.params, `Missing ${reqKey} in params for ${url}`);
   const snips = buildCodeSnippets(m.platform, first.action, first.params);
-  assert(snips.curl && snips.python && snips.mcp.includes("api.everyinfra.com/mcp/all"));
+  assert(snips.curl && snips.python && snips.mcp.includes("api.everyinfra.com/mcp"));
 }
 const threadsProf = matchTabUrl("https://www.threads.net/@zuck");
 assert(threadsProf.actions.length === 4 && threadsProf.actions.some((a) => a.action === "followers"), "Threads profile must include 4 actions incl. followers");

@@ -135,7 +135,7 @@
             </div>
             <div class="cmp-col">
               <strong style="color:#065f46;">EveryInfra Remote MCP</strong><br/>
-              Pure HTTPS JSON (<code>https://api.everyinfra.com/mcp/all</code>), <code>Authorization: Bearer</code> + per-key USD spend caps, IP allowlist &amp; instant revoke.
+              Pure HTTPS JSON (<code>https://api.everyinfra.com/mcp</code>), <code>Authorization: Bearer</code> + per-key USD spend caps, IP allowlist &amp; instant revoke.
             </div>
           </div>
         </div>
@@ -186,7 +186,7 @@ bootstrap();`,
       clean: `{
   "mcpServers": {
     "everyinfra": {
-      "url": "https://api.everyinfra.com/mcp/all",
+      "url": "https://api.everyinfra.com/mcp",
       "headers": {
         "Authorization": "Bearer \${EVERYINFRA_API_KEY}"
       }

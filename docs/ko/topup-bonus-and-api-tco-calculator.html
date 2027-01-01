@@ -193,7 +193,7 @@
         pre.textContent = `import os, httpx\n\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json={"platform": "tiktok", "action": "profile", "params": {"unique_id": "tiktok"}},\n    timeout=30,\n)\nprint(resp.json())`;
       } else {
         pre.textContent = JSON.stringify({
-          mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp/all", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } },
+          mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } },
           catalog_stats: "https://everyinfra.com/api/v1/stats.json",
           billing: "Flat USD · $0/mo · Failed synchronous calls are not charged"
         }, null, 2);

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Google CSE 2027 停服迁移与搜索 API 空结果扣费测算器 · EveryInfra</title>
-  <meta name="description" content="免费免登录 2027 测算器：对比明日停服的 Google CSE ($5/1K) 及明写空结果照常扣费的 Qovia Search API ($30/1K) vs EveryInfra 标准搜索 ($0.694/1K) 与深度搜索 ($1.39/1K，同口径便宜 21.6×)。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <meta name="description" content="免费免登录 2027 测算器：对比明日停服的 Google CSE ($5/1K) 及明写空结果照常扣费的 Legacy Search API ($30/1K) vs EveryInfra 标准搜索 ($0.694/1K) 与深度搜索 ($1.39/1K，同口径便宜 21.6×)。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
   <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-cse-2027-empty-result-cost-estimator.html" />
   <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-cse-2027-empty-result-cost-estimator.html" />
   <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-cse-2027-empty-result-cost-estimator.html" />
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-cse-2027-empty-result-cost-estimator.html" />
   <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-cse-2027-empty-result-cost-estimator.html" />
   <meta property="og:title" content="Google CSE 2027 停服迁移与搜索 API 空结果扣费测算器 · EveryInfra" />
-  <meta property="og:description" content="免费免登录 2027 测算器：对比明日停服的 Google CSE ($5/1K) 及明写空结果照常扣费的 Qovia Search API ($30/1K) vs EveryInfra 标准搜索 ($0.694/1K) 与深度搜索 ($1.39/1K，同口径便宜 21.6×)。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <meta property="og:description" content="免费免登录 2027 测算器：对比明日停服的 Google CSE ($5/1K) 及明写空结果照常扣费的 Legacy Search API ($30/1K) vs EveryInfra 标准搜索 ($0.694/1K) 与深度搜索 ($1.39/1K，同口径便宜 21.6×)。184 平台 · 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
@@ -200,7 +200,7 @@
       return JSON.stringify({
         mcpServers: {
           everyinfra: {
-            url: "https://api.everyinfra.com/mcp/all",
+            url: "https://api.everyinfra.com/mcp",
             headers: { Authorization: "Bearer YOUR_EVERYINFRA_API_KEY" }
           }
         },
@@ -230,7 +230,7 @@
         "<tr><td><strong>" + tier.label + "</strong></td><td><strong>" + fmtUsd(eiMo) + "</strong></td><td><strong>" + fmtUsd(eiMo*12) + "</strong></td></tr>" +
         "<tr><td>Google CSE ($5.00/1K · Sunset 2027-01-01)</td><td>" + fmtUsd(cseMo) + "</td><td>" + fmtUsd(cseMo*12) + "</td></tr>" +
         "<tr><td>SerpApi ($15.00/1K dev plan)</td><td>" + fmtUsd(serpMo) + "</td><td>" + fmtUsd(serpMo*12) + "</td></tr>" +
-        "<tr><td>Qovia Search API ($30.00/1K · empty results charged)</td><td>" + fmtUsd(qovMo) + "</td><td>" + fmtUsd(qovMo*12) + "</td></tr>";
+        "<tr><td>Legacy Search API ($30.00/1K · empty results charged)</td><td>" + fmtUsd(qovMo) + "</td><td>" + fmtUsd(qovMo*12) + "</td></tr>";
 
       codeOut.textContent = renderCode(tier.tool, qInput.value || "google customsearch v1 2027 migration api");
     }

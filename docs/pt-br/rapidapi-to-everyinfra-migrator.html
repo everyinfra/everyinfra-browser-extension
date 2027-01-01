@@ -244,7 +244,7 @@
       if (tab === "node") {
         return `const res = await fetch("https://api.everyinfra.com/api/v1/social", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${jsonStr}),\n});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconsole.log(await res.json());`;
       }
-      return `// Stateless Remote MCP (1 endpoint replaces all *.rapidapi-host.example hosts)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp/all",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
+      return `// Stateless Remote MCP (1 endpoint replaces all *.rapidapi-host.example hosts)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
     }
 
     function rollingDiscount(gross) {

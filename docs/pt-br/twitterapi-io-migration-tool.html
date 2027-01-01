@@ -249,7 +249,7 @@
         curl: `# Drop-in replacement for discontinued ${m.path} (HTTP 410)\ncurl -X POST "https://api.everyinfra.com/api/v1/social" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${compact.replace(/'/g, "'\\''")}'`,
         python: `import os, httpx\n\n# Drop-in replacement for discontinued TwitterAPI.io (${m.path})\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${pretty},\n    timeout=60,\n)\nprint(resp.json())`,
         node: `// Drop-in replacement for discontinued TwitterAPI.io (${m.path})\nconst res = await fetch("https://api.everyinfra.com/api/v1/social", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${pretty}),\n});\nconsole.log(await res.json());`,
-        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp/all) in Claude / Cursor / Codex:\nFetch structured X/Twitter data using EveryInfra platform="twitter" action="${m.action}" params=${compact}.`
+        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp) in Claude / Cursor / Codex:\nFetch structured X/Twitter data using EveryInfra platform="twitter" action="${m.action}" params=${compact}.`
       };
       $("code-out").textContent = snippets[activeLang] || snippets.curl;
       renderCost();

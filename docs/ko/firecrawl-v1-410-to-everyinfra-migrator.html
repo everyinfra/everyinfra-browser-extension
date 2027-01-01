@@ -213,7 +213,7 @@
         curl: `# Drop-in replacement for removed Firecrawl ${m.from} ($0.6944/1K)\ncurl -X POST "https://api.everyinfra.com/api/v1/search" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${compact.replace(/'/g, "'\\''")}'`,
         python: `import os, httpx\n\n# Drop-in replacement for Firecrawl ${m.from}\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/search",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${pretty},\n    timeout=45,\n)\nprint(resp.json())`,
         node: `// Drop-in replacement for Firecrawl ${m.from}\nconst res = await fetch("https://api.everyinfra.com/api/v1/search", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${pretty}),\n});\nconsole.log(await res.json());`,
-        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp/all):\nRun EveryInfra search tool="${m.tool}" with params ${compact}.`
+        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp):\nRun EveryInfra search tool="${m.tool}" with params ${compact}.`
       };
       $("code-out").textContent = snips[activeLang] || snips.curl;
       renderCost();

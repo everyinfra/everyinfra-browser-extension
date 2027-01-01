@@ -79,7 +79,7 @@ th{background:#faf9f6;font-weight:700}
       <div><label class="fld" for="mode90">Remote MCP Discovery Mode</label>
         <select id="mode90">
           <option value="ondemand" selected>On-Demand Tool Search (/mcp — Recommended)</option>
-          <option value="all">Full Catalog (/mcp/all — Legacy Comparison)</option>
+          <option value="all">Full Catalog (/mcp — Legacy Comparison)</option>
         </select>
       </div>
       <div><label class="fld" for="keyMode90">API Key Injection</label>
@@ -118,7 +118,7 @@ th{background:#faf9f6;font-weight:700}
   <footer class="foot">Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,914 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged. · <a href="https://everyinfra.com/en/pricing?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">Pricing</a> · <a href="https://everyinfra.com/en/ai-search?ref=g2-r155-cursor-mcp" target="_blank" rel="noopener">17 AI Search Tools</a></footer>
 </div><script>
 function buildCursorMcp90(cfg) {
-  const url = cfg.mode === "all" ? "https://api.everyinfra.com/mcp/all" : "https://api.everyinfra.com/mcp";
+  const url = cfg.mode === "all" ? "https://api.everyinfra.com/mcp" : "https://api.everyinfra.com/mcp";
   const authVal = cfg.keyMode === "literal" && cfg.apiKey ? ("Bearer " + cfg.apiKey) : "Bearer ${env:EVERYINFRA_API_KEY}";
   return {
     mcpServers: {
@@ -154,7 +154,7 @@ function render90() {
   const mcpJson = JSON.stringify(cfgObj, null, 2);
   const ruleTxt = buildCursorRule90(packs);
 
-  document.getElementById("kUrl90").textContent = mode === "all" ? "/mcp/all (Full)" : "/mcp (On-Demand)";
+  document.getElementById("kUrl90").textContent = mode === "all" ? "/mcp (Full)" : "/mcp (On-Demand)";
   document.getElementById("kTokens90").textContent = mode === "all" ? "~150K+ tokens (avoid)" : "~3–5 tools/turn";
   document.getElementById("kSetup90").textContent = "0 Local Daemons";
 

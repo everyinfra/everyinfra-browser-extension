@@ -256,7 +256,7 @@
       if (tab === "node") {
         return `const res = await fetch("https://api.everyinfra.com/api/v1/social", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${jsonStr}),\n});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconst data = await res.json();\nconsole.log(data);`;
       }
-      return `// Remote MCP config (Cursor / Claude Desktop / Claude Code / VS Code)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp/all"\n    }\n  }\n}\n\n// Example Agent Prompt:\n// "Use EveryInfra LinkedIn ${parsed.route.action} with ${JSON.stringify(parsed.params)} and return clean JSON."`;
+      return `// Remote MCP config (Cursor / Claude Desktop / Claude Code / VS Code)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp"\n    }\n  }\n}\n\n// Example Agent Prompt:\n// "Use EveryInfra LinkedIn ${parsed.route.action} with ${JSON.stringify(parsed.params)} and return clean JSON."`;
     }
 
     function rollingDiscount(gross) {

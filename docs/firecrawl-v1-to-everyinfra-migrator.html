@@ -255,7 +255,7 @@
       if (tab === "shim") {
         return `# Keep existing Firecrawl v1 SDK code with a local compatibility shim:\n# 1. Start the open-source Firecrawl v1 → EveryInfra shim on localhost:8787\n# 2. Point api_url at your local shim with your EveryInfra Bearer key:\n\nfrom firecrawl import FirecrawlApp\napp = FirecrawlApp(\n    api_key=os.environ["EVERYINFRA_API_KEY"],\n    api_url="http://127.0.0.1:8787"\n)\n# Existing ${p.fcOp} calls route to EveryInfra tool="${p.tool}" ($0.6944/1K)`;
       }
-      return `// Stateless Remote MCP (Cursor / Claude Desktop / Claude Code / VS Code)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp/all",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
+      return `// Stateless Remote MCP (Cursor / Claude Desktop / Claude Code / VS Code)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": {\n        "Authorization": "Bearer \${EVERYINFRA_API_KEY}"\n      }\n    }\n  }\n}`;
     }
 
     function rollingDiscount(gross) {

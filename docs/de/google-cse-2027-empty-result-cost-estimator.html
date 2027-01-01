@@ -200,7 +200,7 @@
       return JSON.stringify({
         mcpServers: {
           everyinfra: {
-            url: "https://api.everyinfra.com/mcp/all",
+            url: "https://api.everyinfra.com/mcp",
             headers: { Authorization: "Bearer YOUR_EVERYINFRA_API_KEY" }
           }
         },
@@ -230,7 +230,7 @@
         "<tr><td><strong>" + tier.label + "</strong></td><td><strong>" + fmtUsd(eiMo) + "</strong></td><td><strong>" + fmtUsd(eiMo*12) + "</strong></td></tr>" +
         "<tr><td>Google CSE ($5.00/1K · Sunset 2027-01-01)</td><td>" + fmtUsd(cseMo) + "</td><td>" + fmtUsd(cseMo*12) + "</td></tr>" +
         "<tr><td>SerpApi ($15.00/1K dev plan)</td><td>" + fmtUsd(serpMo) + "</td><td>" + fmtUsd(serpMo*12) + "</td></tr>" +
-        "<tr><td>Qovia Search API ($30.00/1K · empty results charged)</td><td>" + fmtUsd(qovMo) + "</td><td>" + fmtUsd(qovMo*12) + "</td></tr>";
+        "<tr><td>Legacy Search API ($30.00/1K · empty results charged)</td><td>" + fmtUsd(qovMo) + "</td><td>" + fmtUsd(qovMo*12) + "</td></tr>";
 
       codeOut.textContent = renderCode(tier.tool, qInput.value || "google customsearch v1 2027 migration api");
     }

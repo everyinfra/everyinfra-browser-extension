@@ -209,7 +209,7 @@
       else if (tab === "tsv") pre.textContent = toDelim(rows, "\t");
       else if (tab === "curl") pre.textContent = `curl -sS -X POST https://api.everyinfra.com/api/v1/social \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(p)}'`;
       else if (tab === "python") pre.textContent = `import os, httpx\n\nresp = httpx.post(\n    "https://api.everyinfra.com/api/v1/social",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${JSON.stringify(p, null, 4)},\n    timeout=30,\n)\nprint(resp.json())`;
-      else pre.textContent = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp/all", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } }, example_tool_call: p }, null, 2);
+      else pre.textContent = JSON.stringify({ mcpServers: { everyinfra: { url: "https://api.everyinfra.com/mcp", headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" } } }, example_tool_call: p }, null, 2);
     }
     function renderAll() { renderCost(); renderOutput(); }
     async function runLive() {

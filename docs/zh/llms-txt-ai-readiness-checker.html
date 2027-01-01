@@ -180,7 +180,7 @@
     const PRESETS = {
       everyinfra: {
         domain: "everyinfra.com",
-        llms: `# EveryInfra\n\n> Unified structured web data gateway across 184 platforms and 1,913 capabilities. Pure USD pay-as-you-go from $0.56/1K, $0/mo, balance never expires.\n\n## Core Docs\n- [API Reference](https://everyinfra.com/en/docs): Endpoints, auth, and live examples.\n- [Remote MCP Server](https://everyinfra.com/en/mcp-server): Connect Claude, Cursor & Codex via https://api.everyinfra.com/mcp/all.\n- [Pricing](https://everyinfra.com/en/pricing): Transparent USD rates & Single top-up bonus tiers (+$15–+$1,750) · Failed sync calls not charged.`,
+        llms: `# EveryInfra\n\n> Unified structured web data gateway across 184 platforms and 1,913 capabilities. Pure USD pay-as-you-go from $0.56/1K, $0/mo, balance never expires.\n\n## Core Docs\n- [API Reference](https://everyinfra.com/en/docs): Endpoints, auth, and live examples.\n- [Remote MCP Server](https://everyinfra.com/en/mcp-server): Connect Claude, Cursor & Codex via https://api.everyinfra.com/mcp.\n- [Pricing](https://everyinfra.com/en/pricing): Transparent USD rates & Single top-up bonus tiers (+$15–+$1,750) · Failed sync calls not charged.`,
         robots: `User-agent: *\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nSitemap: https://everyinfra.com/sitemap.xml` 
       },
       deleted404: {
@@ -297,7 +297,7 @@
         curl: `# Resilient fallback when https://${domain}/llms.txt is missing or 404 ($0.6944/1K)\ncurl -X POST "${API_BASE}/api/v1/search" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${compact}'`,
         python: `import os, httpx\n\n# Extract clean LLM-ready Markdown even if /llms.txt returns 404\nresp = httpx.post(\n    "${API_BASE}/api/v1/search",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${pretty},\n    timeout=45,\n)\nprint(resp.json().get("markdown") or resp.json())`,
         node: `// Extract clean Markdown from ${targetUrl} ($0.6944/1K, $0/mo)\nconst res = await fetch("${API_BASE}/api/v1/search", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${pretty}),\n});\nconsole.log(await res.json());`,
-        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp/all):\nRead ${targetUrl} as clean Markdown using EveryInfra search tool="read" and also map key docs URLs using tool="map" url="${targetUrl}".`
+        mcp: `# Connect EveryInfra Remote MCP (https://api.everyinfra.com/mcp):\nRead ${targetUrl} as clean Markdown using EveryInfra search tool="read" and also map key docs URLs using tool="map" url="${targetUrl}".`
       };
       $("code-out").textContent = snips[activeLang] || snips.curl;
     }

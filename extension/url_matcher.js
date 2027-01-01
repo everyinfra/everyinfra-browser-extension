@@ -462,7 +462,7 @@
 
     const mcp = [
       `# Paste into Claude, Cursor, or Codex with EveryInfra Remote MCP:`,
-      `# Remote MCP endpoint: https://api.everyinfra.com/mcp/all (Docs: https://everyinfra.com/en/mcp-server)`,
+      `# Remote MCP endpoint: https://api.everyinfra.com/mcp (Docs: https://everyinfra.com/en/mcp-server)`,
       `Fetch structured data using EveryInfra platform="${platform}" action="${action}" with params ${bodyCompact}.`,
     ].join("\n");
 

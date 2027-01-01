@@ -316,7 +316,7 @@
       if (tab === "node") {
         return `const res = await fetch("${parsed.endpoint}", {\n  method: "POST",\n  headers: {\n    "Authorization": \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${jsonStr}),\n});\nif (!res.ok) throw new Error(\`HTTP \${res.status}\`);\nconsole.log(await res.json());`;
       }
-      return `// Remote MCP config (Cursor / Claude Desktop / Claude Code / VS Code)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp/all"\n    }\n  }\n}\n\n// Example Agent Prompt:\n// "Run EveryInfra ${parsed.label} with ${JSON.stringify(parsed.payload)} and summarize key facts."`;
+      return `// Remote MCP config (Cursor / Claude Desktop / Claude Code / VS Code)\n{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp"\n    }\n  }\n}\n\n// Example Agent Prompt:\n// "Run EveryInfra ${parsed.label} with ${JSON.stringify(parsed.payload)} and summarize key facts."`;
     }
 
     function rollingDiscount(gross) {
