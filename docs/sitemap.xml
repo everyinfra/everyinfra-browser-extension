@@ -65,7 +65,9 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -75,6 +77,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/indeed-jobs-salaries-api-scraper.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -84,6 +87,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/jobs-recruiting-real-estate-data-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/mcp-context-token-on-demand-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/de/mcp-server-token-counter-schema-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -127,8 +131,10 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/firecrawl-v1-410-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -138,6 +144,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/indeed-etsy-booking-schema-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -184,8 +191,10 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/firecrawl-v1-410-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -195,6 +204,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/indeed-etsy-booking-schema-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -207,6 +217,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/kalshi-polymarket-odds-json-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/llms-txt-ai-readiness-checker.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-config-validator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -295,8 +306,10 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/firecrawl-v1-410-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -306,6 +319,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-etsy-booking-schema-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -318,6 +332,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/kalshi-polymarket-odds-json-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/llms-txt-ai-readiness-checker.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/mcp-config-validator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -366,6 +381,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/ko/yt-dlp-youtube-transcript-whisper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/llms-txt-ai-readiness-checker.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/mcp-config-validator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -412,7 +428,9 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -422,6 +440,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/indeed-jobs-salaries-api-scraper.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -431,6 +450,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/jobs-recruiting-real-estate-data-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/mcp-context-token-on-demand-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pl/mcp-server-token-counter-schema-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -507,8 +527,10 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/firecrawl-v1-410-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -518,6 +540,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/indeed-etsy-booking-schema-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -530,6 +553,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/kalshi-polymarket-odds-json-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/llms-txt-ai-readiness-checker.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/pt-br/mcp-config-validator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -647,8 +671,10 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/enrichlayer-linkedin-b2b-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/eventbrite-event-scraper-json-csv.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/facebook-ad-library-competitor-spy-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/facebook-ad-library-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/firecrawl-v1-410-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/firecrawl-v1-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/gemini-grounding-citation-checker-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-ads-transparency-adspy-api.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-ads-transparency-center-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-ai-overview-scraper-api-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -658,6 +684,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-aso-tco-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-csv-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-scholar-bibtex-citation-exporter-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/google-shopping-price-scraper-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/hasdata-desearch-to-everyinfra-migrator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/indeed-etsy-booking-schema-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/indeed-job-yandex-image-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
@@ -670,6 +697,7 @@
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/kalshi-polymarket-odds-json-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/kuaishou-bilibili-short-video-extractor.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/linkedin-18-endpoint-field-mapper-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/linkedin-jobs-exporter-csv-python-builder.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/llms-txt-ai-readiness-checker.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/local-reviews-reputation-api-cost-calculator.html</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://everyinfra.github.io/everyinfra-browser-extension/zh/mcp-config-validator.html</loc><lastmod>2027-01-01</lastmod></url>
