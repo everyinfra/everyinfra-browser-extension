@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Scholar BibTeX, RIS &amp; CSV Citation Exporter + Zero-429 Python Builder · EveryInfra</title>
+<meta name="description" content="Milestone Tool #100! Free browser-only Google Scholar JSON to BibTeX (.bib), Zotero RIS (.ris), and UTF-8 BOM CSV citation exporter plus zero-HTTP-429 Python scripts using live EveryInfra /api/v1/search/scholar ($0.694/1K) &amp; academic_data.paper_detail ($0.56/1K). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-scholar-bibtex-citation-exporter-python-builder.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-scholar-bibtex-citation-exporter-python-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Google Scholar BibTeX, RIS &amp; CSV Citation Exporter + Zero-429 Python Builder · EveryInfra">
+<meta property="og:description" content="Milestone Tool #100! Free browser-only Google Scholar JSON to BibTeX (.bib), Zotero RIS (.ris), and UTF-8 BOM CSV citation exporter plus zero-HTTP-429 Python scripts using live EveryInfra /api/v1/search/scholar ($0.694/1K) &amp; academic_data.paper_detail ($0.56/1K). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← All 100 Free Tools</a>
+    <div class="langs"><a class="active" href="google-scholar-bibtex-citation-exporter-python-builder.html">EN</a>
+<a class="" href="zh/google-scholar-bibtex-citation-exporter-python-builder.html">中文</a>
+<a class="" href="ja/google-scholar-bibtex-citation-exporter-python-builder.html">日本語</a>
+<a class="" href="ko/google-scholar-bibtex-citation-exporter-python-builder.html">한국어</a>
+<a class="" href="de/google-scholar-bibtex-citation-exporter-python-builder.html">DE</a>
+<a class="" href="pt-br/google-scholar-bibtex-citation-exporter-python-builder.html">PT-BR</a>
+<a class="" href="pl/google-scholar-bibtex-citation-exporter-python-builder.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #100 Milestone · 667 Pages · Google Scholar BibTeX, RIS &amp; Zero-429 Python Builder</span>
+    <h1>Google Scholar BibTeX, RIS &amp; CSV Citation Exporter (Zero-429 Python)</h1>
+    <p class="sub">Convert Google Scholar JSON results locally in your browser into valid LaTeX BibTeX (.bib), Zotero/EndNote RIS (.ris), or Excel UTF-8 BOM CSV—with year &amp; minimum-citation filters and DOI deduplication—plus generate zero-HTTP-429 Python, Node.js, cURL, or Remote MCP scripts via live /api/v1/search/scholar ($0.694/1K) &amp; academic_data.paper_detail ($0.56/1K). 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/search/scholar?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">Google Scholar Search API ($0.694/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/market/ai-search?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">All 17 AI Search Tools</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Local Scholar JSON → BibTeX (.bib), RIS (.ris) &amp; CSV Exporter (Browser-Only)</h2>
+    <label class="fld" for="jsonIn">Paste Paper / Scholar JSON Array (Deduplicated by DOI/Title Locally)</label>
+    <textarea id="jsonIn"></textarea>
+    <div class="grid2" style="margin-top:10px">
+      <div><label class="fld" for="minYear">Min Publication Year</label><input id="minYear" type="number" value="2017"></div>
+      <div><label class="fld" for="minCit">Min Citations</label><input id="minCit" type="number" value="10"></div>
+    </div>
+    <div class="cta-row" style="margin-top:12px;margin-bottom:8px">
+      <button class="btn primary" id="dlBibBtn" type="button">Download BibTeX (.bib)</button>
+      <button class="btn secondary" id="dlRisBtn" type="button">Download Zotero/EndNote RIS (.ris)</button>
+      <button class="btn" id="dlCsvBtn" type="button">Download UTF-8 BOM CSV</button>
+    </div>
+    <p id="expStatus" class="status-ok" style="margin:6px 0 8px"></p>
+    <pre id="bibOut" style="max-height:220px"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Zero-HTTP-429 Python / Node.js / cURL / MCP Scholar Script Builder</h2>
+    <div class="grid2" style="margin-bottom:10px">
+      <div><label class="fld" for="qIn">Literature Search Query</label><input id="qIn" type="text" value="generative engine optimization citation"></div>
+      <div><label class="fld" for="numIn">Results per Query (1–50)</label><input id="numIn" type="number" min="1" max="50" value="20"></div>
+    </div>
+    <label class="chk" style="margin-bottom:10px"><input id="enrichChk" type="checkbox" checked> Enrich DOI metadata via <code>academic_data.paper_detail</code> ($0.56/1K sync)</label>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>3. Transparent Pay-As-You-Go Literature Pipeline Cost Calculator ($0/mo)</h2>
+    <div class="grid3" style="margin-bottom:12px">
+      <div><label class="fld" for="cQ">Scholar Queries (<code>/search/scholar</code> $0.694/1K)</label><input id="cQ" type="number" min="0" value="2000"></div>
+      <div><label class="fld" for="cDoi">DOI Lookups (<code>paper_detail</code> $0.56/1K)</label><input id="cDoi" type="number" min="0" value="2000"></div>
+      <div><label class="fld" for="cCit">Citation Counts (<code>citation_counts</code> $1.60/1K)</label><input id="cCit" type="number" min="0" value="500"></div>
+    </div>
+    <div class="grid2">
+      <div class="kpi"><div class="k">Total Pipeline Calls</div><div class="v" id="kpiCalls">4,500 calls</div></div>
+      <div class="kpi"><div class="k">Estimated EveryInfra Cost (USD)</div><div class="v" id="kpiUsd">$3.31</div></div>
+    </div>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Pricing Boundaries</h2>
+    <ul>
+      <li><strong>Metadata &amp; citations, not paywalled PDFs:</strong> Returns structured scholarly search results, abstracts, DOIs, and citation counts—does not unlock publisher-paywalled PDFs.</li>
+      <li><strong>Use the right academic tier:</strong> <code>/api/v1/search/scholar</code> ($0.694/1K), <code>academic_data.paper_detail</code> ($0.56/1K), and <code>citation_counts</code> ($1.60/1K) cover most literature pipelines; deep reference graphs like <code>paper_references</code> ($19.60/1K) cost significantly more and should be called selectively.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; valid HTTP 200 responses with 0 matches are billed normally. Try live calls with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">EveryInfra Docs</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/search/scholar?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">Scholar Search API</a> ·
+    <a href="https://everyinfra.com/en/market/ai-search?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">17 AI Search Tools</a> ·
+    <a href="https://everyinfra.com/en/ai-search?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">AI Search</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-scholar-bib-0101" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+const SCH100_SAMPLE = JSON.stringify([
+  { title:"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", authors:["Patrick Lewis","Ethan Perez","Aleksandra Piktus"], year:2020, venue:"NeurIPS", citations:14200, doi:"10.48550/arXiv.2005.11401", url:"https://arxiv.org/abs/2005.11401" },
+  { title:"Attention Is All You Need", authors:["Ashish Vaswani","Noam Shazeer","Niki Parmar"], year:2017, venue:"NeurIPS", citations:138000, doi:"10.48550/arXiv.1706.03762", url:"https://arxiv.org/abs/1706.03762" },
+  { title:"GEO: Generative Engine Optimization", authors:["Pranjal Aggarwal","Vishvak Murahari","Tanmay Rajpurohit"], year:2024, venue:"KDD", citations:340, doi:"10.1145/3637528.3671900", url:"https://arxiv.org/abs/2311.09735" },
+  { title:"GEO: Generative Engine Optimization", authors:["Pranjal Aggarwal","Vishvak Murahari"], year:2024, venue:"KDD", citations:340, doi:"10.1145/3637528.3671900", url:"https://arxiv.org/abs/2311.09735" }
+], null, 2);
+
+function sch100Export(rawText, opts) {
+  let parsed;
+  try { parsed = JSON.parse(rawText); } catch (e) { return { ok: false, error: "Invalid JSON: " + e.message, rows: [], totalIn: 0, dropped: 0, bib: "", ris: "", csv: "" }; }
+  const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.results) ? parsed.results : (Array.isArray(parsed.papers) ? parsed.papers : (Array.isArray(parsed.data) ? parsed.data : [parsed])));
+  const minYear = Number(opts.minYear) || 0;
+  const minCit = Number(opts.minCit) || 0;
+  const seen = new Set();
+  const rows = [];
+  let dropped = 0;
+  for (const r of arr) {
+    if (!r || typeof r !== "object") continue;
+    const title = String(r.title || "").trim();
+    const year = Number(r.year) || 0;
+    const citations = Number(r.citations ?? r.cited_by ?? 0) || 0;
+    if (year && year < minYear) { dropped++; continue; }
+    if (citations < minCit) { dropped++; continue; }
+    const doi = String(r.doi || "").trim();
+    const key = (doi || title).toLowerCase();
+    if (key && seen.has(key)) { dropped++; continue; }
+    if (key) seen.add(key);
+    const authors = Array.isArray(r.authors) ? r.authors : String(r.authors || "Unknown").split(/,\s*/);
+    const firstLast = (authors[0] || "anon").trim().split(/\s+/).slice(-1)[0].toLowerCase().replace(/[^a-z0-9]/g, "") || "ref";
+    const word = (title.toLowerCase().match(/[a-z]{4,}/) || ["paper"])[0];
+    const citeKey = `${firstLast}${year || "nd"}${word}`;
+    rows.push({ citeKey, title, authors, year, venue: String(r.venue || r.journal || ""), citations, doi, url: String(r.url || "") });
+  }
+  const bib = rows.map(r => `@article{${r.citeKey},\n  title={${r.title}},\n  author={${r.authors.join(" and ")}},\n  journal={${r.venue}},\n  year={${r.year || ""}},\n  doi={${r.doi}},\n  url={${r.url}}\n}`).join("\n\n");
+  const ris = rows.map(r => ["TY  - JOUR", `TI  - ${r.title}`, ...r.authors.map(a => `AU  - ${a}`), `PY  - ${r.year || ""}`, `JO  - ${r.venue}`, r.doi ? `DO  - ${r.doi}` : "", r.url ? `UR  - ${r.url}` : "", "ER  - "].filter(Boolean).join("\r\n")).join("\r\n\r\n");
+  const cols = ["citeKey","title","authors","year","venue","citations","doi","url"];
+  const esc = v => { const s = String(v == null ? "" : v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "\uFEFF" + [cols.join(","), ...rows.map(r => [r.citeKey, r.title, r.authors.join("; "), r.year, r.venue, r.citations, r.doi, r.url].map(esc).join(","))].join("\r\n");
+  return { ok: true, rows, totalIn: arr.length, dropped, bib, ris, csv };
+}
+
+function sch100CalcCost(queries, doiDetails, citCounts) {
+  const q = Math.max(0, Number(queries) || 0);
+  const d = Math.max(0, Number(doiDetails) || 0);
+  const c = Math.max(0, Number(citCounts) || 0);
+  const usd = (q / 1000) * 0.694 + (d / 1000) * 0.56 + (c / 1000) * 1.60;
+  return { totalCalls: q + d + c, usd };
+}
+
+function sch100BuildCode(query, num, enrichDoi, tab) {
+  const q = (query || "generative engine optimization citation").trim();
+  const n = Math.min(50, Math.max(1, Number(num) || 20));
+  const pStr = JSON.stringify({ q, num: n });
+  if (tab === "python") {
+    const enrich = enrichDoi
+      ? `\n    # Optional DOI enrichment via academic_data.paper_detail ($0.56/1K sync)\n    if paper.get("doi"):\n        det = requests.post(\n            "https://api.everyinfra.com/api/v1/social/academic_data/paper_detail",\n            headers=headers,\n            json={"doi": paper["doi"]},\n            timeout=30,\n        ).json()\n        paper["doi_meta"] = det.get("data")`
+      : "";
+    return `import json, os, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\n# /api/v1/search/scholar: $0.694/1K sync · Zero HTTP 429 rate-limit blocks · Failed synchronous calls are not charged\nres = requests.post(\n    "https://api.everyinfra.com/api/v1/search/scholar",\n    headers=headers,\n    json=${pStr},\n    timeout=30,\n)\nres.raise_for_status()\npapers = res.json().get("results") or res.json().get("data") or []\nfor paper in papers:${enrich || "\n    pass"}\n\nwith open("scholar_results.json", "w", encoding="utf-8") as f:\n    json.dump(papers, f, ensure_ascii=False, indent=2)\nprint(f"Saved {len(papers)} papers (zero 429 blocks)")`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com/api/v1/search/scholar", {\n  method: "POST",\n  headers: {\n    Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${pStr}),\n});\nconsole.log(await res.json());`;
+  }
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com/api/v1/search/scholar" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${pStr}'`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: search_scholar(${pStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python", lastSch = null;
+  function render100() {
+    document.getElementById("codeOut").textContent = sch100BuildCode(
+      document.getElementById("qIn").value,
+      document.getElementById("numIn").value,
+      document.getElementById("enrichChk").checked,
+      activeTab
+    );
+    const c = sch100CalcCost(document.getElementById("cQ").value, document.getElementById("cDoi").value, document.getElementById("cCit").value);
+    document.getElementById("kpiCalls").textContent = c.totalCalls.toLocaleString() + " calls";
+    document.getElementById("kpiUsd").textContent = "$" + c.usd.toFixed(2);
+  }
+  function runExp100() {
+    const out = sch100Export(document.getElementById("jsonIn").value, {
+      minYear: document.getElementById("minYear").value,
+      minCit: document.getElementById("minCit").value
+    });
+    lastSch = out;
+    const st = document.getElementById("expStatus");
+    if (!out.ok) { st.className = "status-warn"; st.textContent = "FAIL: " + out.error; document.getElementById("bibOut").textContent = ""; return; }
+    st.className = "status-ok";
+    st.textContent = `OK: Exported ${out.rows.length}/${out.totalIn} unique papers (deduped/filtered ${out.dropped}) · BibTeX (.bib), RIS (.ris) & CSV ready`;
+    document.getElementById("bibOut").textContent = out.bib;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["qIn","numIn","enrichChk","cQ","cDoi","cCit"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render100);
+      document.getElementById(id).addEventListener("change", render100);
+    });
+    ["jsonIn","minYear","minCit"].forEach(id => document.getElementById(id).addEventListener("input", runExp100));
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+      render100();
+    }));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    const dl = (txt, mime, name) => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: mime }));
+      a.download = name; a.click();
+    };
+    document.getElementById("dlBibBtn").addEventListener("click", () => { if (!lastSch || !lastSch.ok) runExp100(); if (lastSch && lastSch.ok) dl(lastSch.bib, "application/x-bibtex", "scholar-citations.bib"); });
+    document.getElementById("dlRisBtn").addEventListener("click", () => { if (!lastSch || !lastSch.ok) runExp100(); if (lastSch && lastSch.ok) dl(lastSch.ris, "application/x-research-info-systems", "scholar-citations.ris"); });
+    document.getElementById("dlCsvBtn").addEventListener("click", () => { if (!lastSch || !lastSch.ok) runExp100(); if (lastSch && lastSch.ok) dl(lastSch.csv, "text/csv;charset=utf-8;", "scholar-citations.csv"); });
+    document.getElementById("jsonIn").value = SCH100_SAMPLE;
+    render100();
+    runExp100();
+  });
+}
+</script>
+</body>
+</html>

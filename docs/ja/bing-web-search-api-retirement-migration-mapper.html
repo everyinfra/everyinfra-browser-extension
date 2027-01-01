@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bing Web Search API 終了移行マッパー（v7.0 → $0.694/1K · 36倍安い）· EveryInfra</title>
+<meta name="description" content="Free browser-only Microsoft Bing Web Search API v7.0 retirement migration tool: paste api.bing.microsoft.com/v7.0/search?q=...&amp;mkt=...&amp;count=... to convert locally into EveryInfra /api/v1/search/{web,news,media,suggest} ($0.694/1K vs $25-$35/1K = 36x-50x cheaper, $0/mo). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="ja" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="ko" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="de" href="https://everyinfra.github.io/everyinfra-browser-extension/de/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="pt-BR" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/bing-web-search-api-retirement-migration-mapper.html">
+<link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/bing-web-search-api-retirement-migration-mapper.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bing Web Search API 終了移行マッパー（v7.0 → $0.694/1K · 36倍安い）· EveryInfra">
+<meta property="og:description" content="Free browser-only Microsoft Bing Web Search API v7.0 retirement migration tool: paste api.bing.microsoft.com/v7.0/search?q=...&amp;mkt=...&amp;count=... to convert locally into EveryInfra /api/v1/search/{web,news,media,suggest} ($0.694/1K vs $25-$35/1K = 36x-50x cheaper, $0/mo). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#f7f5f0;--card:#ffffff;--ink:#161614;--muted:#5c5a54;--line:#e3ded4;--accent:#0f5c4d;--soft:#eef6f3;--warn:#9a3412;--warnbg:#fff7ed;--codebg:#18181b;--codetxt:#f4f4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 64px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:14px}
+.topbar a{color:var(--accent);text-decoration:none;font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:6px}
+.langs a{padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:12px;text-decoration:none}
+.langs a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;margin-bottom:20px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--soft);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+h1{margin:0 0 10px;font-size:clamp(24px,3.2vw,34px);line-height:1.2}
+.sub{color:var(--muted);margin:0 0 16px;font-size:15px}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.secondary{background:var(--soft);color:var(--accent);border-color:#c6e4da}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}
+.card h2{margin:0 0 14px;font-size:19px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label.fld{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;min-height:130px;resize:vertical}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:#faf9f6}
+.kpi .k{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:700;margin-top:4px;color:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:#faf9f6;font-weight:600;font-size:13px;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+pre{background:var(--codebg);color:var(--codetxt);padding:16px;border-radius:12px;overflow-x:auto;font-size:12.5px;line-height:1.5;margin:0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#faf9f6;font-weight:700}
+.status-ok{color:var(--accent);font-weight:700}
+.status-warn{color:var(--warn);font-weight:700}
+.lim{background:var(--warnbg);border:1px solid #fed7aa;border-radius:12px;padding:16px}
+.lim h2{color:var(--warn);margin:0 0 8px;font-size:17px}
+.lim ul{margin:0;padding-left:18px;font-size:14px}
+.foot{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a href="./index.html">← 全 100 ツール一覧</a>
+    <div class="langs"><a class="" href="../bing-web-search-api-retirement-migration-mapper.html">EN</a>
+<a class="" href="../zh/bing-web-search-api-retirement-migration-mapper.html">中文</a>
+<a class="active" href="../ja/bing-web-search-api-retirement-migration-mapper.html">日本語</a>
+<a class="" href="../ko/bing-web-search-api-retirement-migration-mapper.html">한국어</a>
+<a class="" href="../de/bing-web-search-api-retirement-migration-mapper.html">DE</a>
+<a class="" href="../pt-br/bing-web-search-api-retirement-migration-mapper.html">PT-BR</a>
+<a class="" href="../pl/bing-web-search-api-retirement-migration-mapper.html">PL</a></div>
+  </div>
+  
+  <section class="hero">
+    <span class="badge">Tool #99 · 100-Tool Milestone Batch · Bing Web Search API Retirement Migration Mapper (36× Cheaper)</span>
+    <h1>Bing Web Search API 退役移行パラメータマッパー</h1>
+    <p class="sub">Paste any legacy api.bing.microsoft.com/v7.0/{search,news/search,images/search,suggestions} URL to automatically map q, mkt, count, offset, and freshness parameters in your browser into drop-in EveryInfra /api/v1/search/{web,news,media,suggest} cURL, Python, Node.js, or Remote MCP code—moving from $25–$35/1K to $0.694/1K USD (36×–50× cheaper, $0/mo). 184 platforms · 1,914 data capabilities + 17 AI search tools · Failed synchronous calls are not charged.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://everyinfra.com/en/search/web?ref=g2-bing-mig-0101" target="_blank" rel="noopener">AI Web Search API ($0.694/1K)</a>
+      <a class="btn secondary" href="https://everyinfra.com/en/market/ai-search?ref=g2-bing-mig-0101" target="_blank" rel="noopener">All 17 AI Search Tools</a>
+      <a class="btn" href="https://everyinfra.com/en/prepaid?ref=g2-bing-mig-0101" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
+      <a class="btn" href="https://everyinfra.com/en/mcp-server?ref=g2-bing-mig-0101" target="_blank" rel="noopener">Remote MCP Server</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Paste Retired Bing v7.0 URL → Instant EveryInfra Drop-In Code</h2>
+    <div class="tabs">
+      <button class="btn" data-sample="https://api.bing.microsoft.com/v7.0/search?q=ai+agent+frameworks&mkt=en-US&count=10&offset=10&freshness=Week" type="button">Web Search Sample</button>
+      <button class="btn" data-sample="https://api.bing.microsoft.com/v7.0/news/search?q=semiconductor+earnings&count=20" type="button">News Search Sample</button>
+      <button class="btn" data-sample="https://api.bing.microsoft.com/v7.0/images/search?q=minimalist+dashboard+ui&count=15" type="button">Image Search Sample</button>
+      <button class="btn" data-sample="https://api.bing.microsoft.com/v7.0/suggestions?q=python+web+scraping" type="button">Autocomplete Sample</button>
+    </div>
+    <label class="fld" for="bingUrl">Legacy Bing v7.0 Request URL or Query String</label>
+    <input id="bingUrl" type="text" value="https://api.bing.microsoft.com/v7.0/search?q=ai+agent+frameworks&mkt=en-US&count=10&offset=10&freshness=Week">
+    <p id="mappedRoute" class="status-ok" style="margin:10px 0"></p>
+    <div class="tabs">
+      <button class="tab active" data-tab="python" type="button">Python</button>
+      <button class="tab" data-tab="node" type="button">Node.js</button>
+      <button class="tab" data-tab="curl" type="button">cURL</button>
+      <button class="tab" data-tab="mcp" type="button">Remote MCP</button>
+      <button class="btn secondary" id="copyBtn" type="button" style="margin-left:auto;padding:6px 12px">Copy Code</button>
+    </div>
+    <pre id="codeOut"></pre>
+  </section>
+
+  <section class="card">
+    <h2>2. Bing S1 ($25/1K) &amp; Azure Grounding ($35/1K) vs EveryInfra ($0.694/1K) Cost Calculator</h2>
+    <div class="grid2" style="margin-bottom:14px">
+      <div><label class="fld" for="volIn">Monthly Search Requests</label><input id="volIn" type="number" min="100" step="1000" value="50000"></div>
+      <div>
+        <label class="fld" for="tierSel">Legacy Pricing Benchmark</label>
+        <select id="tierSel">
+          <option value="25" selected>Bing Web Search S1 ($25.00/1K)</option>
+          <option value="35">Azure AI Agent Grounding ($35.00/1K)</option>
+          <option value="15">Legacy SERP Subscription ($15.00/1K)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="kpi"><div class="k">EveryInfra ($0.694/1K · $0/mo)</div><div class="v" id="kpiEi">$34.70</div></div>
+      <div class="kpi"><div class="k">Legacy Monthly Spend</div><div class="v" id="kpiLeg">$1,250.00</div></div>
+      <div class="kpi"><div class="k">Monthly Savings</div><div class="v" id="kpiSave">$1,215.30 (36.0× cheaper)</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 1:1 Endpoint Migration Table (All 17 Sync AI Search Tools)</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Retired Bing v7.0 Route</th><th>EveryInfra Replacement</th><th>Price (USD)</th><th>Mode</th></tr></thead>
+        <tbody>
+          <tr><td><code>/v7.0/search</code></td><td><code>POST /api/v1/search/web</code></td><td><strong>$0.694</strong>/1K</td><td>SYNC</td></tr>
+          <tr><td><code>/v7.0/news/search</code></td><td><code>POST /api/v1/search/news</code></td><td><strong>$0.694</strong>/1K</td><td>SYNC</td></tr>
+          <tr><td><code>/v7.0/images/search</code> &amp; <code>/videos/search</code></td><td><code>POST /api/v1/search/media</code></td><td><strong>$0.694</strong>/1K</td><td>SYNC</td></tr>
+          <tr><td><code>/v7.0/suggestions</code></td><td><code>POST /api/v1/search/suggest</code></td><td><strong>$0.694</strong>/1K</td><td>SYNC</td></tr>
+          <tr><td>Local / Places lookup</td><td><code>POST /api/v1/search/places</code></td><td><strong>$0.694</strong>/1K</td><td>SYNC</td></tr>
+          <tr><td>Full webpage Markdown fetch for RAG</td><td><code>POST /api/v1/search/read</code></td><td><strong>$0.694</strong>/1K</td><td>SYNC</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="lim">
+    <h2>Honest Scope &amp; Migration Boundaries</h2>
+    <ul>
+      <li><strong>Response schema change:</strong> EveryInfra returns normalized JSON objects (<code>results</code>/<code>items</code>) rather than Bing's legacy <code>webPages.value[]</code> wrapper—update your parser key mapping once during cutover.</li>
+      <li><strong>Authentication header change:</strong> Replace Azure's <code>Ocp-Apim-Subscription-Key</code> header with <code>Authorization: Bearer $EVERYINFRA_API_KEY</code>.</li>
+      <li><strong>Clear billing contract:</strong> Pure USD pay-as-you-go ($0/mo). <strong>Failed synchronous calls are not charged</strong>; valid HTTP 200 empty results are billed normally. Try live requests with the $0.05 anonymous zero-login sandbox on <a href="https://everyinfra.com/en/docs?ref=g2-bing-mig-0101" target="_blank" rel="noopener">EveryInfra Docs</a>.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    <a href="https://everyinfra.com/en/search/web?ref=g2-bing-mig-0101" target="_blank" rel="noopener">Web Search</a> ·
+    <a href="https://everyinfra.com/en/search/news?ref=g2-bing-mig-0101" target="_blank" rel="noopener">News Search</a> ·
+    <a href="https://everyinfra.com/en/market/ai-search?ref=g2-bing-mig-0101" target="_blank" rel="noopener">17 AI Search Tools</a> ·
+    <a href="https://everyinfra.com/en/alternatives/google-custom-search?ref=g2-bing-mig-0101" target="_blank" rel="noopener">Google CSE Migration</a> ·
+    <a href="https://everyinfra.com/en/pricing?ref=g2-bing-mig-0101" target="_blank" rel="noopener">Pricing</a>
+  </footer>
+
+</div>
+<script>
+function bing99Parse(rawUrl) {
+  const s = String(rawUrl || "").trim();
+  let path = "/api/v1/search/web";
+  let tool = "web";
+  if (/\/news\/search/i.test(s)) { path = "/api/v1/search/news"; tool = "news"; }
+  else if (/\/(?:images|videos)\/search/i.test(s)) { path = "/api/v1/search/media"; tool = "media"; }
+  else if (/\/suggestions/i.test(s)) { path = "/api/v1/search/suggest"; tool = "suggest"; }
+  const qPart = s.includes("?") ? s.split("?").slice(1).join("?") : s;
+  const sp = new URLSearchParams(qPart);
+  const q = sp.get("q") || "enterprise web scraping api pricing";
+  const mkt = sp.get("mkt") || sp.get("cc") || "";
+  const count = Number(sp.get("count") || 10) || 10;
+  const offset = Number(sp.get("offset") || 0) || 0;
+  const freshness = sp.get("freshness") || "";
+  const body = { q };
+  if (tool === "web") {
+    if (mkt) body.location = mkt;
+    if (offset > 0 && count > 0) body.page = Math.floor(offset / count) + 1;
+    if (/day/i.test(freshness)) body.after = "2026-12-31";
+    else if (/week/i.test(freshness)) body.after = "2026-12-25";
+    else if (/month/i.test(freshness)) body.after = "2026-12-01";
+  } else if (tool === "news") {
+    body.num = Math.min(50, Math.max(1, count));
+  } else if (tool === "media") {
+    body.kind = /\/videos\//i.test(s) ? "video" : "image";
+    body.num = Math.min(50, Math.max(1, count));
+  }
+  return { tool, path, body, rawParams: { q, mkt, count, offset, freshness } };
+}
+
+function bing99Calc(monthlyCalls, legacyRatePer1k) {
+  const n = Math.max(0, Number(monthlyCalls) || 0);
+  const lr = Math.max(0, Number(legacyRatePer1k) || 25);
+  const eiUsd = (n / 1000) * 0.694;
+  const legUsd = (n / 1000) * lr;
+  const saveUsd = Math.max(0, legUsd - eiUsd);
+  const mult = eiUsd > 0 ? legUsd / eiUsd : 36;
+  return { eiUsd, legUsd, saveUsd, mult };
+}
+
+function bing99BuildCode(parsed, tab) {
+  const bStr = JSON.stringify(parsed.body);
+  if (tab === "curl") {
+    return `curl -sS -X POST "https://api.everyinfra.com${parsed.path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${bStr}'`;
+  }
+  if (tab === "python") {
+    return `import os, requests\n\n# Replaces retired Bing v7.0 ($25-$35/1K) -> EveryInfra ${parsed.tool} ($0.694/1K sync)\nres = requests.post(\n    "https://api.everyinfra.com${parsed.path}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${bStr},\n    timeout=30,\n)\nres.raise_for_status()\nprint(res.json())`;
+  }
+  if (tab === "node") {
+    return `const res = await fetch("https://api.everyinfra.com${parsed.path}", {\n  method: "POST",\n  headers: {\n    Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${bStr}),\n});\nconsole.log(await res.json());`;
+  }
+  return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: search_${parsed.tool}(${bStr})`;
+}
+
+if (typeof document !== "undefined") {
+  let activeTab = "python";
+  function render99() {
+    const p = bing99Parse(document.getElementById("bingUrl").value);
+    document.getElementById("mappedRoute").textContent = `Mapped Target: POST https://api.everyinfra.com${p.path} ($0.694/1K sync) · Body: ${JSON.stringify(p.body)}`;
+    document.getElementById("codeOut").textContent = bing99BuildCode(p, activeTab);
+    const c = bing99Calc(document.getElementById("volIn").value, document.getElementById("tierSel").value);
+    document.getElementById("kpiEi").textContent = "$" + c.eiUsd.toFixed(2);
+    document.getElementById("kpiLeg").textContent = "$" + c.legUsd.toFixed(2);
+    document.getElementById("kpiSave").textContent = "$" + c.saveUsd.toFixed(2) + ` (${c.mult.toFixed(1)}× cheaper)`;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    ["bingUrl","volIn","tierSel"].forEach(id => {
+      document.getElementById(id).addEventListener("input", render99);
+      document.getElementById(id).addEventListener("change", render99);
+    });
+    document.querySelectorAll("[data-sample]").forEach(btn => btn.addEventListener("click", () => {
+      document.getElementById("bingUrl").value = btn.dataset.sample;
+      render99();
+    }));
+    document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll("[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+      render99();
+    }));
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText(document.getElementById("codeOut").textContent);
+      document.getElementById("copyBtn").textContent = "Copied!";
+      setTimeout(() => document.getElementById("copyBtn").textContent = "Copy Code", 1400);
+    });
+    render99();
+  });
+}
+</script>
+</body>
+</html>
