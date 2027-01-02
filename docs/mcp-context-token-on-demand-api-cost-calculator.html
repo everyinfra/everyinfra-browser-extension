@@ -86,7 +86,7 @@
     <header class="hero">
       <div class="badge">Tool #80 Milestone · 527 Pages · On-Demand MCP Tool Loading vs Full Schema Bloat</div>
       <h1>Reduce MCP Server Token Usage: On-Demand Tool Search &amp; API Cost Calculator</h1>
-      <p>Loading hundreds or all 1,930 MCP tool schemas upfront bloats your context window and re-bills input tokens on every agent turn. Model the exact token & USD savings of On-Demand Tool Loading (DeepSeek Harness toolLoading: on-demand, mcpslim, and https://api.everyinfra.com/mcp) combined with flat USD PAYG calls from $0.56/1K. 184 platforms · 1,913 data capabilities + 17 AI search tools · Failed synchronous calls are not charged.</p>
+      <p>Loading hundreds or all 1,930 MCP tool schemas upfront bloats your context window and re-bills input tokens on every agent turn. Model the exact token & USD savings of On-Demand Tool Loading (DeepSeek Harness toolLoading: on-demand, mcpslim, and https://api.everyinfra.com/mcp) combined with flat USD PAYG calls from $0.56/1K. 184 platforms · 1,917 data capabilities + 17 AI search tools · Failed synchronous calls are not charged.</p>
       <div class="hero-actions">
         <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">Instant $10 Prepaid Key ↗</a>
         <a class="btn sec" href="https://everyinfra.com/en/mcp-server?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">Official Remote MCP Docs ↗</a>
@@ -183,7 +183,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Schema Tokens / Turn</strong></td><td>84,000 – 810,600+ tokens (overflows 128K–200K windows)</td><td><strong>~1,260 – 2,100 tokens</strong> (3–5 core meta-tools)</td></tr>
-            <tr><td><strong>Catalog Reach</strong></td><td>Hard capped by client tool-count limits (often 40–128 tools)</td><td><strong>All 184 platforms (1,913 data capabilities) + 17 AI search tools</strong></td></tr>
+            <tr><td><strong>Catalog Reach</strong></td><td>Hard capped by client tool-count limits (often 40–128 tools)</td><td><strong>All 184 platforms (1,917 data capabilities) + 17 AI search tools</strong></td></tr>
             <tr><td><strong>Tool Selection Accuracy</strong></td><td>Degrades sharply as near-duplicate schemas accumulate</td><td>Agent searches catalog first, then invokes exact verified action</td></tr>
             <tr><td><strong>API Billing Model</strong></td><td>Often paired with multiple $49–$275/mo subscriptions</td><td><strong>$0/mo prepaid USD from $0.56/1K · Failed synchronous calls are not charged</strong></td></tr>
           </tbody>
@@ -210,7 +210,7 @@
       </ul>
     </section>
 
-    <footer>Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,913 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged.</footer>
+    <footer>Zero telemetry · Operated by EveryInfra LLC · 184 platforms · 1,917 data capabilities + 17 AI search tools · Min $10 prepaid USD ($0/mo) · Failed synchronous calls are not charged.</footer>
   </div>
 
 <script>
@@ -255,7 +255,7 @@ function buildSnippets(st) {
       everyinfra: {
         url: "https://api.everyinfra.com/mcp",
         headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
-        notes: "On-demand Remote MCP gateway for 184 platforms (1,913 capabilities) + 17 AI search tools · $0/mo · Failed synchronous calls are not charged"
+        notes: "On-demand Remote MCP gateway for 184 platforms (1,917 capabilities) + 17 AI search tools · $0/mo · Failed synchronous calls are not charged"
       }
     }
   }, null, 2);
@@ -273,12 +273,12 @@ function buildSnippets(st) {
     "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
     "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
     "",
-    "# Step 1: Discover live actions on-demand instead of stuffing 1,913 schemas into the system prompt",
+    "# Step 1: Discover live actions on-demand instead of stuffing 1,917 schemas into the system prompt",
     "cat = requests.get(\"https://everyinfra.com/api/v1/social/catalog?compact=1\", timeout=20).json()",
     "print(\"Live capabilities:\", len(cat.get(\"capabilities\", [])))",
     "",
     "# Step 2: Execute exact endpoint ($0.56-$0.694/1K core, Failed synchronous calls are not charged)",
-    "res = requests.post(\"https://api.everyinfra.com/api/v1/search/web\",",
+    "res = requests.post(\"https://api.everyinfra.com/api/v1/search\",",
     "    headers=HDR, json={\"q\": \"on-demand MCP tool loading benchmark\", \"num\": 5}, timeout=25).json()",
     "print(len(res.get(\"results\", [])))"
   ].join("\n");
@@ -365,7 +365,7 @@ document.getElementById("btn-llm").addEventListener("click", () => {
   const st = lastState;
   const brief = [
     "EveryInfra On-Demand MCP Context Token & API Budget Brief (2027-01-01 Live Verified)",
-    "- Official Remote MCP Endpoint: https://api.everyinfra.com/mcp (on-demand) for 184 platforms (1,913 capabilities) + 17 AI search tools",
+    "- Official Remote MCP Endpoint: https://api.everyinfra.com/mcp (on-demand) for 184 platforms (1,917 capabilities) + 17 AI search tools",
     `- Modeled Config: ${st.odTools} active on-demand tools (${st.odTok.toLocaleString()} tokens/turn) vs ${st.fullTools} upfront tools (${st.fullTok.toLocaleString()} tokens/turn) -> ${st.tokSavePct}% schema token reduction`,
     `- Monthly Totals (${st.turns.toLocaleString()} turns, ${st.apiK}K API calls, ${st.cachePct}% cache hit, ${st.model.name}): On-Demand ${fmtUsd(st.totalOd)}/mo vs Legacy Full-Load ${fmtUsd(st.totalFull)}/mo (est. savings ${fmtUsd(st.usdSave)}/mo)`,
     "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",

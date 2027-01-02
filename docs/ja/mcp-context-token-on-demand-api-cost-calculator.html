@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI Agent MCP コンテキストトークン & APIコスト計算機（オンデマンド vs 全件スキーマ読込）· EveryInfra</title>
-  <meta name="description" content="登録不要の2027 MCPトークン＆APIコスト計算機：Claude・Cursor・DeepSeek Harnessで100〜1,930ツールを一括読込した場合のトークン消費 vs オンデマンド読込（3〜5ツール＋mcpslim）と月額$0従量APIを比較。184プラットフォーム・1,913機能+17 AI検索。">
+  <meta name="description" content="登録不要の2027 MCPトークン＆APIコスト計算機：Claude・Cursor・DeepSeek Harnessで100〜1,930ツールを一括読込した場合のトークン消費 vs オンデマンド読込（3〜5ツール＋mcpslim）と月額$0従量APIを比較。184プラットフォーム・1,917機能+17 AI検索。">
   <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-context-token-on-demand-api-cost-calculator.html">
   <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-context-token-on-demand-api-cost-calculator.html">
   <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/mcp-context-token-on-demand-api-cost-calculator.html">
@@ -16,11 +16,11 @@
   <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-context-token-on-demand-api-cost-calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:title" content="AI Agent MCP コンテキストトークン & APIコスト計算機（オンデマンド vs 全件スキーマ読込）· EveryInfra">
-  <meta property="og:description" content="登録不要の2027 MCPトークン＆APIコスト計算機：Claude・Cursor・DeepSeek Harnessで100〜1,930ツールを一括読込した場合のトークン消費 vs オンデマンド読込（3〜5ツール＋mcpslim）と月額$0従量APIを比較。184プラットフォーム・1,913機能+17 AI検索。">
+  <meta property="og:description" content="登録不要の2027 MCPトークン＆APIコスト計算機：Claude・Cursor・DeepSeek Harnessで100〜1,930ツールを一括読込した場合のトークン消費 vs オンデマンド読込（3〜5ツール＋mcpslim）と月額$0従量APIを比較。184プラットフォーム・1,917機能+17 AI検索。">
   <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-context-token-on-demand-api-cost-calculator.html">
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Agent MCP コンテキストトークン & APIコスト計算機", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-context-token-on-demand-api-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "登録不要の2027 MCPトークン＆APIコスト計算機：Claude・Cursor・DeepSeek Harnessで100〜1,930ツールを一括読込した場合のトークン消費 vs オンデマンド読込（3〜5ツール＋mcpslim）と月額$0従量APIを比較。184プラットフォーム・1,913機能+17 AI検索。"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "AI Agent MCP コンテキストトークン & APIコスト計算機", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ja/mcp-context-token-on-demand-api-cost-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "inLanguage": "ja", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "EveryInfra LLC", "url": "https://everyinfra.com"}, "description": "登録不要の2027 MCPトークン＆APIコスト計算機：Claude・Cursor・DeepSeek Harnessで100〜1,930ツールを一括読込した場合のトークン消費 vs オンデマンド読込（3〜5ツール＋mcpslim）と月額$0従量APIを比較。184プラットフォーム・1,917機能+17 AI検索。"}</script>
   <style>
     :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#4f46e5; --brand2:#1d4ed8; --warnbg:#fffbeb; --okbg:#ecfdf5; --badbg:#fef2f2; }
     * { box-sizing:border-box; }
@@ -86,7 +86,7 @@
     <header class="hero">
       <div class="badge">ツール #80 マイルストーン · 527ページ · MCPオンデマンド読込コスト試算</div>
       <h1>AI Agent MCP コンテキストトークン & APIコスト計算機 · Tool Search</h1>
-      <p>数百〜1,930個のMCPスキーマを一括読込すると毎ターン大量の入力トークンを消費します。DeepSeek HarnessのtoolLoading: on-demand・mcpslim・https://api.everyinfra.com/mcpによる95〜99%削減効果と$0.56/1Kからの従量API費用を同時試算。184プラットフォーム・1,913機能+17 AI検索。Failed synchronous calls are not charged。</p>
+      <p>数百〜1,930個のMCPスキーマを一括読込すると毎ターン大量の入力トークンを消費します。DeepSeek HarnessのtoolLoading: on-demand・mcpslim・https://api.everyinfra.com/mcpによる95〜99%削減効果と$0.56/1Kからの従量API費用を同時試算。184プラットフォーム・1,917機能+17 AI検索。Failed synchronous calls are not charged。</p>
       <div class="hero-actions">
         <a class="btn pri" href="https://everyinfra.com/en/prepaid?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">$10プリペイドキー取得 ↗</a>
         <a class="btn sec" href="https://everyinfra.com/en/mcp-server?ref=g2-mcp-token-0101" target="_blank" rel="noopener noreferrer">公式Remote MCPドキュメント ↗</a>
@@ -184,7 +184,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Schema Tokens / Turn</strong></td><td>84,000 – 810,600+ tokens (overflows 128K–200K windows)</td><td><strong>~1,260 – 2,100 tokens</strong> (3–5 core meta-tools)</td></tr>
-            <tr><td><strong>Catalog Reach</strong></td><td>Hard capped by client tool-count limits (often 40–128 tools)</td><td><strong>All 184 platforms (1,913 data capabilities) + 17 AI search tools</strong></td></tr>
+            <tr><td><strong>Catalog Reach</strong></td><td>Hard capped by client tool-count limits (often 40–128 tools)</td><td><strong>All 184 platforms (1,917 data capabilities) + 17 AI search tools</strong></td></tr>
             <tr><td><strong>Tool Selection Accuracy</strong></td><td>Degrades sharply as near-duplicate schemas accumulate</td><td>Agent searches catalog first, then invokes exact verified action</td></tr>
             <tr><td><strong>API Billing Model</strong></td><td>Often paired with multiple $49–$275/mo subscriptions</td><td><strong>$0/mo prepaid USD from $0.56/1K · Failed synchronous calls are not charged</strong></td></tr>
           </tbody>
@@ -211,7 +211,7 @@
       </ul>
     </section>
 
-    <footer>ゼロテレメトリ · EveryInfra LLC運営 · 184プラットフォーム・1,913データ機能+17 AI検索ツール · $10〜プリペイドUSD（月額$0）· Failed synchronous calls are not charged。</footer>
+    <footer>ゼロテレメトリ · EveryInfra LLC運営 · 184プラットフォーム・1,917データ機能+17 AI検索ツール · $10〜プリペイドUSD（月額$0）· Failed synchronous calls are not charged。</footer>
   </div>
 
 <script>
@@ -256,7 +256,7 @@ function buildSnippets(st) {
       everyinfra: {
         url: "https://api.everyinfra.com/mcp",
         headers: { Authorization: "Bearer ${EVERYINFRA_API_KEY}" },
-        notes: "On-demand Remote MCP gateway for 184 platforms (1,913 capabilities) + 17 AI search tools · $0/mo · Failed synchronous calls are not charged"
+        notes: "On-demand Remote MCP gateway for 184 platforms (1,917 capabilities) + 17 AI search tools · $0/mo · Failed synchronous calls are not charged"
       }
     }
   }, null, 2);
@@ -274,12 +274,12 @@ function buildSnippets(st) {
     "KEY = os.getenv(\"EVERYINFRA_API_KEY\")",
     "HDR = {\"Authorization\": f\"Bearer {KEY}\", \"Content-Type\": \"application/json\"}",
     "",
-    "# Step 1: Discover live actions on-demand instead of stuffing 1,913 schemas into the system prompt",
+    "# Step 1: Discover live actions on-demand instead of stuffing 1,917 schemas into the system prompt",
     "cat = requests.get(\"https://everyinfra.com/api/v1/social/catalog?compact=1\", timeout=20).json()",
     "print(\"Live capabilities:\", len(cat.get(\"capabilities\", [])))",
     "",
     "# Step 2: Execute exact endpoint ($0.56-$0.694/1K core, Failed synchronous calls are not charged)",
-    "res = requests.post(\"https://api.everyinfra.com/api/v1/search/web\",",
+    "res = requests.post(\"https://api.everyinfra.com/api/v1/search\",",
     "    headers=HDR, json={\"q\": \"on-demand MCP tool loading benchmark\", \"num\": 5}, timeout=25).json()",
     "print(len(res.get(\"results\", [])))"
   ].join("\n");
@@ -366,7 +366,7 @@ document.getElementById("btn-llm").addEventListener("click", () => {
   const st = lastState;
   const brief = [
     "EveryInfra On-Demand MCP Context Token & API Budget Brief (2027-01-01 Live Verified)",
-    "- Official Remote MCP Endpoint: https://api.everyinfra.com/mcp (on-demand) for 184 platforms (1,913 capabilities) + 17 AI search tools",
+    "- Official Remote MCP Endpoint: https://api.everyinfra.com/mcp (on-demand) for 184 platforms (1,917 capabilities) + 17 AI search tools",
     `- Modeled Config: ${st.odTools} active on-demand tools (${st.odTok.toLocaleString()} tokens/turn) vs ${st.fullTools} upfront tools (${st.fullTok.toLocaleString()} tokens/turn) -> ${st.tokSavePct}% schema token reduction`,
     `- Monthly Totals (${st.turns.toLocaleString()} turns, ${st.apiK}K API calls, ${st.cachePct}% cache hit, ${st.model.name}): On-Demand ${fmtUsd(st.totalOd)}/mo vs Legacy Full-Load ${fmtUsd(st.totalFull)}/mo (est. savings ${fmtUsd(st.usdSave)}/mo)`,
     "- Billing: $0/mo, $10 min prepaid USD (never expires), Failed synchronous calls are not charged",

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Google Maps 리뷰 · App Store / Google Play ASO · Amazon API 2027 TCO 계산기 · EveryInfra</title>
-  <meta name="description" content="로그인 없는 2027 API TCO 계산기: Google Maps 리뷰($1.39/1K), App Store/Google Play ASO($1.39/1K), Amazon($1.39/1K), Instagram 자막($0.93/1K). 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <meta name="description" content="로그인 없는 2027 API TCO 계산기: Google Maps 리뷰($1.39/1K), App Store/Google Play ASO($1.39/1K), Amazon($1.39/1K), Instagram 자막($0.93/1K). 184개 플랫폼 · 1,917개 기능 + 17 AI 검색." />
   <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/google-maps-reviews-aso-tco-calculator.html" />
   <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html" />
   <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-aso-tco-calculator.html" />
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-aso-tco-calculator.html" />
   <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html" />
   <meta property="og:title" content="Google Maps 리뷰 · App Store / Google Play ASO · Amazon API 2027 TCO 계산기 · EveryInfra" />
-  <meta property="og:description" content="로그인 없는 2027 API TCO 계산기: Google Maps 리뷰($1.39/1K), App Store/Google Play ASO($1.39/1K), Amazon($1.39/1K), Instagram 자막($0.93/1K). 184개 플랫폼 · 1,913개 기능 + 17 AI 검색." />
+  <meta property="og:description" content="로그인 없는 2027 API TCO 계산기: Google Maps 리뷰($1.39/1K), App Store/Google Play ASO($1.39/1K), Amazon($1.39/1K), Instagram 자막($0.93/1K). 184개 플랫폼 · 1,917개 기능 + 17 AI 검색." />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
@@ -72,7 +72,7 @@
 
     <div class="badge">도구 #61 · 2027 로컬 리뷰 & ASO TCO</div>
     <h1>Google Maps 리뷰 · ASO · Amazon API TCO 계산기</h1>
-    <p class="sub">월 구독 ASO 툴 및 CU 과금 스크래퍼와 USD 선불 종량제($0/월)를 비교하세요. 184개 플랫폼 · 1,913개 데이터 기능 + 17 AI 검색 도구. Failed synchronous calls are not charged(동기 실패 미과금).</p>
+    <p class="sub">월 구독 ASO 툴 및 CU 과금 스크래퍼와 USD 선불 종량제($0/월)를 비교하세요. 184개 플랫폼 · 1,917개 데이터 기능 + 17 AI 검색 도구. Failed synchronous calls are not charged(동기 실패 미과금).</p>
 
     <div class="grid2">
       <div class="panel">
@@ -139,7 +139,7 @@
     </div>
 
     <footer>
-      <span>텔레메트리 제로 · EveryInfra LLC · 184개 플랫폼 · 1,913개 기능 + 17 AI 검색 도구 · $10 선불 USD($0/월) · Failed synchronous calls are not charged.</span>
+      <span>텔레메트리 제로 · EveryInfra LLC · 184개 플랫폼 · 1,917개 기능 + 17 AI 검색 도구 · $10 선불 USD($0/월) · Failed synchronous calls are not charged.</span>
       <span>Verified live catalog rates (USD/1K) · 2026-12-31</span>
     </footer>
   </div>
@@ -238,20 +238,20 @@
     function renderCode(w, val) {
       const payload = JSON.stringify({ platform: w.platform, action: w.action, params: { [w.paramKey]: val } }, null, 2);
       if (activeTab === "curl") {
-        return "curl -X POST \"https://api.everyinfra.com/api/v1/social/call\" \\\n" +
+        return "curl -X POST \"https://api.everyinfra.com/api/v1/social\" \\\n" +
           "  -H \"Authorization: Bearer $EVERYINFRA_API_KEY\" \\\n" +
           "  -H \"Content-Type: application/json\" \\\n" +
           "  -d '" + JSON.stringify({ platform: w.platform, action: w.action, params: { [w.paramKey]: val } }) + "'";
       }
       if (activeTab === "py") {
         return "import os, requests\n\nresp = requests.post(\n" +
-          "    \"https://api.everyinfra.com/api/v1/social/call\",\n" +
+          "    \"https://api.everyinfra.com/api/v1/social\",\n" +
           "    headers={\"Authorization\": f\"Bearer {os.environ['EVERYINFRA_API_KEY']}\" },\n" +
           "    json=" + payload + ",\n" +
           "    timeout=30,\n)\nprint(resp.json())";
       }
       if (activeTab === "node") {
-        return "const resp = await fetch(\"https://api.everyinfra.com/api/v1/social/call\", {\n" +
+        return "const resp = await fetch(\"https://api.everyinfra.com/api/v1/social\", {\n" +
           "  method: \"POST\",\n" +
           "  headers: {\n" +
           "    \"Authorization\": \"Bearer \" + process.env.EVERYINFRA_API_KEY,\n" +

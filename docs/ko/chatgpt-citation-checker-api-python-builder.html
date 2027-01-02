@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChatGPT 인용 체커 &amp; GEO 가시성 API Python 생성기 ($1.25/1K) · EveryInfra</title>
-<meta name="description" content="Free browser-only ChatGPT citation audit scorer, missing-citation Hit List exporter, and async Python builder using live EveryInfra chatgpt.answer &amp; ai_answers.answer ($1.25/1K, $0/mo vs $99/mo GEO trackers). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta name="description" content="Free browser-only ChatGPT citation audit scorer, missing-citation Hit List exporter, and async Python builder using live EveryInfra chatgpt.answer &amp; ai_answers.answer ($1.25/1K, $0/mo vs $99/mo GEO trackers). 184 platforms · 1,917 capabilities + 17 AI search tools.">
 <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ko/chatgpt-citation-checker-api-python-builder.html">
 <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/chatgpt-citation-checker-api-python-builder.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/chatgpt-citation-checker-api-python-builder.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/chatgpt-citation-checker-api-python-builder.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ChatGPT 인용 체커 &amp; GEO 가시성 API Python 생성기 ($1.25/1K) · EveryInfra">
-<meta property="og:description" content="Free browser-only ChatGPT citation audit scorer, missing-citation Hit List exporter, and async Python builder using live EveryInfra chatgpt.answer &amp; ai_answers.answer ($1.25/1K, $0/mo vs $99/mo GEO trackers). 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:description" content="Free browser-only ChatGPT citation audit scorer, missing-citation Hit List exporter, and async Python builder using live EveryInfra chatgpt.answer &amp; ai_answers.answer ($1.25/1K, $0/mo vs $99/mo GEO trackers). 184 platforms · 1,917 capabilities + 17 AI search tools.">
 <meta property="og:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og/og-free-tool-chatgpt-citation-checker-api-python-builder.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -84,7 +84,7 @@ th{background:#faf9f6;font-weight:700}
   <section class="hero">
     <span class="badge">Tool #97 · 646 Pages · ChatGPT Citation Checker &amp; Multi-Engine GEO API Builder</span>
     <h1>ChatGPT 인용 체커 API Python 빌더</h1>
-    <p class="sub">Audit your brand mention rate, exact domain citation rank, and missing-citation Hit List from ChatGPT &amp; multi-engine AI answers locally in your browser—plus generate copy-ready async Python / Node.js / cURL / Remote MCP batch scripts backed by live chatgpt.answer &amp; ai_answers.answer ($1.25/1K USD, $0/mo). 184 platforms · 1,914 data capabilities + 17 AI search tools.</p>
+    <p class="sub">Audit your brand mention rate, exact domain citation rank, and missing-citation Hit List from ChatGPT &amp; multi-engine AI answers locally in your browser—plus generate copy-ready async Python / Node.js / cURL / Remote MCP batch scripts backed by live chatgpt.answer &amp; ai_answers.answer ($1.25/1K USD, $0/mo). 184 platforms · 1,917 data capabilities + 17 AI search tools.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://everyinfra.com/en/free-tools/ai-visibility-checker?ref=g2-r155-gpt-cit" target="_blank" rel="noopener">Run Free Live AI Visibility Check</a>
       <a class="btn secondary" href="https://everyinfra.com/en/chatgpt-api?ref=g2-r155-gpt-cit" target="_blank" rel="noopener">ChatGPT Citation API ($1.25/1K)</a>
@@ -160,7 +160,7 @@ how to track perplexity and chatgpt citations via api</textarea>
   </section>
 
   <footer class="foot">
-    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    Live catalog verified 2027-01-01: 184 platforms · 1,917 data capabilities + 17 AI search tools · Pure USD ·
     <a href="https://everyinfra.com/en/chatgpt-api?ref=g2-r155-gpt-cit" target="_blank" rel="noopener">ChatGPT API</a> ·
     <a href="https://everyinfra.com/en/ai-answers-api?ref=g2-r155-gpt-cit" target="_blank" rel="noopener">AI Answers API</a> ·
     <a href="https://everyinfra.com/en/perplexity-api?ref=g2-r155-gpt-cit" target="_blank" rel="noopener">Perplexity API</a> ·
@@ -223,13 +223,13 @@ function gpt97BuildCode(mode, promptsText, country, tab) {
     ? { prompts: plist, engines: ["chatgpt", "perplexity", "google_ai_overview", "gemini"], country }
     : { prompts: plist, country };
   if (tab === "python") {
-    return `import json, os, time, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\npayload = ${JSON.stringify(payload, null, 2)}\n\n# ${isMulti ? "ai_answers.answer" : "chatgpt.answer"}: $1.25/1K async (free task status polling)\nstart = requests.post("https://api.everyinfra.com${path}", headers=headers, json=payload, timeout=30)\nstart.raise_for_status()\ntask_id = start.json()["task_id"]\n\nwhile True:\n    poll = requests.get(f"https://api.everyinfra.com/api/v1/tasks/{task_id}", headers=headers, timeout=30).json()\n    if poll.get("status") in ("succeeded", "failed"):\n        break\n    time.sleep(3)\n\nwith open("chatgpt_citation_audit.json", "w", encoding="utf-8") as f:\n    json.dump(poll, f, ensure_ascii=False, indent=2)\nprint("Audit finished:", poll.get("status"))`;
+    return `import json, os, time, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\npayload = ${JSON.stringify(payload, null, 2)}\n\n# ${isMulti ? "ai_answers.answer" : "chatgpt.answer"}: $1.25/1K async (free task status polling)\nstart = requests.post("https://api.everyinfra.com${path}", headers=headers, json=payload, timeout=30)\nstart.raise_for_status()\ntask_id = start.json()["task_id"]\n\nwhile True:\n    poll = requests.get(f"https://api.everyinfra.com/api/v1/jobs/{task_id}", headers=headers, timeout=30).json()\n    if poll.get("status") in ("succeeded", "failed"):\n        break\n    time.sleep(3)\n\nwith open("chatgpt_citation_audit.json", "w", encoding="utf-8") as f:\n    json.dump(poll, f, ensure_ascii=False, indent=2)\nprint("Audit finished:", poll.get("status"))`;
   }
   if (tab === "node") {
-    return `const headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nconst start = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST", headers, body: JSON.stringify(${JSON.stringify(payload)}),\n}).then(r => r.json());\nconsole.log("task_id:", start.task_id, "-> poll /api/v1/tasks/" + start.task_id);`;
+    return `const headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nconst start = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST", headers, body: JSON.stringify(${JSON.stringify(payload)}),\n}).then(r => r.json());\nconsole.log("task_id:", start.task_id, "-> poll /api/v1/jobs/" + start.task_id);`;
   }
   if (tab === "curl") {
-    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(payload)}'\n\n# Poll returned task_id at zero extra charge\ncurl -sS "https://api.everyinfra.com/api/v1/tasks/$TASK_ID" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY"`;
+    return `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(payload)}'\n\n# Poll returned task_id at zero extra charge\ncurl -sS "https://api.everyinfra.com/api/v1/jobs/$TASK_ID" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY"`;
   }
   return `{\n  "mcpServers": {\n    "everyinfra": {\n      "url": "https://api.everyinfra.com/mcp",\n      "headers": { "Authorization": "Bearer YOUR_EVERYINFRA_API_KEY" }\n    }\n  }\n}\n// Tool call: social_call(platform="${isMulti ? "ai_answers" : "chatgpt"}", capability="answer", params=${JSON.stringify(payload)})`;
 }

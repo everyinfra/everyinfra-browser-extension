@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Reddit 2027-01-12 PRAW コードスキャナー & 読取移行コスト試算機 · EveryInfra</title>
-  <meta name="description" content="登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,913機能+17 AI検索。" />
+  <meta name="description" content="登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,917機能+17 AI検索。" />
   <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/ja/reddit-praw-2027-code-scanner-migrator.html" />
   <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/reddit-praw-2027-code-scanner-migrator.html" />
   <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/reddit-praw-2027-code-scanner-migrator.html" />
@@ -16,14 +16,14 @@
   <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/reddit-praw-2027-code-scanner-migrator.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Reddit 2027-01-12 PRAW コードスキャナー & 読取移行コスト試算機 · EveryInfra" />
-  <meta property="og:description" content="登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,913機能+17 AI検索。" />
+  <meta property="og:description" content="登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,917機能+17 AI検索。" />
   <meta property="og:url" content="https://everyinfra.github.io/everyinfra-browser-extension/ja/reddit-praw-2027-code-scanner-migrator.html" />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Reddit 2027-01-12 PRAW コードスキャナー & 読取移行コスト試算機 · EveryInfra" />
-  <meta name="twitter:description" content="登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,913機能+17 AI検索。" />
+  <meta name="twitter:description" content="登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,917機能+17 AI検索。" />
   <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reddit 2027-01-12 PRAW コードスキャナー & 読取移行試算機", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ja/reddit-praw-2027-code-scanner-migrator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,913機能+17 AI検索。", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/reddit-api"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens to unapproved Python PRAW scripts on January 12, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Starting 2027-01-12, Reddit revokes public Data API access for unapproved legacy apps and users (with full public Data API shutdown targeted for March 2027), directing bots to the in-platform Devvit sandbox. External Python cron jobs cannot execute inside Devvit, so public read-only ingestion must migrate to a managed REST/MCP API while write/mod bots remain on official Reddit OAuth or Devvit."}}, {"@type": "Question", "name": "Which PRAW methods can migrate 1:1 to EveryInfra synchronous Reddit endpoints?", "acceptedAnswer": {"@type": "Answer", "text": "Public read-only methods map directly: subreddit.hot/new/top/rising -> reddit.subreddit_posts ($0.56/1K), reddit.submission -> reddit.post_detail ($0.56/1K), redditor.submissions -> reddit.user_posts ($0.56/1K), subreddit.search -> reddit.search ($0.79/1K), and submission.comments -> reddit.comments ($0.79/1K). Failed synchronous calls are not charged. Write/mod actions (.submit, .reply, .mod) are not supported."}}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Reddit 2027-01-12 PRAW コードスキャナー & 読取移行試算機", "url": "https://everyinfra.github.io/everyinfra-browser-extension/ja/reddit-praw-2027-code-scanner-migrator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "登録不要・ブラウザ完結のPRAWスキャナー：Python PRAWコードを貼るだけで2027-01-12停止対象エンドポイントを検出し、Devvitサンドボックス制約比較・50行読取互換シム・USD月額試算($0.56–$0.79/1K)を生成。184プラットフォーム・1,917機能+17 AI検索。", "provider": {"@type": "Organization", "name": "EveryInfra", "url": "https://everyinfra.com/en/reddit-api"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What happens to unapproved Python PRAW scripts on January 12, 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Starting 2027-01-12, Reddit revokes public Data API access for unapproved legacy apps and users (with full public Data API shutdown targeted for March 2027), directing bots to the in-platform Devvit sandbox. External Python cron jobs cannot execute inside Devvit, so public read-only ingestion must migrate to a managed REST/MCP API while write/mod bots remain on official Reddit OAuth or Devvit."}}, {"@type": "Question", "name": "Which PRAW methods can migrate 1:1 to EveryInfra synchronous Reddit endpoints?", "acceptedAnswer": {"@type": "Answer", "text": "Public read-only methods map directly: subreddit.hot/new/top/rising -> reddit.subreddit_posts ($0.56/1K), reddit.submission -> reddit.post_detail ($0.56/1K), redditor.submissions -> reddit.user_posts ($0.56/1K), subreddit.search -> reddit.search ($0.79/1K), and submission.comments -> reddit.comments ($0.79/1K). Failed synchronous calls are not charged. Write/mod actions (.submit, .reply, .mod) are not supported."}}]}]}</script>
   <style>
     :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#ea580c; --accent2:#1d4ed8; --warnbg:#fffbeb; }
     * { box-sizing:border-box; }
@@ -90,7 +90,7 @@
       <button type="button" class="llm-btn" id="copyLlmBtn">移行計画をLLM向けにコピー</button>
     </div>
     <h1>Reddit 2027-01-12 PRAW コードスキャナー & 読取移行試算機</h1>
-    <p class="sub">Python PRAWコードを貼るだけ（完全ブラウザ内処理・送信ゼロ）で、2027-01-12の未承認Data API停止（2027-03完全終了）の影響箇所、Devvitの制約、50行の読取専用シムとUSD月額($0.56–$0.79/1K)を即時診断。184プラットフォーム・1,913機能+17 AI検索。Failed synchronous calls are not charged。</p>
+    <p class="sub">Python PRAWコードを貼るだけ（完全ブラウザ内処理・送信ゼロ）で、2027-01-12の未承認Data API停止（2027-03完全終了）の影響箇所、Devvitの制約、50行の読取専用シムとUSD月額($0.56–$0.79/1K)を即時診断。184プラットフォーム・1,917機能+17 AI検索。Failed synchronous calls are not charged。</p>
 
     <section class="card">
       <h2>1. Python PRAW コードを貼り付け（ローカル即時スキャン）</h2>
@@ -200,7 +200,7 @@ for item in reddit.redditor("spez").submissions.new(limit=10):
       <a class="btn" href="https://everyinfra.com/en/docs?ref=g2-praw-audit-0112" target="_blank" rel="noopener">API Docs ↗</a>
     </div>
 
-    <footer>テレメトリゼロ · 完全ローカル解析 · EveryInfra LLC · 184 プラットフォーム · 1,913 機能 + 17 AI検索 · $10 プリペイド USD（月額$0）· Failed synchronous calls are not charged。</footer>
+    <footer>テレメトリゼロ · 完全ローカル解析 · EveryInfra LLC · 184 プラットフォーム · 1,917 機能 + 17 AI検索 · $10 プリペイド USD（月額$0）· Failed synchronous calls are not charged。</footer>
   </div>
 
   <script>

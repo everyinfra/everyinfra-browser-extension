@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Kalkulator TCO 2027: Google Maps Reviews, App Store / Google Play ASO & Amazon API · EveryInfra</title>
-  <meta name="description" content="Darmowy kalkulator TCO bez logowania: Google Maps Reviews ($1.39/1K), App Store/Google Play ASO ($1.39/1K), Amazon ($1.39/1K), transkrypcje Instagram ($0.93/1K). 184 platformy · 1,913 funkcje + 17 AI search." />
+  <meta name="description" content="Darmowy kalkulator TCO bez logowania: Google Maps Reviews ($1.39/1K), App Store/Google Play ASO ($1.39/1K), Amazon ($1.39/1K), transkrypcje Instagram ($0.93/1K). 184 platformy · 1,917 funkcje + 17 AI search." />
   <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-aso-tco-calculator.html" />
   <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html" />
   <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/google-maps-reviews-aso-tco-calculator.html" />
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="pl" href="https://everyinfra.github.io/everyinfra-browser-extension/pl/google-maps-reviews-aso-tco-calculator.html" />
   <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/google-maps-reviews-aso-tco-calculator.html" />
   <meta property="og:title" content="Kalkulator TCO 2027: Google Maps Reviews, App Store / Google Play ASO & Amazon API · EveryInfra" />
-  <meta property="og:description" content="Darmowy kalkulator TCO bez logowania: Google Maps Reviews ($1.39/1K), App Store/Google Play ASO ($1.39/1K), Amazon ($1.39/1K), transkrypcje Instagram ($0.93/1K). 184 platformy · 1,913 funkcje + 17 AI search." />
+  <meta property="og:description" content="Darmowy kalkulator TCO bez logowania: Google Maps Reviews ($1.39/1K), App Store/Google Play ASO ($1.39/1K), Amazon ($1.39/1K), transkrypcje Instagram ($0.93/1K). 184 platformy · 1,917 funkcje + 17 AI search." />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
@@ -72,7 +72,7 @@
 
     <div class="badge">Narzędzie #61 · TCO 2027 Maps, ASO & Amazon</div>
     <h1>Kalkulator TCO: Google Maps Reviews, ASO i Amazon API</h1>
-    <p class="sub">Porównaj rozliczenie USD prepaid ($0/mies.) z abonamentami ASO i scraperami CU. 184 platformy · 1,913 funkcje API + 17 narzędzi AI search. Failed synchronous calls are not charged.</p>
+    <p class="sub">Porównaj rozliczenie USD prepaid ($0/mies.) z abonamentami ASO i scraperami CU. 184 platformy · 1,917 funkcje API + 17 narzędzi AI search. Failed synchronous calls are not charged.</p>
 
     <div class="grid2">
       <div class="panel">
@@ -139,7 +139,7 @@
     </div>
 
     <footer>
-      <span>Zero telemetrii · EveryInfra LLC · 184 platformy · 1,913 funkcje API + 17 narzędzi AI search · Min. $10 prepaid USD ($0/mies.) · Failed synchronous calls are not charged.</span>
+      <span>Zero telemetrii · EveryInfra LLC · 184 platformy · 1,917 funkcje API + 17 narzędzi AI search · Min. $10 prepaid USD ($0/mies.) · Failed synchronous calls are not charged.</span>
       <span>Verified live catalog rates (USD/1K) · 2026-12-31</span>
     </footer>
   </div>
@@ -238,20 +238,20 @@
     function renderCode(w, val) {
       const payload = JSON.stringify({ platform: w.platform, action: w.action, params: { [w.paramKey]: val } }, null, 2);
       if (activeTab === "curl") {
-        return "curl -X POST \"https://api.everyinfra.com/api/v1/social/call\" \\\n" +
+        return "curl -X POST \"https://api.everyinfra.com/api/v1/social\" \\\n" +
           "  -H \"Authorization: Bearer $EVERYINFRA_API_KEY\" \\\n" +
           "  -H \"Content-Type: application/json\" \\\n" +
           "  -d '" + JSON.stringify({ platform: w.platform, action: w.action, params: { [w.paramKey]: val } }) + "'";
       }
       if (activeTab === "py") {
         return "import os, requests\n\nresp = requests.post(\n" +
-          "    \"https://api.everyinfra.com/api/v1/social/call\",\n" +
+          "    \"https://api.everyinfra.com/api/v1/social\",\n" +
           "    headers={\"Authorization\": f\"Bearer {os.environ['EVERYINFRA_API_KEY']}\" },\n" +
           "    json=" + payload + ",\n" +
           "    timeout=30,\n)\nprint(resp.json())";
       }
       if (activeTab === "node") {
-        return "const resp = await fetch(\"https://api.everyinfra.com/api/v1/social/call\", {\n" +
+        return "const resp = await fetch(\"https://api.everyinfra.com/api/v1/social\", {\n" +
           "  method: \"POST\",\n" +
           "  headers: {\n" +
           "    \"Authorization\": \"Bearer \" + process.env.EVERYINFRA_API_KEY,\n" +

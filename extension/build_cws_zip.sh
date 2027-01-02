@@ -82,7 +82,7 @@ const cases = [
   ["https://shopee.sg/Apple-AirPods-Pro-2-i.123456.987654321", "shopee", "product_specs", "url"],
   ["https://shopee.sg/apple.flagship.store", "shopee", "shop_info", "shop"],
   ["https://www.google.com/maps/place/Marina+Bay+Sands/@1.2834,103.8607,17z", "google_maps_reviews", "profile", "url"],
-  ["https://www.google.com/maps/search/coffee+shops+singapore", "google_maps_reviews", "search", "keyword"],
+  ["https://www.google.com/maps/search/coffee+shops+seattle", "google_maps_reviews", "search", "keyword"],
 ];
 for (const [url, plat, act, reqKey] of cases) {
   const m = matchTabUrl(url);

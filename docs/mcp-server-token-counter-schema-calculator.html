@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MCP Server Token Counter &amp; JSON Tool Schema Bloat Calculator · EveryInfra</title>
-<meta name="description" content="Free browser-only MCP tools/list JSON schema token counter &amp; per-turn context bloat analyzer: paste your MCP tool definitions or compare Playwright MCP (~5,752 tok/turn) &amp; Chrome DevTools MCP (~10,077 tok/turn) vs EveryInfra&#x27;s 10 meta-tool progressive-discovery Remote MCP (~3.9K tokens for 184 platforms / 1,914 capabilities + 17 AI search tools).">
+<meta name="description" content="Free browser-only MCP tools/list JSON schema token counter &amp; per-turn context bloat analyzer: paste your MCP tool definitions or compare Playwright MCP (~5,752 tok/turn) &amp; Chrome DevTools MCP (~10,077 tok/turn) vs EveryInfra&#x27;s 10 meta-tool progressive-discovery Remote MCP (~3.9K tokens for 184 platforms / 1,917 capabilities + 17 AI search tools).">
 <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-server-token-counter-schema-calculator.html">
 <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-server-token-counter-schema-calculator.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/mcp-server-token-counter-schema-calculator.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/mcp-server-token-counter-schema-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MCP Server Token Counter &amp; JSON Tool Schema Bloat Calculator · EveryInfra">
-<meta property="og:description" content="Free browser-only MCP tools/list JSON schema token counter &amp; per-turn context bloat analyzer: paste your MCP tool definitions or compare Playwright MCP (~5,752 tok/turn) &amp; Chrome DevTools MCP (~10,077 tok/turn) vs EveryInfra&#x27;s 10 meta-tool progressive-discovery Remote MCP (~3.9K tokens for 184 platforms / 1,914 capabilities + 17 AI search tools).">
+<meta property="og:description" content="Free browser-only MCP tools/list JSON schema token counter &amp; per-turn context bloat analyzer: paste your MCP tool definitions or compare Playwright MCP (~5,752 tok/turn) &amp; Chrome DevTools MCP (~10,077 tok/turn) vs EveryInfra&#x27;s 10 meta-tool progressive-discovery Remote MCP (~3.9K tokens for 184 platforms / 1,917 capabilities + 17 AI search tools).">
 <meta property="og:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og/og-free-tool-mcp-server-token-counter-schema-calculator.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -86,7 +86,7 @@ th{background:#faf9f6;font-weight:700}
   <section class="hero">
     <span class="badge">Tool #102 · 688 Pages · MCP Server Token Counter &amp; JSON Schema Bloat Calculator</span>
     <h1>MCP Server Token Counter &amp; Tool Schema Bloat Calculator</h1>
-    <p class="sub">Paste any MCP server&#x27;s tools/list JSON schema (or load real-world browser/multi-server presets) to measure exact per-tool context-window token tax locally in your browser, rank your heaviest schemas, calculate multi-turn LLM input waste, and compare against EveryInfra&#x27;s stateless 10 meta-tool Remote MCP covering 184 platforms · 1,914 capabilities + 17 AI search tools.</p>
+    <p class="sub">Paste any MCP server&#x27;s tools/list JSON schema (or load real-world browser/multi-server presets) to measure exact per-tool context-window token tax locally in your browser, rank your heaviest schemas, calculate multi-turn LLM input waste, and compare against EveryInfra&#x27;s stateless 10 meta-tool Remote MCP covering 184 platforms · 1,917 capabilities + 17 AI search tools.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://everyinfra.com/en/mcp-server?ref=g2-r155-mcp-tok" target="_blank" rel="noopener">Connect 10 Meta-Tool Remote MCP</a>
       <a class="btn secondary" href="https://everyinfra.com/en/prepaid?ref=g2-r155-mcp-tok" target="_blank" rel="noopener">Pay-First Key (No Account)</a>
@@ -125,7 +125,7 @@ th{background:#faf9f6;font-weight:700}
   </section>
 
   <section class="card">
-    <h2>2. Drop-In Remote MCP Config (10 Meta-Tools → 184 Platforms · 1,914 Capabilities + 17 AI Search)</h2>
+    <h2>2. Drop-In Remote MCP Config (10 Meta-Tools → 184 Platforms · 1,917 Capabilities + 17 AI Search)</h2>
     <div class="tabs"><button class="btn secondary" id="copyMcpBtn" type="button">Copy MCP Config</button></div>
     <pre id="mcpCfg">{
   "mcpServers": {
@@ -149,7 +149,7 @@ th{background:#faf9f6;font-weight:700}
   </section>
 
   <footer class="foot">
-    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    Live catalog verified 2027-01-01: 184 platforms · 1,917 data capabilities + 17 AI search tools · Pure USD ·
     <a href="https://everyinfra.com/en/mcp-server?ref=g2-r155-mcp-tok" target="_blank" rel="noopener">Remote MCP Server</a> ·
     <a href="https://everyinfra.com/en/pricing?ref=g2-r155-mcp-tok" target="_blank" rel="noopener">Pricing</a> ·
     <a href="https://everyinfra.com/en/prepaid?ref=g2-r155-mcp-tok" target="_blank" rel="noopener">Pay-First Key</a> ·
@@ -161,7 +161,7 @@ th{background:#faf9f6;font-weight:700}
 function mcp102GenPreset(kind) {
   if (kind === "everyinfra") {
     const names = ["search_web","search_news","search_read","search_scholar","search_places","social_catalog","social_call","social_task_status","seo_audit","account_balance"];
-    return JSON.stringify({ tools: names.map(n => ({ name: n, description: `Progressive-discovery EveryInfra meta-tool (${n}) routing across 184 platforms and 1,914 live capabilities without dumping per-endpoint schemas into context.`, inputSchema: { type:"object", properties:{ platform:{type:"string"}, capability:{type:"string"}, params:{type:"object"} } } })) }, null, 2);
+    return JSON.stringify({ tools: names.map(n => ({ name: n, description: `Progressive-discovery EveryInfra meta-tool (${n}) routing across 184 platforms and 1,917 live capabilities without dumping per-endpoint schemas into context.`, inputSchema: { type:"object", properties:{ platform:{type:"string"}, capability:{type:"string"}, params:{type:"object"} } } })) }, null, 2);
   }
   const count = kind === "playwright" ? 22 : (kind === "devtools" ? 26 : 48);
   const pad = "Detailed DOM accessibility snapshot selector, frame index, timeout milliseconds, modifier keys, viewport coordinates, and strict visibility flags. ".repeat(kind === "playwright" ? 5 : 8);

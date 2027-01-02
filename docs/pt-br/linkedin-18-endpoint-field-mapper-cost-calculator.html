@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapeador LinkedIn 18 Endpoints, Validador JSON e Calculadora de Custos · EveryInfra</title>
-<meta name="description" content="Free browser-only LinkedIn Data API toolkit covering all 18 live EveryInfra linkedin.* endpoints (17 sync + 1 async comments, $0.56-$12.00/1K, $0/mo): validate JSON payloads, export CRM CSV, compare two-stage enrichment costs, and generate cURL/Python/Node/MCP code. 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta name="description" content="Free browser-only LinkedIn Data API toolkit covering all 18 live EveryInfra linkedin.* endpoints (17 sync + 1 async comments, $0.56-$12.00/1K, $0/mo): validate JSON payloads, export CRM CSV, compare two-stage enrichment costs, and generate cURL/Python/Node/MCP code. 184 platforms · 1,917 capabilities + 17 AI search tools.">
 <link rel="canonical" href="https://everyinfra.github.io/everyinfra-browser-extension/pt-br/linkedin-18-endpoint-field-mapper-cost-calculator.html">
 <link rel="alternate" hreflang="en" href="https://everyinfra.github.io/everyinfra-browser-extension/linkedin-18-endpoint-field-mapper-cost-calculator.html">
 <link rel="alternate" hreflang="zh-Hans" href="https://everyinfra.github.io/everyinfra-browser-extension/zh/linkedin-18-endpoint-field-mapper-cost-calculator.html">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="x-default" href="https://everyinfra.github.io/everyinfra-browser-extension/linkedin-18-endpoint-field-mapper-cost-calculator.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mapeador LinkedIn 18 Endpoints, Validador JSON e Calculadora de Custos · EveryInfra">
-<meta property="og:description" content="Free browser-only LinkedIn Data API toolkit covering all 18 live EveryInfra linkedin.* endpoints (17 sync + 1 async comments, $0.56-$12.00/1K, $0/mo): validate JSON payloads, export CRM CSV, compare two-stage enrichment costs, and generate cURL/Python/Node/MCP code. 184 platforms · 1,914 capabilities + 17 AI search tools.">
+<meta property="og:description" content="Free browser-only LinkedIn Data API toolkit covering all 18 live EveryInfra linkedin.* endpoints (17 sync + 1 async comments, $0.56-$12.00/1K, $0/mo): validate JSON payloads, export CRM CSV, compare two-stage enrichment costs, and generate cURL/Python/Node/MCP code. 184 platforms · 1,917 capabilities + 17 AI search tools.">
 <meta property="og:image" content="https://everyinfra.github.io/everyinfra-browser-extension/og/og-free-tool-linkedin-18-endpoint-field-mapper-cost-calculator.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -91,7 +91,7 @@ tr.clickable:hover{background:#f3f7f5}
   <section class="hero">
     <span class="badge">Tool #92 · 611 Pages · LinkedIn 18-Endpoint Mapper, Schema Validator &amp; Two-Stage Cost Calculator</span>
     <h1>Mapeador LinkedIn 18 Endpoints e Calculadora de Custos</h1>
-    <p class="sub">Inspect all 18 live LinkedIn endpoints (17 synchronous + 1 async comments, $0.56–$12.00/1K USD), model two-stage discovery-plus-enrichment budgets (up to 15–21× cheaper than broad keyword search), validate raw JSON records into flat CRM CSV in your browser, and copy cURL/Python/Node/Remote MCP snippets. 184 platforms · 1,914 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
+    <p class="sub">Inspect all 18 live LinkedIn endpoints (17 synchronous + 1 async comments, $0.56–$12.00/1K USD), model two-stage discovery-plus-enrichment budgets (up to 15–21× cheaper than broad keyword search), validate raw JSON records into flat CRM CSV in your browser, and copy cURL/Python/Node/Remote MCP snippets. 184 platforms · 1,917 data capabilities + 17 AI search tools · $0/mo · Failed synchronous calls are not charged.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://everyinfra.com/en/linkedin-api?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Explore LinkedIn Data API ($0.56/1K)</a>
       <a class="btn secondary" href="https://everyinfra.com/en/alternatives/proxycurl?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Proxycurl Migration Guide</a>
@@ -208,7 +208,7 @@ tr.clickable:hover{background:#f3f7f5}
   </section>
 
   <footer class="foot">
-    Live catalog verified 2027-01-01: 184 platforms · 1,914 data capabilities + 17 AI search tools · Pure USD ·
+    Live catalog verified 2027-01-01: 184 platforms · 1,917 data capabilities + 17 AI search tools · Pure USD ·
     <a href="https://everyinfra.com/en/linkedin-api?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">LinkedIn API</a> ·
     <a href="https://everyinfra.com/en/linkedin-api/person_profile?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Person Profile</a> ·
     <a href="https://everyinfra.com/en/linkedin-api/company_profile?ref=g2-li18-mapper-0101" target="_blank" rel="noopener">Company Profile</a> ·
@@ -276,19 +276,19 @@ function li18BuildCode(ep, paramVal, tab) {
   if (tab === "curl") {
     const base = `curl -sS -X POST "https://api.everyinfra.com${path}" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${bodyStr}'`;
     if (ep.async) {
-      return base + `\n\n# comments is async: poll returned task_id at zero extra charge\ncurl -sS "https://api.everyinfra.com/api/v1/tasks/$TASK_ID" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY"`;
+      return base + `\n\n# comments is async: poll returned task_id at zero extra charge\ncurl -sS "https://api.everyinfra.com/api/v1/jobs/$TASK_ID" \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY"`;
     }
     return base;
   }
   if (tab === "python") {
     if (ep.async) {
-      return `import os, time, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\nres = requests.post(\n    "https://api.everyinfra.com${path}",\n    headers=headers,\n    json=${bodyStr},\n    timeout=30,\n)\nres.raise_for_status()\ntask_id = res.json()["task_id"]\n# Poll async task status (polling itself is not billed)\nwhile True:\n    poll = requests.get(f"https://api.everyinfra.com/api/v1/tasks/{task_id}", headers=headers, timeout=30).json()\n    if poll.get("status") in ("succeeded", "failed"):\n        print(poll)\n        break\n    time.sleep(2)`;
+      return `import os, time, requests\n\nheaders = {"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"}\nres = requests.post(\n    "https://api.everyinfra.com${path}",\n    headers=headers,\n    json=${bodyStr},\n    timeout=30,\n)\nres.raise_for_status()\ntask_id = res.json()["task_id"]\n# Poll async task status (polling itself is not billed)\nwhile True:\n    poll = requests.get(f"https://api.everyinfra.com/api/v1/jobs/{task_id}", headers=headers, timeout=30).json()\n    if poll.get("status") in ("succeeded", "failed"):\n        print(poll)\n        break\n    time.sleep(2)`;
     }
     return `import os, requests\n\nres = requests.post(\n    "https://api.everyinfra.com${path}",\n    headers={"Authorization": f"Bearer {os.environ['EVERYINFRA_API_KEY']}"},\n    json=${bodyStr},\n    timeout=30,\n)\nres.raise_for_status()\nprint(res.json())`;
   }
   if (tab === "node") {
     if (ep.async) {
-      return `const headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nconst start = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers,\n  body: JSON.stringify(${bodyStr}),\n}).then(r => r.json());\n// comments is async: poll /api/v1/tasks/<task_id> until status === "succeeded"\nconsole.log("task_id:", start.task_id);`;
+      return `const headers = {\n  Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n  "Content-Type": "application/json",\n};\nconst start = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers,\n  body: JSON.stringify(${bodyStr}),\n}).then(r => r.json());\n// comments is async: poll /api/v1/jobs/<task_id> until status === "succeeded"\nconsole.log("task_id:", start.task_id);`;
     }
     return `const res = await fetch("https://api.everyinfra.com${path}", {\n  method: "POST",\n  headers: {\n    Authorization: \`Bearer \${process.env.EVERYINFRA_API_KEY}\`,\n    "Content-Type": "application/json",\n  },\n  body: JSON.stringify(${bodyStr}),\n});\nconsole.log(await res.json());`;
   }
