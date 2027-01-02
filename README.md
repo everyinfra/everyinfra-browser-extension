@@ -8,7 +8,7 @@
 
 - **Zero telemetry · Zero cookies · Zero DOM injection**: uses only `activeTab`, `storage`, and `clipboardWrite` (`Firefox data_collection_permissions: ["none"]`).
 - **0-config first open**: built-in **$0.05 zero-login sandbox** + 5 live 1-click example chips work even from a blank tab.
-- **Flat USD pay-as-you-go**: from **$0.56 / 1,000 requests**, **$0/mo**, **`$10` minimum top-up**, **failed synchronous calls are not charged**, balance never expires, `$10` min prepaid top-up ($0/mo). Single top-up bonus tiers (`$133→+$15`, `$500→+$133`, `$1,000→+$250`, `$3,000→+$900`, `$5,000→+$1,750` holiday boost through `2027-01-03 23:59 SGT`; regular `+$10`–`+$1,500`).
+- **Flat USD pay-as-you-go**: from **$0.56 / 1,000 requests**, **$0/mo**, **`$10` minimum top-up**, **failed synchronous calls are not charged**, balance never expires, `$10` min prepaid top-up ($0/mo). Single top-up bonus tiers (`$133→+$15`, `$500→+$133`, `$1,000→+$250`, `$3,000→+$900`, `$5,000→+$1,750` holiday boost through `2027-01-03 23:59 UTC+8`; regular `+$10`–`+$1,500`).
 - **11 native `_locales/` languages**: `en`, `ru`, `zh_TW`, `zh_CN`, `es`, `pt_BR`, `ja`, `de`, `tr`, `vi`, `id`.
 
 ## Install & Releases (Store + Direct Non-Store `.zip`)

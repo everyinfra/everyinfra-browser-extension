@@ -104,7 +104,7 @@
 
         <div class="cost-card">
           <div class="srow"><span>You Pay (Single Top-Up)</span><strong id="outPay" class="mono">$100.00</strong></div>
-          <div class="srow"><span>Holiday Bonus (through 2027-01-03 23:59 SGT)</span><strong id="outHolBonus" class="mono" style="color:#0d9488;">+$15.00</strong></div>
+          <div class="srow"><span>Holiday Bonus (through 2027-01-03 23:59 UTC+8)</span><strong id="outHolBonus" class="mono" style="color:#0d9488;">+$15.00</strong></div>
           <div class="srow"><span>Regular Bonus (after 2027-01-03)</span><strong id="outRegBonus" class="mono">+$10.00</strong></div>
           <div class="srow"><span>Total Permanent Balance Credited</span><strong id="outCredited" class="mono" style="font-size:15px;">$115.00 USD</strong></div>
           <div class="srow"><span>Catalog Calls Funded (Flat Rate)</span><strong id="outCalls" class="mono">205,357 calls</strong></div>
@@ -186,7 +186,7 @@
           const n = Math.floor((c / rate1k) * 1000).toLocaleString();
           return `$${String(t.pay).padStart(5)} | +$${String(t.hol).padStart(4)} (reg +$${String(t.reg).padStart(4)}) | $${String(c).padStart(5)} credited | ${n} calls`;
         }).join("\n");
-        pre.textContent = `EveryInfra 5-Tier Single Top-Up Bonus (${capLabel})\nCampaign: Holiday Boost through 2027-01-03 23:59 SGT\nBilling: Flat USD catalog rate · $0/mo · Failed synchronous calls are not charged\n\nTop-Up | Bonus (Holiday / Reg)     | Total Balance  | Funded Volume\n-------+---------------------------+----------------+------------------\n${rows}`;
+        pre.textContent = `EveryInfra 5-Tier Single Top-Up Bonus (${capLabel})\nCampaign: Holiday Boost through 2027-01-03 23:59 UTC+8\nBilling: Flat USD catalog rate · $0/mo · Failed synchronous calls are not charged\n\nTop-Up | Bonus (Holiday / Reg)     | Total Balance  | Funded Volume\n-------+---------------------------+----------------+------------------\n${rows}`;
       } else if (curTab === "curl") {
         pre.textContent = `curl -sS https://api.everyinfra.com/api/v1/stats.json\n\n# Call any of 184 platforms / 1,913 capabilities:\ncurl -sS -X POST https://api.everyinfra.com/api/v1/social \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"platform":"tiktok","action":"profile","params":{"unique_id":"tiktok"}}'`;
       } else if (curTab === "python") {

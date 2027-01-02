@@ -1,5 +1,5 @@
 /* EveryInfra Multi-Browser Extension MV3 — Pure URL Matcher (16 Platforms, 41 Sandbox-Safe Sync Actions <= $0.006)
- * All capabilities verified live against https://api.everyinfra.com/api/v1/social/catalog (2026-12-21 22:38 SGT).
+ * All capabilities verified live against https://api.everyinfra.com/api/v1/social/catalog (2026-12-21 22:38 UTC+8).
  * Zero DOM scraping, zero browser cookie access, zero telemetry: extracts target parameters strictly from the public tab URL.
  */
 (function (root, factory) {
@@ -374,7 +374,7 @@
       }
     }
 
-    // 15. Shopee (product -i.<shop>.<item>, /product/<shop>/<item>, or shop profile — verified live 22:38 SGT)
+    // 15. Shopee (product -i.<shop>.<item>, /product/<shop>/<item>, or shop profile — verified live 22:38 UTC+8)
     if (/^shopee\.[a-z.]+$/.test(host)) {
       const prodMatch = path.match(/-i\.(\d+)\.(\d+)/) || path.match(/^\/product\/(\d+)\/(\d+)/);
       if (prodMatch) {
@@ -404,7 +404,7 @@
       }
     }
 
-    // 16. Google Maps (place detail/reviews or local search — verified live 22:38 SGT platform="google_maps_reviews")
+    // 16. Google Maps (place detail/reviews or local search — verified live 22:38 UTC+8 platform="google_maps_reviews")
     if (/^(?:maps\.)?google\.[a-z.]+$/.test(host) && (path.startsWith("/maps") || host.startsWith("maps.google."))) {
       if (path.includes("/maps/place/") || path.startsWith("/place/")) {
         return {

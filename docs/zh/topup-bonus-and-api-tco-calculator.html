@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>EveryInfra 单笔充赠（双节最高送 $1,750）与按量 USD API 算账器 · EveryInfra</title>
-  <meta name="description" content="实时计算 5 档单笔充赠到账金额（双节活动至 2027-01-03 23:59 SGT：$100→$115、$500→$600、$1,000→$1,250、$3,000→$3,900、$5,000→$6,750；常规档 +$10~+$1,500，永久有效不过期），覆盖 184 平台 / 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <meta name="description" content="实时计算 5 档单笔充赠到账金额（双节活动至 2027-01-03 23:59 UTC+8：$100→$115、$500→$600、$1,000→$1,250、$3,000→$3,900、$5,000→$6,750；常规档 +$10~+$1,500，永久有效不过期），覆盖 184 平台 / 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
   <meta property="og:title" content="EveryInfra 单笔充赠（双节最高送 $1,750）与按量 USD API 算账器 · EveryInfra" />
-  <meta property="og:description" content="实时计算 5 档单笔充赠到账金额（双节活动至 2027-01-03 23:59 SGT：$100→$115、$500→$600、$1,000→$1,250、$3,000→$3,900、$5,000→$6,750；常规档 +$10~+$1,500，永久有效不过期），覆盖 184 平台 / 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
+  <meta property="og:description" content="实时计算 5 档单笔充赠到账金额（双节活动至 2027-01-03 23:59 UTC+8：$100→$115、$500→$600、$1,000→$1,250、$3,000→$3,900、$5,000→$6,750；常规档 +$10~+$1,500，永久有效不过期），覆盖 184 平台 / 1,913 能力 + 17 AI 搜索，同步调用失败不收费。" />
   <meta property="og:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://social.everyinfra.com/uploads/2026/12/22/60e5ecb6103309762597796341d1bc3b3.jpg" />
@@ -76,7 +76,7 @@
     </div>
 
     <h1>EveryInfra 单笔充赠（双节最高送 $1,750）与按量 USD API 算账器</h1>
-    <p class="sub">实时计算 5 档单笔充赠到账金额（双节活动至 2027-01-03 23:59 SGT：$100→$115、$500→$600、$1,000→$1,250、$3,000→$3,900、$5,000→$6,750；常规档 +$10~+$1,500，永久有效不过期），覆盖 184 平台 / 1,913 能力 + 17 AI 搜索，同步调用失败不收费。</p>
+    <p class="sub">实时计算 5 档单笔充赠到账金额（双节活动至 2027-01-03 23:59 UTC+8：$100→$115、$500→$600、$1,000→$1,250、$3,000→$3,900、$5,000→$6,750；常规档 +$10~+$1,500，永久有效不过期），覆盖 184 平台 / 1,913 能力 + 17 AI 搜索，同步调用失败不收费。</p>
 
     <div class="chips" id="tierChips"></div>
 
@@ -104,7 +104,7 @@
 
         <div class="cost-card">
           <div class="srow"><span>You Pay (Single Top-Up)</span><strong id="outPay" class="mono">$100.00</strong></div>
-          <div class="srow"><span>Holiday Bonus (through 2027-01-03 23:59 SGT)</span><strong id="outHolBonus" class="mono" style="color:#0d9488;">+$15.00</strong></div>
+          <div class="srow"><span>Holiday Bonus (through 2027-01-03 23:59 UTC+8)</span><strong id="outHolBonus" class="mono" style="color:#0d9488;">+$15.00</strong></div>
           <div class="srow"><span>Regular Bonus (after 2027-01-03)</span><strong id="outRegBonus" class="mono">+$10.00</strong></div>
           <div class="srow"><span>Total Permanent Balance Credited</span><strong id="outCredited" class="mono" style="font-size:15px;">$115.00 USD</strong></div>
           <div class="srow"><span>Catalog Calls Funded (Flat Rate)</span><strong id="outCalls" class="mono">205,357 calls</strong></div>
@@ -186,7 +186,7 @@
           const n = Math.floor((c / rate1k) * 1000).toLocaleString();
           return `$${String(t.pay).padStart(5)} | +$${String(t.hol).padStart(4)} (reg +$${String(t.reg).padStart(4)}) | $${String(c).padStart(5)} credited | ${n} calls`;
         }).join("\n");
-        pre.textContent = `EveryInfra 5-Tier Single Top-Up Bonus (${capLabel})\nCampaign: Holiday Boost through 2027-01-03 23:59 SGT\nBilling: Flat USD catalog rate · $0/mo · Failed synchronous calls are not charged\n\nTop-Up | Bonus (Holiday / Reg)     | Total Balance  | Funded Volume\n-------+---------------------------+----------------+------------------\n${rows}`;
+        pre.textContent = `EveryInfra 5-Tier Single Top-Up Bonus (${capLabel})\nCampaign: Holiday Boost through 2027-01-03 23:59 UTC+8\nBilling: Flat USD catalog rate · $0/mo · Failed synchronous calls are not charged\n\nTop-Up | Bonus (Holiday / Reg)     | Total Balance  | Funded Volume\n-------+---------------------------+----------------+------------------\n${rows}`;
       } else if (curTab === "curl") {
         pre.textContent = `curl -sS https://api.everyinfra.com/api/v1/stats.json\n\n# Call any of 184 platforms / 1,913 capabilities:\ncurl -sS -X POST https://api.everyinfra.com/api/v1/social \\\n  -H "Authorization: Bearer $EVERYINFRA_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"platform":"tiktok","action":"profile","params":{"unique_id":"tiktok"}}'`;
       } else if (curTab === "python") {
